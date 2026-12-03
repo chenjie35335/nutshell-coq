@@ -1,0 +1,24 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "DUTOperandRFNonmatchingConeRs1",
+    "DUTOperandRFNonmatchingConeRs2"
+  ],
+  "sessions": [
+    67084,
+    66158
+  ],
+  "exit_code": 0,
+  "assumptions": "Closed under the global context",
+  "note": "Local cone contracts with reset off, actual RF width 64, destination width 5 and destination different from x2/x3. Write enable unrestricted. Actual-view adapter not yet validated. Endpoint hashes only.",
+  "endpoints": {
+    "DUTOperandRFNonmatchingConeRs1": {
+      "v": "204e1da1f1e6079d087ebb5fa39e4b800178c55f6ca5517512f8a942f909d0fe",
+      "vo": "be12ac3eeb129893f112ee7bfcdc623b1a9a2ce9809be8fc0ee706cf63173509"
+    },
+    "DUTOperandRFNonmatchingConeRs2": {
+      "v": "fdd10ff14b674368618cdd0f175d6a37e6660bcbd7bdba7e4f964007cf801505",
+      "vo": "047daffb8109b453ec93e444b9550fcab6ba68e4ddbd35ff144a0642c117e41e"
+    }
+  }
+}

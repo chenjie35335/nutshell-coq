@@ -1,0 +1,14 @@
+{
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "proof_sha256": "acfb074c82c9d4430ab27fc75190808e7cdd9ebff7df7063c8e20e9c5a7e14be",
+  "coqc": "passed",
+  "assumptions": "both public lemmas Closed under the global context",
+  "nodes": 49,
+  "type_frontier": {
+    "41619": "UInt64",
+    "41618": "UInt64",
+    "41614": "UInt39"
+  },
+  "source_check": "scripts/add-selection-types.py --check passed",
+  "kernel_check": "pending final ADD aggregate coverage by integration owner"
+}

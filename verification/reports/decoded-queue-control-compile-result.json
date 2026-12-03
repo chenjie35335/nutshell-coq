@@ -1,0 +1,24 @@
+{
+  "check": "coqc compilation and Print Assumptions",
+  "exit_code": 0,
+  "scope": [
+    "DUTQueueADDControlHistory",
+    "DUTDecodedQueueControlEvent"
+  ],
+  "sessions": [
+    86642,
+    18003
+  ],
+  "assumptions": "Closed under the global context",
+  "note": "Conditional ADD queue-control contracts, not additional original assertion proofs; endpoint hashes only.",
+  "endpoints": {
+    "DUTQueueADDControlHistory": {
+      "v": "3f5f932bddfcee07b4d468a53cb8a0a2cd4ed6b1d4d4f483c8f793211f2e7ba4",
+      "vo": "b23dbde7b89b2da3c6610de45201b3fba7c976de66c234fe5f886a1d34986d37"
+    },
+    "DUTDecodedQueueControlEvent": {
+      "v": "295cb9fade054f17c136a9b2b5df422b93bc055d9cca4a9e7ef55bf13e109031",
+      "vo": "5aff77a3ac4d86e97865fdac3d937dd5ec424af6e9d363da067ed76069c6642a"
+    }
+  }
+}

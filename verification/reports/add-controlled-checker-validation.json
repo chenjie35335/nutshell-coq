@@ -1,0 +1,12 @@
+{
+  "source_sha256": "5207c8b74e7bf12e3ff90481847bb861a04b54627e2d2bc673b7052cdabc5eb7",
+  "coqc": "passed session80710 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "Three real chained evals: captured first-cycle EXU controls imply third-cycle checker DUT input equals first operands sum mod2^64. Later WBU selection/dest/wen are derived.",
+  "remaining": [
+    "first-cycle instruction/control derivation",
+    "capture/reset/flush conditions",
+    "DUT/reference operand history relation"
+  ],
+  "original_assertion_completed": false
+}

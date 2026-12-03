@@ -1,0 +1,15 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "DUTRFSharedPositionCertificates"
+  ],
+  "session": 33308,
+  "exit_code": 0,
+  "note": "Actual shared lane declaration/driver positions and initial-known certificates; frame/view composition remains to verify.",
+  "endpoints": {
+    "DUTRFSharedPositionCertificates": {
+      "v": "6c65f7c162a91ee97d20dead0161e8668ce2aeaecade72a51c5c7e709e53cbfb",
+      "vo": "ae6db2dcba8ed9d303656f1b04441de0b5cf7b86ec14c483c19fcfdc72bdfc5c"
+    }
+  }
+}

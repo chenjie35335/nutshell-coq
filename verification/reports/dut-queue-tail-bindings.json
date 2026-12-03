@@ -1,0 +1,19 @@
+{
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "lanes": [
+    {
+      "name": "tail",
+      "id": 312,
+      "width": 2,
+      "decl": 62047,
+      "drive": 64942,
+      "node": 311,
+      "zero": 0
+    }
+  ],
+  "equations": [],
+  "frontier": {},
+  "conditions": {
+    "capture": "slot0 branch of original register drive, reset2 false"
+  }
+}

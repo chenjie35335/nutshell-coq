@@ -1,0 +1,15 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "DUTALUForwardWriteback"
+  ],
+  "session": 9410,
+  "exit_code": 0,
+  "note": "Current EX ALU forward equals next WB data under issue/EX control conditions; valid WB conclusion additionally needs reset/flush disabled. No reference correspondence assumed or proved.",
+  "endpoints": {
+    "DUTALUForwardWriteback": {
+      "v": "4292edf2e90e9cbb099fe4ab7167a2ebd02033ec94bcfe35598f793913d0168d",
+      "vo": "e3e032f512dea25f69b8ba20733bfe320a7c4cfad5daf1fc0f8817ea67ab6f0c"
+    }
+  }
+}

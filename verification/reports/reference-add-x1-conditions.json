@@ -1,0 +1,1019 @@
+{
+  "status": "obligations only, not discharged",
+  "conditions": [
+    {
+      "mux_id": 14612,
+      "position": 51623,
+      "condition": "(@Eref VarOrder.T (9772%num))",
+      "required_nonzero": true,
+      "condition_refs": [
+        {
+          "id": 9772,
+          "name": "backend_wbu_checker_specCore_trans_io_valid",
+          "firrtl": null
+        }
+      ]
+    },
+    {
+      "mux_id": 14782,
+      "position": 51071,
+      "condition": "(@Eref VarOrder.T (15276%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 15276,
+          "name": "backend_wbu_checker_specCore_trans__T_1961",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1961 = eq(UInt<15>(\"h7073\"), backend_wbu_checker_specCore_trans__T_1960) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 15385,
+      "position": 50152,
+      "condition": "(@Eref VarOrder.T (16207%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 16207,
+          "name": "backend_wbu_checker_specCore_trans__T_1883",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1883 = eq(UInt<15>(\"h6073\"), backend_wbu_checker_specCore_trans__T_1882) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 16316,
+      "position": 49233,
+      "condition": "(@Eref VarOrder.T (17133%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 17133,
+          "name": "backend_wbu_checker_specCore_trans__T_1814",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1814 = eq(UInt<15>(\"h5073\"), backend_wbu_checker_specCore_trans__T_1813) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 17242,
+      "position": 48306,
+      "condition": "(@Eref VarOrder.T (18066%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 18066,
+          "name": "backend_wbu_checker_specCore_trans__T_1737",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1737 = eq(UInt<14>(\"h3073\"), backend_wbu_checker_specCore_trans__T_1736) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 18175,
+      "position": 47387,
+      "condition": "(@Eref VarOrder.T (18992%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 18992,
+          "name": "backend_wbu_checker_specCore_trans__T_1660",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1660 = eq(UInt<14>(\"h2073\"), backend_wbu_checker_specCore_trans__T_1659) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 19101,
+      "position": 46468,
+      "condition": "(@Eref VarOrder.T (19917%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 19917,
+          "name": "backend_wbu_checker_specCore_trans__T_1592",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1592 = eq(UInt<13>(\"h1073\"), backend_wbu_checker_specCore_trans__T_1591) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 20004,
+      "position": 43937,
+      "condition": "(@Eref VarOrder.T (22386%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 22386,
+          "name": "backend_wbu_checker_specCore_trans__T_1559",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1559 = eq(UInt<26>(\"h200703b\"), backend_wbu_checker_specCore_trans__T_1558) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 22445,
+      "position": 43855,
+      "condition": "(@Eref VarOrder.T (22472%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 22472,
+          "name": "backend_wbu_checker_specCore_trans__T_1552",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1552 = eq(UInt<26>(\"h200603b\"), backend_wbu_checker_specCore_trans__T_1551) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 22531,
+      "position": 43762,
+      "condition": "(@Eref VarOrder.T (22568%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 22568,
+          "name": "backend_wbu_checker_specCore_trans__T_1545",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1545 = eq(UInt<26>(\"h200503b\"), backend_wbu_checker_specCore_trans__T_1544) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 22627,
+      "position": 43679,
+      "condition": "(@Eref VarOrder.T (22654%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 22654,
+          "name": "backend_wbu_checker_specCore_trans__T_1538",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1538 = eq(UInt<26>(\"h200403b\"), backend_wbu_checker_specCore_trans__T_1537) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 22713,
+      "position": 43582,
+      "condition": "(@Eref VarOrder.T (22754%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 22754,
+          "name": "backend_wbu_checker_specCore_trans__T_1531",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1531 = eq(UInt<26>(\"h200003b\"), backend_wbu_checker_specCore_trans__T_1530) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 22813,
+      "position": 43501,
+      "condition": "(@Eref VarOrder.T (22838%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 22838,
+          "name": "backend_wbu_checker_specCore_trans__T_1524",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1524 = eq(UInt<26>(\"h2007033\"), backend_wbu_checker_specCore_trans__T_1523) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 22897,
+      "position": 43423,
+      "condition": "(@Eref VarOrder.T (22919%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 22919,
+          "name": "backend_wbu_checker_specCore_trans__T_1517",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1517 = eq(UInt<26>(\"h2006033\"), backend_wbu_checker_specCore_trans__T_1516) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 22978,
+      "position": 43332,
+      "condition": "(@Eref VarOrder.T (23013%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 23013,
+          "name": "backend_wbu_checker_specCore_trans__T_1510",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1510 = eq(UInt<26>(\"h2005033\"), backend_wbu_checker_specCore_trans__T_1509) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 23072,
+      "position": 43254,
+      "condition": "(@Eref VarOrder.T (23094%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 23094,
+          "name": "backend_wbu_checker_specCore_trans__T_1503",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1503 = eq(UInt<26>(\"h2004033\"), backend_wbu_checker_specCore_trans__T_1502) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 23153,
+      "position": 43160,
+      "condition": "(@Eref VarOrder.T (23191%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 23191,
+          "name": "backend_wbu_checker_specCore_trans__T_1496",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1496 = eq(UInt<26>(\"h2003033\"), backend_wbu_checker_specCore_trans__T_1495) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 23250,
+      "position": 43085,
+      "condition": "(@Eref VarOrder.T (23269%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 23269,
+          "name": "backend_wbu_checker_specCore_trans__T_1489",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1489 = eq(UInt<26>(\"h2002033\"), backend_wbu_checker_specCore_trans__T_1488) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 23328,
+      "position": 43005,
+      "condition": "(@Eref VarOrder.T (23352%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 23352,
+          "name": "backend_wbu_checker_specCore_trans__T_1482",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1482 = eq(UInt<26>(\"h2001033\"), backend_wbu_checker_specCore_trans__T_1481) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 23411,
+      "position": 42927,
+      "condition": "(@Eref VarOrder.T (23433%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 23433,
+          "name": "backend_wbu_checker_specCore_trans__T_1475",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1475 = eq(UInt<26>(\"h2000033\"), backend_wbu_checker_specCore_trans__T_1474) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 23492,
+      "position": 42852,
+      "condition": "(@Eref VarOrder.T (23511%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 23511,
+          "name": "backend_wbu_checker_specCore_trans__T_1467",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1467 = eq(UInt<16>(\"h9c01\"), backend_wbu_checker_specCore_trans__T_1466) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 23570,
+      "position": 42704,
+      "condition": "(@Eref VarOrder.T (23665%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 23665,
+          "name": "backend_wbu_checker_specCore_trans__T_1459",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1459 = eq(UInt<16>(\"h9c21\"), backend_wbu_checker_specCore_trans__T_1458) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 23724,
+      "position": 42556,
+      "condition": "(@Eref VarOrder.T (23817%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 23817,
+          "name": "backend_wbu_checker_specCore_trans__T_1452",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1452 = and(backend_wbu_checker_specCore_trans__T_1449, backend_wbu_checker_specCore_trans__T_1451) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 23876,
+      "position": 42106,
+      "condition": "(@Eref VarOrder.T (24204%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 24204,
+          "name": "backend_wbu_checker_specCore_trans__T_1376",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1376 = eq(UInt<15>(\"h6000\"), backend_wbu_checker_specCore_trans__T_1375) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 24263,
+      "position": 41392,
+      "condition": "(@Eref VarOrder.T (24778%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 24778,
+          "name": "backend_wbu_checker_specCore_trans__T_1308",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1308 = and(backend_wbu_checker_specCore_trans__T_1305, backend_wbu_checker_specCore_trans__T_1307) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 24837,
+      "position": 41003,
+      "condition": "(@Eref VarOrder.T (25100%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 25100,
+          "name": "backend_wbu_checker_specCore_trans__T_1290",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1290 = eq(UInt<16>(\"h8c01\"), backend_wbu_checker_specCore_trans__T_1289) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 25159,
+      "position": 40861,
+      "condition": "(@Eref VarOrder.T (25246%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 25246,
+          "name": "backend_wbu_checker_specCore_trans__T_1282",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1282 = eq(UInt<16>(\"h8c21\"), backend_wbu_checker_specCore_trans__T_1281) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 25305,
+      "position": 40720,
+      "condition": "(@Eref VarOrder.T (25391%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 25391,
+          "name": "backend_wbu_checker_specCore_trans__T_1274",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1274 = eq(UInt<16>(\"h8c41\"), backend_wbu_checker_specCore_trans__T_1273) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 25450,
+      "position": 40579,
+      "condition": "(@Eref VarOrder.T (25536%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 25536,
+          "name": "backend_wbu_checker_specCore_trans__T_1266",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1266 = eq(UInt<16>(\"h8c61\"), backend_wbu_checker_specCore_trans__T_1265) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 25595,
+      "position": 40438,
+      "condition": "(@Eref VarOrder.T (25679%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 25679,
+          "name": "backend_wbu_checker_specCore_trans__T_1260",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1260 = and(backend_wbu_checker_specCore_trans__T_1254, backend_wbu_checker_specCore_trans__T_1259) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 25738,
+      "position": 40365,
+      "condition": "(@Eref VarOrder.T (25755%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 25755,
+          "name": "backend_wbu_checker_specCore_trans__T_1248",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1248 = and(backend_wbu_checker_specCore_trans__T_1242, backend_wbu_checker_specCore_trans__T_1247) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 25814,
+      "position": 40293,
+      "condition": "(@Eref VarOrder.T (25830%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 25830,
+          "name": "backend_wbu_checker_specCore_trans__T_1234",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1234 = eq(UInt<16>(\"h8801\"), backend_wbu_checker_specCore_trans__T_1233) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 25889,
+      "position": 40183,
+      "condition": "(@Eref VarOrder.T (25944%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 25944,
+          "name": "backend_wbu_checker_specCore_trans__T_1226",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1226 = and(backend_wbu_checker_specCore_trans__T_1220, backend_wbu_checker_specCore_trans__T_1225) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 26003,
+      "position": 40070,
+      "condition": "(@Eref VarOrder.T (26061%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 26061,
+          "name": "backend_wbu_checker_specCore_trans__T_1212",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1212 = and(backend_wbu_checker_specCore_trans__T_1206, backend_wbu_checker_specCore_trans__T_1211) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 26120,
+      "position": 39959,
+      "condition": "(@Eref VarOrder.T (26176%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 26176,
+          "name": "backend_wbu_checker_specCore_trans__T_1199",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1199 = and(backend_wbu_checker_specCore_trans__T_1190, backend_wbu_checker_specCore_trans__T_1198) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 26235,
+      "position": 39882,
+      "condition": "(@Eref VarOrder.T (26257%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 26257,
+          "name": "backend_wbu_checker_specCore_trans__T_1183",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1183 = and(backend_wbu_checker_specCore_trans__T_1180, backend_wbu_checker_specCore_trans__T_1182) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 26316,
+      "position": 39763,
+      "condition": "(@Eref VarOrder.T (26383%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 26383,
+          "name": "backend_wbu_checker_specCore_trans__T_1161",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1161 = and(backend_wbu_checker_specCore_trans__T_1153, backend_wbu_checker_specCore_trans__T_1160) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 26442,
+      "position": 39639,
+      "condition": "(@Eref VarOrder.T (26510%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 26510,
+          "name": "backend_wbu_checker_specCore_trans__T_1146",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1146 = and(backend_wbu_checker_specCore_trans__T_1135, backend_wbu_checker_specCore_trans__T_1145) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 26569,
+      "position": 39549,
+      "condition": "(@Eref VarOrder.T (26604%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 26604,
+          "name": "backend_wbu_checker_specCore_trans__T_1128",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1128 = and(backend_wbu_checker_specCore_trans__T_1125, backend_wbu_checker_specCore_trans__T_1127) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 26663,
+      "position": 39405,
+      "condition": "(@Eref VarOrder.T (26790%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 26790,
+          "name": "backend_wbu_checker_specCore_trans__T_1101",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1101 = and(backend_wbu_checker_specCore_trans__T_1098, backend_wbu_checker_specCore_trans__T_1100) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 26788,
+      "position": 39384,
+      "condition": "(@Eref VarOrder.T (26816%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 26816,
+          "name": "backend_wbu_checker_specCore_trans__T_1084",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1084 = and(backend_wbu_checker_specCore_trans__T_1083, UInt<1>(\"h0\")) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 26814,
+      "position": 38925,
+      "condition": "(@Eref VarOrder.T (27167%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 27167,
+          "name": "backend_wbu_checker_specCore_trans__T_1005",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_1005 = eq(UInt<15>(\"h4000\"), backend_wbu_checker_specCore_trans__T_1004) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 27226,
+      "position": 38112,
+      "condition": "(@Eref VarOrder.T (27790%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 27790,
+          "name": "backend_wbu_checker_specCore_trans__T_937",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_937 = and(backend_wbu_checker_specCore_trans__T_934, backend_wbu_checker_specCore_trans__T_936) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 11:45]"
+        }
+      ]
+    },
+    {
+      "mux_id": 27849,
+      "position": 37410,
+      "condition": "(@Eref VarOrder.T (28347%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 28347,
+          "name": "backend_wbu_checker_specCore_trans__T_838",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_838 = eq(UInt<14>(\"h3003\"), backend_wbu_checker_specCore_trans__T_837) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 28406,
+      "position": 36982,
+      "condition": "(@Eref VarOrder.T (28704%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 28704,
+          "name": "backend_wbu_checker_specCore_trans__T_818",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_818 = eq(UInt<15>(\"h6003\"), backend_wbu_checker_specCore_trans__T_817) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 28763,
+      "position": 36555,
+      "condition": "(@Eref VarOrder.T (29060%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29060,
+          "name": "backend_wbu_checker_specCore_trans__T_811",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_811 = eq(UInt<31>(\"h4000503b\"), backend_wbu_checker_specCore_trans__T_810) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29119,
+      "position": 36473,
+      "condition": "(@Eref VarOrder.T (29145%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29145,
+          "name": "backend_wbu_checker_specCore_trans__T_804",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_804 = eq(UInt<31>(\"h4000003b\"), backend_wbu_checker_specCore_trans__T_803) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29204,
+      "position": 36391,
+      "condition": "(@Eref VarOrder.T (29230%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29230,
+          "name": "backend_wbu_checker_specCore_trans__T_797",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_797 = eq(UInt<15>(\"h503b\"), backend_wbu_checker_specCore_trans__T_796) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29289,
+      "position": 36310,
+      "condition": "(@Eref VarOrder.T (29314%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29314,
+          "name": "backend_wbu_checker_specCore_trans__T_790",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_790 = eq(UInt<13>(\"h103b\"), backend_wbu_checker_specCore_trans__T_789) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29373,
+      "position": 36229,
+      "condition": "(@Eref VarOrder.T (29398%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29398,
+          "name": "backend_wbu_checker_specCore_trans__T_783",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_783 = eq(UInt<6>(\"h3b\"), backend_wbu_checker_specCore_trans__T_782) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29457,
+      "position": 36147,
+      "condition": "(@Eref VarOrder.T (29483%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29483,
+          "name": "backend_wbu_checker_specCore_trans__T_776",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_776 = eq(UInt<31>(\"h40005033\"), backend_wbu_checker_specCore_trans__T_775) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29542,
+      "position": 36070,
+      "condition": "(@Eref VarOrder.T (29563%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29563,
+          "name": "backend_wbu_checker_specCore_trans__T_769",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_769 = eq(UInt<15>(\"h5033\"), backend_wbu_checker_specCore_trans__T_768) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29622,
+      "position": 35995,
+      "condition": "(@Eref VarOrder.T (29641%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29641,
+          "name": "backend_wbu_checker_specCore_trans__T_762",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_762 = eq(UInt<13>(\"h1033\"), backend_wbu_checker_specCore_trans__T_761) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29700,
+      "position": 35920,
+      "condition": "(@Eref VarOrder.T (29719%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29719,
+          "name": "backend_wbu_checker_specCore_trans__T_756",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_756 = eq(UInt<31>(\"h4000501b\"), backend_wbu_checker_specCore_trans__T_755) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29778,
+      "position": 35841,
+      "condition": "(@Eref VarOrder.T (29801%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29801,
+          "name": "backend_wbu_checker_specCore_trans__T_750",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_750 = eq(UInt<15>(\"h501b\"), backend_wbu_checker_specCore_trans__T_749) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29860,
+      "position": 35764,
+      "condition": "(@Eref VarOrder.T (29881%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29881,
+          "name": "backend_wbu_checker_specCore_trans__T_744",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_744 = eq(UInt<13>(\"h101b\"), backend_wbu_checker_specCore_trans__T_743) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 29940,
+      "position": 35686,
+      "condition": "(@Eref VarOrder.T (29962%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 29962,
+          "name": "backend_wbu_checker_specCore_trans__T_738",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_738 = eq(UInt<31>(\"h40005013\"), backend_wbu_checker_specCore_trans__T_737) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 29:12]"
+        }
+      ]
+    },
+    {
+      "mux_id": 30021,
+      "position": 35612,
+      "condition": "(@Eref VarOrder.T (30039%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 30039,
+          "name": "backend_wbu_checker_specCore_trans__T_732",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_732 = eq(UInt<15>(\"h5013\"), backend_wbu_checker_specCore_trans__T_731) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 29:12]"
+        }
+      ]
+    },
+    {
+      "mux_id": 30098,
+      "position": 35540,
+      "condition": "(@Eref VarOrder.T (30114%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 30114,
+          "name": "backend_wbu_checker_specCore_trans__T_726",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_726 = eq(UInt<13>(\"h1013\"), backend_wbu_checker_specCore_trans__T_725) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 29:12]"
+        }
+      ]
+    },
+    {
+      "mux_id": 30173,
+      "position": 35468,
+      "condition": "(@Eref VarOrder.T (30189%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 30189,
+          "name": "backend_wbu_checker_specCore_trans__T_720",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_720 = eq(UInt<5>(\"h1b\"), backend_wbu_checker_specCore_trans__T_719) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 30248,
+      "position": 34430,
+      "condition": "(@Eref VarOrder.T (31021%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 31021,
+          "name": "backend_wbu_checker_specCore_trans__T_452",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_452 = eq(UInt<15>(\"h5003\"), backend_wbu_checker_specCore_trans__T_451) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 31080,
+      "position": 34003,
+      "condition": "(@Eref VarOrder.T (31377%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 31377,
+          "name": "backend_wbu_checker_specCore_trans__T_433",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_433 = eq(UInt<15>(\"h4003\"), backend_wbu_checker_specCore_trans__T_432) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 31436,
+      "position": 33627,
+      "condition": "(@Eref VarOrder.T (31682%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 31682,
+          "name": "backend_wbu_checker_specCore_trans__T_413",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_413 = eq(UInt<14>(\"h2003\"), backend_wbu_checker_specCore_trans__T_412) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 31741,
+      "position": 33197,
+      "condition": "(@Eref VarOrder.T (32041%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 32041,
+          "name": "backend_wbu_checker_specCore_trans__T_393",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_393 = eq(UInt<13>(\"h1003\"), backend_wbu_checker_specCore_trans__T_392) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 32100,
+      "position": 32767,
+      "condition": "(@Eref VarOrder.T (32400%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 32400,
+          "name": "backend_wbu_checker_specCore_trans__T_373",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_373 = eq(UInt<2>(\"h3\"), backend_wbu_checker_specCore_trans__T_372) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 32459,
+      "position": 32198,
+      "condition": "(@Eref VarOrder.T (32893%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 32893,
+          "name": "backend_wbu_checker_specCore_trans__T_182",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_182 = eq(UInt<7>(\"h67\"), backend_wbu_checker_specCore_trans__T_181) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 32956,
+      "position": 32077,
+      "condition": "(@Eref VarOrder.T (33018%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 33018,
+          "name": "backend_wbu_checker_specCore_trans__T_158",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_158 = eq(UInt<7>(\"h6f\"), backend_wbu_checker_specCore_trans__T_157) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33080,
+      "position": 31965,
+      "condition": "(@Eref VarOrder.T (33131%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 33131,
+          "name": "backend_wbu_checker_specCore_trans__T_151",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_151 = eq(UInt<31>(\"h40005033\"), backend_wbu_checker_specCore_trans__T_150) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33190,
+      "position": 31888,
+      "condition": "(@Eref VarOrder.T (33211%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 33211,
+          "name": "backend_wbu_checker_specCore_trans__T_144",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_144 = eq(UInt<31>(\"h40000033\"), backend_wbu_checker_specCore_trans__T_143) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33270,
+      "position": 31813,
+      "condition": "(@Eref VarOrder.T (33289%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 33289,
+          "name": "backend_wbu_checker_specCore_trans__T_137",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_137 = eq(UInt<15>(\"h5033\"), backend_wbu_checker_specCore_trans__T_136) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33348,
+      "position": 31738,
+      "condition": "(@Eref VarOrder.T (33367%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 33367,
+          "name": "backend_wbu_checker_specCore_trans__T_130",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_130 = eq(UInt<13>(\"h1033\"), backend_wbu_checker_specCore_trans__T_129) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33426,
+      "position": 31663,
+      "condition": "(@Eref VarOrder.T (33445%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 33445,
+          "name": "backend_wbu_checker_specCore_trans__T_123",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_123 = eq(UInt<15>(\"h4033\"), backend_wbu_checker_specCore_trans__T_122) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33504,
+      "position": 31589,
+      "condition": "(@Eref VarOrder.T (33522%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 33522,
+          "name": "backend_wbu_checker_specCore_trans__T_116",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_116 = eq(UInt<15>(\"h6033\"), backend_wbu_checker_specCore_trans__T_115) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33581,
+      "position": 31515,
+      "condition": "(@Eref VarOrder.T (33599%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 33599,
+          "name": "backend_wbu_checker_specCore_trans__T_109",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_109 = eq(UInt<15>(\"h7033\"), backend_wbu_checker_specCore_trans__T_108) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33658,
+      "position": 31441,
+      "condition": "(@Eref VarOrder.T (33676%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 33676,
+          "name": "backend_wbu_checker_specCore_trans__T_102",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_102 = eq(UInt<14>(\"h3033\"), backend_wbu_checker_specCore_trans__T_101) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33735,
+      "position": 31366,
+      "condition": "(@Eref VarOrder.T (33754%num))",
+      "required_nonzero": false,
+      "condition_refs": [
+        {
+          "id": 33754,
+          "name": "backend_wbu_checker_specCore_trans__T_95",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_95 = eq(UInt<14>(\"h2033\"), backend_wbu_checker_specCore_trans__T_94) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33813,
+      "position": 31289,
+      "condition": "(@Eref VarOrder.T (33834%num))",
+      "required_nonzero": true,
+      "condition_refs": [
+        {
+          "id": 33834,
+          "name": "backend_wbu_checker_specCore_trans__T_88",
+          "firrtl": "node backend_wbu_checker_specCore_trans__T_88 = eq(UInt<6>(\"h33\"), backend_wbu_checker_specCore_trans__T_87) @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/RVInsts.scala 12:39]"
+        }
+      ]
+    },
+    {
+      "mux_id": 33894,
+      "position": 31254,
+      "condition": "(@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 1) [:: true]) (@Eref VarOrder.T (15936%num)))",
+      "required_nonzero": true,
+      "condition_refs": [
+        {
+          "id": 15936,
+          "name": "backend_wbu_checker_specCore_trans_rd",
+          "firrtl": "node backend_wbu_checker_specCore_trans_rd = backend_wbu_checker_specCore_trans__GEN_11577 @[riscv-spec-core/src/main/scala/rvspeccore/core/spec/instset/CommonDecode.scala 17:24]"
+        }
+      ]
+    }
+  ]
+}

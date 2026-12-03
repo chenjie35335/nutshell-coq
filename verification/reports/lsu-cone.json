@@ -1,0 +1,218 @@
+{
+  "low_firrtl_sha256": "e66e46cb339a66abf2ba46b3e7da1aacf00da0c1ee2f7b3e86d5ed8aba2369a4",
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "original_label": "backend_exu_lsu_assert",
+  "generated_index": 98,
+  "predicate": 44908,
+  "frontier": [
+    {
+      "id": 41569,
+      "name": "backend_exu_lsu_io__in_bits_func"
+    },
+    {
+      "id": 41573,
+      "name": "backend_exu_lsu_io__in_valid"
+    }
+  ],
+  "cone": [
+    {
+      "position": 17852,
+      "id": 45171,
+      "name": "backend_exu_lsu__atomReq_T",
+      "refs": [
+        41569
+      ],
+      "ast": "(@Snode VarOrder.T (45171%num) (@Eprim_unop VarOrder.T (Uextr 5 5) (@Eref VarOrder.T (41569%num))))"
+    },
+    {
+      "position": 17853,
+      "id": 45145,
+      "name": "backend_exu_lsu_atomReq",
+      "refs": [
+        41573,
+        45171
+      ],
+      "ast": "(@Snode VarOrder.T (45145%num) (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (41573%num)) (@Eref VarOrder.T (45171%num))))"
+    },
+    {
+      "position": 17854,
+      "id": 45169,
+      "name": "backend_exu_lsu__amoReq_T",
+      "refs": [
+        41569
+      ],
+      "ast": "(@Snode VarOrder.T (45169%num) (@Eprim_unop VarOrder.T (Uextr 5 5) (@Eref VarOrder.T (41569%num))))"
+    },
+    {
+      "position": 17855,
+      "id": 45170,
+      "name": "backend_exu_lsu__amoReq_T_1",
+      "refs": [
+        41569
+      ],
+      "ast": "(@Snode VarOrder.T (45170%num) (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (41569%num)) (@Econst VarOrder.T (Fuint 6) [:: false; false; false; false; false; true])))"
+    },
+    {
+      "position": 17856,
+      "id": 45168,
+      "name": "backend_exu_lsu__amoReq_T_2",
+      "refs": [
+        45170
+      ],
+      "ast": "(@Snode VarOrder.T (45168%num) (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (45170%num)) (@Econst VarOrder.T (Fuint 1) [:: false])))"
+    },
+    {
+      "position": 17857,
+      "id": 45166,
+      "name": "backend_exu_lsu__amoReq_T_3",
+      "refs": [
+        45169,
+        45168
+      ],
+      "ast": "(@Snode VarOrder.T (45166%num) (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (45169%num)) (@Eref VarOrder.T (45168%num))))"
+    },
+    {
+      "position": 17858,
+      "id": 45167,
+      "name": "backend_exu_lsu__amoReq_T_4",
+      "refs": [
+        41569
+      ],
+      "ast": "(@Snode VarOrder.T (45167%num) (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (41569%num)) (@Econst VarOrder.T (Fuint 6) [:: true; false; false; false; false; true])))"
+    },
+    {
+      "position": 17859,
+      "id": 45165,
+      "name": "backend_exu_lsu__amoReq_T_5",
+      "refs": [
+        45167
+      ],
+      "ast": "(@Snode VarOrder.T (45165%num) (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (45167%num)) (@Econst VarOrder.T (Fuint 1) [:: false])))"
+    },
+    {
+      "position": 17860,
+      "id": 45164,
+      "name": "backend_exu_lsu__amoReq_T_6",
+      "refs": [
+        45166,
+        45165
+      ],
+      "ast": "(@Snode VarOrder.T (45164%num) (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (45166%num)) (@Eref VarOrder.T (45165%num))))"
+    },
+    {
+      "position": 17861,
+      "id": 44968,
+      "name": "backend_exu_lsu_amoReq",
+      "refs": [
+        41573,
+        45164
+      ],
+      "ast": "(@Snode VarOrder.T (44968%num) (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (41573%num)) (@Eref VarOrder.T (45164%num))))"
+    },
+    {
+      "position": 17862,
+      "id": 45163,
+      "name": "backend_exu_lsu__lrReq_T",
+      "refs": [
+        41569
+      ],
+      "ast": "(@Snode VarOrder.T (45163%num) (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (41569%num)) (@Econst VarOrder.T (Fuint 6) [:: false; false; false; false; false; true])))"
+    },
+    {
+      "position": 17863,
+      "id": 44989,
+      "name": "backend_exu_lsu_lrReq",
+      "refs": [
+        41573,
+        45163
+      ],
+      "ast": "(@Snode VarOrder.T (44989%num) (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (41573%num)) (@Eref VarOrder.T (45163%num))))"
+    },
+    {
+      "position": 17864,
+      "id": 45162,
+      "name": "backend_exu_lsu__scReq_T",
+      "refs": [
+        41569
+      ],
+      "ast": "(@Snode VarOrder.T (45162%num) (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (41569%num)) (@Econst VarOrder.T (Fuint 6) [:: true; false; false; false; false; true])))"
+    },
+    {
+      "position": 17865,
+      "id": 44996,
+      "name": "backend_exu_lsu_scReq",
+      "refs": [
+        41573,
+        45162
+      ],
+      "ast": "(@Snode VarOrder.T (44996%num) (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (41573%num)) (@Eref VarOrder.T (45162%num))))"
+    },
+    {
+      "position": 17896,
+      "id": 45144,
+      "name": "backend_exu_lsu__T_2",
+      "refs": [
+        45145
+      ],
+      "ast": "(@Snode VarOrder.T (45144%num) (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (45145%num)) (@Econst VarOrder.T (Fuint 1) [:: false])))"
+    },
+    {
+      "position": 17897,
+      "id": 45143,
+      "name": "backend_exu_lsu__T_3",
+      "refs": [
+        44968
+      ],
+      "ast": "(@Snode VarOrder.T (45143%num) (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (44968%num)) (@Econst VarOrder.T (Fuint 1) [:: false])))"
+    },
+    {
+      "position": 17898,
+      "id": 45142,
+      "name": "backend_exu_lsu__T_4",
+      "refs": [
+        45144,
+        45143
+      ],
+      "ast": "(@Snode VarOrder.T (45142%num) (@Eprim_binop VarOrder.T Bor (@Eref VarOrder.T (45144%num)) (@Eref VarOrder.T (45143%num))))"
+    },
+    {
+      "position": 17899,
+      "id": 45141,
+      "name": "backend_exu_lsu__T_5",
+      "refs": [
+        44989
+      ],
+      "ast": "(@Snode VarOrder.T (45141%num) (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (44989%num)) (@Econst VarOrder.T (Fuint 1) [:: false])))"
+    },
+    {
+      "position": 17900,
+      "id": 45140,
+      "name": "backend_exu_lsu__T_6",
+      "refs": [
+        45142,
+        45141
+      ],
+      "ast": "(@Snode VarOrder.T (45140%num) (@Eprim_binop VarOrder.T Bor (@Eref VarOrder.T (45142%num)) (@Eref VarOrder.T (45141%num))))"
+    },
+    {
+      "position": 17901,
+      "id": 45139,
+      "name": "backend_exu_lsu__T_7",
+      "refs": [
+        44996
+      ],
+      "ast": "(@Snode VarOrder.T (45139%num) (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (44996%num)) (@Econst VarOrder.T (Fuint 1) [:: false])))"
+    },
+    {
+      "position": 17902,
+      "id": 44908,
+      "name": "backend_exu_lsu__T_8",
+      "refs": [
+        45140,
+        45139
+      ],
+      "ast": "(@Snode VarOrder.T (44908%num) (@Eprim_binop VarOrder.T Bor (@Eref VarOrder.T (45140%num)) (@Eref VarOrder.T (45139%num))))"
+    }
+  ],
+  "boundary": "This JSON is an AST certificate; completed runtime/canonical bridges are audited separately in proof/LSU98.md."
+}

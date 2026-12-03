@@ -1,0 +1,62 @@
+{
+  "checked": {
+    "ReferenceADDDecodeExample": {
+      "sha256": "61846914b67e6dbea7d1f8c9f5d2706a13e972d3334e889556dc209a899a31cc",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceInstructionType": {
+      "sha256": "fde70e2cd05b4351c348bc3c393ace6e92276f3fa886dc3f949283c78f6e7276",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceDecodeNodes": {
+      "sha256": "dbb0319b76c936e34cc57310c8194460b63068e976c1ee07f3736a858ffbeefc",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceDecodeFrontier": {
+      "sha256": "74aa98c92c9ba365b054cfe3686aad62498e61f258dbd7c377bdc3203ff7946b",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceDecodeEvaluation": {
+      "sha256": "4458ee286959cddd103193dfa29e8e28fce0ba1a1257f6d5f0c2b85b200544f9",
+      "coqc": "passed session80188 exit0",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceDecodeView": {
+      "sha256": "8e77c56a56bd656b8a442a30257b3bdb2d61d215ea245c5cb658c00db97fe0c9",
+      "coqc": "passed session59367 exit0",
+      "assumptions": "Closed under the global context",
+      "claim": "226 actual decode node equations on an explicitly supplied actual edge_view, shared with output-path contracts"
+    },
+    "ReferenceDecodeViewTypes": {
+      "sha256": "c610491b193b3f2b62985fc4d6f3954979c1d973f83d1e90d38ea9b4d04bd0e0",
+      "coqc": "passed session98177 exit0",
+      "assumptions": "Closed under the global context",
+      "claim": "Actual edge_view entails runtime instruction input UInt32,valid UInt1 and internal instruction14936 UInt32; no external type premises."
+    },
+    "ReferenceDecodeValueFlow": {
+      "sha256": "4311f604e35023b11c07daa479f413de7783c24151fb627d45ebc91181579d3b",
+      "coqc": "passed session42139 exit0",
+      "assumptions": "Closed under the global context",
+      "certificate_vm_seconds": 1.667,
+      "claim": "223 actual node equations and internal ADD instruction/type imply all76 exact output path selector values."
+    },
+    "ReferenceDecodeFlowView": {
+      "sha256": "3f842c21489196b72f8ae3850aa45f62239ae15ad3570d5b93f445eeda7c8ff8",
+      "coqc": "passed session84112 exit0",
+      "assumptions": "Closed under the global context",
+      "claim": "Actual same edge_view plus internal instruction0x003100b3 andvalidtrue imply all77output guards. All223node membership/type/equation premises discharged."
+    }
+  },
+  "pending": {
+    "ReferenceDecodeTypedEvaluation": "session82381 compiling"
+  },
+  "scope": "Concrete instruction is a proof subcase only; frontend ISA constraints unchanged. Valid/rd and DUT/reference history still open.",
+  "superseded": [
+    "ReferenceADDPathDecodes",
+    "ReferenceADDPathDecodesCompact"
+  ]
+}

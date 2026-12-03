@@ -1,0 +1,46 @@
+{
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "lanes": [
+    {
+      "name": "src1",
+      "id": 857,
+      "width": 1,
+      "decl": 61865,
+      "drive": 64760,
+      "node": 855,
+      "zero": 856
+    },
+    {
+      "name": "src2",
+      "id": 854,
+      "width": 1,
+      "decl": 61866,
+      "drive": 64761,
+      "node": 852,
+      "zero": 853
+    },
+    {
+      "name": "rs1",
+      "id": 845,
+      "width": 5,
+      "decl": 61869,
+      "drive": 64764,
+      "node": 843,
+      "zero": 844
+    },
+    {
+      "name": "rs2",
+      "id": 842,
+      "width": 5,
+      "decl": 61870,
+      "drive": 64765,
+      "node": 840,
+      "zero": 841
+    }
+  ],
+  "equations": [],
+  "frontier": {},
+  "conditions": {
+    "capture": "slot0 branch of original register drive, reset2 false"
+  }
+}

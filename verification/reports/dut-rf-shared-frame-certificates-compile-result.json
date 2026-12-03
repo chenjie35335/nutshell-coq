@@ -1,0 +1,15 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "DUTRFSharedFrameCertificates"
+  ],
+  "session": 23076,
+  "exit_code": 0,
+  "note": "All shared lanes declaration/driver/pending frames; actual view transition composition remains to verify.",
+  "endpoints": {
+    "DUTRFSharedFrameCertificates": {
+      "v": "5fc4d111478b5f5c85b2d4492831eb20d473885577e72c996a38cee4eee0470c",
+      "vo": "c1eadb0f4b642d38c5f63331e90716afb6f999dff8ff97224660087fd481094a"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "lanes": [
+    {
+      "name": "func",
+      "id": 7594,
+      "width": 7,
+      "decl": 56038,
+      "drive": 56766,
+      "node": 7593,
+      "nodepos": 56093,
+      "source": 8336,
+      "original": 8336
+    },
+    {
+      "name": "fu",
+      "id": 7596,
+      "width": 3,
+      "decl": 56037,
+      "drive": 56765,
+      "node": 7595,
+      "nodepos": 56092,
+      "source": 8337,
+      "original": 8337
+    },
+    {
+      "name": "dest",
+      "id": 7586,
+      "width": 5,
+      "decl": 56042,
+      "drive": 56770,
+      "node": 7585,
+      "nodepos": 56097,
+      "source": 8332,
+      "original": 8332
+    },
+    {
+      "name": "wen",
+      "id": 7588,
+      "width": 1,
+      "decl": 56041,
+      "drive": 56769,
+      "node": 7587,
+      "nodepos": 56096,
+      "source": 8333,
+      "original": 8333
+    }
+  ],
+  "equations": [
+    {
+      "position": 56093,
+      "ast": "(@Snode VarOrder.T (7593%num) (@Emux VarOrder.T (@Eref VarOrder.T (8324%num)) (@Eref VarOrder.T (8336%num)) (@Eref VarOrder.T (7594%num))))"
+    },
+    {
+      "position": 56092,
+      "ast": "(@Snode VarOrder.T (7595%num) (@Emux VarOrder.T (@Eref VarOrder.T (8324%num)) (@Eref VarOrder.T (8337%num)) (@Eref VarOrder.T (7596%num))))"
+    },
+    {
+      "position": 56097,
+      "ast": "(@Snode VarOrder.T (7585%num) (@Emux VarOrder.T (@Eref VarOrder.T (8324%num)) (@Eref VarOrder.T (8332%num)) (@Eref VarOrder.T (7586%num))))"
+    },
+    {
+      "position": 56096,
+      "ast": "(@Snode VarOrder.T (7587%num) (@Emux VarOrder.T (@Eref VarOrder.T (8324%num)) (@Eref VarOrder.T (8333%num)) (@Eref VarOrder.T (7588%num))))"
+    },
+    {
+      "position": 56517,
+      "ast": "(@Sfcnct VarOrder.T (7966%num) (@Eref VarOrder.T (7594%num)))"
+    },
+    {
+      "position": 21899,
+      "ast": "(@Sfcnct VarOrder.T (41617%num) (@Eref VarOrder.T (7966%num)))"
+    },
+    {
+      "position": 56516,
+      "ast": "(@Sfcnct VarOrder.T (7967%num) (@Eref VarOrder.T (7596%num)))"
+    },
+    {
+      "position": 56521,
+      "ast": "(@Sfcnct VarOrder.T (7962%num) (@Eref VarOrder.T (7586%num)))"
+    },
+    {
+      "position": 56520,
+      "ast": "(@Sfcnct VarOrder.T (7963%num) (@Eref VarOrder.T (7588%num)))"
+    }
+  ],
+  "frontier": {
+    "7594": 7,
+    "7596": 3,
+    "7586": 5,
+    "7588": 1,
+    "8336": 7,
+    "8337": 3,
+    "8332": 5,
+    "8333": 1,
+    "7966": 7,
+    "41617": 7,
+    "7967": 3,
+    "7962": 5,
+    "7963": 1
+  },
+  "conditions": {
+    "capture": "8324 nonzero; source is ISU output, not contemporaneous decoder"
+  }
+}

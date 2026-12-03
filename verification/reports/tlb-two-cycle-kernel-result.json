@@ -1,0 +1,43 @@
+{
+  "state": "finished",
+  "started_utc": "2026-12-02T10:44:50.325927+00:00",
+  "command": [
+    "coqchk",
+    "-silent",
+    "-Q",
+    "verification/firrtl2coq/lib/simplssrlib",
+    "simplssrlib",
+    "-Q",
+    "verification/firrtl2coq/lib/nbits",
+    "nbits",
+    "-R",
+    "verification/firrtl2coq/src",
+    "firrtl",
+    "-Q",
+    "verification/proof",
+    "NutProof",
+    "NutProof.TLBTwoCycleFailure"
+  ],
+  "source_sha256": {
+    "verification/NutCore.lo.fir": "e66e46cb339a66abf2ba46b3e7da1aacf00da0c1ee2f7b3e86d5ed8aba2369a4",
+    "verification/proof/ActualTLBFailureCycle.v": "4f7bc2dec6eba51c7422aa521c7b4cc983055f0926c84b1e5826f41a782d318e",
+    "verification/proof/ActualTLBNonReadCycle.v": "79c5867e93b89b5b954996ecea930b315f256c6dadba60ac5a5c56d784e5c4fa",
+    "verification/proof/ActualTLBReadCycle.v": "27b87d08f0340dab2c3243db4ff7fd8f8472e8ec9ae4e2137e6b36ddd37fc831",
+    "verification/proof/ActualTLBRegisterCarry.v": "c024eb58d023cdf72ed3f145ea8b9af98b06d107a5bb1f92fdb0fc5aea9114c3",
+    "verification/proof/ActualTLBRegisterProjection.v": "aeae934b09d1fb4a05ca91c408e60ac5a97d4df83f1283e1102236d8981e5bde",
+    "verification/proof/ActualTLBResetProjection.v": "8f328f53c3311b204f1c85802d9317d7014113314271321c7466f90c2c0012b9",
+    "verification/proof/ActualTLBTypes.v": "5078c86c99baf3144f6e37be7eba30ac90e88768bfba1c19a65ff85333035814",
+    "verification/proof/LoRFInitializationFacts.v": "6245d07eef2c135fba402a4eaf924ff9bf81816485c3679a31fea72adc54b285",
+    "verification/proof/LoRFRegisterFacts.v": "3677a60c86f86f69260fa141c75277678054828b07344707ac2c56a73a96f47a",
+    "verification/proof/NutCoreModel.v": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+    "verification/proof/TLBAssertion2Failure.v": "b5b90004fe741d5d96a5726ee8f46e4c86cb4b8b45e1b934ad3dd46c6ad1523a",
+    "verification/proof/TLBAssertion2Types.v": "04938f85b0bd607c8233ba0477396a539a73ff7ed17ef1fbfe66d23df108993d",
+    "verification/proof/TLBReadCone.v": "a14d645803a964fdf479b95eccb032efa806b9e1866bf622698c2f237e96ffbe",
+    "verification/proof/TLBReadContract.v": "570fff2325e8da97be6d62a04127e8a8eec622f726b97c99da73865e69c97669",
+    "verification/proof/TLBRegisterProjection.v": "4b9d2f9c0b7b0021d1d51fb5481f599e358d3570aca91aa42ca964666cd6fc9f",
+    "verification/proof/TLBTwoCycleFailure.v": "1e20d70ab9ec5c63bc093907e14f13e4ed8c8064278a0080832b1630e1dada69"
+  },
+  "previous_attempt": "Tool session 70181 became unavailable; no exit status inferred from its empty silent log.",
+  "exit_code": 0,
+  "finished_utc": "2026-12-02T11:04:00.261845+00:00"
+}

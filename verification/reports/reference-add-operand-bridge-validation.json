@@ -1,0 +1,50 @@
+{
+  "checked": {
+    "ReferenceADDSelectedArithmetic": {
+      "sha256": "fd5601c152102d9c3ee554c251f8532b04da4e233edff7b1d030effc4ce2c201",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceADDOperandConditions": {
+      "sha256": "b6020c320973eabffa7a664fff62b114a02a66064e9b351487efa086f07a4359",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceADDOperandView": {
+      "sha256": "8190e335e153475698b7f793430c261b19da8ddd6046f5819467cdee064481b8",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceADDOperandTypesView": {
+      "sha256": "a7cc467cdb755c7a7de8950aab769936c3eadb6a187688ca5ab0ea2d0e70f899",
+      "coqc": "passed session19250 exit0",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceADDOperandContract": {
+      "sha256": "3cca7d99c3e049a1f7cbd080aac47c96091ae0a0da68458bcb691439919fdfe1",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceADDInputArithmetic": {
+      "sha256": "d8d2a80c637dab4219b4524e253aa5c13c1d13a926171148775a40ff90bcb105",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceADDRFArithmetic": {
+      "sha256": "89e3c557c15e8ea58ef8525a02aef4accfcd8f80d046ecfe9e92f01e1f58074a",
+      "coqc": "passed session86777 exit0",
+      "assumptions": "Closed under the global context",
+      "claim": "Actual final9113 equals sum of RF inputs9760/9758 mod2^64, conditional on instruction/valid/ifetch success and two read indices."
+    },
+    "ReferenceADDCurrentRFArithmetic": {
+      "sha256": "08d47d187702a4f737384839cc9996aa406c4200b6c0c462771959b1df01987b",
+      "coqc": "passed session76093 exit0",
+      "assumptions": "Closed under the global context"
+    }
+  },
+  "pending": [
+    "ReferenceADDMMODEArithmetic session66024",
+    "recursive coqchk inputArithmetic/operandContract session64312"
+  ],
+  "original_assertion_completed": false
+}

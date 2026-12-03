@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "DUTRFSharedRegisterView"
+  ],
+  "session": 84652,
+  "exit_code": 0,
+  "closed_theorems": 3,
+  "note": "Actual all-nonzero RF driver, carry, width interfaces. Does not yet establish transition composition or ISA correspondence.",
+  "endpoints": {
+    "DUTRFSharedRegisterView": {
+      "v": "a8e70c44f639dba9e65331f73f7740fbe7bf9595e7535fe17ddcb88656c35edb",
+      "vo": "90c43b39408b561b6d26e609b080b87a5d65af2a6e410ec2f53ca22e28fa45fa"
+    }
+  }
+}

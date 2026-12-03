@@ -1,0 +1,17 @@
+{
+  "check": "coqc",
+  "result": "exit 0",
+  "assumptions": {
+    "ReferenceFetchBypass": 5,
+    "ReferenceFetchFrontierTypes": 3
+  },
+  "all_closed": true,
+  "recursive_coqchk_run": false,
+  "source_sha256": {
+    "verification/proof/ReferenceFetchBypass.v": "ae52a7304089b2af85ffb4a52d5a43da930a2424f19a9bda07cc7facbedeab78",
+    "verification/proof/ReferenceFetchFrontierTypes.v": "0cdeed3171bd4ef7fabb21742a9d9ccadf65e7a3c09a39614059c7d871043765",
+    "verification/proof/NutCoreModel.v": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+    "riscv-spec-core/src/main/scala/rvspeccore/core/tool/LoadStore.scala": "43fc90b9b770c02c42f313d7b622e1ede7c8a5f0024098fe287c2c0b26499848",
+    "riscv-spec-core/src/main/scala/rvspeccore/core/RiscvCore.scala": "891e624089e69edf3427a0cab7b7ad16581ada5a9d04666c5481e0c9baa2b161"
+  }
+}

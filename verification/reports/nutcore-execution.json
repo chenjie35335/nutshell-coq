@@ -1,0 +1,194 @@
+{
+  "status": "diagnostic_timeout",
+  "mode": "empty",
+  "build": "verification/build/nutcore-run-20261202-162325",
+  "coq_witness": "not established",
+  "kernel_verified_execution": false,
+  "timeout_seconds": 300.0,
+  "memory_limit_gib": 24,
+  "structural_preflight": {
+    "statement_count": 63960,
+    "statement_kinds": {
+      "Swire": 2732,
+      "Sreg": 2146,
+      "Snode": 54036,
+      "Sfcnct": 4862,
+      "Sinvalid": 169,
+      "Smem": 15
+    },
+    "unique_key_comparisons_if_source_audit_counts_hold": 3493578967,
+    "complexity_note": "The unchanged runner uses quadratic list uniq and linear known-key membership; empty traces still settle all initial combinational actions.",
+    "is_execution_evidence": false
+  },
+  "stages": [
+    {
+      "stage": "coq-setup",
+      "command": [
+        "coqc",
+        "-q",
+        "-w",
+        "-all",
+        "-Q",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/firrtl2coq/lib/simplssrlib",
+        "simplssrlib",
+        "-Q",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/firrtl2coq/lib/nbits",
+        "nbits",
+        "-R",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/firrtl2coq/src",
+        "firrtl",
+        "-Q",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/proof",
+        "NutProof",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/proof/NutCoreExecutionWitness.v"
+      ],
+      "status": "passed",
+      "pid": 4,
+      "exit_code": 0,
+      "elapsed_seconds": 2.421,
+      "log": "verification/build/nutcore-run-20261202-162325/coq-setup.log",
+      "resource_log": "verification/build/nutcore-run-20261202-162325/coq-setup.time"
+    },
+    {
+      "stage": "coq-extract",
+      "command": [
+        "coqc",
+        "-q",
+        "-w",
+        "-all",
+        "-Q",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/firrtl2coq/lib/simplssrlib",
+        "simplssrlib",
+        "-Q",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/firrtl2coq/lib/nbits",
+        "nbits",
+        "-R",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/firrtl2coq/src",
+        "firrtl",
+        "-Q",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/proof",
+        "NutProof",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/ExtractNutCoreRun.v"
+      ],
+      "status": "passed",
+      "pid": 6,
+      "exit_code": 0,
+      "elapsed_seconds": 25.339,
+      "log": "verification/build/nutcore-run-20261202-162325/coq-extract.log",
+      "resource_log": "verification/build/nutcore-run-20261202-162325/coq-extract.time"
+    },
+    {
+      "stage": "ocaml-build",
+      "command": [
+        "ocamlfind",
+        "ocamlopt",
+        "-w",
+        "-a",
+        "-package",
+        "zarith",
+        "-linkpkg",
+        "-I",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325",
+        "-o",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/nutcore-run",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/NutCoreRun.mli",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/NutCoreRun.ml",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/main.ml"
+      ],
+      "status": "failed",
+      "pid": 8,
+      "exit_code": 2,
+      "elapsed_seconds": 1.168,
+      "log": null,
+      "resource_log": null,
+      "normalized_failure_observation": {
+        "error": "Fatal error: exception Stack overflow",
+        "elapsed_seconds": 1.168,
+        "maximum_resident_set_size_kib": 330228,
+        "note": "Observed in tool output; the first resume overwrote the original log. This normalized record is not a verbatim retained log. Later script versions number repeated build logs."
+      }
+    },
+    {
+      "stage": "ocaml-build",
+      "command": [
+        "ocamlfind",
+        "ocamlopt",
+        "-w",
+        "-a",
+        "-package",
+        "zarith",
+        "-linkpkg",
+        "-I",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325",
+        "-o",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/nutcore-run",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/NutCoreRun.mli",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/NutCoreRun.ml",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/main.ml"
+      ],
+      "status": "failed",
+      "pid": 6,
+      "exit_code": 2,
+      "elapsed_seconds": 136.882,
+      "log": "verification/build/nutcore-run-20261202-162325/ocaml-build.log",
+      "resource_log": "verification/build/nutcore-run-20261202-162325/ocaml-build.time"
+    },
+    {
+      "stage": "ocaml-split-build",
+      "command": [
+        "/bin/sh",
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/split/build.sh"
+      ],
+      "status": "passed",
+      "pid": 7,
+      "exit_code": 0,
+      "elapsed_seconds": 255.823,
+      "log": "verification/build/nutcore-run-20261202-162325/ocaml-split-build.log",
+      "resource_log": "verification/build/nutcore-run-20261202-162325/ocaml-split-build.time"
+    },
+    {
+      "stage": "actual-run",
+      "command": [
+        "/home/stormy/curricular/Research/HV/code/nutshell-coq/verification/build/nutcore-run-20261202-162325/nutcore-run"
+      ],
+      "status": "timeout",
+      "pid": 2027,
+      "exit_code": -15,
+      "elapsed_seconds": 300.007,
+      "log": "verification/build/nutcore-run-20261202-162325/actual-run.log",
+      "resource_log": "verification/build/nutcore-run-20261202-162325/actual-run.time"
+    }
+  ],
+  "sources": {
+    "verification/proof/NutCoreModel.v": "facfa9900c79760d2d4c6f4c20f5eee5abd2f8e85036b8e331407a1ec5b02d6a",
+    "verification/proof/NutCoreExecutionWitness.v": "9e01eafdbf76c58211c2a50a4f01722cd13312578c81995e67147277590494d9",
+    "verification/firrtl2coq/src/LoCircuit.v": "df31087013365b26c7b0a8500952d394dfc50fd34b97b651af3e66728fba2f73",
+    "verification/firrtl2coq/src/LoFormalExpr.v": "d70ecf0653bc6a60b80b2a86bdd9ec36fc8750590f00a7ce5b2718f4e3cf98c1",
+    "verification/firrtl2coq/src/LoFormalCircuit.v": "3e4b7ca1402be292c4fc1db6df8356adb8c1fb75c1cea7d61466baf7c042a2fd"
+  },
+  "compiler_versions": {
+    "coqc": "The Coq Proof Assistant, version 8.20.1\ncompiled with OCaml 4.14.2",
+    "ocamlopt": "4.14.2"
+  },
+  "stack_limit_mib": 256,
+  "diagnostic_script_sha256": "c664d108fd808800c845c5f217c09edaff6a49b9945a2d55eb27008a4fe3da76",
+  "extraction_artifacts": {
+    "NutCoreRun.ml": "a06a5371efccbc04d4f7f9b00b17347ec40b0e5268b4487fff3c0b9829e15f9e",
+    "NutCoreRun.mli": "d975a5ecae8596c63e713488935741d7323d33578e35ef4e6ba1f3410feae431"
+  },
+  "run_stdout": "running actual formal runner\n",
+  "note": "Some is an extracted diagnostic candidate only; timeout/None/exception is never a proof of an assertion. No retry was started.",
+  "actual_runner_attempts": 1,
+  "runner_return_observation": "Neither Some nor None returned within the 300-second budget. The process was terminated; no semantic rejection has been established.",
+  "full_model_success_witness": "not established",
+  "coq_setup_kernel": {
+    "status": "passed",
+    "target": "NutProof.NutCoreExecutionWitness",
+    "scope": "Seven concrete input/choice setup lemmas; this is NOT a kernel-checked successful run."
+  },
+  "runtime_resource_note": "Wall time and configured 24GiB AS / 256MiB stack bounds are recorded. The timeout sent SIGTERM to the whole process group, also terminating GNU time before it wrote its resource log; no runtime CPU or peak-RSS number is claimed. Future controller source preserves the timing parent.",
+  "native_executable_sha256": "f2d5385d187165e26ef85f9bb6bb374d81e11c040f6633a65b0e93f4629cc9fe",
+  "partition_manifest_sha256": "1f3f421d9654fb66d1fb4fb271b4a4df8c662d56d079b63bf06be009390fc055",
+  "driver_script_snapshot": "verification/build/nutcore-run-20261202-162325/diagnostic-script-source.py",
+  "next_obligation": "Prove a successful run, e.g. via kernel-checked topological progress and typed action totality or a proved-equivalent efficient scheduler. Do not infer executability from source topology alone."
+}

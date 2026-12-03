@@ -1,0 +1,13 @@
+{
+  "source_sha256": "a8950ca88b8fc0f8d624ed5dbe0c01d23c0abeea3272ad5b4fec3be88e0d5555",
+  "coqc": "passed session37806 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "Actual full eval/view plus inputADD x1,x2,x3,validtrue,reference privilege3 entail final reference x1 output=sum(current reference x2,x3) mod2^64. All local node/type/width/decode/read-index/rd/ifetch conditions derived.",
+  "remaining": [
+    "DUT/reference register and instruction history relation",
+    "DUT issue pipeline execution conditions",
+    "other instructions/privilege cases",
+    "original assertion76 enable integration"
+  ],
+  "original_assertion_completed": false
+}

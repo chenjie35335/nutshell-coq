@@ -1,0 +1,102 @@
+{
+  "kind": "export annotation-loss audit, not a full-run counterexample",
+  "old_annotation_count": 280,
+  "old_annotation_sha256": "8b29fb034f78ddf9d0b5312c340810897ee62e0eb5d8c2c3c45d9d7fe887efed",
+  "old_low_firrtl_sha256": "ac23d0318dfe18b745615b77f404d088c42a2b43548bb1c864ea1620a4db6b79",
+  "disconnected_rf_sinks": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31"
+  ],
+  "required_wiring_pairs": [
+    {
+      "class": "firrtl.passes.wiring.SourceAnnotation",
+      "target": "NutCore.ISU.resultRegWire",
+      "pin": "ConnectCheckerResult_UniqueIdReg"
+    },
+    {
+      "class": "firrtl.passes.wiring.SourceAnnotation",
+      "target": "NutCore.CSR.resultCSRWire",
+      "pin": "ConnectCheckerResult_UniqueIdCSR"
+    },
+    {
+      "class": "firrtl.passes.wiring.SourceAnnotation",
+      "target": "NutCore.CSR.resultEventWire",
+      "pin": "ConnectCheckerResult_UniqueIdEvent"
+    },
+    {
+      "class": "firrtl.passes.wiring.SinkAnnotation",
+      "target": "NutCore.WBU.regVec",
+      "pin": "ConnectCheckerResult_UniqueIdReg"
+    },
+    {
+      "class": "firrtl.passes.wiring.SinkAnnotation",
+      "target": "NutCore.WBU.mem",
+      "pin": "ConnectCheckerResult_UniqueIdMem"
+    },
+    {
+      "class": "firrtl.passes.wiring.SinkAnnotation",
+      "target": "NutCore.WBU.dtlbmem",
+      "pin": "ConnectCheckerResult_UniqueIdDTLB"
+    },
+    {
+      "class": "firrtl.passes.wiring.SinkAnnotation",
+      "target": "NutCore.WBU.itlbmem",
+      "pin": "ConnectCheckerResult_UniqueIdITLB"
+    },
+    {
+      "class": "firrtl.passes.wiring.SinkAnnotation",
+      "target": "NutCore.WBU.csr",
+      "pin": "ConnectCheckerResult_UniqueIdCSR"
+    },
+    {
+      "class": "firrtl.passes.wiring.SinkAnnotation",
+      "target": "NutCore.WBU.event",
+      "pin": "ConnectCheckerResult_UniqueIdEvent"
+    },
+    {
+      "class": "firrtl.passes.wiring.SourceAnnotation",
+      "target": "NutCore.EmbeddedTLBExec.resultTLBWire",
+      "pin": "ConnectCheckerResult_UniqueIdITLB"
+    },
+    {
+      "class": "firrtl.passes.wiring.SourceAnnotation",
+      "target": "NutCore.EmbeddedTLBExec_1.resultTLBWire",
+      "pin": "ConnectCheckerResult_UniqueIdDTLB"
+    },
+    {
+      "class": "firrtl.passes.wiring.SourceAnnotation",
+      "target": "NutCore.NutCore.mem",
+      "pin": "ConnectCheckerResult_UniqueIdMem"
+    }
+  ]
+}

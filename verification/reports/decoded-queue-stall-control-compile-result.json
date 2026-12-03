@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "session": 68003,
+  "exit_code": 0,
+  "scope": [
+    "DUTDecodedQueueStallControlHistory"
+  ],
+  "assumptions": "Closed under the global context",
+  "note": "Conditional normal ADD control transport with no dequeue handshake; no additional original assertion discharged. Endpoint hashes only.",
+  "endpoints": {
+    "DUTDecodedQueueStallControlHistory": {
+      "v": "d6118ceba1926af94f8449f57d17934ffa86f8a44abe11c64d2752f47f1bb6b9",
+      "vo": "45eac73421b3023803d70383eb6d979e66896dc305cfa8a85d84a4af35dc9459"
+    }
+  }
+}

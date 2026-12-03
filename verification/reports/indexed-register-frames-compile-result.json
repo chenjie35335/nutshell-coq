@@ -1,0 +1,15 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "IndexedRegisterFrames"
+  ],
+  "session": 89130,
+  "exit_code": 0,
+  "note": "Local cross-cycle or generic frame lemmas only; not full ISA correspondence.",
+  "endpoints": {
+    "IndexedRegisterFrames": {
+      "v": "abeec8f31a02334ee52b6b05ed16887366770619ec796a6e2831b2afade94869",
+      "vo": "67b8418ae4a83e254987c9e740369627ec0ff07529b6871c0b6ebb6704fc42b9"
+    }
+  }
+}

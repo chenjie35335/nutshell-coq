@@ -1,0 +1,20 @@
+{
+  "check": "recursive coqchk",
+  "session": 73696,
+  "exit_code": 0,
+  "scope": [
+    "DUTDecodedQueueADDOperands"
+  ],
+  "options": [
+    "-silent",
+    "-bytecode-compiler",
+    "yes"
+  ],
+  "note": "Conditional decoded ADD operand transport with held tail only; not full ISA or an additional original assertion. Endpoint hashes do not cover the full dependency closure.",
+  "endpoints": {
+    "DUTDecodedQueueADDOperands": {
+      "v": "b493be8f20a4439545ea7587aa96830ed32f3574ce0ef4c9efe8a13cc8777aca",
+      "vo": "a90d3916f854033b98e28567b116147373808d6bfe90d3e0f0b8bfec761a0d96"
+    }
+  }
+}

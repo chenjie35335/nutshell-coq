@@ -1,0 +1,15 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ParameterizedRFTransitionCone"
+  ],
+  "session": 32778,
+  "exit_code": 0,
+  "note": "Parameterized local register transition; actual all-lane model certificates still required.",
+  "endpoints": {
+    "ParameterizedRFTransitionCone": {
+      "v": "58aa2fbc3e38292fe72fe480cf15c7ffbe3b2708f9094dfb8a0b0a34c504cbd1",
+      "vo": "56d95c8bccf0db503d8cb1fa8e934b5058d432aec06be3e9ddf479c18cc10e9a"
+    }
+  }
+}

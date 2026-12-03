@@ -1,0 +1,15 @@
+{
+  "source": "verification/proof/ADDTwoCycleWriteback.v",
+  "sha256": "db45e76808e3b5a52e37cad3352ce3a510632eecda9455374109314f5fbde7f7",
+  "theorem": "add_two_cycles_write_x1",
+  "coqc": "passed session60149 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "Actual two successful evaluations under explicit ADD/capture/WBU/reset/write/destination1 controls imply second next-x1 is first src1+src2 modulo2^64.",
+  "original_assertion_completed": false,
+  "remaining": [
+    "derive decoded instruction/pipeline control conditions",
+    "reference operand and destination arbitration correspondence",
+    "checker retirement timing",
+    "recursive kernel audit of new aggregate"
+  ]
+}

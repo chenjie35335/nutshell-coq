@@ -1,0 +1,14 @@
+{
+  "source": "verification/proof/ReferenceADDContract.v",
+  "sha256": "37166a3d51c1d14d889b81718c043758075bc75acc5ddc3889a24b3888f7e15a",
+  "coqc": "passed session15862 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "Any successful actual full eval yields a root where reference internal ADD candidate33903 equals operands33906+33905 modulo2^64; no extra node/type/width premises. This is not selected architectural next-register correctness.",
+  "remaining": [
+    "reference decoded instruction and destination/trap arbitration",
+    "DUT/reference operand correspondence across pipeline/retirement",
+    "original checker76 uses predicate8768 comparing8598 and9113 under delayed commit8603",
+    "recursive kernel audit of new reference aggregate"
+  ],
+  "original_assertion_completed": false
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "physical x1 register cycle contracts, corrected model; no ordinary RF original assertion completion",
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "coqc": "passed for all nine RF modules",
+  "compiled": [
+    "LoRFRegisterFacts",
+    "LoRFInitializationFacts",
+    "RFBindings",
+    "RFContracts",
+    "RFStateContracts",
+    "RFWriteCone",
+    "RFHoldCycles",
+    "RFWidthContracts",
+    "RFConsecutiveCycles"
+  ],
+  "aggregate": "NutProof.RFConsecutiveCycles.RFConsecutiveCycles.rf1_two_real_cycles_hold",
+  "assumptions": "Closed under the global context",
+  "kernel_check": "passed: recursive coqchk NutProof.RFConsecutiveCycles, exit 0 (full closure of nine hold/edge modules)",
+  "source_check": "scripts/rf-contracts.py --check passed",
+  "proof_sha256": {
+    "LoRFRegisterFacts": "3677a60c86f86f69260fa141c75277678054828b07344707ac2c56a73a96f47a",
+    "LoRFInitializationFacts": "6245d07eef2c135fba402a4eaf924ff9bf81816485c3679a31fea72adc54b285",
+    "RFBindings": "b9f6cc3a7925d147a9683b76769dc207fe7f6394e9487cc34bc2c074e69d474e",
+    "RFContracts": "15e910eee8217a650c1496d4aec156e8d16ef24773813709e4062cd1aa6722f4",
+    "RFStateContracts": "7abd82b94dfe52583f306ae2282a901fee0d5a9089d1a83925f6d9b2e4829f3b",
+    "RFWriteCone": "a15bef27c63c75fa8b3fcdca83ccaf20cb1be58c6d664bb78e4808b542b75aaa",
+    "RFHoldCycles": "925aafe55f382cb49c58e0eca1087ce07fcafe85317a42d743ce6ffed6494789",
+    "RFWidthContracts": "53820bcd81ac6da8b422786238453bd16c9a23ed59769ef05dba97e824d8743d",
+    "RFConsecutiveCycles": "f030158e5dd2bc699002715e61a5d857c5cfe4b7753c8d7d52ebc7f9c61fcc2b"
+  }
+}

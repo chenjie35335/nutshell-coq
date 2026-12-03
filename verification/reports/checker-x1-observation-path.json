@@ -1,0 +1,23 @@
+{
+  "path": [
+    45963,
+    46001,
+    8208,
+    7843,
+    7844,
+    8597,
+    8598
+  ],
+  "node_positions": [
+    16545,
+    56285,
+    55759
+  ],
+  "connection_positions": [
+    16638,
+    56631,
+    55879
+  ],
+  "target_original_assertion": 76,
+  "status": "Types72359 and connections70730 compiled; nodes85302 and third-cycle observation67699 pending; same-snapshot source prepared."
+}

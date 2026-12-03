@@ -135,9 +135,10 @@ class Frontend_inorder(implicit val p: NutCoreConfig) extends NutCoreModule with
       assume(
         (hasCSR(tmpInst(31,20)) && (RVZicsr.reg(tmpInst) || RVZicsr.imm(tmpInst))) 
         || 
-        (  RVI.regImm(tmpInst) || RVI.loadStore(tmpInst)  || RVI.other(tmpInst))
+        RVI(tmpInst)
         ||
         (RVPrivileged.trap_return(tmpInst))
+        || RVM(tmpInst) || RVC(tmpInst)
       )
     }
   }

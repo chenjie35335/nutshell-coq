@@ -1,0 +1,13 @@
+{
+  "sha256": "8244e3bc7dfe41f58d3047082d71da5513bdf248bf1a10654133e133bd612c6c",
+  "coqc": "passed session28035 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "Three actual chained evals and explicit earlyDUT controls, finalreference inputADD/valid/Mmode, plus two operand-history equalities imply originalx1predicate8768=true.",
+  "remaining": [
+    "cross-cycle operand-history equalities",
+    "instruction/control/history and reset/capture conditions",
+    "all instruction and privilege cases",
+    "original assert76 quantified-run/enable coverage"
+  ],
+  "original_assertion_completed": false
+}

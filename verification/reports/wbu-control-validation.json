@@ -1,0 +1,18 @@
+{
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "coqc": "passed for all six new control modules",
+  "aggregate": "NutProof.WBUControlContract.WBUControlContract.actual_controls_two_cycles",
+  "assumptions": "Closed under the global context",
+  "source_check": "scripts/wbu-control-bindings.py --check passed",
+  "validity": "after.valid is derived from previous real reset/flush/fire register equations",
+  "remaining": "masked rfWen41698 source condition has not been reduced to raw input7963; no ISA reference RF correspondence",
+  "kernel_check": "pending final integration aggregate coverage",
+  "proof_sha256": {
+    "ActualFlatEdgeView": "e5dae4a7a2047b3f04db8f08a167120f05f1dbbabb4b2191dbc84ebff02afe1e",
+    "ActualRegisterLane": "9dea7932459c5b629b0c8df7d8abc746f9036325280067449699fc48fa1034dd",
+    "WBUControlBindings": "93e428893574b7d61174c983742c3da7609e430a37551b0cf54483ad241d3388",
+    "WBUControlFields": "8250d75715f35dd32075da42bbc84414891383f02f0e9f5d08f48661fc0cc3a4",
+    "WBUValidCycle": "c87c5ed37352f0a61cbb0f4be9be870b8aadbc2ef2f3de52b0829dce5ad241a3",
+    "WBUControlContract": "284f4fa5826cba7571430e753513e63fb80216cc22649686d5785eb393293334"
+  }
+}

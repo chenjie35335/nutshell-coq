@@ -1,0 +1,30 @@
+{
+  "check": "coqc compilation and Print Assumptions",
+  "exit_code": 0,
+  "scope": [
+    "DUTQueueTailStallRegister",
+    "DUTQueueTailStallCycles",
+    "DUTQueueSlot0Branch"
+  ],
+  "sessions": [
+    44878,
+    44877,
+    50291
+  ],
+  "assumptions": "Closed under the global context",
+  "note": "Conditional queue contracts. This record is not a recursive coqchk result and closes no additional original assertion. Hashes cover endpoints only.",
+  "endpoints": {
+    "DUTQueueTailStallRegister": {
+      "v": "21e43f8576b9dea12eed6ee36ae27459bb531fb15c1be7e5bdfc838e09520e6e",
+      "vo": "e848f15deeb46df668c88c29609b9405a211854972557e02e015946bb8688dcd"
+    },
+    "DUTQueueTailStallCycles": {
+      "v": "d6b6b5071c5573c7fa638d2797792505c5ed1a6206a64fe96c10a95f15fe3a3f",
+      "vo": "cb712afa844330e5668045e7f0c943833531c0bc260d9fdaf0db3ef3398865e8"
+    },
+    "DUTQueueSlot0Branch": {
+      "v": "427ee69dc4f1e8af08753e871e871ae5e395e8dde489d21f7b447045b8302bb3",
+      "vo": "f68bb907c3902eae079c2532bba012ed0f32a13613916fa07120e704e3b32320"
+    }
+  }
+}

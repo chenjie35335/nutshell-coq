@@ -1,0 +1,15 @@
+{
+  "source": "verification/proof/ReferenceADDArithmetic.v",
+  "sha256": "5dbaa6cde2288cf4050ba8a9ca9540da640ca52afa9eaf5fa02f5eb27e9c3053",
+  "theorem": "reference_add_arithmetic",
+  "coqc": "passed session83632 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "Actual reference ADD/tail node equations and UInt64 operand type/width facts imply reference result is operand sum modulo2^64.",
+  "original_assertion_completed": false,
+  "remaining": [
+    "derive decoded instruction/pipeline control conditions",
+    "reference operand and destination arbitration correspondence",
+    "checker retirement timing",
+    "recursive kernel audit of new aggregate"
+  ]
+}

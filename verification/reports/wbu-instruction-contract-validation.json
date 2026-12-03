@@ -1,0 +1,7 @@
+{
+  "sha256": "1914958105a7cdebfb0f8fd01484a9214574c40cbfa9993a7aa3e812bd86d55e",
+  "coqc": "passed session37191 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "Two real linked views and capture8256 nonzero imply later WBUinstruction7920=fit64(earlierEXUinstruction7678).",
+  "original_assertion_completed": false
+}

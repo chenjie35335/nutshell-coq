@@ -1,0 +1,146 @@
+[
+  {
+    "start": 1332,
+    "path": [
+      {
+        "id": 1332,
+        "position": 64540,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (1331%num))"
+      },
+      {
+        "id": 1331,
+        "position": 63338,
+        "kind": "Snode",
+        "body": "(@Eprim_binop VarOrder.T Bor (@Eref VarOrder.T (2220%num)) (@Eref VarOrder.T (2222%num)))"
+      }
+    ]
+  },
+  {
+    "start": 1330,
+    "path": [
+      {
+        "id": 1330,
+        "position": 64541,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (1329%num))"
+      },
+      {
+        "id": 1329,
+        "position": 63340,
+        "kind": "Snode",
+        "body": "(@Eprim_binop VarOrder.T Bor (@Eref VarOrder.T (2220%num)) (@Eref VarOrder.T (2219%num)))"
+      }
+    ]
+  },
+  {
+    "start": 2221,
+    "path": [
+      {
+        "id": 2221,
+        "position": 15512,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (46655%num))"
+      },
+      {
+        "id": 46655,
+        "position": 13379,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (48449%num))"
+      },
+      {
+        "id": 48449,
+        "position": 13261,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (48346%num))"
+      },
+      {
+        "id": 48346,
+        "position": 13482,
+        "kind": "Sfcnct",
+        "body": "(@Econst VarOrder.T (Fuint 1) [:: false])"
+      }
+    ]
+  },
+  {
+    "start": 2223,
+    "path": [
+      {
+        "id": 2223,
+        "position": 15456,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (46711%num))"
+      },
+      {
+        "id": 46711,
+        "position": 13323,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (48505%num))"
+      },
+      {
+        "id": 48505,
+        "position": 11714,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (48391%num))"
+      },
+      {
+        "id": 48391,
+        "position": 13437,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (46484%num))"
+      },
+      {
+        "id": 46484,
+        "position": 15640,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (46314%num))"
+      },
+      {
+        "id": 46314,
+        "position": 15768,
+        "kind": "Sfcnct",
+        "body": "(@Emux VarOrder.T (@Eref VarOrder.T (1343%num)) (@Econst VarOrder.T (Fuint 1) [:: false]) (@Eref VarOrder.T (46313%num)))"
+      }
+    ]
+  },
+  {
+    "start": 1884,
+    "path": [
+      {
+        "id": 1884,
+        "position": 56318,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (8175%num))"
+      },
+      {
+        "id": 8175,
+        "position": 16579,
+        "kind": "Sfcnct",
+        "body": "(@Econst VarOrder.T (Fuint 1) [:: false])"
+      }
+    ]
+  },
+  {
+    "start": 1885,
+    "path": [
+      {
+        "id": 1885,
+        "position": 56317,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (8176%num))"
+      },
+      {
+        "id": 8176,
+        "position": 16578,
+        "kind": "Sfcnct",
+        "body": "(@Eref VarOrder.T (46009%num))"
+      },
+      {
+        "id": 46009,
+        "position": 16495,
+        "kind": "Snode",
+        "body": "(@Eprim_binop VarOrder.T Bor (@Eref VarOrder.T (46024%num)) (@Eref VarOrder.T (46023%num)))"
+      }
+    ]
+  }
+]

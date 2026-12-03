@@ -1,0 +1,37 @@
+[
+  {
+    "sink": 9910,
+    "position": 54029,
+    "kind": "Sfcnct",
+    "expr": "(@Eref VarOrder.T (10236%num))",
+    "selected": 10236
+  },
+  {
+    "sink": 10236,
+    "position": 51719,
+    "kind": "Snode",
+    "expr": "(@Eref VarOrder.T (14611%num))",
+    "selected": 14611
+  },
+  {
+    "sink": 14611,
+    "position": 51624,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (9772%num)) (@Eref VarOrder.T (14780%num)) (@Eref VarOrder.T (14779%num)))",
+    "selected": 14779
+  },
+  {
+    "sink": 14779,
+    "position": 24397,
+    "kind": "Snode",
+    "expr": "(@Eref VarOrder.T (9760%num))",
+    "selected": 9760
+  },
+  {
+    "sink": 9760,
+    "position": 54612,
+    "kind": "Sfcnct",
+    "expr": "(@Eref VarOrder.T (9759%num))",
+    "selected": 9759
+  }
+]

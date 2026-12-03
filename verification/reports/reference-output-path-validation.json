@@ -1,0 +1,58 @@
+{
+  "modules": {
+    "LoSelectedPath": {
+      "source_sha256": "5e4631ce78eabd04ff8f19b022bf0aff5e4d691f95c4239d94d8a74ce5005230",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "LoSelectedPathFacts": {
+      "source_sha256": "7d9e4a65fc109ccec9c05eafc3eca00fdf118bad3ab8597f0d8b6bd25950d527",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceADDOutputPath": {
+      "source_sha256": "38929771e6cc274478de1d5257f61fff97a434da8f778c28b65600f1c0682743",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceOutputPathMembership": {
+      "source_sha256": "05c15fc3e22ce9d8fbffd774b86cfe3ade866e144874d92e50eec4ec3ce2874b",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceOutputPathEvaluation": {
+      "source_sha256": "eb2a18af4f8db599974b9f91a2ffa7f6eaa7f55bb625803d99c56bba16d080bf",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceOutputConditions": {
+      "source_sha256": "b94f54e71778cc026bdbfa140241f41b9af27a22c9931fda7a2eb9c00c0446ea",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceOutputPathView": {
+      "source_sha256": "4447310060f6273535fd7b36a7e78ee7c52d3f26fe00d1fb0118a7503908e444",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceOutputViewContract": {
+      "source_sha256": "8ead321ac155775047ab16a413617d573a069ae3da1586b8677c9b867c1d870f",
+      "coqc": "passed",
+      "assumptions": "Closed under the global context"
+    },
+    "ReferenceOutputTypedContract": {
+      "source_sha256": "196c7ee07d43dd4cf3f22e701de8f32a8ec185b1b5eb2be61776a403755c6a43",
+      "coqc": "passed session51259 exit0",
+      "assumptions": "Closed under the global context"
+    }
+  },
+  "actual_path_edges": 82,
+  "claim": "Actual AST and connectivity checked; edge-ready conditions imply final reference x1 output9113=fit64(internal ADD candidate33903).",
+  "unresolved": [
+    "76 instruction decoders plus valid and destination condition",
+    "DUT/reference operand and history relation"
+  ],
+  "original_assertion_completed": false,
+  "execution_claim": "Actual full eval(false) gives a common root/types witness for all82 path equations.",
+  "same_view_contract": "reference_output_view_selected_typed: actual edge_view plus77 guard values and rd type/value imply final9113=fit64(candidate33903); all82 path type/equation premises discharged from same view."
+}

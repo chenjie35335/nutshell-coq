@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "session": 46249,
+  "exit_code": 0,
+  "command": "coqchk -silent (project load paths) NutProof.ADDThreeCycleObservation NutProof.CheckerX1Contract NutProof.ReferenceADDContract",
+  "sources": {
+    "ADDThreeCycleObservation": "a6e04a36f82a7170b8789f9e0d3dbe2ab8c73d886c3622c5d8af3ce152fc66f5",
+    "CheckerX1Contract": "aaea5fcbc7554a28adc90c8ec3d70a9b59fba27f53f9f39bd745810e9d550d81",
+    "ReferenceADDContract": "37166a3d51c1d14d889b81718c043758075bc75acc5ddc3889a24b3888f7e15a"
+  },
+  "scope": "recursive dependency closure of listed modules; does not certify remaining original assertions"
+}

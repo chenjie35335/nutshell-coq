@@ -1,0 +1,24 @@
+{
+  "check": "coqc compilation and Print Assumptions",
+  "scope": [
+    "DUTOperandRFWriteConeRs1",
+    "DUTOperandRFWriteConeRs2"
+  ],
+  "sessions": [
+    87008,
+    66417
+  ],
+  "exit_code": 0,
+  "assumptions": "Closed under the global context",
+  "note": "Local cone write lemmas under node equations, type facts, reset disabled, write enabled and matching destination. Does not yet discharge actual-view adapters or architectural correspondence. Endpoint hashes only.",
+  "endpoints": {
+    "DUTOperandRFWriteConeRs1": {
+      "v": "baeb83d3a511a5928958f1a63d45a461385cec23b3f287c7b8db1590bf07882b",
+      "vo": "bec39f1d1fa90e815dc522554bd2de26e640fcfc18a99f517f981a714f0f9048"
+    },
+    "DUTOperandRFWriteConeRs2": {
+      "v": "048b8e316b6d7a971be1b9993372775fb8b8a0b6e35ab57074310532da6a82c2",
+      "vo": "f17ff5627bb65741dfc7d1907490907ce2df82db4a80d8c1c39697831f7f02cc"
+    }
+  }
+}

@@ -1,0 +1,548 @@
+[
+  {
+    "sink": 9908,
+    "position": 54030,
+    "kind": "Sfcnct",
+    "expr": "(@Eref VarOrder.T (10235%num))",
+    "selected": 10235
+  },
+  {
+    "sink": 10235,
+    "position": 51720,
+    "kind": "Snode",
+    "expr": "(@Eref VarOrder.T (14610%num))",
+    "selected": 14610
+  },
+  {
+    "sink": 14610,
+    "position": 51625,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (9772%num)) (@Eref VarOrder.T (14778%num)) (@Eref VarOrder.T (14777%num)))",
+    "selected": 14778
+  },
+  {
+    "sink": 14778,
+    "position": 51073,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (15276%num)) (@Eref VarOrder.T (15382%num)) (@Eref VarOrder.T (15381%num)))",
+    "selected": 15381
+  },
+  {
+    "sink": 15381,
+    "position": 50154,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (16207%num)) (@Eref VarOrder.T (16313%num)) (@Eref VarOrder.T (16312%num)))",
+    "selected": 16312
+  },
+  {
+    "sink": 16312,
+    "position": 49235,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (17133%num)) (@Eref VarOrder.T (17239%num)) (@Eref VarOrder.T (17238%num)))",
+    "selected": 17238
+  },
+  {
+    "sink": 17238,
+    "position": 48308,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (18066%num)) (@Eref VarOrder.T (18172%num)) (@Eref VarOrder.T (18171%num)))",
+    "selected": 18171
+  },
+  {
+    "sink": 18171,
+    "position": 47389,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (18992%num)) (@Eref VarOrder.T (19098%num)) (@Eref VarOrder.T (19097%num)))",
+    "selected": 19097
+  },
+  {
+    "sink": 19097,
+    "position": 46470,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (19917%num)) (@Eref VarOrder.T (20001%num)) (@Eref VarOrder.T (20000%num)))",
+    "selected": 20000
+  },
+  {
+    "sink": 20000,
+    "position": 43939,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (22386%num)) (@Eref VarOrder.T (22442%num)) (@Eref VarOrder.T (22441%num)))",
+    "selected": 22441
+  },
+  {
+    "sink": 22441,
+    "position": 43857,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (22472%num)) (@Eref VarOrder.T (22528%num)) (@Eref VarOrder.T (22527%num)))",
+    "selected": 22527
+  },
+  {
+    "sink": 22527,
+    "position": 43764,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (22568%num)) (@Eref VarOrder.T (22624%num)) (@Eref VarOrder.T (22623%num)))",
+    "selected": 22623
+  },
+  {
+    "sink": 22623,
+    "position": 43681,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (22654%num)) (@Eref VarOrder.T (22710%num)) (@Eref VarOrder.T (22709%num)))",
+    "selected": 22709
+  },
+  {
+    "sink": 22709,
+    "position": 43584,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (22754%num)) (@Eref VarOrder.T (22810%num)) (@Eref VarOrder.T (22809%num)))",
+    "selected": 22809
+  },
+  {
+    "sink": 22809,
+    "position": 43503,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (22838%num)) (@Eref VarOrder.T (22894%num)) (@Eref VarOrder.T (22893%num)))",
+    "selected": 22893
+  },
+  {
+    "sink": 22893,
+    "position": 43425,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (22919%num)) (@Eref VarOrder.T (22975%num)) (@Eref VarOrder.T (22974%num)))",
+    "selected": 22974
+  },
+  {
+    "sink": 22974,
+    "position": 43334,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (23013%num)) (@Eref VarOrder.T (23069%num)) (@Eref VarOrder.T (23068%num)))",
+    "selected": 23068
+  },
+  {
+    "sink": 23068,
+    "position": 43256,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (23094%num)) (@Eref VarOrder.T (23150%num)) (@Eref VarOrder.T (23149%num)))",
+    "selected": 23149
+  },
+  {
+    "sink": 23149,
+    "position": 43162,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (23191%num)) (@Eref VarOrder.T (23247%num)) (@Eref VarOrder.T (23246%num)))",
+    "selected": 23246
+  },
+  {
+    "sink": 23246,
+    "position": 43087,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (23269%num)) (@Eref VarOrder.T (23325%num)) (@Eref VarOrder.T (23324%num)))",
+    "selected": 23324
+  },
+  {
+    "sink": 23324,
+    "position": 43007,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (23352%num)) (@Eref VarOrder.T (23408%num)) (@Eref VarOrder.T (23407%num)))",
+    "selected": 23407
+  },
+  {
+    "sink": 23407,
+    "position": 42929,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (23433%num)) (@Eref VarOrder.T (23489%num)) (@Eref VarOrder.T (23488%num)))",
+    "selected": 23488
+  },
+  {
+    "sink": 23488,
+    "position": 42854,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (23511%num)) (@Eref VarOrder.T (23567%num)) (@Eref VarOrder.T (23566%num)))",
+    "selected": 23566
+  },
+  {
+    "sink": 23566,
+    "position": 42706,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (23665%num)) (@Eref VarOrder.T (23721%num)) (@Eref VarOrder.T (23720%num)))",
+    "selected": 23720
+  },
+  {
+    "sink": 23720,
+    "position": 42558,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (23817%num)) (@Eref VarOrder.T (23873%num)) (@Eref VarOrder.T (23872%num)))",
+    "selected": 23872
+  },
+  {
+    "sink": 23872,
+    "position": 42108,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (24204%num)) (@Eref VarOrder.T (24260%num)) (@Eref VarOrder.T (24259%num)))",
+    "selected": 24259
+  },
+  {
+    "sink": 24259,
+    "position": 41394,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (24778%num)) (@Eref VarOrder.T (24834%num)) (@Eref VarOrder.T (24833%num)))",
+    "selected": 24833
+  },
+  {
+    "sink": 24833,
+    "position": 41005,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (25100%num)) (@Eref VarOrder.T (25156%num)) (@Eref VarOrder.T (25155%num)))",
+    "selected": 25155
+  },
+  {
+    "sink": 25155,
+    "position": 40863,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (25246%num)) (@Eref VarOrder.T (25302%num)) (@Eref VarOrder.T (25301%num)))",
+    "selected": 25301
+  },
+  {
+    "sink": 25301,
+    "position": 40722,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (25391%num)) (@Eref VarOrder.T (25447%num)) (@Eref VarOrder.T (25446%num)))",
+    "selected": 25446
+  },
+  {
+    "sink": 25446,
+    "position": 40581,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (25536%num)) (@Eref VarOrder.T (25592%num)) (@Eref VarOrder.T (25591%num)))",
+    "selected": 25591
+  },
+  {
+    "sink": 25591,
+    "position": 40440,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (25679%num)) (@Eref VarOrder.T (25735%num)) (@Eref VarOrder.T (25734%num)))",
+    "selected": 25734
+  },
+  {
+    "sink": 25734,
+    "position": 40367,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (25755%num)) (@Eref VarOrder.T (25811%num)) (@Eref VarOrder.T (25810%num)))",
+    "selected": 25810
+  },
+  {
+    "sink": 25810,
+    "position": 40295,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (25830%num)) (@Eref VarOrder.T (25886%num)) (@Eref VarOrder.T (25885%num)))",
+    "selected": 25885
+  },
+  {
+    "sink": 25885,
+    "position": 40185,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (25944%num)) (@Eref VarOrder.T (26000%num)) (@Eref VarOrder.T (25999%num)))",
+    "selected": 25999
+  },
+  {
+    "sink": 25999,
+    "position": 40072,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (26061%num)) (@Eref VarOrder.T (26117%num)) (@Eref VarOrder.T (26116%num)))",
+    "selected": 26116
+  },
+  {
+    "sink": 26116,
+    "position": 39961,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (26176%num)) (@Eref VarOrder.T (26232%num)) (@Eref VarOrder.T (26231%num)))",
+    "selected": 26231
+  },
+  {
+    "sink": 26231,
+    "position": 39884,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (26257%num)) (@Eref VarOrder.T (26313%num)) (@Eref VarOrder.T (26312%num)))",
+    "selected": 26312
+  },
+  {
+    "sink": 26312,
+    "position": 39765,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (26383%num)) (@Eref VarOrder.T (26439%num)) (@Eref VarOrder.T (26438%num)))",
+    "selected": 26438
+  },
+  {
+    "sink": 26438,
+    "position": 39641,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (26510%num)) (@Eref VarOrder.T (26566%num)) (@Eref VarOrder.T (26565%num)))",
+    "selected": 26565
+  },
+  {
+    "sink": 26565,
+    "position": 39551,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (26604%num)) (@Eref VarOrder.T (26660%num)) (@Eref VarOrder.T (26659%num)))",
+    "selected": 26659
+  },
+  {
+    "sink": 26659,
+    "position": 38927,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (27167%num)) (@Eref VarOrder.T (27223%num)) (@Eref VarOrder.T (27222%num)))",
+    "selected": 27222
+  },
+  {
+    "sink": 27222,
+    "position": 38114,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (27790%num)) (@Eref VarOrder.T (27846%num)) (@Eref VarOrder.T (27845%num)))",
+    "selected": 27845
+  },
+  {
+    "sink": 27845,
+    "position": 37412,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (28347%num)) (@Eref VarOrder.T (28403%num)) (@Eref VarOrder.T (28402%num)))",
+    "selected": 28402
+  },
+  {
+    "sink": 28402,
+    "position": 36984,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (28704%num)) (@Eref VarOrder.T (28760%num)) (@Eref VarOrder.T (28759%num)))",
+    "selected": 28759
+  },
+  {
+    "sink": 28759,
+    "position": 36557,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29060%num)) (@Eref VarOrder.T (29116%num)) (@Eref VarOrder.T (29115%num)))",
+    "selected": 29115
+  },
+  {
+    "sink": 29115,
+    "position": 36475,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29145%num)) (@Eref VarOrder.T (29201%num)) (@Eref VarOrder.T (29200%num)))",
+    "selected": 29200
+  },
+  {
+    "sink": 29200,
+    "position": 36393,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29230%num)) (@Eref VarOrder.T (29286%num)) (@Eref VarOrder.T (29285%num)))",
+    "selected": 29285
+  },
+  {
+    "sink": 29285,
+    "position": 36312,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29314%num)) (@Eref VarOrder.T (29370%num)) (@Eref VarOrder.T (29369%num)))",
+    "selected": 29369
+  },
+  {
+    "sink": 29369,
+    "position": 36231,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29398%num)) (@Eref VarOrder.T (29454%num)) (@Eref VarOrder.T (29453%num)))",
+    "selected": 29453
+  },
+  {
+    "sink": 29453,
+    "position": 36149,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29483%num)) (@Eref VarOrder.T (29539%num)) (@Eref VarOrder.T (29538%num)))",
+    "selected": 29538
+  },
+  {
+    "sink": 29538,
+    "position": 36072,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29563%num)) (@Eref VarOrder.T (29619%num)) (@Eref VarOrder.T (29618%num)))",
+    "selected": 29618
+  },
+  {
+    "sink": 29618,
+    "position": 35997,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29641%num)) (@Eref VarOrder.T (29697%num)) (@Eref VarOrder.T (29696%num)))",
+    "selected": 29696
+  },
+  {
+    "sink": 29696,
+    "position": 35922,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29719%num)) (@Eref VarOrder.T (29775%num)) (@Eref VarOrder.T (29774%num)))",
+    "selected": 29774
+  },
+  {
+    "sink": 29774,
+    "position": 35843,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29801%num)) (@Eref VarOrder.T (29857%num)) (@Eref VarOrder.T (29856%num)))",
+    "selected": 29856
+  },
+  {
+    "sink": 29856,
+    "position": 35766,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29881%num)) (@Eref VarOrder.T (29937%num)) (@Eref VarOrder.T (29936%num)))",
+    "selected": 29936
+  },
+  {
+    "sink": 29936,
+    "position": 35688,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (29962%num)) (@Eref VarOrder.T (30018%num)) (@Eref VarOrder.T (30017%num)))",
+    "selected": 30017
+  },
+  {
+    "sink": 30017,
+    "position": 35614,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (30039%num)) (@Eref VarOrder.T (30095%num)) (@Eref VarOrder.T (30094%num)))",
+    "selected": 30094
+  },
+  {
+    "sink": 30094,
+    "position": 35542,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (30114%num)) (@Eref VarOrder.T (30170%num)) (@Eref VarOrder.T (30169%num)))",
+    "selected": 30169
+  },
+  {
+    "sink": 30169,
+    "position": 35470,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (30189%num)) (@Eref VarOrder.T (30245%num)) (@Eref VarOrder.T (30244%num)))",
+    "selected": 30244
+  },
+  {
+    "sink": 30244,
+    "position": 34432,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (31021%num)) (@Eref VarOrder.T (31077%num)) (@Eref VarOrder.T (31076%num)))",
+    "selected": 31076
+  },
+  {
+    "sink": 31076,
+    "position": 34005,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (31377%num)) (@Eref VarOrder.T (31433%num)) (@Eref VarOrder.T (31432%num)))",
+    "selected": 31432
+  },
+  {
+    "sink": 31432,
+    "position": 33629,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (31682%num)) (@Eref VarOrder.T (31738%num)) (@Eref VarOrder.T (31737%num)))",
+    "selected": 31737
+  },
+  {
+    "sink": 31737,
+    "position": 33199,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (32041%num)) (@Eref VarOrder.T (32097%num)) (@Eref VarOrder.T (32096%num)))",
+    "selected": 32096
+  },
+  {
+    "sink": 32096,
+    "position": 32769,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (32400%num)) (@Eref VarOrder.T (32456%num)) (@Eref VarOrder.T (32455%num)))",
+    "selected": 32455
+  },
+  {
+    "sink": 32455,
+    "position": 32200,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (32893%num)) (@Eref VarOrder.T (32953%num)) (@Eref VarOrder.T (32952%num)))",
+    "selected": 32952
+  },
+  {
+    "sink": 32952,
+    "position": 32079,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33018%num)) (@Eref VarOrder.T (33077%num)) (@Eref VarOrder.T (33076%num)))",
+    "selected": 33076
+  },
+  {
+    "sink": 33076,
+    "position": 31967,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33131%num)) (@Eref VarOrder.T (33187%num)) (@Eref VarOrder.T (33186%num)))",
+    "selected": 33186
+  },
+  {
+    "sink": 33186,
+    "position": 31890,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33211%num)) (@Eref VarOrder.T (33267%num)) (@Eref VarOrder.T (33266%num)))",
+    "selected": 33266
+  },
+  {
+    "sink": 33266,
+    "position": 31815,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33289%num)) (@Eref VarOrder.T (33345%num)) (@Eref VarOrder.T (33344%num)))",
+    "selected": 33344
+  },
+  {
+    "sink": 33344,
+    "position": 31740,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33367%num)) (@Eref VarOrder.T (33423%num)) (@Eref VarOrder.T (33422%num)))",
+    "selected": 33422
+  },
+  {
+    "sink": 33422,
+    "position": 31665,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33445%num)) (@Eref VarOrder.T (33501%num)) (@Eref VarOrder.T (33500%num)))",
+    "selected": 33500
+  },
+  {
+    "sink": 33500,
+    "position": 31591,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33522%num)) (@Eref VarOrder.T (33578%num)) (@Eref VarOrder.T (33577%num)))",
+    "selected": 33577
+  },
+  {
+    "sink": 33577,
+    "position": 31517,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33599%num)) (@Eref VarOrder.T (33655%num)) (@Eref VarOrder.T (33654%num)))",
+    "selected": 33654
+  },
+  {
+    "sink": 33654,
+    "position": 31443,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33676%num)) (@Eref VarOrder.T (33732%num)) (@Eref VarOrder.T (33731%num)))",
+    "selected": 33731
+  },
+  {
+    "sink": 33731,
+    "position": 31368,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33754%num)) (@Eref VarOrder.T (33810%num)) (@Eref VarOrder.T (33809%num)))",
+    "selected": 33809
+  },
+  {
+    "sink": 33809,
+    "position": 31291,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eref VarOrder.T (33834%num)) (@Eref VarOrder.T (33890%num)) (@Eref VarOrder.T (33889%num)))",
+    "selected": 33890
+  },
+  {
+    "sink": 33890,
+    "position": 31256,
+    "kind": "Snode",
+    "expr": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 2) [:: true; true]) (@Eref VarOrder.T (15936%num))) (@Eref VarOrder.T (33902%num)) (@Eref VarOrder.T (33889%num)))",
+    "selected": 33889
+  }
+]

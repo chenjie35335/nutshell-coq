@@ -1,0 +1,11 @@
+*.vo
+*.vos
+*.vok
+*.glob
+.*.aux
+.lia.cache
+*.log
+*.anno.json
+source/
+build/
+__pycache__/

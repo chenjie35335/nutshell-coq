@@ -1,0 +1,135 @@
+{
+  "status": "partial: coqc checked actual execution checkpoints through4736 actions; independent recursive kernel check timed out; full run Some theorem not established",
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "files": {
+    "FastLoSegments": "9c48c124e2338846155ff2be5b2f530639058c0867f8397a9c657a68728f9212",
+    "MapCheckpoints": "d18a20d082c3f454030fbc52a9a0f814a2c39f2f75374e2c45fe3559c1289d8f",
+    "SetCheckpoints": "80aaa02f83081eda3554f8b0742a2a1c4cec077feacf7837a4353777a7651222",
+    "IndexedCheckpoints": "915262d34357b58470fac39b86cbdf8d9a333558bca100bbe5b0d18872539b32",
+    "CheckpointComposition": "de0553e79b14346783c630d0d40b036140617abb98bb6f6241cc3af56a09b3e8",
+    "NutCoreSegmentCertificates": "4e456790b363ef12bf40e3c9edd3eb80d6a8b0d8b4f3f7cbeae2c34596201eaf",
+    "NutCoreSegmentCode": "23c49540a15cf43e13e1f61ff415aa59e9121178a42d989fe5a9b39b79014491",
+    "NutCoreSegmentPending": "0d937012acb9a90408caf4a6c3523bf5204fd0fc324a7d6d076cf68c0b34263d",
+    "NutCoreSegmentSetup": "8671186108c6e82531c33290d52b599c56ca039cc8fc10094677b8a8cf42157a",
+    "NutCoreSegmentInitial": "7344a179c05a9d5b40869c704d5f6db596dbfce7b02d808c3fd9c9f099c3ece4",
+    "NutCoreSegmentStart": "f72aff52fd231c1904c50a0f156a72dc7ab958aa592d867b98ebb37eca203ee4",
+    "checkpoints/NutCoreSegment000": "400363bb1e5ea05e57fe009da187cf64c5b417c1ee0a825aaf7cf0dc42acc24d",
+    "checkpoints/NutCoreSegment000Frozen": "0a9579a5c84c8e4b7552aaa19e8b80a933640dc8713fe6813830c25a96cc44ef",
+    "checkpoints/NutCoreSegment001": "d7820e634181da87c80a1d703c9a13143156e6c0099871967fbb5e7f0be354ea",
+    "checkpoints/NutCoreSegment001Frozen": "05293e44aa01d10e847cadb63accbab0bb47cbb3545d5dd6626aa913de912594",
+    "checkpoints/NutCoreSegment000Size": "95acebee224f4a2c33512d3639b61aa9eb7f865c0f6199d378b0588f361875e1",
+    "NutCoreSegmentChain": "2f6b1a14c23b31368af0aa1fe59048b109a5b45bc2032bd1d86b9f0b61b70b86",
+    "checkpoints/NutCoreSegment002": "be36e33ac93eddc217a9f0a1e0eb394e0a863fbd6834e47f69c20e13074f8c27",
+    "checkpoints/NutCoreSegment001Cached": "63938cc294e28e7910781b34aeb98252179524cdc3f03b99d01788093978a8d6",
+    "NutCoreInitializationSome": "3d37a7db3ba5d5edb5d905540e9b00d6234722317e09bf9b61f8298eda4381c3",
+    "EmptyRunComposition": "37558ec7d21fe574822b26386b58599f8b849a2a44abcd133addbda54aada253",
+    "checkpoints/NutCoreSegment002Lists": "ac7ebd8b0035829be90f5420451ce8e988380ecebeef62f59a69b3c9123ef6f3",
+    "checkpoints/NutCoreSegment002Trees": "124fe31be5af902235f96dd909e0938b31dcc46f6738bb627e16a5563acf76c4",
+    "checkpoints/NutCoreSegment002Compact": "d96b36e45685ae8425291c77ff59f1ee2885ff9a89a5df77dd653f084cc951fa",
+    "checkpoints/NutCoreSegment002Buffered": "c7a33cf09fec6a93c881466a54deef410740cefc60de0dd173b4106246597839",
+    "ProofSeals": "3cf3b503077613a5997028e3713e31b6f11716ebff6e361b1261ce269454516a",
+    "NutCoreExecutionCompletion": "80eedc63a50eab172d46cd249f30f44e4fd8bdd4b17cc3adb5e82a1475e930f5",
+    "checkpoints/NutCoreSegment003": "18744286ca58b8ecd0441ad23e9326aa56c2204f4ea6c809755ecf5c0cb8ac19"
+  },
+  "actual_pending_actions": 57590,
+  "checked_prefix_actions": 5248,
+  "initial_raw_checkpoint": {
+    "coqc": "passed",
+    "elapsed_seconds": 19.78,
+    "max_rss_kib": 1777724
+  },
+  "first_128_actions": {
+    "coqc": "passed",
+    "elapsed_seconds": 44.31,
+    "max_rss_kib": 2525892,
+    "normalized_value": "raw maps and identifier lists only"
+  },
+  "full_map_initialization_diagnostic": {
+    "status": "OOM",
+    "memory_ceiling_gib": 16,
+    "exit_code": 134,
+    "warning": "This was map invariant proof-history reification; replaced by raw-data checkpoints"
+  },
+  "next_segment": {
+    "index": 3,
+    "actions": 512,
+    "status": "coqc passed",
+    "exit_code": 0,
+    "elapsed_seconds": 104.88,
+    "controller_report": "verification/build/nutcore-segments-20261202-201154/report.json"
+  },
+  "semantics": "first-ready order is preserved; indexed advance decoding and checkpoint composition are proved; raw invariant proof transport uses equality elimination, no proof-irrelevance axiom",
+  "first_4096_after128": {
+    "coqc": "passed",
+    "normalization_seconds": 371.075,
+    "equality_vm_seconds": 4.311,
+    "elapsed_seconds": 397.55,
+    "max_rss_kib": 2785444
+  },
+  "prefix_composition": {
+    "module": "checkpoints/NutCoreSegment002Buffered",
+    "theorem": "nut_segment_prefix_4736",
+    "status": "coqc passed and Print Assumptions Closed; independent recursive check not completed",
+    "semantics": "for every remaining fuel, start and stored buffered checkpoint continuations return identical settlement result"
+  },
+  "continuation_composition_actions": 4736,
+  "first_512_after4224": {
+    "coqc": "passed",
+    "exit_code": 0,
+    "elapsed_seconds": 508.82,
+    "source": "verification/proof/checkpoints/NutCoreSegment002.v",
+    "vo": "verification/proof/checkpoints/NutCoreSegment002.vo",
+    "controller_report": "verification/build/nutcore-segments-20261202-185854/report.json",
+    "log": "verification/build/nutcore-segments-20261202-185854/002.log",
+    "resources": "verification/build/nutcore-segments-20261202-185854/002.time"
+  },
+  "independent_coqchk": {
+    "status": "timeout",
+    "exit_code": 124,
+    "seconds_limit": 1200,
+    "elapsed_seconds": 1200.02,
+    "user_cpu_seconds": 1164.32,
+    "max_rss_kib": 7354920,
+    "log": "verification/build/nutcore-segments-20261202/coqchk-prefix4224.log",
+    "resources": "verification/build/nutcore-segments-20261202/coqchk-prefix4224.time",
+    "kernel_full_success_witness": false
+  },
+  "paired4096_after4224": {
+    "status": "timeout",
+    "exit_code": 124,
+    "elapsed_seconds": 600.02,
+    "max_rss_kib": 1718984,
+    "controller_report": "verification/build/nutcore-segments-20261202-184659/report.json",
+    "attempt_source": "verification/build/nutcore-segments-20261202-184659/NutCoreSegment002-4096-attempt.v"
+  },
+  "metadata_diagnostics": {
+    "frozen4224_todo_size": "60s timeout",
+    "raw_cache_freeze": "coqc exact equality passed, but 60s todo-size projection still timed out; performance benefit not established",
+    "source_invariant": "No model/semantic definition changed",
+    "compact_frame_effect": "next512 actions passed in104.88s vs prior512508.82s; different source intervals, so this is an observed overall improvement, not a controlled per-action benchmark"
+  },
+  "kernel_vm_check": {
+    "status": "timeout",
+    "bytecode_compiler": true,
+    "exit_code": 124,
+    "seconds_limit": 900,
+    "log": "verification/build/nutcore-segments-20261202/coqchk-sealed4736-vm.log",
+    "resources": "verification/build/nutcore-segments-20261202/coqchk-sealed4736-vm.time",
+    "elapsed_seconds": 900.05,
+    "user_cpu_seconds": 882.98,
+    "max_rss_kib": 1585352
+  },
+  "compact_checkpoint": {
+    "module": "checkpoints/NutCoreSegment002Compact",
+    "coqc": "passed",
+    "Print Assumptions": "Closed",
+    "exact_record_equality": "nut_segment_compact_002_correct",
+    "representation": "128-item lists; independent raw tree fields; opaque Qed sigmas carry exact equality to original invariant proofs",
+    "metadata_probe": {
+      "coqc": "passed",
+      "vm_seconds": 0.146,
+      "elapsed_seconds": 4.82,
+      "log": "verification/build/nutcore-segments-20261202/nut-seg-002-compact-size.log"
+    }
+  }
+}

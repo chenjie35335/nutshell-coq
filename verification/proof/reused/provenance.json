@@ -1,0 +1,105 @@
+{
+  "format_version": 1,
+  "modules": [
+    {
+      "module": "RFShiftArithmetic",
+      "destination": "verification/proof/reused/RFShiftArithmetic.v",
+      "source_asset": "/home/stormy/.codex/skills/processor-isa-proof/assets/same-reference/coq/RFShiftArithmetic.v",
+      "source_asset_sha256": "b07e819a781724c7711c2651e5375ac4c31439413635889f68258fd3942f9915",
+      "destination_sha256": "b07e819a781724c7711c2651e5375ac4c31439413635889f68258fd3942f9915",
+      "copy_mode": "byte-for-byte; original imports and proof bodies unchanged",
+      "logical_namespace": "NutReference",
+      "scope": "Pure 32-bit bitvector shift mathematics extracted from earlier riscv-mini proofs; not a NutCore generated-AST or execution adapter",
+      "original_declarations": [
+        {
+          "source": "formal/flat-low/staged-integration/RFShiftCenter.v",
+          "source_sha256": "2ea29b3555d66bb2e4d029a2e9520d71f62ea1caf867e76904be919e38d5a4fd",
+          "declaration": "rf_shift_center_word",
+          "kind": "Definition",
+          "line": 9,
+          "block_sha256": "275a24ac08b4996249d5dd0928714f9469c6c59a6c3960c1c72ad7a75ac8a9d1",
+          "output_module": "RFShiftArithmetic"
+        },
+        {
+          "source": "formal/flat-low/staged-integration/RFShiftALUHistory.v",
+          "source_sha256": "5e38817bb90111251a0479b42435aa9794aae43ba69e0076af4f06cadbd4996a",
+          "declaration": "rf_shift_word",
+          "kind": "Definition",
+          "line": 9,
+          "block_sha256": "3b77d603034a5e1c6fdd043f354c9233bb59a59264cb80421c2534ce3e849b97",
+          "output_module": "RFShiftArithmetic"
+        },
+        {
+          "source": "formal/flat-low/staged-integration/RFShiftSemantics.v",
+          "source_sha256": "a341bc5a5745a204cbfb52541480e40ab75b12f9c286618bf5a9f02feb2a421c",
+          "declaration": "rf_shift_at",
+          "kind": "Definition",
+          "line": 6,
+          "block_sha256": "a3ed951e2f08691c165327a69b579b40d6ef07480baa7bf32d062972f05e0023",
+          "output_module": "RFShiftArithmetic"
+        },
+        {
+          "source": "formal/flat-low/staged-integration/RFShiftSemantics.v",
+          "source_sha256": "a341bc5a5745a204cbfb52541480e40ab75b12f9c286618bf5a9f02feb2a421c",
+          "declaration": "rf_shift_spec",
+          "kind": "Definition",
+          "line": 10,
+          "block_sha256": "89bddaedfe448603e4ef103ad755f10536b570fa46be813198cdeaa5ba01a368",
+          "output_module": "RFShiftArithmetic"
+        },
+        {
+          "source": "formal/flat-low/staged-integration/RFShiftSemantics.v",
+          "source_sha256": "a341bc5a5745a204cbfb52541480e40ab75b12f9c286618bf5a9f02feb2a421c",
+          "declaration": "rf_shift_word_at",
+          "kind": "Lemma",
+          "line": 13,
+          "block_sha256": "4237570d4e99d8778bdfb70d243b494dbf9f7bec46ac1af05a7f95e1c765809e",
+          "output_module": "RFShiftArithmetic"
+        },
+        {
+          "source": "formal/flat-low/staged-integration/RFShiftSemantics.v",
+          "source_sha256": "a341bc5a5745a204cbfb52541480e40ab75b12f9c286618bf5a9f02feb2a421c",
+          "declaration": "rf_shift_at_correct",
+          "kind": "Lemma",
+          "line": 16,
+          "block_sha256": "8d0410e6a9f9b6ebc7c7cc3e6edce09670bd2f6956f4a3e392c1ceb51b9db70a",
+          "output_module": "RFShiftArithmetic"
+        },
+        {
+          "source": "formal/flat-low/staged-integration/RFShiftSemantics.v",
+          "source_sha256": "a341bc5a5745a204cbfb52541480e40ab75b12f9c286618bf5a9f02feb2a421c",
+          "declaration": "rf_shift_word_correct",
+          "kind": "Theorem",
+          "line": 25,
+          "block_sha256": "b05f306f187a83022fc564d615c48c375f5b26d092e367cd558afb820253817d",
+          "output_module": "RFShiftArithmetic"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "compiler": "The Coq Proof Assistant, version 8.20.1\ncompiled with OCaml 4.14.2",
+    "copy_byte_identity_checked": true,
+    "copied_module_compile": "passed",
+    "adapter_module_compile": "passed",
+    "adapter_module": "NutProof.RV64WordShift",
+    "adapter_source_sha256": "1c79d6bbf34d2c60a95543030225c7341a0a0ee2df9e7d87a550c7fd14ce7a65",
+    "adapter_closed_theorems": 11,
+    "assumptions_audit": "rf_shift_word_correct and five public RV64 endpoints: Closed under the global context",
+    "recursive_kernel_check": "passed: coqchk -silent NutProof.RV64WordShift; exit 0",
+    "command_logical_paths": [
+      "-Q verification/firrtl2coq/lib/simplssrlib simplssrlib",
+      "-Q verification/firrtl2coq/lib/nbits nbits",
+      "-R verification/firrtl2coq/src firrtl",
+      "-Q verification/proof NutProof",
+      "-Q verification/proof/reused NutReference"
+    ],
+    "remaining_obligations": [
+      "Relate current DUT/reference generated shift nodes to these pure functions",
+      "Prove LoFormalCircuit execution histories give the relevant node equations",
+      "Establish operand/decode and architectural state correspondence",
+      "Discharge exact original checker assertions"
+    ],
+    "kernel_includes_copied_module": "NutReference.RFShiftArithmetic and complete transitive dependencies"
+  }
+}

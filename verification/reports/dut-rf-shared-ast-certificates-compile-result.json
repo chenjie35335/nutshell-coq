@@ -1,0 +1,15 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "DUTRFSharedASTCertificates"
+  ],
+  "session": 39470,
+  "exit_code": 0,
+  "note": "Actual declarations, cone nodes and drivers for x1..x31. Frame/actual-view semantics still to compose. Prior symbolic Forall normalization interrupted130.",
+  "endpoints": {
+    "DUTRFSharedASTCertificates": {
+      "v": "e32d23cde100c4697397536465f6f9ea0ac204fd283597ceedb757fa5bb2c3b9",
+      "vo": "cf473079f3f6bd3cc288c1d326765d2abaee3c737969fa5339f4f93245622662"
+    }
+  }
+}

@@ -1,0 +1,2352 @@
+{
+  "status": "Python AST audit only; not Coq-certified all-reference-RF proof",
+  "sources": {
+    "verification/proof/NutCoreModel.v": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+    "verification/NutCore.lo.fir": "e66e46cb339a66abf2ba46b3e7da1aacf00da0c1ee2f7b3e86d5ed8aba2369a4"
+  },
+  "naming_method": {
+    "method": "Align complete flattened wire declaration sequence and complete UInt register declaration sequence between FIRRTL and Coq, verify all types/widths and known clock mappings, then verify named per-lane connections and actual numeric driver/path AST. No numeric ID progression assumed in extraction.",
+    "wire_declarations_checked": 3223,
+    "uint_register_declarations_checked": 2143
+  },
+  "coverage": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "semantics": {
+    "current": "reference state_reg_i current storage; NOT DUT physical RF",
+    "architectural_next": "trans_io_next_reg_i combinational transition result; specCore_io_next_reg_i is its checker-facing alias",
+    "physical_next": "next_registers(state_reg_i) chooses reset zero or fitted trans_io_next_reg_i",
+    "invalid_hold_preconditions": [
+      "reference input valid9772=[false] for combinational next-output hold",
+      "reference reset8902 is zero for storage-next hold",
+      "actual edge views and width/carry proof for exact cross-cycle current equality"
+    ],
+    "initialization": "Requires successful eval_module at F.Initial/resetting=true; no reference initial value is assumed by this audit"
+  },
+  "shared_metadata_fields": [
+    "index",
+    "current_register",
+    "width",
+    "clock",
+    "decl_position",
+    "drive_position",
+    "reset_id",
+    "zero_id",
+    "zero_position",
+    "trans_now_input",
+    "trans_next_output",
+    "checker_next_output",
+    "five_invalid_path_edges"
+  ],
+  "reuse": [
+    "IndexedRegisterFrames.outside_except_index_frames",
+    "IndexedRegisterFrames.outside_after_index_frame",
+    "IndexedRegisterFrames.declaration_at_reg_ids",
+    "ActualRegisterLane.lane_driver_value",
+    "ActualRegisterLane.lane_current_carry",
+    "ActualRegisterLane.lane_type_from_frame",
+    "RFInitializationBase.initial_evaluation_register_zero",
+    "nut_pending_targets_disjoint_initial_known",
+    "LoFormalNodeEquations.outside_targets_from_absent"
+  ],
+  "next_proof_steps": [
+    "Generate reference-specific metadata plus AST/position/type certificates using these extracted rows, not DUT lane IDs",
+    "Derive actual view five-edge invalid-selected path equations/types",
+    "Apply reset-sensitive reference register driver and carry facts; aggregate all lanes in a single root state"
+  ],
+  "lanes": [
+    {
+      "index": 1,
+      "reference_current_register": 9761,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_1",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54145,
+      "driver_statement": 54530,
+      "driver_reset": 8902,
+      "driver_zero_node": 9913,
+      "zero_statement": 54215,
+      "trans_now_input": 9762,
+      "trans_now_connection_statement": 54611,
+      "trans_next_output": 9912,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_1",
+      "checker_reference_next_output": 9113,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_1",
+      "checker_reference_next_connection_statement": 54455,
+      "invalid_hold_path": [
+        {
+          "sink": 9912,
+          "source": 10237,
+          "statement": 54028,
+          "kind": "reference"
+        },
+        {
+          "sink": 10237,
+          "source": 14612,
+          "statement": 51718,
+          "kind": "reference"
+        },
+        {
+          "sink": 14612,
+          "source": 14781,
+          "statement": 51623,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14782
+        },
+        {
+          "sink": 14781,
+          "source": 9762,
+          "statement": 24398,
+          "kind": "reference"
+        },
+        {
+          "sink": 9762,
+          "source": 9761,
+          "statement": 54611,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54145": "608c37883e274f1673fdd4049c238c9c4f1f5419690c78e5e4580e817b12f235",
+        "54530": "87f972a62d8b7522ca5d46c33dfdf7b6100cba6c8c2390fe91db47e0d3cfe183",
+        "51718": "66be59b43971654d3d4bbd7fbc4d68abd3c4b472888dc7c5fc68c79a1aa0bacf",
+        "54215": "74ad54f90905a8ac6ef940ebd4c109162cbfe2666b2067e579a9aa57970f5e90",
+        "51623": "b32552206c51cbe09ec3c8efe5814eb9ba3341ae2cf85705dd170d1a26b42331",
+        "54028": "c69d3ab668d45cb2ed82acc87cf44362df5b31179f7802083e590ead9731ca99",
+        "24398": "72405cdf2c8bf9fc7a6068cb53ad996e7b492c966b70b28b51cf4db305252229",
+        "54611": "0b58d6a778ecca118f4721f74f885935f4a61ffc54147d2908a5c44f825176cc",
+        "54455": "19bd4a5875c23e0396fb7f0a76cd733fa2fbb4a418acc41765291e998a821285"
+      }
+    },
+    {
+      "index": 2,
+      "reference_current_register": 9759,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_2",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54146,
+      "driver_statement": 54531,
+      "driver_reset": 8902,
+      "driver_zero_node": 9911,
+      "zero_statement": 54216,
+      "trans_now_input": 9760,
+      "trans_now_connection_statement": 54612,
+      "trans_next_output": 9910,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_2",
+      "checker_reference_next_output": 9110,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_2",
+      "checker_reference_next_connection_statement": 54456,
+      "invalid_hold_path": [
+        {
+          "sink": 9910,
+          "source": 10236,
+          "statement": 54029,
+          "kind": "reference"
+        },
+        {
+          "sink": 10236,
+          "source": 14611,
+          "statement": 51719,
+          "kind": "reference"
+        },
+        {
+          "sink": 14611,
+          "source": 14779,
+          "statement": 51624,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14780
+        },
+        {
+          "sink": 14779,
+          "source": 9760,
+          "statement": 24397,
+          "kind": "reference"
+        },
+        {
+          "sink": 9760,
+          "source": 9759,
+          "statement": 54612,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54146": "c9eb249598a27a19e9aba391818dbb698e6e35f6a1fe283ff088d0073a454b8a",
+        "54531": "51602a9b156b909400c3b7a6c9d0078b5fd504a5378d28d205d73ffd14dbb10d",
+        "51719": "c43480aaedd535be61d7283eb940af39015ce5bec6d8e00f8d068df7f25bafba",
+        "54216": "efa9767bcbb591aa27f07a10202880ff7457e79cb6aec15c65d8a767dbbe5114",
+        "51624": "5851978e7e6e5dd6055057d7eda5efe2d32f834d5212a0ee57007171f6f6539f",
+        "54029": "e0b840afa6388537f361d5d6460e6b7bcc2543d48f3a441e8a8c4946688cb839",
+        "24397": "dfeaacd0e8b15ba1dc23ebb021ed19a66fa47d67a267d0ecf7e55449dfd9bdfa",
+        "54612": "6020a089a35a5f6f6cb10863f28eb470fd1383138cd2494d84267b0c3540d4cb",
+        "54456": "394878d0b956e2f728593b8dd93cc059250c0beb6f187f0b8a9451e11396e3cf"
+      }
+    },
+    {
+      "index": 3,
+      "reference_current_register": 9757,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_3",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54147,
+      "driver_statement": 54532,
+      "driver_reset": 8902,
+      "driver_zero_node": 9909,
+      "zero_statement": 54217,
+      "trans_now_input": 9758,
+      "trans_now_connection_statement": 54613,
+      "trans_next_output": 9908,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_3",
+      "checker_reference_next_output": 9107,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_3",
+      "checker_reference_next_connection_statement": 54457,
+      "invalid_hold_path": [
+        {
+          "sink": 9908,
+          "source": 10235,
+          "statement": 54030,
+          "kind": "reference"
+        },
+        {
+          "sink": 10235,
+          "source": 14610,
+          "statement": 51720,
+          "kind": "reference"
+        },
+        {
+          "sink": 14610,
+          "source": 14777,
+          "statement": 51625,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14778
+        },
+        {
+          "sink": 14777,
+          "source": 9758,
+          "statement": 24396,
+          "kind": "reference"
+        },
+        {
+          "sink": 9758,
+          "source": 9757,
+          "statement": 54613,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54147": "d4f1e0a7e56df9c688c7a3ba1d747a82ffec1b4fbb4ffd0157886f6d9b2062b3",
+        "54532": "d48ee6e6a51b1fb1dbb08b03a744b83361b28260f6456211b7bb6f541a1a3942",
+        "51720": "a98a88ce190e3a33e3425100516684322127aec75304e1ffb8fd07809bd8c6da",
+        "54217": "c6e971830a23e7a0de65b75694c47b5c5c02162f05d9f4eaf73a6841abfdd983",
+        "51625": "5d420ab7a4871361fe1725c4057e47a4117c48ad1bf27ac3e3f01728ef9fc75a",
+        "24396": "8f2b15957445a6449f147c651bc32faf2aef9ab46dbfcddc980a151ca6ff47e0",
+        "54030": "21b86ecfe3fe53c04d77f4c58d43438d2b10e33f38db418f98fb5d4712c4597b",
+        "54613": "bdd1fef36c60e76e28efbd20b5892fc392ef321c80c277d4b2a008d8b4686028",
+        "54457": "7aba918c1712b4c4a99d3ebfb53fc9d477eac93680afbb3502df4227396d21d3"
+      }
+    },
+    {
+      "index": 4,
+      "reference_current_register": 9755,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_4",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54148,
+      "driver_statement": 54533,
+      "driver_reset": 8902,
+      "driver_zero_node": 9907,
+      "zero_statement": 54218,
+      "trans_now_input": 9756,
+      "trans_now_connection_statement": 54614,
+      "trans_next_output": 9906,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_4",
+      "checker_reference_next_output": 9104,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_4",
+      "checker_reference_next_connection_statement": 54458,
+      "invalid_hold_path": [
+        {
+          "sink": 9906,
+          "source": 10234,
+          "statement": 54031,
+          "kind": "reference"
+        },
+        {
+          "sink": 10234,
+          "source": 14609,
+          "statement": 51721,
+          "kind": "reference"
+        },
+        {
+          "sink": 14609,
+          "source": 14775,
+          "statement": 51626,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14776
+        },
+        {
+          "sink": 14775,
+          "source": 9756,
+          "statement": 24395,
+          "kind": "reference"
+        },
+        {
+          "sink": 9756,
+          "source": 9755,
+          "statement": 54614,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54148": "574cf9d09cd13641e038995318c2c0cf1ab79e956d463797997720206bd7af20",
+        "54533": "06d055000fa423ed2343100f0c72b516e4ccb565c532c493c537305adba40c4a",
+        "51721": "59914a060899855967a9c274e49b8da9b11f74403b0fbe783889417d32dcc27c",
+        "54218": "5133b959f2fc7d0fffb7861a2e6c2370701fcfc99d53d9ae7b000528b6451d4a",
+        "51626": "c643b60a242966c55e71eff57a680aea554b0729480609a827db8798258edab2",
+        "24395": "7c7209d543b7e2f6508618b9baad5d61d81a8b1f0e3ce2eb180f2c904bc64ff8",
+        "54031": "2ce8ac52bdd251080e072c6735e6e732f7f2798637875245f5cba00f9e2c099f",
+        "54614": "4a1ec9e9687dfb06b6941d5f0fe421d1457ad65cdb88edc0649d77efefb94965",
+        "54458": "ab48f4101323c9742cb65db4d2575a7e546aaf27fd60a8d667b5f442a4a66d16"
+      }
+    },
+    {
+      "index": 5,
+      "reference_current_register": 9753,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_5",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54149,
+      "driver_statement": 54534,
+      "driver_reset": 8902,
+      "driver_zero_node": 9905,
+      "zero_statement": 54219,
+      "trans_now_input": 9754,
+      "trans_now_connection_statement": 54615,
+      "trans_next_output": 9904,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_5",
+      "checker_reference_next_output": 9101,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_5",
+      "checker_reference_next_connection_statement": 54459,
+      "invalid_hold_path": [
+        {
+          "sink": 9904,
+          "source": 10233,
+          "statement": 54032,
+          "kind": "reference"
+        },
+        {
+          "sink": 10233,
+          "source": 14608,
+          "statement": 51722,
+          "kind": "reference"
+        },
+        {
+          "sink": 14608,
+          "source": 14773,
+          "statement": 51627,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14774
+        },
+        {
+          "sink": 14773,
+          "source": 9754,
+          "statement": 24394,
+          "kind": "reference"
+        },
+        {
+          "sink": 9754,
+          "source": 9753,
+          "statement": 54615,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54149": "f11b8eb9f747343797ffcb50cdcf41ba9ead27a99ba4c70e585c9f76227b1791",
+        "54534": "b1e2b50f65ae3f2d504085601c2521aa0b8b38844223d33d192e1038ea75b7c0",
+        "51722": "20b65a1084317f82c5fb4afb88f8d58587989b2439b0adb48ddde75a7ca324dc",
+        "54219": "18d215257f322572f26106db23dea973f2423161385f8d0380e727cc8276d64b",
+        "51627": "6546a4b319269ce5803b0a81a666ce6efc71f0b404dbc980a063763c55cc0216",
+        "24394": "d9b5f5912639d8d3d473bc7bef7c373bd6f95cc7d94519fc38de9d52ca57acc8",
+        "54032": "3b5e6032bf5d99785a68b0f31230b608fa39c919162d46c72571631f24ba6667",
+        "54615": "0ad82699e851580b0a15efcc46eda3ee073ae522b8092ad2a6cbcf3407db0ab2",
+        "54459": "306151ad6f41d5cbd5ca3043207c377708cc7e27f9841cc0007813fc362d5149"
+      }
+    },
+    {
+      "index": 6,
+      "reference_current_register": 9751,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_6",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54150,
+      "driver_statement": 54535,
+      "driver_reset": 8902,
+      "driver_zero_node": 9903,
+      "zero_statement": 54220,
+      "trans_now_input": 9752,
+      "trans_now_connection_statement": 54616,
+      "trans_next_output": 9902,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_6",
+      "checker_reference_next_output": 9098,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_6",
+      "checker_reference_next_connection_statement": 54460,
+      "invalid_hold_path": [
+        {
+          "sink": 9902,
+          "source": 10232,
+          "statement": 54033,
+          "kind": "reference"
+        },
+        {
+          "sink": 10232,
+          "source": 14607,
+          "statement": 51723,
+          "kind": "reference"
+        },
+        {
+          "sink": 14607,
+          "source": 14771,
+          "statement": 51628,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14772
+        },
+        {
+          "sink": 14771,
+          "source": 9752,
+          "statement": 24393,
+          "kind": "reference"
+        },
+        {
+          "sink": 9752,
+          "source": 9751,
+          "statement": 54616,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54150": "86102cdd1109eeffd8b9dff4bb31459d646b59b8449d0e4e8399de8651c8bdd2",
+        "54535": "31dda9b28af8c0f6e846289b19a9e3a2530cedc520274ce0530a73a828df9c54",
+        "24393": "125d7b3fa26fd5b8624b2fb2611d210d07fe4b84798c1c5d5631638e19e922a1",
+        "51723": "7d6a089bfeea76566a6f087134a3cfec2e6ca153100d297068cc827d3617f2ce",
+        "54220": "77b33c783b828c16b4413adc2da3db7b93d011381f36ca8cdf9a9e02ea46355b",
+        "51628": "5781fee6af92ddd01ae047046470377a81b07321d51fb3d000fbeacada3140b5",
+        "54033": "260f138d5269a87a8c8c1d281bd6bd5d9297a5ee2721d27f593c80b6697440eb",
+        "54616": "bb94f475ef56a5ad55a4470470b1a4c3911aeaff17e4b633261ef5a3f6f54969",
+        "54460": "5d9d8dd91c47cd26ceb6ea93a7e2f7c77ab19095baaa0ebd8611973ed9bac6ff"
+      }
+    },
+    {
+      "index": 7,
+      "reference_current_register": 9749,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_7",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54151,
+      "driver_statement": 54536,
+      "driver_reset": 8902,
+      "driver_zero_node": 9901,
+      "zero_statement": 54221,
+      "trans_now_input": 9750,
+      "trans_now_connection_statement": 54617,
+      "trans_next_output": 9900,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_7",
+      "checker_reference_next_output": 9095,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_7",
+      "checker_reference_next_connection_statement": 54461,
+      "invalid_hold_path": [
+        {
+          "sink": 9900,
+          "source": 10231,
+          "statement": 54034,
+          "kind": "reference"
+        },
+        {
+          "sink": 10231,
+          "source": 14606,
+          "statement": 51724,
+          "kind": "reference"
+        },
+        {
+          "sink": 14606,
+          "source": 14769,
+          "statement": 51629,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14770
+        },
+        {
+          "sink": 14769,
+          "source": 9750,
+          "statement": 24392,
+          "kind": "reference"
+        },
+        {
+          "sink": 9750,
+          "source": 9749,
+          "statement": 54617,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54151": "8c1549c35510acaa64b200a7ccc019f11e6137e68d73a1299c14a6ae4907132d",
+        "54536": "a6632851cba2380e39a240fd927ac8f0e80f57478bedae7f0f3b62a9b1253919",
+        "24392": "9b2182eb9d7ac1c1fb055cf7af9e3031a5ad945358ad5558c2c53db39eadcaaf",
+        "51724": "58364783fb1c5299e446c9992c3c809e1460658f332c9ff413c0724ee3acd902",
+        "54221": "7d8d569d8866f4c5014d614bd3d3871b2d34f89b2306bcb6da1ffa5c86703058",
+        "51629": "c0fbe77a323576746bc2cec88949649f384314427bae0a61a5180736367d11ab",
+        "54034": "55ef03489f8d3ae37e7f5acf5a3cb4db32a5071bcf4ef23ab49d0dba69255b3b",
+        "54617": "d3fc2f1fc0e3bd3858c31f477b713808c4213c510579b0eed8a7ba8283001374",
+        "54461": "b4e8b18dd825657586d5a92d2787425993c4c09c2a92f5c8b33d4d5ce3ff75d8"
+      }
+    },
+    {
+      "index": 8,
+      "reference_current_register": 9747,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_8",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54152,
+      "driver_statement": 54537,
+      "driver_reset": 8902,
+      "driver_zero_node": 9899,
+      "zero_statement": 54222,
+      "trans_now_input": 9748,
+      "trans_now_connection_statement": 54618,
+      "trans_next_output": 9898,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_8",
+      "checker_reference_next_output": 9092,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_8",
+      "checker_reference_next_connection_statement": 54462,
+      "invalid_hold_path": [
+        {
+          "sink": 9898,
+          "source": 10230,
+          "statement": 54035,
+          "kind": "reference"
+        },
+        {
+          "sink": 10230,
+          "source": 14605,
+          "statement": 51725,
+          "kind": "reference"
+        },
+        {
+          "sink": 14605,
+          "source": 14767,
+          "statement": 51630,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14768
+        },
+        {
+          "sink": 14767,
+          "source": 9748,
+          "statement": 24391,
+          "kind": "reference"
+        },
+        {
+          "sink": 9748,
+          "source": 9747,
+          "statement": 54618,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "24391": "bdbd154f2a4d2ad4cc997138d5081753b64793de7e77399689094d86ede9b05f",
+        "54152": "8420f2e77d67f1a44a2f291c0c1ed5bba638cdb13c573e4a83869c07447f99c5",
+        "54537": "87bc8663b78a82e303500b7440612335351cd8626c6307e4d4b79033652ed81a",
+        "51725": "46297de3ebbf77c1f54ce6115b1135d13cd5c090e199310b52e9d44c22d2102e",
+        "54222": "b00e5d9b8df2ddd5c53651857be706a603b090e0a73f5f0eaa717c146bad1354",
+        "51630": "1c3fc3fd3cb4d67b2bc3fb4fdaaf26ef58ecffb2eab794786a9a7ffd000bba46",
+        "54035": "57d871dbe3e3518fa63ae4c5346bf25fb8a27379c136a661883cea4a46784870",
+        "54618": "e8bcb516a4b6e760a974df0746e261523cf469b290f483bee0c4a0cc7148d64f",
+        "54462": "6737e2856e2fbae60c732d31bb76db275092925f3379d34e59f6d0e22808d9a9"
+      }
+    },
+    {
+      "index": 9,
+      "reference_current_register": 9745,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_9",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54153,
+      "driver_statement": 54538,
+      "driver_reset": 8902,
+      "driver_zero_node": 9897,
+      "zero_statement": 54223,
+      "trans_now_input": 9746,
+      "trans_now_connection_statement": 54619,
+      "trans_next_output": 9896,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_9",
+      "checker_reference_next_output": 9089,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_9",
+      "checker_reference_next_connection_statement": 54463,
+      "invalid_hold_path": [
+        {
+          "sink": 9896,
+          "source": 10229,
+          "statement": 54036,
+          "kind": "reference"
+        },
+        {
+          "sink": 10229,
+          "source": 14604,
+          "statement": 51726,
+          "kind": "reference"
+        },
+        {
+          "sink": 14604,
+          "source": 14765,
+          "statement": 51631,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14766
+        },
+        {
+          "sink": 14765,
+          "source": 9746,
+          "statement": 24390,
+          "kind": "reference"
+        },
+        {
+          "sink": 9746,
+          "source": 9745,
+          "statement": 54619,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "24390": "43c705bc9876550ac6d5c403f4a166cc9b9fe5ff0665a66bd374ba60a688d8d3",
+        "54153": "315b61515b65b17fe691c94a6ab8e95857c76436d302735f48728996b45980ed",
+        "54538": "752ec655ce64e1b0136f6cff196b5cc6f239da3be5e7da952be4fdd047f42e9d",
+        "51726": "388d76bae1b1bcfe0eb7e738e9726fc63fffa7147525b3b599adca43999f0e03",
+        "54223": "1487d96250f166a11e386572f6507a444067fec9f15a4d1ecf1e6190a40feea0",
+        "51631": "dded2f5b653633c11ca931765f6010e3e978c9275690eed1b2a2362a41399d2a",
+        "54036": "58bc8e114b0b66d11a1a885a4025e463a607975d245c84e2a8a9d43b456d8ea6",
+        "54619": "baead4cfa4b984a59a67ec0147bc49009d1d3f0ab8f16044307ec41ed1c6b0bc",
+        "54463": "a12323551227f0db7b2680277a5954ce1ddb56225731fc973ac45c25b6fc718c"
+      }
+    },
+    {
+      "index": 10,
+      "reference_current_register": 9743,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_10",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54154,
+      "driver_statement": 54539,
+      "driver_reset": 8902,
+      "driver_zero_node": 9895,
+      "zero_statement": 54224,
+      "trans_now_input": 9744,
+      "trans_now_connection_statement": 54620,
+      "trans_next_output": 9894,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_10",
+      "checker_reference_next_output": 9086,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_10",
+      "checker_reference_next_connection_statement": 54464,
+      "invalid_hold_path": [
+        {
+          "sink": 9894,
+          "source": 10228,
+          "statement": 54037,
+          "kind": "reference"
+        },
+        {
+          "sink": 10228,
+          "source": 14603,
+          "statement": 51727,
+          "kind": "reference"
+        },
+        {
+          "sink": 14603,
+          "source": 14763,
+          "statement": 51632,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14764
+        },
+        {
+          "sink": 14763,
+          "source": 9744,
+          "statement": 24389,
+          "kind": "reference"
+        },
+        {
+          "sink": 9744,
+          "source": 9743,
+          "statement": 54620,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54464": "10f39be82125c364d5ac8d28d276e23851f35132805c067c5c6761b8cf9500c7",
+        "24389": "3fe151e63838f9d26ca94287410d517b687682f6883228ce67446913353fb6da",
+        "54154": "c91e0077ee8cafe90775b2ff21b140819ea9581b79bb1b49276914c0b43b2e75",
+        "54539": "c8d00400874c2e1f279f8f59897eb5163dbe459a1419bb8b13bd64f66e7e81d0",
+        "51727": "15a6bcd8b6a3de51f9fcd6e56f5d7907dc2f729d50d5c30d580ded4de935e15a",
+        "54224": "f09e3fe0823fdd0fa28ae2b5fc5fe7c0cafb513e9caa35c2f041a80c68f2341e",
+        "51632": "b32a76323038fce02aee0f2d651d3c7ea07a160cb11f4ebd7e5ce31ae38d55a2",
+        "54037": "30e392a066e56c215dcf7d9bbadcbaa78592243930c60db851a8492ec8d22956",
+        "54620": "4aaee13b79a4c625f280b86eb943da9cace11c8a15e116ca6522ab2cd7cd386a"
+      }
+    },
+    {
+      "index": 11,
+      "reference_current_register": 9741,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_11",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54155,
+      "driver_statement": 54540,
+      "driver_reset": 8902,
+      "driver_zero_node": 9893,
+      "zero_statement": 54225,
+      "trans_now_input": 9742,
+      "trans_now_connection_statement": 54621,
+      "trans_next_output": 9892,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_11",
+      "checker_reference_next_output": 9083,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_11",
+      "checker_reference_next_connection_statement": 54465,
+      "invalid_hold_path": [
+        {
+          "sink": 9892,
+          "source": 10227,
+          "statement": 54038,
+          "kind": "reference"
+        },
+        {
+          "sink": 10227,
+          "source": 14602,
+          "statement": 51728,
+          "kind": "reference"
+        },
+        {
+          "sink": 14602,
+          "source": 14761,
+          "statement": 51633,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14762
+        },
+        {
+          "sink": 14761,
+          "source": 9742,
+          "statement": 24388,
+          "kind": "reference"
+        },
+        {
+          "sink": 9742,
+          "source": 9741,
+          "statement": 54621,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54465": "f61b115b281bd64cf79ff21e0b2eb5b8885dc4963bcf9fc006898673183845da",
+        "24388": "edc650b51f9d7c2620986ad0754046b595918cb0d8eeb993a240cf3cfc3b7745",
+        "54155": "4e0267ad25883c3e5dbcee82d3ed90fec7ac6be8f7cf86b5a2f63c58f1323746",
+        "54540": "986c9f4447030d7813b254163d5fb72e80663038b60680d31a9bfb9c0022e097",
+        "51728": "7ee41ab19a9bd4486c2873269c706b94d0523a2ebe34bc5f13a4ee97ea954b08",
+        "54225": "b5ac9319867a808c4dd4eccafb9b018322a2d0ec891ca43231abf9a21e449670",
+        "51633": "4fc84cb33dc2fde8bf0f3e32424f157b048ce3d675923fb37cbdc7fd943c6438",
+        "54038": "a3690bb97338391168735ea6c7ea4335f217634ac6e184e664725d0f86fd8e67",
+        "54621": "0dfea3752bc53dcfa3fbbc211575aeaea5d7a12a9b2121566bce21d33d19d900"
+      }
+    },
+    {
+      "index": 12,
+      "reference_current_register": 9739,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_12",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54156,
+      "driver_statement": 54541,
+      "driver_reset": 8902,
+      "driver_zero_node": 9891,
+      "zero_statement": 54226,
+      "trans_now_input": 9740,
+      "trans_now_connection_statement": 54622,
+      "trans_next_output": 9890,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_12",
+      "checker_reference_next_output": 9080,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_12",
+      "checker_reference_next_connection_statement": 54466,
+      "invalid_hold_path": [
+        {
+          "sink": 9890,
+          "source": 10226,
+          "statement": 54039,
+          "kind": "reference"
+        },
+        {
+          "sink": 10226,
+          "source": 14601,
+          "statement": 51729,
+          "kind": "reference"
+        },
+        {
+          "sink": 14601,
+          "source": 14759,
+          "statement": 51634,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14760
+        },
+        {
+          "sink": 14759,
+          "source": 9740,
+          "statement": 24387,
+          "kind": "reference"
+        },
+        {
+          "sink": 9740,
+          "source": 9739,
+          "statement": 54622,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54466": "b8e3edaa4af10d43d084947db096b2c71a5a5ab174673e6a88ea8a6b8f018112",
+        "24387": "2a77ab75f4338e2684aad0528a8314c0048ceb11cc57c279ec34579d08a97b90",
+        "54156": "d103b4aac27330eacd613ebea7a2f83e5a2967dc5be9cf163bb9ce19b9e4446e",
+        "54541": "34a6c6764b0a668ceee110b71003a615aee1cd86ba8f9c7430e6500e98c776e8",
+        "51729": "587b7978b58064e489483cc45ac8df7428d03e8b54190bc61e0517d4327bbd27",
+        "54226": "6b4bb5ea8da0e2c5781d7194f49f9faabaf9bdd9d384335e24c5431d66d5a81d",
+        "51634": "8dda300fba740b76226ec0324fddf177ce2a8929e4cc2a020edad473b489c930",
+        "54039": "544ae1649d410482c57f58e36aeca6e1b7c3eea51146cd25aeb01421ce6dd22e",
+        "54622": "b8a96e9dd66d727b99f9177bb09b3bf44d6e1153a8e63420d96bb268a26cfb71"
+      }
+    },
+    {
+      "index": 13,
+      "reference_current_register": 9737,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_13",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54157,
+      "driver_statement": 54542,
+      "driver_reset": 8902,
+      "driver_zero_node": 9889,
+      "zero_statement": 54227,
+      "trans_now_input": 9738,
+      "trans_now_connection_statement": 54623,
+      "trans_next_output": 9888,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_13",
+      "checker_reference_next_output": 9077,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_13",
+      "checker_reference_next_connection_statement": 54467,
+      "invalid_hold_path": [
+        {
+          "sink": 9888,
+          "source": 10225,
+          "statement": 54040,
+          "kind": "reference"
+        },
+        {
+          "sink": 10225,
+          "source": 14600,
+          "statement": 51730,
+          "kind": "reference"
+        },
+        {
+          "sink": 14600,
+          "source": 14757,
+          "statement": 51635,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14758
+        },
+        {
+          "sink": 14757,
+          "source": 9738,
+          "statement": 24386,
+          "kind": "reference"
+        },
+        {
+          "sink": 9738,
+          "source": 9737,
+          "statement": 54623,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "24386": "cf7c85c801652d4cf68cd84fa1179721c24d96716015ea228ac6204f3e9e90dd",
+        "54467": "40cbf411cae05eacaaf1d2e466618cc326ab6eb615c275e3bcbc1026b8c41626",
+        "54157": "2cbbe9b5f1ea08b172df43c5c6d088fc147c07dbae1a782d1e38cac0e01decca",
+        "54542": "bd512d9ef1fd073b9ccec111894426ff66a8689f7e78cfe8b3d0ed9d1497f8b1",
+        "51730": "8dd6b960f474c107a9b8956926787bac6653c053cdc105a671d9bdedd7519122",
+        "54227": "10e7030e7a302a6003f1d5ccf84bd7c1dacb5433a6273b55f9428c1de657215c",
+        "51635": "148fb523fb5dbfeb75dacf136627f2699b806a269f94d110da5c1b273193e514",
+        "54040": "7ff341b5d138d66b448cddb3ac1404365593a1f55fe0dd997cf1a27aac9ef513",
+        "54623": "786211f0829248df9adf053bfd5d14c138aa9dff97aad77e9e2509f1dce31ecb"
+      }
+    },
+    {
+      "index": 14,
+      "reference_current_register": 9735,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_14",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54158,
+      "driver_statement": 54543,
+      "driver_reset": 8902,
+      "driver_zero_node": 9887,
+      "zero_statement": 54228,
+      "trans_now_input": 9736,
+      "trans_now_connection_statement": 54624,
+      "trans_next_output": 9886,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_14",
+      "checker_reference_next_output": 9074,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_14",
+      "checker_reference_next_connection_statement": 54468,
+      "invalid_hold_path": [
+        {
+          "sink": 9886,
+          "source": 10224,
+          "statement": 54041,
+          "kind": "reference"
+        },
+        {
+          "sink": 10224,
+          "source": 14599,
+          "statement": 51731,
+          "kind": "reference"
+        },
+        {
+          "sink": 14599,
+          "source": 14755,
+          "statement": 51636,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14756
+        },
+        {
+          "sink": 14755,
+          "source": 9736,
+          "statement": 24385,
+          "kind": "reference"
+        },
+        {
+          "sink": 9736,
+          "source": 9735,
+          "statement": 54624,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54624": "f259d28f12a7de363c2925be3fa4b79dac60c961c96ea6e6794dc8ef9406c845",
+        "24385": "fdcf28a7fe53b2601474ea1740bbf1b6bfbee61c52141226f5231176f5b80cc9",
+        "54468": "3bdcdd56b83ebbdbe2508243d011906d96fb65e2a6e424e499fd00b92238a10f",
+        "54158": "cfdb74d697264d60b0f8354f86005f14c8f4c6af772a106f576cdbf5a42668c0",
+        "54543": "734ab435f58bcad43dc4ac7fab4bfa6b4132ec075229a9103336c39e31b99648",
+        "51731": "5ab2f7272fc3592659cbab32749cb0135149aaa78fb84c353d76dd651758aaa2",
+        "54228": "2b20befb481fb189cbeb6ed5e098de8f334f17c4fc7aaa649e6b66620222de84",
+        "51636": "72192957e3c883ede9f859c2aa73679ce88224fdccffb8dfe724e371b6de8fc9",
+        "54041": "b83eb8dc8aba9ba9fb36d9783f0ff4629737da26307d8076349e3cbea6647504"
+      }
+    },
+    {
+      "index": 15,
+      "reference_current_register": 9733,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_15",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54159,
+      "driver_statement": 54544,
+      "driver_reset": 8902,
+      "driver_zero_node": 9885,
+      "zero_statement": 54229,
+      "trans_now_input": 9734,
+      "trans_now_connection_statement": 54625,
+      "trans_next_output": 9884,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_15",
+      "checker_reference_next_output": 9071,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_15",
+      "checker_reference_next_connection_statement": 54469,
+      "invalid_hold_path": [
+        {
+          "sink": 9884,
+          "source": 10223,
+          "statement": 54042,
+          "kind": "reference"
+        },
+        {
+          "sink": 10223,
+          "source": 14598,
+          "statement": 51732,
+          "kind": "reference"
+        },
+        {
+          "sink": 14598,
+          "source": 14753,
+          "statement": 51637,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14754
+        },
+        {
+          "sink": 14753,
+          "source": 9734,
+          "statement": 24384,
+          "kind": "reference"
+        },
+        {
+          "sink": 9734,
+          "source": 9733,
+          "statement": 54625,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "24384": "0fd5398ef185b9189d93b60d13e55c60f77671280b54207bc4765e408d1f4704",
+        "54625": "a9555313314676a72238a3c70b11d50ff3fd3403bba77b421070a82926677fb1",
+        "54469": "9648356b0e53a10bae4f925ca7976dba5242d736a4a5b5f5191409ad041e85cf",
+        "54159": "1e314207dd86cc981ede57c34575e8681886502c9fed5a226717277710012407",
+        "54544": "c95bfd711dbc14202485abd20346ce73d5349f6706cb4d7dca4b983a2eefef38",
+        "51732": "61fa519b632f5666fe4f307f98cd7263955ad3fb76e92df34c4e29087999b827",
+        "54229": "a5f381d5405b31d4d50205a2bed150d9e42110d776aae321718345943310355d",
+        "51637": "4f21f6a4fd15d75bc4e48427bfaa26d387de97f2b372f0ffa06c4a6eccd2404a",
+        "54042": "560c8133d3342f582ecd470bb85f0e87d7666682cdb0599fef1b2915cbb1ec40"
+      }
+    },
+    {
+      "index": 16,
+      "reference_current_register": 9731,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_16",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54160,
+      "driver_statement": 54545,
+      "driver_reset": 8902,
+      "driver_zero_node": 9883,
+      "zero_statement": 54230,
+      "trans_now_input": 9732,
+      "trans_now_connection_statement": 54626,
+      "trans_next_output": 9882,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_16",
+      "checker_reference_next_output": 9068,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_16",
+      "checker_reference_next_connection_statement": 54470,
+      "invalid_hold_path": [
+        {
+          "sink": 9882,
+          "source": 10222,
+          "statement": 54043,
+          "kind": "reference"
+        },
+        {
+          "sink": 10222,
+          "source": 14597,
+          "statement": 51733,
+          "kind": "reference"
+        },
+        {
+          "sink": 14597,
+          "source": 14751,
+          "statement": 51638,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14752
+        },
+        {
+          "sink": 14751,
+          "source": 9732,
+          "statement": 24383,
+          "kind": "reference"
+        },
+        {
+          "sink": 9732,
+          "source": 9731,
+          "statement": 54626,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54626": "dfe6a686da35cea37b58f91758e1ee9f806d30bba039a41e856e90e70451bcf5",
+        "54470": "8d4c674021abd72f63ecaf5846e501fdda90d34c5628cb7e183c194f7b780a6c",
+        "54160": "20bf80031299bcbea0acddcde60d4afa280dd1b42be3ce21dfd4a1a89477a9f2",
+        "54545": "8063acc186806cd5ca89c9918c1268b78e4e97b38f3af72bbf5ae959bb85ec70",
+        "51733": "69fe411b5e466f11d544bd11499a61ef023e57c2ccb961e107fb9e49ffd468d2",
+        "54230": "691c697dfe5b4869513bd35fc6e8ffae528012c9ce0f88adde394ea991ff23e7",
+        "51638": "5319d444b5cd61c615634fc857d7652a192f7f163e8ce1da1358fcec497e69e1",
+        "54043": "9cfa3022bb6bf3be9bcf46247e73676c5f2448229842d1fb789a668493faac11",
+        "24383": "da28c1d7857cf421ae43df320301a4908d4829d9cb348be1f3c6576f9225fb93"
+      }
+    },
+    {
+      "index": 17,
+      "reference_current_register": 9729,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_17",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54161,
+      "driver_statement": 54546,
+      "driver_reset": 8902,
+      "driver_zero_node": 9881,
+      "zero_statement": 54231,
+      "trans_now_input": 9730,
+      "trans_now_connection_statement": 54627,
+      "trans_next_output": 9880,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_17",
+      "checker_reference_next_output": 9065,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_17",
+      "checker_reference_next_connection_statement": 54471,
+      "invalid_hold_path": [
+        {
+          "sink": 9880,
+          "source": 10221,
+          "statement": 54044,
+          "kind": "reference"
+        },
+        {
+          "sink": 10221,
+          "source": 14596,
+          "statement": 51734,
+          "kind": "reference"
+        },
+        {
+          "sink": 14596,
+          "source": 14749,
+          "statement": 51639,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14750
+        },
+        {
+          "sink": 14749,
+          "source": 9730,
+          "statement": 24382,
+          "kind": "reference"
+        },
+        {
+          "sink": 9730,
+          "source": 9729,
+          "statement": 54627,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "51639": "0a3f445ff6cfbab0bd590111687abe766822c6131296554d97b55b771550e94a",
+        "54627": "c63d4bfc793e8aecc0b8547dadac89f23dfb0c5d6653cffadf05f0b3a866ed4e",
+        "54471": "92ce4f4fb635fba1c79cd520e8811e87ac8cd8031bbc10284eb92def9c85e0e2",
+        "54161": "d9b8e407a145848c64969358b6b37f37d96c508cc599178f18c0e38f2e1f710f",
+        "54546": "d4bf427e20d8d28c91627fc38b73fe6de6ed133546d0b131fa6f9e0e15b75697",
+        "51734": "21aa87ce7bba8e654e5f88ffb52e0cd217f2fb7aaec5b1491ec252257cf0287d",
+        "54231": "d7beddfd23a4029cb6c36d8ae98b1608f2fe03d0e8d0dab455a31caeab96e79a",
+        "54044": "65fd1939734a41b4bcae0a135de0aa008e849747a05500ad113aa88432632b38",
+        "24382": "08e6f9cd78b87417105f732b0ac1a389b4bf8420495b32f2a70e1955ecb70cf0"
+      }
+    },
+    {
+      "index": 18,
+      "reference_current_register": 9727,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_18",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54162,
+      "driver_statement": 54547,
+      "driver_reset": 8902,
+      "driver_zero_node": 9879,
+      "zero_statement": 54232,
+      "trans_now_input": 9728,
+      "trans_now_connection_statement": 54628,
+      "trans_next_output": 9878,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_18",
+      "checker_reference_next_output": 9062,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_18",
+      "checker_reference_next_connection_statement": 54472,
+      "invalid_hold_path": [
+        {
+          "sink": 9878,
+          "source": 10220,
+          "statement": 54045,
+          "kind": "reference"
+        },
+        {
+          "sink": 10220,
+          "source": 14595,
+          "statement": 51735,
+          "kind": "reference"
+        },
+        {
+          "sink": 14595,
+          "source": 14747,
+          "statement": 51640,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14748
+        },
+        {
+          "sink": 14747,
+          "source": 9728,
+          "statement": 24381,
+          "kind": "reference"
+        },
+        {
+          "sink": 9728,
+          "source": 9727,
+          "statement": 54628,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54628": "48f3f1fd5dcdc0af19f9d1b233e90ca6a913cdb935ae7d62e915d1b60fc855f1",
+        "51640": "48ec5ffa59115dce89548daadb69ae53728b9fed313ea6e8ddbf0364fc88c44e",
+        "54472": "2e4d860967b526544b6ca7a99c6bd8ccfae20879e36669337c351fb64f3bf0b5",
+        "24381": "3397b7f7df808ef58a0a0953dbbf7070d8d7a466da984a3f639a79f0b6283878",
+        "54162": "9831d9f42aa70dba648ab5e64b57de3ccb0ada7c70e2aed27bf9aa4cb00d81f4",
+        "54547": "6fb4feb5ac53ce9b7adc35bab2762ee01019eda4a574fc31591a878add8ab130",
+        "51735": "7f704420b50955d471a13240fd2aed454ebb288f52cfcb22bf30ebfa9514f629",
+        "54232": "6f195e7673c4bffb9fd2479789167ee97603f4bce1270f55df31cb1ef5c55348",
+        "54045": "75b19042d8cf28678299554599b4c2da04816c61f1a4138f450908bd445de5a6"
+      }
+    },
+    {
+      "index": 19,
+      "reference_current_register": 9725,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_19",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54163,
+      "driver_statement": 54548,
+      "driver_reset": 8902,
+      "driver_zero_node": 9877,
+      "zero_statement": 54233,
+      "trans_now_input": 9726,
+      "trans_now_connection_statement": 54629,
+      "trans_next_output": 9876,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_19",
+      "checker_reference_next_output": 9059,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_19",
+      "checker_reference_next_connection_statement": 54473,
+      "invalid_hold_path": [
+        {
+          "sink": 9876,
+          "source": 10219,
+          "statement": 54046,
+          "kind": "reference"
+        },
+        {
+          "sink": 10219,
+          "source": 14594,
+          "statement": 51736,
+          "kind": "reference"
+        },
+        {
+          "sink": 14594,
+          "source": 14745,
+          "statement": 51641,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14746
+        },
+        {
+          "sink": 14745,
+          "source": 9726,
+          "statement": 24380,
+          "kind": "reference"
+        },
+        {
+          "sink": 9726,
+          "source": 9725,
+          "statement": 54629,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54629": "dfc4c8020c89c93ce37ac03591a6a00f65e141a3b80acf49c7b0d98a1c10992a",
+        "54473": "c906061503355cd691d3bd8590401508613f4351fe0b859cdefb4aa329f6c6c3",
+        "51641": "e6d9c0061e69388c60927dd5e57e07b27cf138e844ae08cebdca9ef2d94f39c1",
+        "54163": "abe2040a42a46dc6f73ec7891b7631ce213091ab95c1eb07160d70d255231e36",
+        "54548": "9fdac8b0825da261048789cfe8495c77a6365ec93d0a7787d4dc375025827e38",
+        "51736": "f89f63152a2b96d7adff13a7f71f02802f771945508d42035ae4543a15db10ed",
+        "54233": "a38913ce06fd8879adb5ef9722471cb6d88179b800a7da03d42743f22b3cef4b",
+        "24380": "de15381dfc6db2eead22d0ecfb993796e4b57c73f58aeda5c2cf48ae151e3bf2",
+        "54046": "d25f66367feee4cb0982b04d98d82a51dff2004bc1ace6eaea23d8df77269792"
+      }
+    },
+    {
+      "index": 20,
+      "reference_current_register": 9723,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_20",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54164,
+      "driver_statement": 54549,
+      "driver_reset": 8902,
+      "driver_zero_node": 9875,
+      "zero_statement": 54234,
+      "trans_now_input": 9724,
+      "trans_now_connection_statement": 54630,
+      "trans_next_output": 9874,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_20",
+      "checker_reference_next_output": 9056,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_20",
+      "checker_reference_next_connection_statement": 54474,
+      "invalid_hold_path": [
+        {
+          "sink": 9874,
+          "source": 10218,
+          "statement": 54047,
+          "kind": "reference"
+        },
+        {
+          "sink": 10218,
+          "source": 14593,
+          "statement": 51737,
+          "kind": "reference"
+        },
+        {
+          "sink": 14593,
+          "source": 14743,
+          "statement": 51642,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14744
+        },
+        {
+          "sink": 14743,
+          "source": 9724,
+          "statement": 24379,
+          "kind": "reference"
+        },
+        {
+          "sink": 9724,
+          "source": 9723,
+          "statement": 54630,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54630": "8b340459a5c776303c19ba55c27a48ff16adc62b2fc2b6a5ab1be7a17a461279",
+        "54474": "6d35e39cf342d8a5caf3326f08687b51bd5954e7de1a9abf3b980692f652525f",
+        "51642": "842f20a6e610551302b369e52ac6325815ee19dc3f4030c3b2aa90234317a516",
+        "54164": "1b5629ea4dfa8caf890de2fd78f6fe1314d9cb4428802501d0cfa1b7d1dc75ae",
+        "54549": "169734120c102035ccb2602b92a90605c04103d1b9e4c4dfd1ca747d17cf00b4",
+        "51737": "68d20397d95153127b4ca991cb801aabd1b18fdf05d0c0fd0c30bac26e7f5948",
+        "54234": "251cc040c4b2788dc10792a6702f78467b5470e277bee658164e9bbc5f41174a",
+        "24379": "31e2e833edaf00357c2efff8109a2d4b4e5bd37b57d4b050c038832720c0809d",
+        "54047": "856d87e93b66ca42ad4b6db6d4c633b4bb8e60b49849cc321d905dfae1c10462"
+      }
+    },
+    {
+      "index": 21,
+      "reference_current_register": 9721,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_21",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54165,
+      "driver_statement": 54550,
+      "driver_reset": 8902,
+      "driver_zero_node": 9873,
+      "zero_statement": 54235,
+      "trans_now_input": 9722,
+      "trans_now_connection_statement": 54631,
+      "trans_next_output": 9872,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_21",
+      "checker_reference_next_output": 9053,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_21",
+      "checker_reference_next_connection_statement": 54475,
+      "invalid_hold_path": [
+        {
+          "sink": 9872,
+          "source": 10217,
+          "statement": 54048,
+          "kind": "reference"
+        },
+        {
+          "sink": 10217,
+          "source": 14592,
+          "statement": 51738,
+          "kind": "reference"
+        },
+        {
+          "sink": 14592,
+          "source": 14741,
+          "statement": 51643,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14742
+        },
+        {
+          "sink": 14741,
+          "source": 9722,
+          "statement": 24378,
+          "kind": "reference"
+        },
+        {
+          "sink": 9722,
+          "source": 9721,
+          "statement": 54631,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54048": "6c9aabd6c7b83afa212dd043f7963d7294763b49c6056de01214b4488cee1d1d",
+        "54631": "e8d715b3cd957ddefa82503f62ecfb6d6aeaebc66436a1d306f8fd6e72041361",
+        "54475": "d4502a203671be29256ea49f0039bbfe713d92cf697e886f6b9fecdbb4428fa0",
+        "54165": "26d882ae96c18ce8cb1a99b614ad0fc208194f7ad1953a040f2ef82beed2316f",
+        "54550": "9b68f2a738d315b809d07d7188e3318bc314555cf306191f22c02df24d4243f6",
+        "51643": "b3f8c93420d74d8f746d2fa50e7ca0eb2b189392cdc4d01bd2e04a2fecad6667",
+        "51738": "445a4095367051f54c388828b512b7d9ceba5be24e9c89c4bc75b39440e74560",
+        "54235": "93cdd0492fd256a5f270f315810726eb02e9e4374b88337db477a99e4ad64b62",
+        "24378": "d64b23a5ee8810232c6d68c7582e7b1ab9b984f0c0b7b795b15de3cd031eb83e"
+      }
+    },
+    {
+      "index": 22,
+      "reference_current_register": 9719,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_22",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54166,
+      "driver_statement": 54551,
+      "driver_reset": 8902,
+      "driver_zero_node": 9871,
+      "zero_statement": 54236,
+      "trans_now_input": 9720,
+      "trans_now_connection_statement": 54632,
+      "trans_next_output": 9870,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_22",
+      "checker_reference_next_output": 9050,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_22",
+      "checker_reference_next_connection_statement": 54476,
+      "invalid_hold_path": [
+        {
+          "sink": 9870,
+          "source": 10216,
+          "statement": 54049,
+          "kind": "reference"
+        },
+        {
+          "sink": 10216,
+          "source": 14591,
+          "statement": 51739,
+          "kind": "reference"
+        },
+        {
+          "sink": 14591,
+          "source": 14739,
+          "statement": 51644,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14740
+        },
+        {
+          "sink": 14739,
+          "source": 9720,
+          "statement": 24377,
+          "kind": "reference"
+        },
+        {
+          "sink": 9720,
+          "source": 9719,
+          "statement": 54632,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54049": "8dd417869608a14796dc6746a5155929064c3ec560f0dd9320fb583db69e24b5",
+        "54632": "f6dba4fa0b34129c791e08c37f2699b5cedb18d596780aad3d051b02b22aca86",
+        "54476": "a6a8f18886f0d686de5ee289e53416c3455d5d46a4a9ee2905423c5fc5d78444",
+        "54166": "3945d061ca7381b4c40924769d641824d1fa31611fea3fc8a462e4b7e0b23d48",
+        "54551": "e8f008bccf73f0ace0efeca4e2ffefaab70933873650e1c5f725ff050715366d",
+        "24377": "2cec4f13e55035f1d6c056466a73e4f7a79f5d615e4535959dc83ba37b6cfdff",
+        "51644": "cd7ea5679da568a2aa7ccee0ca7ad17fc94f48c419a87a1ea776ab6df0e7f24e",
+        "51739": "5b5af0f4dbc10171359d731ad901280c57c9d1259eaa709ed82c2a86a7be99f8",
+        "54236": "59cd326352cec36b97c20ec7bfbbb1965bd9f38da6d8d1e5300b0c3fa0931d36"
+      }
+    },
+    {
+      "index": 23,
+      "reference_current_register": 9717,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_23",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54167,
+      "driver_statement": 54552,
+      "driver_reset": 8902,
+      "driver_zero_node": 9869,
+      "zero_statement": 54237,
+      "trans_now_input": 9718,
+      "trans_now_connection_statement": 54633,
+      "trans_next_output": 9868,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_23",
+      "checker_reference_next_output": 9047,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_23",
+      "checker_reference_next_connection_statement": 54477,
+      "invalid_hold_path": [
+        {
+          "sink": 9868,
+          "source": 10215,
+          "statement": 54050,
+          "kind": "reference"
+        },
+        {
+          "sink": 10215,
+          "source": 14590,
+          "statement": 51740,
+          "kind": "reference"
+        },
+        {
+          "sink": 14590,
+          "source": 14737,
+          "statement": 51645,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14738
+        },
+        {
+          "sink": 14737,
+          "source": 9718,
+          "statement": 24376,
+          "kind": "reference"
+        },
+        {
+          "sink": 9718,
+          "source": 9717,
+          "statement": 54633,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54050": "0ff024ab59933f382128241ef5d7b4bad67d7dbc2a221cb19e2248179ad1e908",
+        "54633": "04ca9aa5686ee7f687cf3e447164eee88f9f9e531f979a3fbb10ffaa9eca6133",
+        "54477": "3f21b6d706fb6421b11fad667adb15e5eb7bc207a9ffc3467b5d18089f622015",
+        "24376": "e74aea3ce598795d4dfd4a429909b473fd1c90d3233ccf93bf68950971be0647",
+        "54167": "08a3058934b4191c2939c44509ccbde7d8a20c4587f5b561573be725a14f491e",
+        "54552": "a129266256508a17d90211960fb8ce5379f2e2e10ba152cd43ce171c0dd9dcad",
+        "51740": "c841511831e58cb0dd8e7dd2474355535ec6e324444a3b9592b9026c7206fe93",
+        "54237": "9193b9a3e4a4dbf3d43947c0c598915fb80ea93562fb4ba82556acc460d1d8a7",
+        "51645": "74248bdfc6078c5fb0ad11caae7c9e0b9b35915e7ae65ce9409c42499d6d237e"
+      }
+    },
+    {
+      "index": 24,
+      "reference_current_register": 9715,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_24",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54168,
+      "driver_statement": 54553,
+      "driver_reset": 8902,
+      "driver_zero_node": 9867,
+      "zero_statement": 54238,
+      "trans_now_input": 9716,
+      "trans_now_connection_statement": 54634,
+      "trans_next_output": 9866,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_24",
+      "checker_reference_next_output": 9044,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_24",
+      "checker_reference_next_connection_statement": 54478,
+      "invalid_hold_path": [
+        {
+          "sink": 9866,
+          "source": 10214,
+          "statement": 54051,
+          "kind": "reference"
+        },
+        {
+          "sink": 10214,
+          "source": 14589,
+          "statement": 51741,
+          "kind": "reference"
+        },
+        {
+          "sink": 14589,
+          "source": 14735,
+          "statement": 51646,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14736
+        },
+        {
+          "sink": 14735,
+          "source": 9716,
+          "statement": 24375,
+          "kind": "reference"
+        },
+        {
+          "sink": 9716,
+          "source": 9715,
+          "statement": 54634,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54051": "9162049bedd40340ecb5a115c39560c30f4556c0f47a6f0d3147013ea216d765",
+        "51646": "f69c4fd1913ebb807375c72d8210e079f34ebd33df43304f00399e204374c405",
+        "54634": "9bd871bdd869d335637878800c47746573a2535849f477700e7719cd2ee8565e",
+        "54478": "6152eaaec7d8023f6f2da07637af067e5fbd2a1bc65da446fbef60b5e47e29eb",
+        "24375": "08449153a06f6b493f8d9b7c2954c005543a072359094ee578fd1a65ea56261d",
+        "54168": "c466981a816fa0cde99878630450c2459d800c82231ad7950737f42be3b964d3",
+        "54553": "e412261dee83b3300af918dd86a3dd1a53f857187d9e996223b1dffac0d4db0a",
+        "51741": "105f3d4351b5288de5af13a78dbb808d25fa1215fdac0c189c08badbc8d2d6f4",
+        "54238": "4445b7f9df763d4cc6f63ff2d753ef5a5c2aaaa8c9e708756cc0f5dbabda5dd4"
+      }
+    },
+    {
+      "index": 25,
+      "reference_current_register": 9713,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_25",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54169,
+      "driver_statement": 54554,
+      "driver_reset": 8902,
+      "driver_zero_node": 9865,
+      "zero_statement": 54239,
+      "trans_now_input": 9714,
+      "trans_now_connection_statement": 54635,
+      "trans_next_output": 9864,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_25",
+      "checker_reference_next_output": 9041,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_25",
+      "checker_reference_next_connection_statement": 54479,
+      "invalid_hold_path": [
+        {
+          "sink": 9864,
+          "source": 10213,
+          "statement": 54052,
+          "kind": "reference"
+        },
+        {
+          "sink": 10213,
+          "source": 14588,
+          "statement": 51742,
+          "kind": "reference"
+        },
+        {
+          "sink": 14588,
+          "source": 14733,
+          "statement": 51647,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14734
+        },
+        {
+          "sink": 14733,
+          "source": 9714,
+          "statement": 24374,
+          "kind": "reference"
+        },
+        {
+          "sink": 9714,
+          "source": 9713,
+          "statement": 54635,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54052": "bd445a04c82a3b5209b691fed051fb7e5efe3959729d11f3edf529df4f8c3a95",
+        "51647": "43d6d86ba82a817d678f6c73ba3bf6301313992232375ec590e3c7416c6018d4",
+        "54635": "10a8bc738cb22068d2cb73ff597c1da4c37a95c62925f70d37fd216965a048d7",
+        "54479": "73bb238479c824fe9a77e88c0ec34c0cc5596d9e56758dcaa16ad1d17465ace6",
+        "24374": "1d6539b8e2ccde2febd183a20a55ac3ec873c40edc66f99a64930f7bdbda8d17",
+        "54169": "bdb796d353cc7655a46c5d9f59cc6ad9a7f21ec4db6e8e25bd7a72d91a10d100",
+        "54554": "709f1eea3572975194d80772122efd1602aa40c2975d40d3b6fd9050f99e0331",
+        "51742": "b91c977f487b6788940760be800f77a5d87ce9d4bf819b4b0c62fcf72205e7e7",
+        "54239": "9559c8e31f79b8c02543d7a4e0c80de9cdfe29f45e1c98e377f9ba5c34a5776a"
+      }
+    },
+    {
+      "index": 26,
+      "reference_current_register": 9711,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_26",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54170,
+      "driver_statement": 54555,
+      "driver_reset": 8902,
+      "driver_zero_node": 9863,
+      "zero_statement": 54240,
+      "trans_now_input": 9712,
+      "trans_now_connection_statement": 54636,
+      "trans_next_output": 9862,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_26",
+      "checker_reference_next_output": 9038,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_26",
+      "checker_reference_next_connection_statement": 54480,
+      "invalid_hold_path": [
+        {
+          "sink": 9862,
+          "source": 10212,
+          "statement": 54053,
+          "kind": "reference"
+        },
+        {
+          "sink": 10212,
+          "source": 14587,
+          "statement": 51743,
+          "kind": "reference"
+        },
+        {
+          "sink": 14587,
+          "source": 14731,
+          "statement": 51648,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14732
+        },
+        {
+          "sink": 14731,
+          "source": 9712,
+          "statement": 24373,
+          "kind": "reference"
+        },
+        {
+          "sink": 9712,
+          "source": 9711,
+          "statement": 54636,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54240": "4b1fd9dd423a1013c175f4a25f6060840a707b73089ff7d8c1b30b0381168d89",
+        "51648": "3b8a4c4c60fc28ed0b1c0c1dca0f60b9fbd730cbb3c3d6dae03f12cf7911d890",
+        "54053": "268c5cd6642dc01dff4d5e13b23288e301b7615ebe4f11c1b1ab825f31303f93",
+        "54636": "a249c6cdaeb4e4f77c0a780e4c2e3f2c3f107e38d7b7129bac20818a07673ebf",
+        "54480": "9c27eeeed9f28604bc4594210350eaa2e1b662740bcb02efa45c7af20cabc748",
+        "24373": "b29944c210c6e6e807a0ccdb04077aad9011bcd3a47a32da6abca6393ca86464",
+        "54170": "d655579988ec66b3879f4fc9986f099da9528fb987f3190b5087346fb0f53187",
+        "54555": "b4695c803b02a0bf921a64f82223e1d8e3faacad7ac84c8d07a725d42599dcc3",
+        "51743": "1c0c8d2f505e0b87485b8058b791d66afe127e375a90d2ebc326242be8ac95a0"
+      }
+    },
+    {
+      "index": 27,
+      "reference_current_register": 9709,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_27",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54171,
+      "driver_statement": 54556,
+      "driver_reset": 8902,
+      "driver_zero_node": 9861,
+      "zero_statement": 54241,
+      "trans_now_input": 9710,
+      "trans_now_connection_statement": 54637,
+      "trans_next_output": 9860,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_27",
+      "checker_reference_next_output": 9035,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_27",
+      "checker_reference_next_connection_statement": 54481,
+      "invalid_hold_path": [
+        {
+          "sink": 9860,
+          "source": 10211,
+          "statement": 54054,
+          "kind": "reference"
+        },
+        {
+          "sink": 10211,
+          "source": 14586,
+          "statement": 51744,
+          "kind": "reference"
+        },
+        {
+          "sink": 14586,
+          "source": 14729,
+          "statement": 51649,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14730
+        },
+        {
+          "sink": 14729,
+          "source": 9710,
+          "statement": 24372,
+          "kind": "reference"
+        },
+        {
+          "sink": 9710,
+          "source": 9709,
+          "statement": 54637,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "51744": "a17eab97a87b0517d93af0a62c8b041309c523b35fae3fa452e3b7fc2edaf982",
+        "54241": "beef26f6e70a0d902f7c05f1f41eca032619248dffff2f7b67d1e402ee347be1",
+        "51649": "a2a5bb087e15070a98adee2dfd3f5bf86fe5bcc885f1d786bf18822df6e8c26c",
+        "54054": "830db597f9e7d61576148cf2c5b52f729bd3fa61a1a1d17982e335159ef53836",
+        "54637": "d3db639256715dbba26f2b8947f0890e66e9870b8cabb81dbc58105653e2cf81",
+        "54481": "5b157528adaf4b22d6f17b10c5f6ac4618f1eda8c6f766548c3d168933bd5253",
+        "24372": "42a377286bb43941b5edcecea941434754f3132344f332a63d9c2d4233875192",
+        "54171": "b7dd849598609bd1841131b5ac9fe75db3a5a45047f49c276ad7128343199e4b",
+        "54556": "612869cf4a6b7ce5179d77d8cea055e513d33f40159ef1c238e8890c85777090"
+      }
+    },
+    {
+      "index": 28,
+      "reference_current_register": 9707,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_28",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54172,
+      "driver_statement": 54557,
+      "driver_reset": 8902,
+      "driver_zero_node": 9859,
+      "zero_statement": 54242,
+      "trans_now_input": 9708,
+      "trans_now_connection_statement": 54638,
+      "trans_next_output": 9858,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_28",
+      "checker_reference_next_output": 9032,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_28",
+      "checker_reference_next_connection_statement": 54482,
+      "invalid_hold_path": [
+        {
+          "sink": 9858,
+          "source": 10210,
+          "statement": 54055,
+          "kind": "reference"
+        },
+        {
+          "sink": 10210,
+          "source": 14585,
+          "statement": 51745,
+          "kind": "reference"
+        },
+        {
+          "sink": 14585,
+          "source": 14727,
+          "statement": 51650,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14728
+        },
+        {
+          "sink": 14727,
+          "source": 9708,
+          "statement": 24371,
+          "kind": "reference"
+        },
+        {
+          "sink": 9708,
+          "source": 9707,
+          "statement": 54638,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "51745": "056223ef27054f7cd2acd9ca6684684fd2a981daee24eb614a3fb138243fd06e",
+        "54242": "bafdaf3abd4a9edc5f920ce15217d67e835ebc8f611169e5e4595b51fa8be219",
+        "51650": "c317fc8879b9c6b87f1e558655a146e8bbe1ab8e54735cb13bf2669ced8d6596",
+        "54055": "d4d9c619cefafd4555f983c56e3e027dfae697c28f23dc030b1f3808e052d200",
+        "54638": "9555d2e2364c8ac712b7b92873fc4fc8b024921f50a04794fde92e0f4dc7a918",
+        "54482": "164e8c3c20e64affb0c491ddc1134f4fd1a48704870fa1b016ed1a10f8753304",
+        "24371": "3a4003f10f44bd9270710da3f3fd95617be12b4f5516e04ed609ae5d92212bbb",
+        "54172": "14d78871dd0662ce97ea3eea4051f30e334c07aebe3c4a05dc1c0988c0e8675d",
+        "54557": "dcc8491cfae7fd29b89b94429536a16ec80a5ffeb118cb3048a32a32f05d41a4"
+      }
+    },
+    {
+      "index": 29,
+      "reference_current_register": 9705,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_29",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54173,
+      "driver_statement": 54558,
+      "driver_reset": 8902,
+      "driver_zero_node": 9857,
+      "zero_statement": 54243,
+      "trans_now_input": 9706,
+      "trans_now_connection_statement": 54639,
+      "trans_next_output": 9856,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_29",
+      "checker_reference_next_output": 9029,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_29",
+      "checker_reference_next_connection_statement": 54483,
+      "invalid_hold_path": [
+        {
+          "sink": 9856,
+          "source": 10209,
+          "statement": 54056,
+          "kind": "reference"
+        },
+        {
+          "sink": 10209,
+          "source": 14584,
+          "statement": 51746,
+          "kind": "reference"
+        },
+        {
+          "sink": 14584,
+          "source": 14725,
+          "statement": 51651,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14726
+        },
+        {
+          "sink": 14725,
+          "source": 9706,
+          "statement": 24370,
+          "kind": "reference"
+        },
+        {
+          "sink": 9706,
+          "source": 9705,
+          "statement": 54639,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "51746": "186cd896b4c51320a449ddfcb8bdf1ac7a3b43316e115fe9fe5f5e1777443f45",
+        "54243": "40cb019fe711cc5a91eb346705807c0222486aec6f995c6c926844e4ad073990",
+        "51651": "ab9e1e77260067ae92b5eddf34d09ee0210f67a35b2f3edc68e3a943b01bffc4",
+        "54056": "7225a66c8d8217777b0e1c304ecc47d5a512249a2d4bbccf35b3987410d422ca",
+        "54639": "d40fd70a08611b8712a4af9ca6f786a001088b9675f8b5f9a113f55f6d8a7a6d",
+        "24370": "b3d79bae00a0aef4e7498b361171a54eae11e0efd0059f6977e09e2b3ac42163",
+        "54483": "f6897fa4a4be91861d36dd33359136ca9a25ccb36b6ab59a3c44b71e4f0c0ab5",
+        "54173": "f0f9cd03052faee2dfaf3bb111184e30b4e9009dd976314b72109e76e29bbb88",
+        "54558": "f0b8bdd09de5835ab2a777634075d6803190c852f28079460dcc5a599ddef4b4"
+      }
+    },
+    {
+      "index": 30,
+      "reference_current_register": 9703,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_30",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54174,
+      "driver_statement": 54559,
+      "driver_reset": 8902,
+      "driver_zero_node": 9855,
+      "zero_statement": 54244,
+      "trans_now_input": 9704,
+      "trans_now_connection_statement": 54640,
+      "trans_next_output": 9854,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_30",
+      "checker_reference_next_output": 9026,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_30",
+      "checker_reference_next_connection_statement": 54484,
+      "invalid_hold_path": [
+        {
+          "sink": 9854,
+          "source": 10208,
+          "statement": 54057,
+          "kind": "reference"
+        },
+        {
+          "sink": 10208,
+          "source": 14583,
+          "statement": 51747,
+          "kind": "reference"
+        },
+        {
+          "sink": 14583,
+          "source": 14723,
+          "statement": 51652,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14724
+        },
+        {
+          "sink": 14723,
+          "source": 9704,
+          "statement": 24369,
+          "kind": "reference"
+        },
+        {
+          "sink": 9704,
+          "source": 9703,
+          "statement": 54640,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "51747": "6dbace5ffbf7732e34e44c8ec4b25f4a2b607a3171d243637b846eee124059df",
+        "54244": "340fa4a694c4b76a8186c95dc39f770b4af28050dc424844ddc910048e5916ca",
+        "51652": "0572b3f2062c3e031d69450e0666e14f7e9d2faa3335410f0c3475b774b93727",
+        "54057": "e755a2926b939c69ec880954b00a303c389de6aa58d12a8b413d0b7fe921d40c",
+        "54640": "8135d4249bc7414e85035336ce111b7aace73d5749cdc9526d3546eabad7b93a",
+        "24369": "62479a5750a412c80de86d4b0750522e325abea7ebc4100f1faf941d7fa89559",
+        "54484": "d3b094ba753a2ba2eebba82b218ee9f0d169b39dd88d1d50d5bff1af7fc7891c",
+        "54174": "46973935ea7df704caa091584055cf3022a55348bd4a6652d25ed07959d1c61a",
+        "54559": "a16b03f6c83eeb106e6651cfc86d3f54c2fde6e0b9472beb31688df6946f3357"
+      }
+    },
+    {
+      "index": 31,
+      "reference_current_register": 9701,
+      "reference_current_name": "backend_wbu_checker_specCore_state_reg_31",
+      "width": 64,
+      "clock": 8903,
+      "declaration_statement": 54175,
+      "driver_statement": 54560,
+      "driver_reset": 8902,
+      "driver_zero_node": 9853,
+      "zero_statement": 54245,
+      "trans_now_input": 9702,
+      "trans_now_connection_statement": 54641,
+      "trans_next_output": 9852,
+      "trans_next_name": "backend_wbu_checker_specCore_trans_io_next_reg_31",
+      "checker_reference_next_output": 9023,
+      "checker_reference_next_name": "backend_wbu_checker_specCore_io_next_reg_31",
+      "checker_reference_next_connection_statement": 54485,
+      "invalid_hold_path": [
+        {
+          "sink": 9852,
+          "source": 10207,
+          "statement": 54058,
+          "kind": "reference"
+        },
+        {
+          "sink": 10207,
+          "source": 14582,
+          "statement": 51748,
+          "kind": "reference"
+        },
+        {
+          "sink": 14582,
+          "source": 14721,
+          "statement": 51653,
+          "kind": "mux",
+          "condition": 9772,
+          "selected": false,
+          "other_source": 14722
+        },
+        {
+          "sink": 14721,
+          "source": 9702,
+          "statement": 24368,
+          "kind": "reference"
+        },
+        {
+          "sink": 9702,
+          "source": 9701,
+          "statement": 54641,
+          "kind": "reference"
+        }
+      ],
+      "static_checks": {
+        "single_declaration": true,
+        "single_driver_no_invalid": true,
+        "inactive_self_declaration": true,
+        "reset_zero_literal": true,
+        "no_pending_target": true,
+        "is_initial_known_via_reg_ids": true
+      },
+      "statement_hashes": {
+        "54560": "f2a2e4c26fc7d4219739ee4e0754c40479b9eff5c0dfeace7c5f5036d2a067b6",
+        "51748": "ee8d191c3f19922e4daefd75bbe222949891c9ed14362dea5dd13bd591d000a6",
+        "54245": "3965abae1e11e453863e0508e3ad97594df8b5c384cecbeb3bf0f20df12dafcd",
+        "51653": "7bf3b4df1759db44f65d8f0adabceefd755cd4113646dca78f116b1f11e4cbed",
+        "54058": "5e9e0d1dd646b9e377402e9444052323a9e67695549b68e69536c0103d23f76a",
+        "24368": "432f9f21e8546312ecc3376198b0d0edf345eb3f3b32b5ca6987c3f3025f8791",
+        "54641": "875087268faea7317e262808d3a97f188841ded1dfe815d55434a0d7df3bc740",
+        "54485": "a64203b717fa860b93942971e5d710725d63215dc1ffb59410cd60bec07ecb51",
+        "54175": "bcb87c71154c5cf55e460fddb68014e1d3e5a4e9af0a48135ba11c3916e21af2"
+      }
+    }
+  ]
+}

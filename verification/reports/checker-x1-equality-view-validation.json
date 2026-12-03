@@ -1,0 +1,8 @@
+{
+  "source_sha256": "0969b057f0ced85f483fd54169970ba0d9dd6d897e8728817b7c0f77a9302dd4",
+  "coqc": "passed session44269 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "Same actual edge_view and numerical equality of DUT8598/reference9113 imply original predicate8768=[true]. All type,width,comparison-node andconnection premises discharged.",
+  "remaining": "Actual DUT/reference numerical equality and original assertion run/enable coverage",
+  "original_assertion_completed": false
+}

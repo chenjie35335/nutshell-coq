@@ -1,0 +1,15 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "WBUBubbleReferenceHold"
+  ],
+  "session": 86575,
+  "exit_code": 0,
+  "note": "WBU invalid commit with specified reset conditions preserves reference x2/x3 across subsequent views; not full ISA invariant.",
+  "endpoints": {
+    "WBUBubbleReferenceHold": {
+      "v": "9953140364672616923a5b99bb1c8f9b68e18a981b7812446503a8f8523697dd",
+      "vo": "e557bc4a5812537c409e202e623ea0a3004552ba99b3fd67d122a5073e55be07"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "event": "Tool runtime replacement and subsequent loss of retry handle",
+  "terminated": [
+    {
+      "session": 26435,
+      "module": "DUTDecodedADDChecker",
+      "exit_code": 143
+    },
+    {
+      "session": 19175,
+      "module": "DUTOperandRFHoldCycles",
+      "exit_code": 143
+    }
+  ],
+  "lost_handle": {
+    "session": 44705,
+    "module": "DUTOperandRFHoldCycles",
+    "result": "Unknown process id; no successful completion in log"
+  },
+  "pending": [
+    "DUTOperandRFHoldCycles",
+    "DUTDecodedADDChecker",
+    "recursive kernel checks for new RF and aggregate proofs"
+  ],
+  "note": "Scheduling record only. Interrupted processes are not successful verification evidence."
+}

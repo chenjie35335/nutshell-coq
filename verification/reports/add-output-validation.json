@@ -1,0 +1,8 @@
+{
+  "source": "verification/proof/DUTAdd64Output.v",
+  "sha256": "f65580aa84fcb3c0382d6b73b5867b73ae6f9b79991dfe97c9c80d321a269cc8",
+  "coqc": "passed",
+  "assumptions": "Closed under the global context",
+  "claim": "Actual output connection equation and UInt64 destination type imply output41695 = low64(final mux45568).",
+  "remaining": "Recover connection equation and output type in common successful-evaluation snapshot; combine arithmetic and selection contracts."
+}

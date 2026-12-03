@@ -1,0 +1,17 @@
+{
+  "scope": "Local actual NutCore ADD/ADDI selected-adder arithmetic; driver equations and operand frontier types/widths remain premises; no retirement/RF correctness claim",
+  "proof_source_sha256": "5f27d8dd9878d6ccaaffedc927e0acd5fcc08293e43602308780d02949b27973",
+  "compiler": "Coq 8.20.1",
+  "compile_exit_code": 0,
+  "provenance_audit": "python3 verification/scripts/dut-add-cone.py --check",
+  "closed_assumptions": [
+    "dut_add64_cone_is_actual_ast_slice",
+    "dut_add64_extended_path_correct",
+    "dut_add64_adder_contract",
+    "dut_add64_low_matches_word_add",
+    "dut_add64_reference_operation"
+  ],
+  "recursive_kernel_status": "passed",
+  "recursive_kernel_exit_code": 0,
+  "recursive_kernel_command": "coqchk -silent -Q verification/firrtl2coq/lib/simplssrlib simplssrlib -Q verification/firrtl2coq/lib/nbits nbits -R verification/firrtl2coq/src firrtl -Q verification/proof NutProof NutProof.DUTAdd64Cone"
+}

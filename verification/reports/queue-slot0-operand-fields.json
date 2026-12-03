@@ -1,0 +1,186 @@
+[
+  {
+    "field": "src1Type",
+    "slot0_register": 857,
+    "declaration": 61865,
+    "driver": [
+      64760,
+      "(@Emux VarOrder.T (@Eref VarOrder.T (2%num)) (@Eref VarOrder.T (856%num)) (@Eref VarOrder.T (855%num)))"
+    ],
+    "tail0_selected_path": [
+      {
+        "id": 8103,
+        "position": 56390,
+        "body": "(@Eref VarOrder.T (1216%num))"
+      },
+      {
+        "id": 1216,
+        "position": 64600,
+        "body": "(@Eref VarOrder.T (1215%num))"
+      },
+      {
+        "id": 1215,
+        "position": 64405,
+        "body": "(@Eref VarOrder.T (1505%num))"
+      },
+      {
+        "id": 1505,
+        "position": 63404,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 2) [:: true; true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (362%num)) (@Eref VarOrder.T (2171%num)))"
+      },
+      {
+        "id": 2171,
+        "position": 63403,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 2) [:: false; true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (527%num)) (@Eref VarOrder.T (2172%num)))"
+      },
+      {
+        "id": 2172,
+        "position": 63402,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 1) [:: true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (692%num)) (@Eref VarOrder.T (2173%num)))"
+      },
+      {
+        "id": 2173,
+        "position": 63401,
+        "body": "(@Evalidif VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 1) [:: false]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (857%num)))"
+      }
+    ]
+  },
+  {
+    "field": "src2Type",
+    "slot0_register": 854,
+    "declaration": 61866,
+    "driver": [
+      64761,
+      "(@Emux VarOrder.T (@Eref VarOrder.T (2%num)) (@Eref VarOrder.T (853%num)) (@Eref VarOrder.T (852%num)))"
+    ],
+    "tail0_selected_path": [
+      {
+        "id": 8102,
+        "position": 56391,
+        "body": "(@Eref VarOrder.T (1214%num))"
+      },
+      {
+        "id": 1214,
+        "position": 64601,
+        "body": "(@Eref VarOrder.T (1213%num))"
+      },
+      {
+        "id": 1213,
+        "position": 64404,
+        "body": "(@Eref VarOrder.T (1506%num))"
+      },
+      {
+        "id": 1506,
+        "position": 63400,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 2) [:: true; true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (359%num)) (@Eref VarOrder.T (2174%num)))"
+      },
+      {
+        "id": 2174,
+        "position": 63399,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 2) [:: false; true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (524%num)) (@Eref VarOrder.T (2175%num)))"
+      },
+      {
+        "id": 2175,
+        "position": 63398,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 1) [:: true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (689%num)) (@Eref VarOrder.T (2176%num)))"
+      },
+      {
+        "id": 2176,
+        "position": 63397,
+        "body": "(@Evalidif VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 1) [:: false]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (854%num)))"
+      }
+    ]
+  },
+  {
+    "field": "rs1",
+    "slot0_register": 845,
+    "declaration": 61869,
+    "driver": [
+      64764,
+      "(@Emux VarOrder.T (@Eref VarOrder.T (2%num)) (@Eref VarOrder.T (844%num)) (@Eref VarOrder.T (843%num)))"
+    ],
+    "tail0_selected_path": [
+      {
+        "id": 8099,
+        "position": 56394,
+        "body": "(@Eref VarOrder.T (1208%num))"
+      },
+      {
+        "id": 1208,
+        "position": 64604,
+        "body": "(@Eref VarOrder.T (1207%num))"
+      },
+      {
+        "id": 1207,
+        "position": 64401,
+        "body": "(@Eref VarOrder.T (1509%num))"
+      },
+      {
+        "id": 1509,
+        "position": 63388,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 2) [:: true; true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (350%num)) (@Eref VarOrder.T (2183%num)))"
+      },
+      {
+        "id": 2183,
+        "position": 63387,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 2) [:: false; true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (515%num)) (@Eref VarOrder.T (2184%num)))"
+      },
+      {
+        "id": 2184,
+        "position": 63386,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 1) [:: true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (680%num)) (@Eref VarOrder.T (2185%num)))"
+      },
+      {
+        "id": 2185,
+        "position": 63385,
+        "body": "(@Evalidif VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 1) [:: false]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (845%num)))"
+      }
+    ]
+  },
+  {
+    "field": "rs2",
+    "slot0_register": 842,
+    "declaration": 61870,
+    "driver": [
+      64765,
+      "(@Emux VarOrder.T (@Eref VarOrder.T (2%num)) (@Eref VarOrder.T (841%num)) (@Eref VarOrder.T (840%num)))"
+    ],
+    "tail0_selected_path": [
+      {
+        "id": 8098,
+        "position": 56395,
+        "body": "(@Eref VarOrder.T (1206%num))"
+      },
+      {
+        "id": 1206,
+        "position": 64605,
+        "body": "(@Eref VarOrder.T (1205%num))"
+      },
+      {
+        "id": 1205,
+        "position": 64400,
+        "body": "(@Eref VarOrder.T (1510%num))"
+      },
+      {
+        "id": 1510,
+        "position": 63384,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 2) [:: true; true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (347%num)) (@Eref VarOrder.T (2186%num)))"
+      },
+      {
+        "id": 2186,
+        "position": 63383,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 2) [:: false; true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (512%num)) (@Eref VarOrder.T (2187%num)))"
+      },
+      {
+        "id": 2187,
+        "position": 63382,
+        "body": "(@Emux VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 1) [:: true]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (677%num)) (@Eref VarOrder.T (2188%num)))"
+      },
+      {
+        "id": 2188,
+        "position": 63381,
+        "body": "(@Evalidif VarOrder.T (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 1) [:: false]) (@Eref VarOrder.T (312%num))) (@Eref VarOrder.T (842%num)))"
+      }
+    ]
+  }
+]

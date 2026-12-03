@@ -1,0 +1,13 @@
+{
+  "source": "verification/proof/ADDControlledWriteback.v",
+  "sha256": "fcd306e7862c524fb77e8060dc6d91c7976c75204e7ae26071ef14c976bcbb94",
+  "coqc": "passed session49681 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "Two actual successful cycles plus first-cycle ADD/capture/reset/flush/EXU control conditions and second-cycle reset0 imply next-x1 modular sum. Later WBU selector/destination/write enable are derived, not assumed.",
+  "remaining": [
+    "derive actual EXU control/masked write enable from decoded ADD",
+    "DUT operand/reference state correspondence",
+    "reference selected update and retirement invariants"
+  ],
+  "original_assertion_completed": false
+}

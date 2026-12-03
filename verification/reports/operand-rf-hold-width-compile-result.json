@@ -1,0 +1,42 @@
+{
+  "check": "coqc compilation and Print Assumptions",
+  "exit_code": 0,
+  "scope": [
+    "DUTOperandRFCarry",
+    "DUTOperandRFHoldConeRs1",
+    "DUTOperandRFHoldConeRs2",
+    "DUTOperandRFHoldRegister",
+    "DUTOperandRFWidths"
+  ],
+  "sessions": [
+    88115,
+    12703,
+    95305,
+    72910,
+    3778
+  ],
+  "assumptions": "Closed under the global context",
+  "note": "Conditional RF contracts. Not a recursive coqchk result; does not close original assertions or prove DUT-reference correspondence. Hashes cover endpoint artifacts only.",
+  "endpoints": {
+    "DUTOperandRFCarry": {
+      "v": "693a1e7f94e29b4778686ed2afc0110bac1299c14ab07f30726ad43debd706c7",
+      "vo": "e9b68c34f6746585af54962677f2b9eea15aa36acfced3e0b655d01e608d573e"
+    },
+    "DUTOperandRFHoldConeRs1": {
+      "v": "e782b7b2d5009aa385b6e5f60f3aaf1efb2965ceea37385e297fb4f24dce77e9",
+      "vo": "526b8ac8e968bbfcba0f199692dbde42b0ba785ec73e66b5133cc557d4c9300a"
+    },
+    "DUTOperandRFHoldConeRs2": {
+      "v": "0d6574387615e44cf40ab8f6e77a9ead14f9393cbd7d35588384e9269d31af53",
+      "vo": "810d1b268be360a66cf3a5fcec296521b7368bc4cc7fc12798c7984b4b3e8fe8"
+    },
+    "DUTOperandRFHoldRegister": {
+      "v": "d24a67574e099a4233c87a62f3d8d8abbe7a222e55648b7628b590af59d92c38",
+      "vo": "af524f79daf2d6cfa975c0289aac3724e105daff3c6b29be78fdb2d4501bb4fe"
+    },
+    "DUTOperandRFWidths": {
+      "v": "9e6d47b14e9f0759643f66c0d99d1dadda1cd42c227a711250fc951adf46fef1",
+      "vo": "1cde7b2a3df7019f0eb10d2c5f98bd5ea4fb4fae37a6362da37f7a35a6852919"
+    }
+  }
+}

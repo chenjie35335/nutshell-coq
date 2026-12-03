@@ -1,0 +1,321 @@
+{
+  "targets": [
+    846,
+    849,
+    834,
+    837,
+    972
+  ],
+  "nodes": [
+    [
+      3391,
+      62062
+    ],
+    [
+      3390,
+      62063
+    ],
+    [
+      2225,
+      62064
+    ],
+    [
+      3334,
+      62057
+    ],
+    [
+      3392,
+      62058
+    ],
+    [
+      2447,
+      62059
+    ],
+    [
+      2450,
+      62061
+    ],
+    [
+      3000,
+      62617
+    ],
+    [
+      2890,
+      62618
+    ],
+    [
+      2914,
+      62829
+    ],
+    [
+      3002,
+      62060
+    ],
+    [
+      3389,
+      62065
+    ],
+    [
+      3223,
+      62066
+    ],
+    [
+      3248,
+      62109
+    ],
+    [
+      3247,
+      62332
+    ],
+    [
+      3053,
+      62333
+    ],
+    [
+      2551,
+      62565
+    ],
+    [
+      2552,
+      62830
+    ],
+    [
+      2277,
+      63062
+    ],
+    [
+      846,
+      63284
+    ],
+    [
+      2916,
+      62824
+    ],
+    [
+      3250,
+      62108
+    ],
+    [
+      3249,
+      62327
+    ],
+    [
+      3057,
+      62328
+    ],
+    [
+      2559,
+      62561
+    ],
+    [
+      2560,
+      62825
+    ],
+    [
+      2281,
+      63058
+    ],
+    [
+      849,
+      63280
+    ],
+    [
+      2906,
+      62849
+    ],
+    [
+      3240,
+      62113
+    ],
+    [
+      3239,
+      62352
+    ],
+    [
+      3037,
+      62353
+    ],
+    [
+      2519,
+      62581
+    ],
+    [
+      2520,
+      62850
+    ],
+    [
+      2261,
+      63078
+    ],
+    [
+      834,
+      63300
+    ],
+    [
+      2908,
+      62844
+    ],
+    [
+      3242,
+      62112
+    ],
+    [
+      3241,
+      62347
+    ],
+    [
+      3041,
+      62348
+    ],
+    [
+      2527,
+      62577
+    ],
+    [
+      2528,
+      62845
+    ],
+    [
+      2265,
+      63074
+    ],
+    [
+      837,
+      63296
+    ],
+    [
+      2998,
+      62619
+    ],
+    [
+      3332,
+      62067
+    ],
+    [
+      3331,
+      62122
+    ],
+    [
+      3221,
+      62123
+    ],
+    [
+      2887,
+      62397
+    ],
+    [
+      2888,
+      62620
+    ],
+    [
+      2445,
+      62894
+    ],
+    [
+      972,
+      63116
+    ]
+  ],
+  "frontier": [
+    {
+      "id": 314,
+      "name": "NutCore:ringBufferHead",
+      "reg": true
+    },
+    {
+      "id": 836,
+      "name": "NutCore:dataBuffer_0_ctrl_rfDest",
+      "reg": true
+    },
+    {
+      "id": 839,
+      "name": "NutCore:dataBuffer_0_ctrl_rfWen",
+      "reg": true
+    },
+    {
+      "id": 848,
+      "name": "NutCore:dataBuffer_0_ctrl_fuOpType",
+      "reg": true
+    },
+    {
+      "id": 851,
+      "name": "NutCore:dataBuffer_0_ctrl_fuType",
+      "reg": true
+    },
+    {
+      "id": 974,
+      "name": "NutCore:dataBuffer_0_cf_instr",
+      "reg": true
+    },
+    {
+      "id": 1330,
+      "name": "NutCore:frontend_io_out_1_ready",
+      "reg": false
+    },
+    {
+      "id": 1332,
+      "name": "NutCore:frontend_io_out_0_ready",
+      "reg": false
+    },
+    {
+      "id": 2221,
+      "name": "NutCore:frontend_io_out_1_valid",
+      "reg": false
+    },
+    {
+      "id": 2223,
+      "name": "NutCore:frontend_io_out_0_valid",
+      "reg": false
+    },
+    {
+      "id": 2907,
+      "name": "NutCore:frontend_io_out_1_bits_ctrl_rfDest",
+      "reg": false
+    },
+    {
+      "id": 2909,
+      "name": "NutCore:frontend_io_out_1_bits_ctrl_rfWen",
+      "reg": false
+    },
+    {
+      "id": 2915,
+      "name": "NutCore:frontend_io_out_1_bits_ctrl_fuOpType",
+      "reg": false
+    },
+    {
+      "id": 2917,
+      "name": "NutCore:frontend_io_out_1_bits_ctrl_fuType",
+      "reg": false
+    },
+    {
+      "id": 2999,
+      "name": "NutCore:frontend_io_out_1_bits_cf_instr",
+      "reg": false
+    },
+    {
+      "id": 3342,
+      "name": "NutCore:frontend_io_out_0_bits_ctrl_rfDest",
+      "reg": false
+    },
+    {
+      "id": 3343,
+      "name": "NutCore:frontend_io_out_0_bits_ctrl_rfWen",
+      "reg": false
+    },
+    {
+      "id": 3346,
+      "name": "NutCore:frontend_io_out_0_bits_ctrl_fuOpType",
+      "reg": false
+    },
+    {
+      "id": 3347,
+      "name": "NutCore:frontend_io_out_0_bits_ctrl_fuType",
+      "reg": false
+    },
+    {
+      "id": 3388,
+      "name": "NutCore:frontend_io_out_0_bits_cf_instr",
+      "reg": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "verification/proof/ReferenceADDOperandTypes.v",
+  "sha256": "0527691b27fcf3245c2cb26d55b42e90287bb19e48a0d3a990fd2cdd6e42f7f3",
+  "coqc": "passed session20914 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "98 actual reference RF-read Snode equations plus32 UInt64 frontier types imply both actual ADD operands have UInt64 type.",
+  "remaining": [
+    "100-node actual membership/evaluation certificate compiling73789",
+    "32-field declaration/frame certificate compiling62067",
+    "same-snapshot types/widths and reference arithmetic composition",
+    "DUT/reference operand equality and retirement correspondence"
+  ]
+}

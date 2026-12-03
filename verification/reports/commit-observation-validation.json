@@ -1,0 +1,37 @@
+{
+  "modules": {
+    "CommitRegisterContract": {
+      "sha256": "2b98ee199a39d40d8f5e8719ce31c4446ee9498c4dfa72adbccdc21484db5fc0",
+      "coqc": "passed"
+    },
+    "CommitInstructionBindings": {
+      "sha256": "5c6ccf5912a8da14bc4effc3a78e29e74c8a1d15423e266b98fa0d86487dccd6",
+      "coqc": "passed"
+    },
+    "ReferenceInstructionInputTypes": {
+      "sha256": "ea7b3301a4aa36520ecbfcfeaa4a8d847c46f212dc6f185e87b4afe119b6e00b",
+      "coqc": "passed"
+    },
+    "ReferenceInstructionCommit": {
+      "sha256": "d4ce0e185c48c6dcb5c1547058f75f0d39ecd03b246a9fd145d9e164e04263c0",
+      "coqc": "passed session74242 exit0",
+      "assumptions": "Closed under the global context",
+      "claim": "Actual current64bit commit instruction8387=ADD yields32bit referenceinput9773=ADD viaactual extract andtwo wire connections."
+    },
+    "CommitInstructionContract": {
+      "sha256": "1bf624207bbf78c382a17a2ee420fc1eae9835d1c79a7a6b5b6ea18d9f75e9c6",
+      "coqc": "passed session87093 exit0",
+      "assumptions": "Closed under the global context",
+      "claim": "Actual linked views entail current commitinstruction8387=fit64(previous WBU instruction7920)."
+    },
+    "CommitObservation": {
+      "sha256": "ae50288bd727d3a27cdf1bc8e674a478a5b77074035e7ba95cc1545f0c41a84f",
+      "coqc": "passed session95171 exit0",
+      "assumptions": "Closed under the global context",
+      "claim": "Two actual linked views, earlier WBU instructionADD/valid/noreset imply later referenceinstructionADD andvalidtrue."
+    }
+  },
+  "claim": "CommitRegisterContract: two linked real views, earlier reset7922 zero andWBUvalid7921 true imply later referencevalid9772 true. Instruction declaration/type certificates passed; instruction carry/connection aggregate pending.",
+  "original_assertion_completed": false,
+  "pending": []
+}

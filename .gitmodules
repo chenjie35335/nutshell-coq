@@ -4,3 +4,7 @@
 [submodule "riscv-spec-core"]
 	path = riscv-spec-core
 	url = https://github.com/iscas-tis/riscv-spec-core.git
+[submodule "verification/firrtl2coq"]
+	path = verification/firrtl2coq
+	url = https://github.com/wky17/firrtl2coq.git
+	branch = lyc-fix-prop

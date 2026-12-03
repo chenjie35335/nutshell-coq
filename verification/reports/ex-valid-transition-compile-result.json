@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "EXValidTransition"
+  ],
+  "session": 50242,
+  "exit_code": 0,
+  "closed_theorems": 2,
+  "note": "Actual EX valid transition: reset/flush clear, capture sets, else consume clears, else hold. Does not establish ordered pipeline invariant.",
+  "endpoints": {
+    "EXValidTransition": {
+      "v": "fabd0b5de4b17e0f05f89f4fc5a3a95aa176a214488a0e2ab5f1273cc43f7d29",
+      "vo": "a6954634398ae7251a678ad188db0c5cf904ad65cd144b0049117211ee166bd6"
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "status": "proof obligations, not established invariants",
+  "observation": "The checker compares DUT physical RF with reference next.reg; reference current.reg is one commit behind the corresponding architectural RF observation.",
+  "candidate_relation": "D_t = step(R_t, C_t).reg, with explicit valid/reset/flush semantics and an ordered sequence of in-flight instructions.",
+  "source_operand_obligation": "At target issue, choose the youngest applicable older writer: EX, then WB, then physical RF. Relate this to the reference state immediately before the target executes.",
+  "missing": [
+    "Reference all-register initialization/invalid-hold (DUT all-register initialization and transition now coqc-closed)",
+    "General producer completion and payload/identity propagation, extending the checked ALU forwarding case",
+    "Ordered instruction history connecting checked WB-to-checker payload/valid transport to architectural effects",
+    "All-register reference no-commit hold and older instruction conditional effects",
+    "Joint RF/PC/CSR/pipeline invariant with reset, bubbles, stalls, flushes and competing destinations"
+  ],
+  "limitation": "ADD preserving x2/x3 across its own reference step does not account for older EX/WB instructions writing x2/x3 before the ADD.",
+  "original_assertions_completed": 3,
+  "original_assertions_remaining": 98,
+  "rf_transition_progress": {
+    "coqc_closed": [
+      "DUTOperandRFHoldRegister",
+      "DUTOperandRFWriteRegister",
+      "DUTOperandRFNonmatchingRegister",
+      "DUTOperandRFWidths",
+      "DUTOperandRFWriteCycles",
+      "DUTOperandRFResetRegister",
+      "DUTOperandRFTransition",
+      "DUTOperandRFTransitionCycles"
+    ],
+    "source_prepared_not_compiled": [],
+    "remaining": "Generalize actual binding to all nonzero registers and establish ordered pipeline/reference correspondence."
+  },
+  "initialization_audit": {
+    "status": "RFInitializationBase coqc exit0, three Print Assumptions closed; not recursive coqchk",
+    "external_reset_required_by_runner": false,
+    "rf_base": "Successful Initial resetting=true evaluation zero-initializes inactive-self DUT/reference x2/x3; pending-frame preserves current values; next registers remain initialized registers.",
+    "privilege_gap": "Initial zero initialization does not imply M-mode. ReferenceADDBareArchitecturalContract is now coqc-closed under actual SATP Bare; SATP reachable invariant and Sv39 fault behavior remain open."
+  },
+  "general_commit_transport": {
+    "module": "GeneralCommitObservation",
+    "coqc_exit": 0,
+    "closed_theorems": 7,
+    "session": 94579,
+    "limitation": "Payload and valid/reset transport only; not architectural correspondence."
+  },
+  "reference_invalid_hold": {
+    "module": "ReferenceRFInvalidHold",
+    "coqc_exit": 0,
+    "session": 92139,
+    "closed_theorems": 5,
+    "limitation": "x2/x3 only; no CSR or other register guarantee",
+    "composition_coqc_closed": "WBUBubbleReferenceHold"
+  },
+  "pipeline_local_coqc_closed": [
+    "DUTIssueCaptureProgress",
+    "DUTALUForwardValue",
+    "WBUValidTransition",
+    "DUTALUForwardWriteback"
+  ],
+  "shared_rf_foundation": {
+    "recursive_coqchk_passed": [
+      "ParameterizedRFTransitionCone",
+      "DUTRFSharedMetadata"
+    ],
+    "coqc_passed": [
+      "IndexedRegisterFrames",
+      "DUTRFSharedASTCertificates",
+      "DUTRFSharedPositionCertificates",
+      "DUTRFSharedFrameCertificates",
+      "DUTRFSharedRegisterView",
+      "DUTRFSharedTransitionView",
+      "DUTRFSharedInitialization"
+    ],
+    "actual_view_in_progress": {
+      "module": "DUTRFSharedRegisterView",
+      "session": 84652,
+      "previous_session": 24819,
+      "previous_exit": 1,
+      "repair": "Replaced failed tauto for appended driver membership with explicit List.in_or_app proof.",
+      "log": "verification/reports/dut-rf-shared-register-view-membership-compile.log",
+      "status": "coqc exit0, three Print Assumptions closed"
+    },
+    "initialization_source": {
+      "module": "DUTRFSharedInitialization",
+      "status": "coqc exit0, two Print Assumptions closed",
+      "scope": "DUT x1..31 current and next register zero in one actual Initial root state",
+      "premise": "Successful resetting=true Initial eval_module; no external reset input premise",
+      "reference_all_registers": "not established",
+      "session": 50978,
+      "log": "verification/reports/dut-rf-shared-initialization-compile.log"
+    },
+    "transition_in_progress": {
+      "module": "DUTRFSharedTransitionView",
+      "session": 89178,
+      "log": "verification/reports/dut-rf-shared-transition-view-frame-compile.log",
+      "status": "coqc exit0, four Print Assumptions closed",
+      "previous_session": 30972,
+      "previous_exit": 1,
+      "repair": "Explicit list induction replaces failed allP projection; removed expensive SharedRegisterView module alias."
+    }
+  },
+  "ex_valid_transition": {
+    "modules": [
+      "EXValidBindings",
+      "EXValidFields",
+      "EXValidTransition"
+    ],
+    "status": "all three modules coqc exit0; aggregate transition two Print Assumptions closed",
+    "formula": "!reset && !flush && (capture || (!consume && old_valid))"
+  },
+  "ex_instruction_hold": {
+    "module": "DUTIssueInstructionHold",
+    "status": "coqc exit0, four Print Assumptions closed",
+    "endpoints": [
+      "lane_disabled_hold",
+      "hold_instruction",
+      "issue_instruction_hold_two_views",
+      "issue_instruction_transition_two_views"
+    ],
+    "scope": "Actual EX instruction payload capture and hold, retaining fit64; no ISA correspondence premise",
+    "limitation": "Does not establish token validity or instruction ordering; control field hold under development"
+  },
+  "ex_control_hold": {
+    "module": "DUTIssueControlHold",
+    "status": "coqc exit0, two Print Assumptions closed",
+    "scope": "EX op/FU/rd/raw-wen hold and capture total transition; does not prove masked write enable or ISA relation"
+  },
+  "ex_operand_hold": {
+    "module": "DUTIssueOperandHold",
+    "status": "coqc exit0, four Print Assumptions closed",
+    "scope": "Actual left/right operand hold and capture transitions; not ISA operand correspondence"
+  }
+}

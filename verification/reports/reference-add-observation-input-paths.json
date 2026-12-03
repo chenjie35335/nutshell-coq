@@ -1,0 +1,68 @@
+{
+  "paths": [
+    {
+      "start": 9773,
+      "terminal": 8602,
+      "register_declaration": null,
+      "path": [
+        {
+          "sink": 9773,
+          "statement": 54601,
+          "kind": "Sfcnct",
+          "expression": "(@Eref VarOrder.T (8901%num))"
+        },
+        {
+          "sink": 8901,
+          "statement": 55677,
+          "kind": "Sfcnct",
+          "expression": "(@Eref VarOrder.T (8602%num))"
+        },
+        {
+          "sink": 8602,
+          "statement": 55876,
+          "kind": "Sfcnct",
+          "expression": "(@Eprim_unop VarOrder.T (Uextr 31 0) (@Eref VarOrder.T (8387%num)))"
+        }
+      ]
+    },
+    {
+      "start": 9772,
+      "terminal": 8388,
+      "register_declaration": 55749,
+      "path": [
+        {
+          "sink": 9772,
+          "statement": 54602,
+          "kind": "Sfcnct",
+          "expression": "(@Eref VarOrder.T (8900%num))"
+        },
+        {
+          "sink": 8900,
+          "statement": 55678,
+          "kind": "Sfcnct",
+          "expression": "(@Eref VarOrder.T (8603%num))"
+        },
+        {
+          "sink": 8603,
+          "statement": 55875,
+          "kind": "Sfcnct",
+          "expression": "(@Eref VarOrder.T (8388%num))"
+        }
+      ]
+    },
+    {
+      "start": 9626,
+      "terminal": 9625,
+      "register_declaration": 54213,
+      "path": [
+        {
+          "sink": 9626,
+          "statement": 54679,
+          "kind": "Sfcnct",
+          "expression": "(@Eref VarOrder.T (9625%num))"
+        }
+      ]
+    }
+  ],
+  "claim": "Actual AST trace only; current-register stops enforce cycle boundary. No input/history relation proved."
+}

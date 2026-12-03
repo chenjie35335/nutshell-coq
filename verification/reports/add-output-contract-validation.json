@@ -1,0 +1,25 @@
+{
+  "claim": "For every successful actual eval_module, actual root exists and ADD function64 implies actual ALU output41695 equals (src1+src2) mod2^64. No external type/width/node-equation premises.",
+  "coqc": "passed session25439 exit0",
+  "assumptions": "Closed under the global context",
+  "sources": {
+    "DUTAdd64OutputContract.v": "a80768dc238bb6de596585af797faad03addf0677ea87c68949af0b1756c8915",
+    "DUTAdd64CombinedEvaluation.v": "8db23a6fcd76285e238b47acb4ac4110494609da1a209b8be8fe598807c0beb6",
+    "DUTAdd64MuxChain.v": "d204e89c043518fd68a477e478608953891ce9ae757bbce28cf03233ff19ab81",
+    "DUTAdd64SelectionTypes.v": "acfb074c82c9d4430ab27fc75190808e7cdd9ebff7df7063c8e20e9c5a7e14be",
+    "DUTAdd64TypeSelectionBridge.v": "2140528df0f2d15a061a5d76505e070d9182bfca44bcf6eec4ceeb10f80c26a4",
+    "DUTAdd64Output.v": "f65580aa84fcb3c0382d6b73b5867b73ae6f9b79991dfe97c9c80d321a269cc8"
+  },
+  "remaining": [
+    "recursive kernel check of new aggregate",
+    "decode/operand sourcing/reference embedding",
+    "writeback/retirement register correspondence"
+  ],
+  "original_assertion_completed": false,
+  "run_wrapper": {
+    "source": "verification/proof/DUTAdd64OutputRun.v",
+    "sha256": "0ddd3a0e167bbbce37cab71a63cb5e247f3c2f8da70d9ffbbf43ce0dbab2d7f7",
+    "coqc": "passed session7100 exit0",
+    "assumptions": "Closed under the global context"
+  }
+}

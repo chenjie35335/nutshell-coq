@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ReferenceRFSharedASTCertificates"
+  ],
+  "session": 45549,
+  "exit_code": 0,
+  "closed_theorems": 3,
+  "note": "31 reference register lanes actual AST binding. Does not establish execution initialization/hold or DUT/reference correspondence.",
+  "endpoints": {
+    "ReferenceRFSharedASTCertificates": {
+      "v": "6044ffb7bb25245f1a30d7449b22e99be71ae66841039f7050059fae37a50970",
+      "vo": "8a18481ae72c15d5123bf4a1f0b853852036e371cd0d52f3eb342d3b63621d45"
+    }
+  }
+}

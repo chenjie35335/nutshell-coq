@@ -1,0 +1,20 @@
+{
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "lanes": [
+    {
+      "name": "instruction",
+      "id": 8387,
+      "width": 64,
+      "decl": 55750,
+      "drive": 55986
+    }
+  ],
+  "equations": [],
+  "frontier": {
+    "8387": 64,
+    "7920": 64
+  },
+  "conditions": {
+    "update": "next instruction captures current WBU instruction7920"
+  }
+}

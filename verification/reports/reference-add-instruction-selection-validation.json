@@ -1,0 +1,17 @@
+{
+  "source_sha256": "8a60faf31c268acd4da2980d7f96c340fd1015b8840c1d374af617bc43367445",
+  "coqc": "passed session7242 exit0",
+  "assumptions": "Closed under the global context",
+  "claim": "Actual three instruction mux/ref equations, input ADD x1,x2,x3,valid=true and accept41233=true imply internal14936 has same instruction.",
+  "unresolved": [
+    "ifetch translation success41233 from CSR/PTW conditions",
+    "full architectural correspondence"
+  ],
+  "original_assertion_completed": false,
+  "actual_view_bridge": {
+    "source_sha256": "fb7dd37619e3c006ba8f75f606f346b118309132506c1ff4f74c30b2eda2ea3e",
+    "coqc": "passed session87468 exit0",
+    "assumptions": "Closed under the global context",
+    "claim": "Same actual edge_view, input instruction0x003100b3,validtrue,ifetch translation resultStatus41233true entail internal14936 instruction without local type/node premises."
+  }
+}

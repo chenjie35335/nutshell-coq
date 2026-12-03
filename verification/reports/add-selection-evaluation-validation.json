@@ -1,0 +1,15 @@
+{
+  "source": "verification/proof/DUTAdd64SelectionEvaluation.v",
+  "sha256": "cbf516ca18603312e70075d0a3a38b5a64b8175b51949952811e9d1e0f4a11b3",
+  "coqc": "passed",
+  "assumptions": "Closed under the global context",
+  "claim": "Successful actual eval_module yields one actual root state and type environment satisfying all 62 actual selection, arithmetic and type-dependency node equations.",
+  "original_assertion_completed": false,
+  "combined_snapshot": {
+    "source": "verification/proof/DUTAdd64CombinedEvaluation.v",
+    "sha256": "8db23a6fcd76285e238b47acb4ac4110494609da1a209b8be8fe598807c0beb6",
+    "coqc": "passed session74381 exit0",
+    "assumptions": "Closed under the global context",
+    "claim": "One actual settlement yields 62 node equations, full selection types, output connection and type, input widths/types."
+  }
+}
