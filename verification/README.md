@@ -24,6 +24,35 @@ Source-level design candidates and their evidence limits are mapped in
 
 ## Reproduction
 
+On this host, use the independently installed switch at
+`/home/chensj/.opam/nutshell-proof`. Its requested package versions are OCaml
+4.14.2, Coq 8.20.1, MathComp 1.19.0, and Dune 3.17.2, plus Zarith.
+Run commands from the repository root through the environment wrapper:
+
+```sh
+sh verification/scripts/with-proof-env.sh coqc --version
+sh verification/scripts/with-proof-env.sh make -C verification tool
+sh verification/scripts/with-proof-env.sh make -C verification original-endpoints JOBS=32
+```
+
+The wrapper selects this switch explicitly and clears inherited Coq/OCaml
+library overrides. Installing the switch does not validate the proof sources;
+the build and kernel checks below still need to succeed.
+
+`original-endpoints` builds the dependency closure of the seven currently
+implemented original assertions. CSR ID assertions 40–43 live in separate
+`CSRIdAssertion40.v` through `CSRIdAssertion43.v` files so their type certificates
+and final proofs can compile concurrently after shared dependencies finish.
+`OriginalCSRIdAssertions.v` preserves the original public names as aliases.
+The generated model and assertion statements are unchanged by this split.
+
+The ongoing misa work has a separate `misa-local` target for its dependency
+closure and recursive kernel checks. These local certificates and cycle
+contracts do not discharge original assertion 44. Their checked scope and
+remaining architectural correspondence obligations are recorded in
+[the local validation report](reports/misa-local-validation.json) and
+[the write-scope audit](reports/misa-write-scope.md).
+
 The `firrtl2coq` checkout comes from the requested `lyc-fix-prop` branch.
 Local tool corrections are recorded separately under `proof/tool-*.md`.
 

@@ -1,0 +1,271 @@
+{
+  "scope": "Completed local .aux timing observations; concurrent build, not isolated benchmarks or proof certificates",
+  "toolchain": "/home/chensj/.opam/nutshell-proof",
+  "modules": [
+    {
+      "source": "verification/proof/CSRIdHistory.v",
+      "sha256": "fc91796c069136f44643c521e411c696b089d11ce5c921d85e4e670af83d49a8",
+      "compile_seconds": 338.932,
+      "proof_build_seconds": 0.32100000000000006
+    },
+    {
+      "source": "verification/proof/CSRIdAssertion43.v",
+      "sha256": "2dd1f8ca65e454033b3db533e752af53c7930f675fe98bb095031c298d1cc98c",
+      "compile_seconds": 210.336,
+      "proof_build_seconds": 0.349
+    },
+    {
+      "source": "verification/proof/CSRIdAssertion42.v",
+      "sha256": "c8d0b2a2cfc6631831aaf7399f4e3cf159f944e2e50b323496e3baf000a750bb",
+      "compile_seconds": 209.583,
+      "proof_build_seconds": 0.338
+    },
+    {
+      "source": "verification/proof/CSRIdAssertion41.v",
+      "sha256": "122da33fd6e1fcaabeecc414c357668cfa61338e62c081ebaba661a653d31393",
+      "compile_seconds": 199.334,
+      "proof_build_seconds": 0.342
+    },
+    {
+      "source": "verification/proof/CSRIdAssertion40.v",
+      "sha256": "68816455d787df6cf7d86a28c233ef75bbf2efd7d9d0daf1e406337164a43c9b",
+      "compile_seconds": 188.07,
+      "proof_build_seconds": 0.325
+    },
+    {
+      "source": "verification/proof/CSRIdEdge.v",
+      "sha256": "909c136071162578d59a50fe16a8ccd2a998f4747ca13f9405b3908ce055c4e4",
+      "compile_seconds": 151.066,
+      "proof_build_seconds": 46.191
+    },
+    {
+      "source": "verification/proof/CSRIdObservation.v",
+      "sha256": "32e8e3ca139bb269e22744a508c89d931d1acab9a3c07c2460a86b70627c1651",
+      "compile_seconds": 141.47,
+      "proof_build_seconds": 78.824
+    },
+    {
+      "source": "verification/proof/NutCoreModel.v",
+      "sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+      "compile_seconds": 85.705,
+      "proof_build_seconds": 0
+    },
+    {
+      "source": "verification/proof/ALUWritebackPipelineContracts.v",
+      "sha256": "358e96f51897490c1ffaf119a7fe4e9c1fadb4a525741f76e03709861eca263f",
+      "compile_seconds": 73.957,
+      "proof_build_seconds": 13.591000000000001
+    },
+    {
+      "source": "verification/proof/NutCoreStatic.v",
+      "sha256": "468ad1ebb714a488abb6128db9f42a600526e9307a72768b6c8fdc44634d91a2",
+      "compile_seconds": 67.1,
+      "proof_build_seconds": 52.227999999999994
+    },
+    {
+      "source": "verification/proof/CSRIdBindings.v",
+      "sha256": "0b2fb5ab53d4f1d5ebbb446352abc07641af372dd5fe920f67a3422cc4837617",
+      "compile_seconds": 66.149,
+      "proof_build_seconds": 20.79800000000002
+    },
+    {
+      "source": "verification/proof/ActualRegisterLane.v",
+      "sha256": "9dea7932459c5b629b0c8df7d8abc746f9036325280067449699fc48fa1034dd",
+      "compile_seconds": 62.405,
+      "proof_build_seconds": 9.063
+    },
+    {
+      "source": "verification/proof/CSRIdInitial.v",
+      "sha256": "da3f412fe8c55a6613deb180ec5adacec34287c8e32dd18881e74ee64e4d61e7",
+      "compile_seconds": 52.306,
+      "proof_build_seconds": 0.024000000000000007
+    },
+    {
+      "source": "verification/proof/RFInitializationBase.v",
+      "sha256": "6319bda792ac3bcfe0a2448f07b87e677733e195fa4882737b9b0b407eaec795",
+      "compile_seconds": 45.323,
+      "proof_build_seconds": 0.20600000000000002
+    },
+    {
+      "source": "verification/proof/OriginalX0Assertion.v",
+      "sha256": "fa10532c3c4fb65efe2605eee993bbd337b066179149e56a73a3112e891d1422",
+      "compile_seconds": 43.583,
+      "proof_build_seconds": 10.498000000000001
+    },
+    {
+      "source": "verification/proof/DUTAdd64SelectionTypes.v",
+      "sha256": "acfb074c82c9d4430ab27fc75190808e7cdd9ebff7df7063c8e20e9c5a7e14be",
+      "compile_seconds": 40.221,
+      "proof_build_seconds": 10.215
+    },
+    {
+      "source": "verification/proof/CSRIdConeBindings.v",
+      "sha256": "536b848e1c0b3fa7c1609453ba50497903fd6d3ff7dec723f50a6752f4d9a7ab",
+      "compile_seconds": 38.657,
+      "proof_build_seconds": 6.302
+    },
+    {
+      "source": "verification/proof/ReferenceRFStateBindings.v",
+      "sha256": "b1d071afe76882b865853257c369a198687b2b05d46e0e6b89733cce53ad9fa5",
+      "compile_seconds": 36.946,
+      "proof_build_seconds": 7.600999999999994
+    },
+    {
+      "source": "verification/proof/OriginalLSUAssertion.v",
+      "sha256": "8121446e33195ca2c736d6be7f5d9067004cb141552c6c6bf8eefc8685263ac5",
+      "compile_seconds": 35.45,
+      "proof_build_seconds": 0.6200000000000001
+    },
+    {
+      "source": "verification/proof/OriginalALUAssertion.v",
+      "sha256": "63b3da9b77bc697a786eff149c40baffba958b12bf63b5d5b13e4afc2823495f",
+      "compile_seconds": 31.281,
+      "proof_build_seconds": 1.023
+    },
+    {
+      "source": "verification/proof/DUTOperandRFBindings.v",
+      "sha256": "53b75f2be94a81ea80518a7007e9c3df633cd72a24f2d131b0f8665c197872b6",
+      "compile_seconds": 31.278,
+      "proof_build_seconds": 1.817999999999999
+    },
+    {
+      "source": "verification/proof/ActualFlatEdgeView.v",
+      "sha256": "e5dae4a7a2047b3f04db8f08a167120f05f1dbbabb4b2191dbc84ebff02afe1e",
+      "compile_seconds": 29.57,
+      "proof_build_seconds": 0.161
+    },
+    {
+      "source": "verification/proof/LSUTypeEnvironment.v",
+      "sha256": "c44d344b853d0d440f8663eaa62735a3fad6139a391bfb668acb1c8a50b5b125",
+      "compile_seconds": 25.429,
+      "proof_build_seconds": 2.4329999999999687
+    },
+    {
+      "source": "verification/proof/RFWriteCone.v",
+      "sha256": "a15bef27c63c75fa8b3fcdca83ccaf20cb1be58c6d664bb78e4808b542b75aaa",
+      "compile_seconds": 15.886,
+      "proof_build_seconds": 0.217
+    },
+    {
+      "source": "verification/proof/CSRIdSemantics.v",
+      "sha256": "c963e0e68b0d28a85c05eeccaf6c883237f3ba7e211f34bddfb1448778bbd9e2",
+      "compile_seconds": 15.565,
+      "proof_build_seconds": 0.5850000000000001
+    },
+    {
+      "source": "verification/proof/ALUTypeEnvironment.v",
+      "sha256": "6353fdf3948a05009cdeeeee7184f0afeb5b156c207b5eca9405d17230211e28",
+      "compile_seconds": 15.482,
+      "proof_build_seconds": 2.3549999999999587
+    },
+    {
+      "source": "verification/proof/X0TypeEnvironment.v",
+      "sha256": "fc33c9c8ba9d10eb26d850f6e55dac799e5eaa8fb49fcb1fe51d9f376c9e2dd8",
+      "compile_seconds": 14.859,
+      "proof_build_seconds": 2.5109999999999983
+    },
+    {
+      "source": "verification/proof/LSUClassificationCone.v",
+      "sha256": "c055ef2c2b4b536523f17d8ecbac32c4dce4c936d47a452987eeeb3fa9cfd39d",
+      "compile_seconds": 13.338,
+      "proof_build_seconds": 3.552
+    },
+    {
+      "source": "verification/proof/RFBindings.v",
+      "sha256": "b9f6cc3a7925d147a9683b76769dc207fe7f6394e9487cc34bc2c074e69d474e",
+      "compile_seconds": 12.686,
+      "proof_build_seconds": 1.6629999999999998
+    },
+    {
+      "source": "verification/proof/X0Cone.v",
+      "sha256": "0f1f17a14335cdeb226331f10a612a11671ef6cb61153c149dde1593c26dbba0",
+      "compile_seconds": 12.397,
+      "proof_build_seconds": 0.265
+    },
+    {
+      "source": "verification/proof/DUTAdd64Cone.v",
+      "sha256": "b6d9392138d8f6e84371de94bf073b677e2dd9be821062fddfa5239e3f859804",
+      "compile_seconds": 12.021,
+      "proof_build_seconds": 0.86
+    },
+    {
+      "source": "verification/proof/ALUEncodingCone.v",
+      "sha256": "00dd9063a7006c5c73ecb7744b4c8be1d80b22e4c6534fc9b91972b9d83e451d",
+      "compile_seconds": 10.943,
+      "proof_build_seconds": 0.668
+    },
+    {
+      "source": "verification/proof/LoRFRegisterFacts.v",
+      "sha256": "3677a60c86f86f69260fa141c75277678054828b07344707ac2c56a73a96f47a",
+      "compile_seconds": 9.165,
+      "proof_build_seconds": 0.18200000000000002
+    },
+    {
+      "source": "verification/proof/LoRFInitializationFacts.v",
+      "sha256": "6245d07eef2c135fba402a4eaf924ff9bf81816485c3679a31fea72adc54b285",
+      "compile_seconds": 8.353,
+      "proof_build_seconds": 0.051
+    },
+    {
+      "source": "verification/proof/X0ConnectionEquations.v",
+      "sha256": "29db9479b6d666daea16bc3763e1d2118cebbbbbf0d5bf87483b93d58884b547",
+      "compile_seconds": 7.74,
+      "proof_build_seconds": 0.261
+    },
+    {
+      "source": "verification/proof/ParameterizedRFTransitionCone.v",
+      "sha256": "58aa2fbc3e38292fe72fe480cf15c7ffbe3b2708f9094dfb8a0b0a34c504cbd1",
+      "compile_seconds": 7.681,
+      "proof_build_seconds": 0.405
+    },
+    {
+      "source": "verification/proof/LoInputKeys.v",
+      "sha256": "25a04b956a88796899498825eb3c3c7e7ef02175436cf02d484eb84509e97f74",
+      "compile_seconds": 6.367,
+      "proof_build_seconds": 0.19700000000000004
+    },
+    {
+      "source": "verification/proof/LoRootInstances.v",
+      "sha256": "dac464c1010636ce0ec2fad8bb0e14f4379a4e5bf4373acb1409c168ce745232",
+      "compile_seconds": 4.733,
+      "proof_build_seconds": 0.016
+    },
+    {
+      "source": "verification/proof/LoRunObservation.v",
+      "sha256": "91b69dcdf943fccd1b4253aea15ad668966de9b75aea5ffe3f27ab441951f3f2",
+      "compile_seconds": 4.087,
+      "proof_build_seconds": 0.117
+    },
+    {
+      "source": "verification/proof/IBFHistory.v",
+      "sha256": "a57b626de0788aad8e14b070781803597b3020b53bbd4b90d980f1f89fa9fcb3",
+      "compile_seconds": 3.906,
+      "proof_build_seconds": 0.044
+    },
+    {
+      "source": "verification/proof/TLBRegisterProjection.v",
+      "sha256": "4b9d2f9c0b7b0021d1d51fb5481f599e358d3570aca91aa42ca964666cd6fc9f",
+      "compile_seconds": 3.46,
+      "proof_build_seconds": 0.10099999999999999
+    },
+    {
+      "source": "verification/proof/LoEvalInputs.v",
+      "sha256": "4bbc1b6d720d4547d3dbde320bfebfa2e81963175ae4f6fdd01d9a6bbae4f568",
+      "compile_seconds": 3.093,
+      "proof_build_seconds": 0.024
+    },
+    {
+      "source": "verification/proof/LoExpressionFacts.v",
+      "sha256": "8f459a6bd4117fb01bb01349c985315802c19f3e4fe9a7af5809a48ec57da7c5",
+      "compile_seconds": 2.91,
+      "proof_build_seconds": 0.04200000000000001
+    },
+    {
+      "source": "verification/proof/FastKeyCertificates.v",
+      "sha256": "0962c945b3bddc3601181d151a2b7ef06f51dfd4eb0fbcf12c29bf745b35d703",
+      "compile_seconds": 1.565,
+      "proof_build_seconds": 0.015
+    }
+  ],
+  "split_note": "CSR ID files were built concurrently; no serial baseline was measured, so these times do not establish a speedup ratio."
+}
