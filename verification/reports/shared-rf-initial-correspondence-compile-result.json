@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "SharedRFInitialCorrespondence"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 1,
+  "log": "shared-rf-initial-correspondence-import-compile.log",
+  "endpoints": {
+    "SharedRFInitialCorrespondence": {
+      "v": "d25c7fdc82021be59c7161f3e743e22c3c969d9a3390ae01cbfd40417d701f4d",
+      "vo": "3eb9d04c277d7867b56ae2775178bd3da1169b87f347ab14e872bf07bc7a3a15"
+    }
+  },
+  "note": "Initialization storage correspondence for same-index x1..31 only; no cycle preservation or checker-next alignment."
+}

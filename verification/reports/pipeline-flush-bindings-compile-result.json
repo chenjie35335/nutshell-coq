@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "PipelineFlushBindings"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 1,
+  "log": "pipeline-flush-bindings-resume-compile.log",
+  "endpoints": {
+    "PipelineFlushBindings": {
+      "v": "b7bc4556bd2218e1f752f87e580685ebe08229004bf19927cf5a66d819555798",
+      "vo": "5c07605f1d02a4a2281a08f8dfe8542bb565c37c7790ccec1672ff0282892b14"
+    }
+  },
+  "note": "Actual nine-statement flush path binding only; semantic coherence compiled separately."
+}

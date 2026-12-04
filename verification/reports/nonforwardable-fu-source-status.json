@@ -1,0 +1,235 @@
+{
+  "status": "paused_by_user_view_compile_interrupted",
+  "scope": "Actual edge_view and FU7967 in {2,3,4} imply selectors46007/46006 both [false]. Transport/gating contract only; not ISA result correctness.",
+  "exact_endpoint": "NonForwardableFUView.NonForwardableFUView.nonforwardable_fu_ex_selectors_false",
+  "premises": [
+    "actual edge_view",
+    "Store.acc7967 = from_nat3 2 OR from_nat3 3 OR from_nat3 4"
+  ],
+  "extra_behavioral_premises": [],
+  "fu_alias": "8015 = fit(UInt3,7967), proved through actual connections21833 and56470",
+  "type_plan": "Actual nine type-only node equations derive46207/46203 UInt1. Full wire frame certificates are transported by proven lane_type_from_frame; no assumed effective types or frame validity.",
+  "nodes": [
+    {
+      "statement": 16223,
+      "kind": "Snode",
+      "sink": 46046,
+      "body": "(@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (8021%num)) (@Eref VarOrder.T (8023%num)))",
+      "role": "type_only",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16224,
+      "kind": "Snode",
+      "sink": 46223,
+      "body": "(@Eprim_binop VarOrder.T (Bcomp Bneq) (@Eref VarOrder.T (8015%num)) (@Econst VarOrder.T (Fuint 1) [:: false]))",
+      "role": "value",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16225,
+      "kind": "Snode",
+      "sink": 46222,
+      "body": "(@Eprim_binop VarOrder.T (Bcomp Bneq) (@Eref VarOrder.T (8015%num)) (@Econst VarOrder.T (Fuint 1) [:: true]))",
+      "role": "value",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16226,
+      "kind": "Snode",
+      "sink": 46202,
+      "body": "(@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (46223%num)) (@Eref VarOrder.T (46222%num)))",
+      "role": "value",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16227,
+      "kind": "Snode",
+      "sink": 46221,
+      "body": "(@Eprim_binop VarOrder.T (Bcomp Bneq) (@Eref VarOrder.T (8099%num)) (@Econst VarOrder.T (Fuint 1) [:: false]))",
+      "role": "type_only",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16228,
+      "kind": "Snode",
+      "sink": 46220,
+      "body": "(@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (8099%num)) (@Eref VarOrder.T (8019%num)))",
+      "role": "type_only",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16229,
+      "kind": "Snode",
+      "sink": 46219,
+      "body": "(@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (46221%num)) (@Eref VarOrder.T (46220%num)))",
+      "role": "type_only",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16230,
+      "kind": "Snode",
+      "sink": 46207,
+      "body": "(@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (46219%num)) (@Eref VarOrder.T (46046%num)))",
+      "role": "type_only",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16231,
+      "kind": "Snode",
+      "sink": 46218,
+      "body": "(@Eprim_binop VarOrder.T (Bcomp Bneq) (@Eref VarOrder.T (8098%num)) (@Econst VarOrder.T (Fuint 1) [:: false]))",
+      "role": "type_only",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16232,
+      "kind": "Snode",
+      "sink": 46217,
+      "body": "(@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (8098%num)) (@Eref VarOrder.T (8019%num)))",
+      "role": "type_only",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16233,
+      "kind": "Snode",
+      "sink": 46216,
+      "body": "(@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (46218%num)) (@Eref VarOrder.T (46217%num)))",
+      "role": "type_only",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16234,
+      "kind": "Snode",
+      "sink": 46203,
+      "body": "(@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (46216%num)) (@Eref VarOrder.T (46046%num)))",
+      "role": "type_only",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16243,
+      "kind": "Snode",
+      "sink": 46209,
+      "body": "(@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (46202%num)) (@Econst VarOrder.T (Fuint 1) [:: false]))",
+      "role": "value",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16244,
+      "kind": "Snode",
+      "sink": 46007,
+      "body": "(@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (46207%num)) (@Eref VarOrder.T (46209%num)))",
+      "role": "value",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16245,
+      "kind": "Snode",
+      "sink": 46208,
+      "body": "(@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (46202%num)) (@Econst VarOrder.T (Fuint 1) [:: false]))",
+      "role": "value",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 16246,
+      "kind": "Snode",
+      "sink": 46006,
+      "body": "(@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (46203%num)) (@Eref VarOrder.T (46208%num)))",
+      "role": "value",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 21833,
+      "kind": "Sfcnct",
+      "sink": 8014,
+      "body": "(@Eref VarOrder.T (7967%num))",
+      "role": "value",
+      "generated_model_ast_equal": true
+    },
+    {
+      "statement": 56470,
+      "kind": "Sfcnct",
+      "sink": 8015,
+      "body": "(@Eref VarOrder.T (8014%num))",
+      "role": "value",
+      "generated_model_ast_equal": true
+    }
+  ],
+  "wire_frontier": [
+    {
+      "identifier": 7967,
+      "width": 3,
+      "wire_statement": 16750,
+      "no_node_overwrite_static_scan": true
+    },
+    {
+      "identifier": 8014,
+      "width": 3,
+      "wire_statement": 16844,
+      "no_node_overwrite_static_scan": true
+    },
+    {
+      "identifier": 8015,
+      "width": 3,
+      "wire_statement": 16186,
+      "no_node_overwrite_static_scan": true
+    },
+    {
+      "identifier": 8021,
+      "width": 1,
+      "wire_statement": 16183,
+      "no_node_overwrite_static_scan": true
+    },
+    {
+      "identifier": 8023,
+      "width": 1,
+      "wire_statement": 16182,
+      "no_node_overwrite_static_scan": true
+    }
+  ],
+  "source_hashes": {
+    "verification/proof/NutCoreModel.v": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+    "verification/NutCore.v": "cc9157b9490cf1fed4e33ae855c5951a3c9cf7710352ee48746134d7dcf3d64e",
+    "verification/proof/NonForwardableFUBindings.v": "12f5b4a2727353af39ca7f99d5fa052a3cdc379717c3a945c167c62955865886",
+    "verification/proof/NonForwardableFUSemantics.v": "3e584490c2742ffad51c2db7e9a9dae926eb1c2e9c9a8dd0d5530a5259aaa019",
+    "verification/proof/NonForwardableFUView.v": "1de63974278a4260efdd63af984b27a06c6e2b1c671c3869c753b66b9d7df31f",
+    "verification/scripts/generate-nonforwardable-fu-view.py": "463cf42bffb0c259d4324041a516cf64276d84dcdb015f4e17c6e5864ef1229b"
+  },
+  "module_status": {
+    "NonForwardableFUSemantics": {
+      "status": "coqc_passed",
+      "exit_code": 0,
+      "wall_seconds": 3.61,
+      "max_rss_kib": 1125100,
+      "closed_prints": 3,
+      "log": "verification/reports/nonforwardable-fu-semantics-check.log",
+      "vo_sha256": "6e5e779765047e7256b80e2cef99a4847b5f60b8960b7bbdc8357558c5850096"
+    },
+    "NonForwardableFUBindings": {
+      "status": "coqc_passed",
+      "log": "verification/reports/nonforwardable-fu-bindings-check.log",
+      "exit_code": 0,
+      "wall_seconds": 21.45,
+      "max_rss_kib": 2728044,
+      "closed_prints": 1,
+      "vo_sha256": "8812376f25c043f3ce339622f329443817a3f5c44d88f1d0dbb0e631d140f6fe"
+    },
+    "NonForwardableFUView": {
+      "status": "interrupted_user_paused",
+      "exit_code": 130,
+      "session_id": 67221,
+      "log": "verification/reports/nonforwardable-fu-view-check.log",
+      "source_sha256": "1de63974278a4260efdd63af984b27a06c6e2b1c671c3869c753b66b9d7df31f",
+      "compile_success": false,
+      "closed_audit_completed": false
+    }
+  },
+  "pure_repair": {
+    "initial_failure_log": "verification/reports/nonforwardable-fu-semantics-initial-failure.log",
+    "reason": "Reflexivity alone cannot normalize the padded AND for an unknown tail. Added fit_one/lsb and lift_cons normalization; theorem premises unchanged."
+  },
+  "validation_limits": "Pure semantics and actual finite bindings compiled; full actual View theorem remains source-only and unclaimed. No View compilation started.",
+  "no_shared_or_generated_source_changes": true,
+  "updated_utc": "2026-12-04T06:52:54.728310+00:00",
+  "active_sessions": []
+}

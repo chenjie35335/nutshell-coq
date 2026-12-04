@@ -1,0 +1,22 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ScoreboardEXWriterOrigin"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 1,
+  "log": "scoreboard-ex-writer-origin-case-compile.log",
+  "endpoints": {
+    "ScoreboardEXWriterOrigin": {
+      "v": "e1d0c74e4470851c47f8309fb9d5dbd83391d1a8cc4145cbacc8cbea7a23e03a",
+      "vo": "d9a529d203ce25e1f7ce1d6b9c3a71db9c15594aea63a1cbd59a216c0321cf11"
+    }
+  },
+  "theorem": "ex_writer_origin",
+  "meaning": "Under global reset and EX flush off, every resident EX writer in the next actual view either came from current capture with matching actual issue rd8332, or was already the same-index resident writer with capture off.",
+  "limitations": [
+    "Does not assume or establish scoreboard coverage by itself.",
+    "No statement of ISA/reference correspondence or original assertion completion.",
+    "Recursive coqchk pending."
+  ]
+}

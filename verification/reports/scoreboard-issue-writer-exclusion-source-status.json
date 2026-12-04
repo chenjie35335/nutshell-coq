@@ -1,0 +1,20 @@
+{
+  "status": "source_prepared_not_compiled",
+  "modules": {
+    "ScoreboardWriterExclusion": "47734f9ed129ffa81c3b591a5d371e95ea436b5086feb7b84c6377067907d3cf",
+    "ScoreboardIssueWriterExclusion": "af0193f1fe11ed3c31d7007f4e91f6c13eef98cbaeff2a26291fc5d0bbacce48"
+  },
+  "interface_review": "Source 1: 8099 via shift/extract statements 16254/16255 to 46197. Source 2: 8098 via 16259/16260 to 46193. Matches IssueEvent admission endpoints.",
+  "premises": [
+    "pipeline_busy_coverage at actual view remains explicit",
+    "actual capture and no EX/WB forwarding",
+    "source index nonzero"
+  ],
+  "remaining": [
+    "Compile dependency closure",
+    "Discharge coverage through verified real execution history",
+    "Connect resulting writer exclusion to ordered architectural operand state"
+  ],
+  "original_assertions_closed": 0,
+  "review_fix": "Explicitly import Env_with_implicit_widths for instantiated Store namespace."
+}

@@ -1,0 +1,22 @@
+{
+  "status": "source_prepared_not_compiled_pure_mirror_checked",
+  "source": "verification/proof/EXWBCheckerTokenOrder.v",
+  "sha256": "c59b84e389b6b2b6b61d16d3ae66b42aab50de2b8bf7753f999407d245142b60",
+  "invariant": "All IDs including last_seen < k; last_seen before all slots; checker before WB and EX, WB before EX",
+  "step": "advance k plus remember old checker preserves invariant at S k",
+  "missing": "Real token_history lift and initial last_seen correspondence; this source is not compilation evidence",
+  "observation_boundary": "Nonempty checker slot / actual9772 valid, not assertion enable or architectural retirement",
+  "repairs": [
+    "Explicit Env_with_implicit_widths import for instantiated Store namespace",
+    "Explicit andb/negb simplification before arithmetic in exhaustive branch proof"
+  ],
+  "pure_check": {
+    "exit_code": 0,
+    "closed_endpoints": 3,
+    "source": "verification/reports/TokenOrderPureCheck.v",
+    "source_sha256": "32c2c504e8326ecb21a1442e1ec3a635c2335c23e87c3b593433a9fc8e9d4e6c",
+    "log": "verification/reports/token-order-pure-resumed-check.log",
+    "scope": "Coq/mathcomp mirror of actual advance branch structure, abstract Store nat -> bool; all Order proof bodies retained",
+    "limitation": "Not a compilation or kernel certificate for EXWBCheckerTokenOrder or actual DUT"
+  }
+}

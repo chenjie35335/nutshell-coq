@@ -1,0 +1,15 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "DUTDecodedADDChecker"
+  ],
+  "exit_code": 0,
+  "log": "dut-decoded-add-checker-current-compile.log",
+  "note": "Conditional fixed ADD checker: requires privilege and operand correspondence premises; not original assertion76.",
+  "endpoints": {
+    "DUTDecodedADDChecker": {
+      "v": "52803a72bdfd36e730ece1cd72c92ba12bcba7211c99cc85af76e6ffef4ca974",
+      "vo": "66840ff130ca8069403e92d8e31a5340604f8e4462ea7fb7636823c3ed1c9f98"
+    }
+  }
+}

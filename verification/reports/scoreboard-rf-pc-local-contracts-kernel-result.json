@@ -1,0 +1,50 @@
+{
+  "check": "recursive coqchk (no admit/norec flags)",
+  "exit_code": 0,
+  "session": 30863,
+  "scope": [
+    "ScoreboardCoverageBase",
+    "SharedRFInitialCorrespondence",
+    "WBUBubbleReferenceSharedHold",
+    "PCWidthObservation",
+    "PipelineFlushCoherence",
+    "PipelineResetCoherence",
+    "ScoreboardIssueEvent"
+  ],
+  "log": "scoreboard-rf-pc-local-contracts-kernel.log",
+  "elapsed_seconds": 2305.05,
+  "endpoints": {
+    "ScoreboardCoverageBase": {
+      "v": "db29703bed9767498a078395beb091ce93558335c65c049f8ea8a60d4db50576",
+      "vo": "b119edc580c8377f116793351433c7bb82d7e266b3f2267e09346b353a2a6a1d"
+    },
+    "SharedRFInitialCorrespondence": {
+      "v": "d25c7fdc82021be59c7161f3e743e22c3c969d9a3390ae01cbfd40417d701f4d",
+      "vo": "3eb9d04c277d7867b56ae2775178bd3da1169b87f347ab14e872bf07bc7a3a15"
+    },
+    "WBUBubbleReferenceSharedHold": {
+      "v": "260eb9035a1e81d37b94e56dfcb3595249009a7ce2f19e4426e52a029de8ba1c",
+      "vo": "3a6c2b16256a41a98b997f77a5157463cd05f616a2f6fd8c82691195e9b2b01a"
+    },
+    "PCWidthObservation": {
+      "v": "c37af8c98c379e39692ab847bf4f61517339e92d42679299cdabf1582955848a",
+      "vo": "6536690cfd6bb047df1a7443692fe51f7da35680f6733af2574e0707c109e2db"
+    },
+    "PipelineFlushCoherence": {
+      "v": "b26bba3d93382896f97e5a8e2c60ed7260ec2cd824ed5106529585404ead17ee",
+      "vo": "d35d2bb8a4fedfe8007406cb7684e106014ea99be71dcb20f64e6e11ddac75d2"
+    },
+    "PipelineResetCoherence": {
+      "v": "15290e7dc00d45e193326ccd8adaa483b5040907e6c6db2f9087a89b702971e0",
+      "vo": "f7c191c2ee4bace58b401c2660e2a450de8895dd11b6cc7f87c9c883bc62fb00"
+    },
+    "ScoreboardIssueEvent": {
+      "v": "1e20cd7b7c0fb77f5834d327cc7240b3bd4174e08867da2947294ca665884e58",
+      "vo": "8d7a39be9a5ad1c6c1cbca4525981adb20b3068a500620194a4dab835feae3c3"
+    }
+  },
+  "limitations": [
+    "No new original assertion completion",
+    "Does not check the pending CoverageStep or SecondEdgeBase modules"
+  ]
+}

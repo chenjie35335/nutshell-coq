@@ -1,0 +1,83 @@
+{
+  "status": "all_three_modules_coqc_passed_paused_no_further_work",
+  "endpoint": "DUTLSUForwardWriteback.lsu_forward_to_next_wb_data",
+  "premises": [
+    "two adjacent actual edge_views sharing full intermediate state and choices",
+    "actual capture8256 nonzero",
+    "actual FU7967 = from_nat3 1"
+  ],
+  "conclusion": "next WB8025 = previous EX forward8017",
+  "scope": "datapath equality only; no LSU completion, valid WB, memory transaction, ISA correctness, or A-extension correctness claim",
+  "forward_value_premises": [
+    "one actual edge_view",
+    "FU7967 = from_nat3 1"
+  ],
+  "forward_value_conclusion": "8017 = fit64(41694)",
+  "reuse": [
+    "AFV 14 actual statements and type certificates unchanged",
+    "NonForwardableFUSemantics arbitrary-word false Band lemma",
+    "WBUFiveLaneContract capture transport",
+    "WBUFiveLaneCapture actual commit-port field type",
+    "ICP issue+live -> WBcapture optional wrapper"
+  ],
+  "new_actual_binding": "stmt21818:8259 <- 41694",
+  "sources": {
+    "verification/proof/DUTLSUCommitBinding.v": "3e9837341322ab10352e0955d253371b7603fb63b0c7a49f7206153b44c012e4",
+    "verification/proof/DUTLSUForwardValue.v": "2f952a288608366ae5f601191243074a18a481ae4575544ee1bda5423c5fa506",
+    "verification/proof/DUTLSUForwardWriteback.v": "a6dff86b1869f6fcc37185774ceaad88459aa12c25298f6558beab6994842574",
+    "verification/scripts/lsu-forward-contract.py": "2d2617e0624fe34acfb3827ee7af1742a60f9e47dc02a48721ec2cf1e35ded6b"
+  },
+  "generator_syntax": "passed",
+  "compile_order": [
+    "DUTLSUCommitBinding",
+    "DUTLSUForwardValue",
+    "DUTLSUForwardWriteback"
+  ],
+  "memory_estimate_gib": {
+    "DUTLSUCommitBinding": "3-5",
+    "DUTLSUForwardValue": "9-12",
+    "DUTLSUForwardWriteback": "10-14"
+  },
+  "compile_status": "All exit0. Pause cleanup attempted SIGINT of exact Writeback process, but no matching process remained (pkill exit1); session72411 returned exit0. No new compilation/check started.",
+  "original_assertions_completed": [],
+  "generated_model_changed": false,
+  "compilations": {
+    "DUTLSUCommitBinding": {
+      "session": 89052,
+      "exit_status": 0,
+      "elapsed_seconds": 21.59,
+      "peak_rss_kib": 3111600,
+      "closed_audits": 1,
+      "artifacts": {
+        "verification/proof/DUTLSUCommitBinding.v": "3e9837341322ab10352e0955d253371b7603fb63b0c7a49f7206153b44c012e4",
+        "verification/proof/DUTLSUCommitBinding.vo": "5f05efea6c9a504b320a15be95977bea3a2e174af3c836fca80e907591c246f2",
+        "verification/reports/lsu-commit-binding-compile.log": "b399fad01eb9aa539950f374237033884f5a81ca09deba203c73321bf2df6485"
+      }
+    },
+    "DUTLSUForwardValue": {
+      "session": 37822,
+      "exit_status": 0,
+      "elapsed_seconds": 58.77,
+      "peak_rss_kib": 6251128,
+      "closed_audits": 1,
+      "artifacts": {
+        "verification/proof/DUTLSUForwardValue.v": "2f952a288608366ae5f601191243074a18a481ae4575544ee1bda5423c5fa506",
+        "verification/proof/DUTLSUForwardValue.vo": "ad8febac8bf12a13c9f2fd8e248ea3295bf7135c48c1c0927e6659175fe8693a",
+        "verification/reports/lsu-forward-value-compile.log": "dbc1607c3bf95932f8fe88e2756c24d48622c0f8108380de69530e2756fcd181"
+      }
+    },
+    "DUTLSUForwardWriteback": {
+      "session": 72411,
+      "exit_status": 0,
+      "elapsed_seconds": 175.94,
+      "peak_rss_kib": 11483000,
+      "closed_audits": 3,
+      "artifacts": {
+        "verification/proof/DUTLSUForwardWriteback.v": "a6dff86b1869f6fcc37185774ceaad88459aa12c25298f6558beab6994842574",
+        "verification/proof/DUTLSUForwardWriteback.vo": "6db7e8820b28748239fd55bc0b3f4631a925f52a6c78f4f4ef7feebe4d3c6f23",
+        "verification/reports/lsu-forward-writeback-compile.log": "3b80b75542ed2bd78de52b952b93ccc29713e086da578f50c8fd208f8b224536"
+      }
+    }
+  },
+  "recursive_kernel_check": "not run"
+}

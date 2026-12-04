@@ -1,0 +1,107 @@
+{
+  "scope": "PC payload transport, not architectural PC correctness or ordered retirement",
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "firrtl_sha256": "e66e46cb339a66abf2ba46b3e7da1aacf00da0c1ee2f7b3e86d5ed8aba2369a4",
+  "source": [
+    "src/main/scala/utils/Pipeline.scala:23-32",
+    "src/main/scala/nutcore/backend/ooo/Backend.scala:684-685",
+    "src/main/scala/nutcore/backend/seq/WBU.scala:105-107"
+  ],
+  "ex": {
+    "register": 7676,
+    "width": 39,
+    "capture": 8324,
+    "source": 8377,
+    "observed_alias": 8007
+  },
+  "wb": {
+    "register": 7564,
+    "width": 39,
+    "capture": 8256,
+    "source": 8316,
+    "observed_alias": 7919
+  },
+  "checker": {
+    "register": 8386,
+    "width": 64,
+    "source": 8385,
+    "observed_alias": 8601,
+    "extension": "sign extension of WB 39-bit PC, bit 38 repeated 25 times"
+  },
+  "statements": [
+    {
+      "position": 55997,
+      "ast": "(@Sreg VarOrder.T (@mk_freg VarOrder.T (7676%num) (Fuint 39) (1298%num) (@Rst VarOrder.T (@Econst VarOrder.T (Fuint 1) [:: false]) (@Eref VarOrder.T (7676%num)))))"
+    },
+    {
+      "position": 56725,
+      "ast": "(@Sfcnct VarOrder.T (7676%num) (@Eref VarOrder.T (7675%num)))"
+    },
+    {
+      "position": 56052,
+      "ast": "(@Snode VarOrder.T (7675%num) (@Emux VarOrder.T (@Eref VarOrder.T (8324%num)) (@Eref VarOrder.T (8377%num)) (@Eref VarOrder.T (7676%num))))"
+    },
+    {
+      "position": 56476,
+      "ast": "(@Sfcnct VarOrder.T (8007%num) (@Eref VarOrder.T (7676%num)))"
+    },
+    {
+      "position": 21761,
+      "ast": "(@Sfcnct VarOrder.T (8316%num) (@Eref VarOrder.T (8007%num)))"
+    },
+    {
+      "position": 56114,
+      "ast": "(@Sreg VarOrder.T (@mk_freg VarOrder.T (7564%num) (Fuint 39) (1298%num) (@Rst VarOrder.T (@Econst VarOrder.T (Fuint 1) [:: false]) (@Eref VarOrder.T (7564%num)))))"
+    },
+    {
+      "position": 56781,
+      "ast": "(@Sfcnct VarOrder.T (7564%num) (@Eref VarOrder.T (7563%num)))"
+    },
+    {
+      "position": 56176,
+      "ast": "(@Snode VarOrder.T (7563%num) (@Emux VarOrder.T (@Eref VarOrder.T (8256%num)) (@Eref VarOrder.T (8316%num)) (@Eref VarOrder.T (7564%num))))"
+    },
+    {
+      "position": 56557,
+      "ast": "(@Sfcnct VarOrder.T (7919%num) (@Eref VarOrder.T (7564%num)))"
+    },
+    {
+      "position": 55751,
+      "ast": "(@Snode VarOrder.T (8615%num) (@Eprim_unop VarOrder.T (Uextr 38 38) (@Eref VarOrder.T (7919%num))))"
+    },
+    {
+      "position": 55752,
+      "ast": "(@Snode VarOrder.T (8614%num) (@Eprim_unop VarOrder.T (Uextr 0 0) (@Eref VarOrder.T (8615%num))))"
+    },
+    {
+      "position": 55753,
+      "ast": "(@Snode VarOrder.T (8613%num) (@Emux VarOrder.T (@Eref VarOrder.T (8614%num)) (@Econst VarOrder.T (Fuint 25) [:: true; true; true; true; true; true; true; true; true; true; true; true; true; true; true; true; true; true; true; true; true; true; true; true; true]) (@Econst VarOrder.T (Fuint 25) [:: false; false; false; false; false; false; false; false; false; false; false; false; false; false; false; false; false; false; false; false; false; false; false; false; false])))"
+    },
+    {
+      "position": 55754,
+      "ast": "(@Snode VarOrder.T (8385%num) (@Eprim_binop VarOrder.T Bcat (@Eref VarOrder.T (8613%num)) (@Eref VarOrder.T (7919%num))))"
+    },
+    {
+      "position": 55755,
+      "ast": "(@Sreg VarOrder.T (@mk_freg VarOrder.T (8386%num) (Fuint 64) (7923%num) (@Rst VarOrder.T (@Econst VarOrder.T (Fuint 1) [:: false]) (@Eref VarOrder.T (8386%num)))))"
+    },
+    {
+      "position": 55987,
+      "ast": "(@Sfcnct VarOrder.T (8386%num) (@Eref VarOrder.T (8385%num)))"
+    },
+    {
+      "position": 55877,
+      "ast": "(@Sfcnct VarOrder.T (8601%num) (@Eref VarOrder.T (8386%num)))"
+    }
+  ],
+  "proof_status": "EX, WB and checker PC local contracts coqc passed. Checker contract four Print Assumptions Closed; exact per-node-normalized sign extension and width. PCPipelineObservation aggregate source uncompiled.",
+  "uncompiled_sources": {
+    "verification/proof/PCPipelineObservation.v": "d7f01638c935496437fa11f77930dddb2f34a219eea2c8e5b2260ed363a9a6c1"
+  },
+  "remaining_pc_obligations": [
+    "Compile PCPipelineObservation aggregation of EX\u2192WB\u2192checker",
+    "Prove normalized sign-extension equals canonical sext25 for size39 input if needed",
+    "Integrate PC with valid token history and architectural reference PC",
+    "Recursive kernel check of new PC modules"
+  ]
+}

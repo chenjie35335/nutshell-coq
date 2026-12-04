@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ReferenceRFSharedTypeCertificates"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 2,
+  "log": "reference-rf-shared-type-certificates-membership-compile.log",
+  "endpoints": {
+    "ReferenceRFSharedTypeCertificates": {
+      "v": "7bdf8b1674545ed1067a1c0f548447e7b7be65b08c0168f0a431f17379ee3519",
+      "vo": "0853c2098e7a0054cd8338d5df46e9afbeb7a22a4a922b7a63fa098178fb935c"
+    }
+  },
+  "note": "Actual type certificates for all reference RF invalid paths; hold semantics separately pending."
+}

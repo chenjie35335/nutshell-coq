@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "WBUBubbleReferenceSharedHold"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 1,
+  "log": "wbu-bubble-reference-shared-hold-compile.log",
+  "endpoints": {
+    "WBUBubbleReferenceSharedHold": {
+      "v": "260eb9035a1e81d37b94e56dfcb3595249009a7ce2f19e4426e52a029de8ba1c",
+      "vo": "3a6c2b16256a41a98b997f77a5157463cd05f616a2f6fd8c82691195e9b2b01a"
+    }
+  },
+  "note": "WB bubble with reset7922 off entails all reference x1..31 storage hold one cycle later, with reference reset8902 off. No PC/CSR guarantee or full ISA invariant."
+}

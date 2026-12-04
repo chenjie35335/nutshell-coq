@@ -1,0 +1,13 @@
+{
+  "module": "ScoreboardFirstEdgeBase",
+  "status": "coqc_passed",
+  "previous_session": 87382,
+  "previous_exit_code": 130,
+  "reason": "Deliberately interrupted after the final rewrite tactic failed to return; all three carry facts had completed. This is not a proof failure or a successful compile.",
+  "change": "Replace rewrite search with three explicit Logic.eq_trans applications and conjunction constructors; theorem statement unchanged.",
+  "session": 13517,
+  "log": "verification/reports/scoreboard-first-edge-base-direct-compile.log",
+  "original_assertions_closed_by_this_change": 0,
+  "exit_code": 0,
+  "closed_theorems": 2
+}

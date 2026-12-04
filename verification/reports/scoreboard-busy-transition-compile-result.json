@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ScoreboardBusyTransition"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 3,
+  "log": "ScoreboardBusyTransition-constant-compile.log",
+  "endpoints": {
+    "ScoreboardBusyTransition": {
+      "v": "c2222094f0581ba9beb67bd4e09241a812e21470ae1d41754189b954a0a57495",
+      "vo": "b8ce7dbd1476c453103a2a8ef28ffa6d4ea3892fb4cd8b04b985ddacc838e6bd"
+    }
+  },
+  "note": "Actual busy45968 initial-zero, physical next and two-view exact reset/flush/set/clear transitions. Flush expression retains lowered bitwise form; no coverage/history or ISA invariant claimed."
+}

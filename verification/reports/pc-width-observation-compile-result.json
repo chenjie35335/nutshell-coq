@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "PCWidthObservation"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 5,
+  "log": "pc-width-observation-resume-compile.log",
+  "endpoints": {
+    "PCWidthObservation": {
+      "v": "c37af8c98c379e39692ab847bf4f61517339e92d42679299cdabf1582955848a",
+      "vo": "6536690cfd6bb047df1a7443692fe51f7da35680f6733af2574e0707c109e2db"
+    }
+  },
+  "note": "Actual EX/WB widths and canonical sign-extended PC payload transfer; no external width premise on aggregate endpoints, no architectural PC/refinement claim. Recursive coqchk not run for this module."
+}

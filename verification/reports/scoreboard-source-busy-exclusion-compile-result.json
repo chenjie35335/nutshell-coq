@@ -1,0 +1,72 @@
+{
+  "scope": "Actual source busy-bit bridge and conditional nonzero-source resident-writer exclusion; not a reachable coverage proof or original assertion completion",
+  "modules": [
+    {
+      "module": "ScoreboardSourceBusyBindings",
+      "log": "verification/reports/ScoreboardSourceBusyBindings-resume-compile.log",
+      "exit_status": 0,
+      "closed_count": 1,
+      "artifacts": {
+        "v": {
+          "path": "verification/proof/ScoreboardSourceBusyBindings.v",
+          "sha256": "e255abea3bba66b09f4619cdd58c35cf6901cd8ff2fd015c21de5cfad668f845"
+        },
+        "vo": {
+          "path": "verification/proof/ScoreboardSourceBusyBindings.vo",
+          "sha256": "a86c973d22d8f40e74709954dc542b44eb7c500d636f689772eec5a2450346ab"
+        }
+      }
+    },
+    {
+      "module": "ScoreboardSourceBusyView",
+      "log": "verification/reports/ScoreboardSourceBusyView-resume-compile.log",
+      "exit_status": 0,
+      "closed_count": 5,
+      "artifacts": {
+        "v": {
+          "path": "verification/proof/ScoreboardSourceBusyView.v",
+          "sha256": "15ffac95c2efde6831d38babf53b9fee0f1760987b56fabdc33bea46b1a10831"
+        },
+        "vo": {
+          "path": "verification/proof/ScoreboardSourceBusyView.vo",
+          "sha256": "3cb0577152ae7cbddd73f2f5b11118def5311491b0d1b82c1dd1014909ad9dfa"
+        }
+      }
+    },
+    {
+      "module": "ScoreboardWriterExclusion",
+      "log": "verification/reports/ScoreboardWriterExclusion-zarith-compile.log",
+      "exit_status": 0,
+      "closed_count": 2,
+      "artifacts": {
+        "v": {
+          "path": "verification/proof/ScoreboardWriterExclusion.v",
+          "sha256": "4d7f1d3424bb26c35106a3b6ce8943b489aee89ba1791b6e2687b1786984fbb9"
+        },
+        "vo": {
+          "path": "verification/proof/ScoreboardWriterExclusion.vo",
+          "sha256": "4e5177cd2af7b26819e7321dcd76caec46c3008f618e57a87a7139e4e4ffddf1"
+        }
+      }
+    },
+    {
+      "module": "ScoreboardIssueWriterExclusion",
+      "log": "verification/reports/ScoreboardIssueWriterExclusion-zarith-compile.log",
+      "exit_status": 0,
+      "closed_count": 2,
+      "artifacts": {
+        "v": {
+          "path": "verification/proof/ScoreboardIssueWriterExclusion.v",
+          "sha256": "0923348beb59b0ab728b693fe3c753d5c649c2920c39a8be85af34a8e72f8087"
+        },
+        "vo": {
+          "path": "verification/proof/ScoreboardIssueWriterExclusion.vo",
+          "sha256": "e791fd3ba4da5d5a3622ba67656b947592f2d573607e8b66878cf1785e49bb7a"
+        }
+      }
+    }
+  ],
+  "repairs": "Added explicit Coq ZArith imports to both Exclusion modules so %num node identifiers elaborate to VarOrder.T. No theorem premises changed.",
+  "kernel_check": "coqc and Print Assumptions only; no new recursive coqchk",
+  "generated_model_modified": false
+}

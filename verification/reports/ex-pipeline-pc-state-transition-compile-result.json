@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "EXPipelinePCStateTransition"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 2,
+  "log": "ex-pipeline-pc-state-transition-compile.log",
+  "endpoints": {
+    "EXPipelinePCStateTransition": {
+      "v": "9c48a0c5e61a474b222c1eda5690a09115c255d5869d863ad09f652e239c1e6a",
+      "vo": "f66175a62aa8f0149f4e89f9f296d1cb9fbafc09b53c4963e218327870d7d2c4"
+    }
+  },
+  "note": "EX valid/payload/raw-wen/PC capture and hold only; not an architectural-history invariant."
+}

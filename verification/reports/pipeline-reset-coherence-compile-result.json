@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "PipelineResetCoherence"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 1,
+  "log": "pipeline-reset-coherence-compile.log",
+  "endpoints": {
+    "PipelineResetCoherence": {
+      "v": "15290e7dc00d45e193326ccd8adaa483b5040907e6c6db2f9087a89b702971e0",
+      "vo": "f7c191c2ee4bace58b401c2660e2a450de8895dd11b6cc7f87c9c883bc62fb00"
+    }
+  },
+  "note": "Actual reset aliases8144 and7922 equal pipeline reset1297. Not assertion completion."
+}

@@ -1,0 +1,22 @@
+{
+  "check": "coqc and Print Assumptions",
+  "checks": [
+    {
+      "module": "ScoreboardClearMaskCone",
+      "exit_code": 0,
+      "closed_theorems": 1,
+      "log": "scoreboard-clear-mask-cone-size-compile.log",
+      "v": "4552e1b82c5aa6910c829b8351300bd80c71d5322d9d4004a70415cdd38ff169",
+      "vo": "4b6bc5afd909b725998636b544327c4f1cedeffbb1f760fcb57a916793dc08ce"
+    },
+    {
+      "module": "ScoreboardClearMask",
+      "exit_code": 0,
+      "closed_theorems": 3,
+      "log": "scoreboard-clear-mask-zext-compile.log",
+      "v": "85b06ec6ee218fd823cf3bd7cc16a67bab1e43d2492cbbb76f7003d8f0b8c119",
+      "vo": "bc3f30d07313860a500509c96539fddba196d22650451c93c2c376cd240f6a7e"
+    }
+  ],
+  "note": "Actual clear mask is zero or WB destination onehot; live EX raw writer at the same nonzero destination forces clear zero. No ISA/history correspondence assumptions; recursive coqchk not run."
+}

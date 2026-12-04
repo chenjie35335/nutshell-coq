@@ -1,0 +1,24 @@
+{
+  "status": "coqc_passed",
+  "session": 47022,
+  "exit_code": 0,
+  "elapsed": "19:31.29",
+  "maximum_rss_kib": 30653852,
+  "assumptions_closed": [
+    "execute_tail_coverage",
+    "execute_samples_coverage",
+    "successful_run_coverage",
+    "successful_run_root_coverage"
+  ],
+  "scope": "Real Initial and arbitrary successful sampled execution, with actual first/second edge bases and general cycle preservation. No external coverage/Step premise. Does not prove ISA operand correspondence.",
+  "recursive_kernel_check": "not yet run for this history module",
+  "hashes": {
+    "verification/proof/ScoreboardCoverageHistory.v": "4a270d58031796742cc00e3f79e7f61c75e48c8c9993813565f0e1cafd20e18d",
+    "verification/proof/ScoreboardCoverageHistory.vo": "3360d1475b1d65de455f3fd1d069d55a0ba23af38d970cc4863af5e59b97a33b",
+    "verification/proof/LoExecuteSamplesInversion.v": "e5c8bbba7956b086338e5fc377476c528713236e331aff34ff350852bdc255e4",
+    "verification/proof/LoExecuteSamplesInversion.vo": "8dac5c7db38b094a05429271d99be8b2a82bd0f68ef455227cdf58732994e96f",
+    "verification/proof/LoRunSamplesInversion.v": "e07e83e14044cf694fe5af9d4c623ee23cab59f3faae18f41f01d68df5330e96",
+    "verification/proof/LoRunSamplesInversion.vo": "da429060d4bf6f6accca3298e88a9be42d016056e8f68bc8bae6bbc54d39eaf8",
+    "verification/reports/scoreboard-coverage-history-inversion-compile.log": "4e173b3a815252e33f9309075ecc05715f93a037fd2a685cf78bed51679c7fdf"
+  }
+}

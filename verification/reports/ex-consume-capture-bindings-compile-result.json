@@ -1,0 +1,11 @@
+{
+  "status": "coqc_pass",
+  "exit_code": 0,
+  "session_id": 67366,
+  "scope": "Only EXConsumeCaptureBindings compiled; EXConsumeCapture and EXWBTokenConservation remain source-only",
+  "hashes": {
+    "verification/proof/EXConsumeCaptureBindings.v": "d2da313e3c0d0a710278cfbbf8027a0991a6d55114e5e69d7467c3a02edca5c1",
+    "verification/proof/EXConsumeCaptureBindings.vo": "629af116ae8910f38f6a77b7c6188d60e946089ab2128cf73fe84f521ef89ec9",
+    "verification/reports/ex-consume-capture-bindings-compile.log": "3d3911b88dde840a9cd0443f3f74c177142473472391ef4bfb57b173bf0b0349"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "source_prepared_not_compiled",
+  "reason": "Parent requested no compilation while memory-heavy jobs active",
+  "files": {
+    "EXConsumeCaptureBindings.v": "d2da313e3c0d0a710278cfbbf8027a0991a6d55114e5e69d7467c3a02edca5c1",
+    "EXConsumeCapture.v": "b83bee2d54a921b7ded83e6220fdf3d2adcd350a9c6393ec969fd2c3b41501f9",
+    "EXWBTokenConservation.v": "58b108bcd597c85797647fa4ec19ec1f0772d0d01f3c4040d02a29beb096ab67"
+  },
+  "scope": "Actual consume8384=capture8256; normal reset/flush-off EX/WB occupancy events and token count conservation only",
+  "not_claimed": [
+    "ISA refinement",
+    "eventual retirement",
+    "global unique or ordered retirement"
+  ],
+  "external_step_assumptions": false
+}

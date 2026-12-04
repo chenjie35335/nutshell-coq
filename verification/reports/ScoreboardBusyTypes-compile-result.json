@@ -1,0 +1,16 @@
+{
+  "check": "coqc",
+  "scope": [
+    "ScoreboardBusyTypes"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 1,
+  "log": "ScoreboardBusyTypes-resume-compile.log",
+  "endpoints": {
+    "ScoreboardBusyTypes": {
+      "v": "d8189711461a45bdfc70814e901bc060da09bbaec72a39d0224fe5e605bb0deb",
+      "vo": "19f48b395fd96d36998de14d788a242aa7d5bb8f6ddb762d3364218c45a19b1d"
+    }
+  },
+  "note": "Busy register and node binding/type infrastructure; transition checked separately."
+}

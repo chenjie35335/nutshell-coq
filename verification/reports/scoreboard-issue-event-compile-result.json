@@ -1,0 +1,40 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ScoreboardIssueEventBindings",
+    "ScoreboardIssueEvent"
+  ],
+  "modules": {
+    "ScoreboardIssueEventBindings": {
+      "log": "scoreboard-issue-event-bindings-compile.log",
+      "exit_code": 0,
+      "closed_theorems": 2,
+      "sha256": {
+        "v": "a1a375bddf7bf2d9b44f339cbf738dc769f37a05b0e355c0449bf7b2a060b3c0",
+        "vo": "e2238ae995ed59f4c390c6970f221046c430cbe9e5922ee9f5af3f33d9f864af"
+      }
+    },
+    "ScoreboardIssueEvent": {
+      "log": "scoreboard-issue-event-compile.log",
+      "exit_code": 0,
+      "closed_theorems": 4,
+      "sha256": {
+        "v": "1e20cd7b7c0fb77f5834d327cc7240b3bd4174e08867da2947294ca665884e58",
+        "vo": "8d7a39be9a5ad1c6c1cbca4525981adb20b3068a500620194a4dab835feae3c3"
+      }
+    }
+  },
+  "endpoints": [
+    "issue_fire_equals_capture",
+    "capture_implies_valid",
+    "capture_src1_admission",
+    "capture_src2_admission"
+  ],
+  "meaning": "Actual scoreboard issueFire46039 equals EXcapture8324; capture nonzero implies out.valid8379=true; no EX/WB forwarding for a captured source implies its extracted busy bit false.",
+  "limitations": [
+    "Does not establish outstanding-writer coverage of busy.",
+    "Does not establish arbitrary-register operand or ISA correspondence.",
+    "No new original assertions discharged.",
+    "Recursive coqchk pending."
+  ]
+}

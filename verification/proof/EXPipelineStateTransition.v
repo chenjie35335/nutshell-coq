@@ -72,7 +72,7 @@ Proof.
  have [Op [FU [RD Wen]]]:=DUTIssueControlContract.DUTIssueControlContract.issue_controls_two_views choices p0 p1 older i0 s0 i1 s1 v0 v1 Capture.
  have Left:=DUTIssueOperandContract.DUTIssueOperandContract.issue_left_two_views choices p0 p1 older i0 s0 i1 s1 v0 v1 Capture.
  have Right:=DUTIssueOperandContract.DUTIssueOperandContract.issue_right_two_views choices p0 p1 older i0 s0 i1 s1 v0 v1 Capture.
- unfold ex_snapshot issue_snapshot.
+ unfold ex_snapshot, issue_snapshot.
  rewrite Valid Instruction Op FU RD Wen Left Right.
  by rewrite !ALUWritebackPipelineContracts.ALUWritebackPipelineContracts.uint_fit_idempotent.
 Qed.

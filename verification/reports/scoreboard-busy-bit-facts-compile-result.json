@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ScoreboardBusyBitFacts"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 5,
+  "log": "scoreboard-busy-bit-facts-final-compile.log",
+  "endpoints": {
+    "ScoreboardBusyBitFacts": {
+      "v": "5bc22226614e52d9e410a27875a9b8e4bc96f2e4b4ceb2542944c7d92c5b7699",
+      "vo": "1728dcfaab50d729d643476450320c40978919c5ecf7850b6c2cf0d582fbea50"
+    }
+  },
+  "note": "Pure bit-level facts for exact lowered expressions under 32-bit operand widths; actual-view width discharge handled separately."
+}

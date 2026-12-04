@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "PipelineFlushCoherence"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 1,
+  "log": "pipeline-flush-coherence-compile.log",
+  "endpoints": {
+    "PipelineFlushCoherence": {
+      "v": "b26bba3d93382896f97e5a8e2c60ed7260ec2cd824ed5106529585404ead17ee",
+      "vo": "d35d2bb8a4fedfe8007406cb7684e106014ea99be71dcb20f64e6e11ddac75d2"
+    }
+  },
+  "note": "Actual-view equality of scoreboard flush8013, EX flush8381 and WB flush8320; no ISA premise. Does not establish busy coverage induction."
+}

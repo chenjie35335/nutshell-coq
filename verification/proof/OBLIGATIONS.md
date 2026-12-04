@@ -186,7 +186,12 @@ Coq counterexample has yet been established by this audit.
 - **Interrupt support incomplete**: DUT event wiring includes interrupts
   (`CSR.scala:930-932`), while reference exception handling explicitly says
   it only handles synchronous exceptions (`ExceptionSupport.scala:153-157`).
-  No complete arbitrary-interrupt equality theorem is justified.
+  The current exported NutCore has no external interrupt input ports: actual
+  FIRRTL ties mtip/meip/msip to zero. Arbitrary external IRQ traffic therefore
+  is not a trigger in this model. Software-written pending bits remain a
+  source-level candidate, but delivery and checker timing have not been proved
+  reachable. See `../reports/assert6-82-known-design-obstacles.md` for the
+  current configuration evidence and the conditional assert7 mapping.
 - **C misaligned accesses**: CExtension's load/store paths (`:138-157`,
   `:267-287`) call memRead/memWrite without IBase's explicit alignment
   checking. Arbitrary base registers may expose exception mismatches.

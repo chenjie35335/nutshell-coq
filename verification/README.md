@@ -11,6 +11,17 @@ Known DUT/reference mismatches and incomplete evaluator support are recorded in
 [proof/OBLIGATIONS.md](proof/OBLIGATIONS.md) and
 [proof/INVALID-SEMANTICS-PLAN.md](proof/INVALID-SEMANTICS-PLAN.md).
 
+The current priority is original assertions 6–82 (inclusive). Original endpoints
+40–43 and 77 in that range, plus 98 and 99, have compiled proofs with recursive
+kernel checks: 5/77 in the priority range and 7/101 overall. Auxiliary and
+conditional transport lemmas are not included in these counts. The four CSR ID
+proofs cover actual initialization, delayed observations and arbitrary successful
+execution histories; see [their validation report](reports/csr-id-original-assertions-status.json).
+Generated proof-call integration is tracked separately in
+[the integration report](reports/csr-id-generated-integration-status.json).
+Source-level design candidates and their evidence limits are mapped in
+[the 6–82 audit](reports/assert6-82-known-design-obstacles.md).
+
 ## Reproduction
 
 The `firrtl2coq` checkout comes from the requested `lyc-fix-prop` branch.

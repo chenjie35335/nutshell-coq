@@ -1,0 +1,40 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ScoreboardSetMaskArithmetic",
+    "ScoreboardSetMask"
+  ],
+  "modules": {
+    "ScoreboardSetMaskArithmetic": {
+      "log": "scoreboard-set-mask-arithmetic-fit-compile.log",
+      "exit_code": 0,
+      "closed_theorems": 2,
+      "sha256": {
+        "v": "86b5582e15eaef430bb2d2425e0c00c2e5c7bf5e1a664fd759bc654b8b027968",
+        "vo": "eab12cf43998e48f437d8a8e72a93e08724d01357c72e3e5785da6a73f65a7af"
+      }
+    },
+    "ScoreboardSetMask": {
+      "log": "scoreboard-set-mask-name-compile.log",
+      "exit_code": 0,
+      "closed_theorems": 4,
+      "sha256": {
+        "v": "eba56a3b749f918d448fd291213ba2b6eb891e6f13fa207eb9b5c0648e48833e",
+        "vo": "6c3c3c104bb94c7130be384ec606751ccbf0f67f66de704d6bd8f314e57cd142"
+      }
+    }
+  },
+  "endpoints": [
+    "issue_rd_views",
+    "set_mask_in_view",
+    "capture_sets_issue_destination",
+    "no_capture_set_zero"
+  ],
+  "onehot": "shlB (to_nat rd) (from_nat 32 1)",
+  "meaning": "Actual 8096 has width 5 and equals issue destination8332. Set mask46029 is zero when EXcapture8324 is zero, otherwise the 32-bit onehot of actual issue destination.",
+  "limitations": [
+    "No rfWen qualification is claimed: actual set is driven by issue fire for every instruction.",
+    "Busy register update and x0 clearing are separate contracts.",
+    "No ISA correspondence, original assertion completion, or recursive coqchk claim."
+  ]
+}

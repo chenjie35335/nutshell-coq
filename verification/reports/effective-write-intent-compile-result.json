@@ -1,0 +1,22 @@
+{
+  "check": "coqc and Print Assumptions",
+  "checks": [
+    {
+      "module": "EffectiveWriteIntentBindings",
+      "exit_code": 0,
+      "closed_theorems": 1,
+      "log": "effective-write-intent-bindings-frame-compile.log",
+      "v": "007a6743c6e92178cdf455602dda76b1ba4b45341e52039fded1b080af6896c8",
+      "vo": "32e52f5847271755b855a0660fcf69bca4fc59c45d73c8fe2a169b8f30d9e52c"
+    },
+    {
+      "module": "EffectiveWriteIntent",
+      "exit_code": 0,
+      "closed_theorems": 3,
+      "log": "effective-write-intent-compile.log",
+      "v": "fb204e762e1043b375e4c3f32e0abe6d3593f9b259ed844fcb978a76bef605f6",
+      "vo": "9f93e1d5c42cec6123d1e75edec123cac89cd1740cc59071b2b8cbb135335b6a"
+    }
+  ],
+  "note": "Actual EX effective=true implies raw=true without disabling fault/CSR suppression; actual WB qualified write equals payload AND valid. No ISA correspondence; recursive coqchk not run."
+}

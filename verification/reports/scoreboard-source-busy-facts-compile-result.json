@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ScoreboardSourceBusyFacts"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 1,
+  "log": "scoreboard-source-busy-facts-nil-compile.log",
+  "endpoints": {
+    "ScoreboardSourceBusyFacts": {
+      "v": "0da2e1cf2cdd7152e5c907608c56e2274245f887dde41014ea6b4f0ae48220b2",
+      "vo": "f1982d5da097ab183ef5c09f22c7c879a890b79b721596aa3f9335e51027772f"
+    }
+  },
+  "meaning": "Pure shift/fit/extract bit equation for arbitrary busy and source bitvectors; no source or busy width premise. Actual-DUT binding/view modules remain uncompiled."
+}

@@ -1,0 +1,19 @@
+{
+  "status": "recursive_coqchk_passed",
+  "session": 5365,
+  "exit_code": 0,
+  "targets": [
+    "NutProof.LoExecuteSamplesInversion",
+    "NutProof.LoRunSamplesInversion"
+  ],
+  "flags": "-silent; no admit or norec",
+  "compiler": "The Coq Proof Assistant, version 8.20.1\ncompiled with OCaml 4.14.2",
+  "scope": "Generic execution decomposition only; does not validate pending processor history modules or original assertions",
+  "hashes": {
+    "verification/proof/LoExecuteSamplesInversion.v": "e5c8bbba7956b086338e5fc377476c528713236e331aff34ff350852bdc255e4",
+    "verification/proof/LoExecuteSamplesInversion.vo": "8dac5c7db38b094a05429271d99be8b2a82bd0f68ef455227cdf58732994e96f",
+    "verification/proof/LoRunSamplesInversion.v": "e07e83e14044cf694fe5af9d4c623ee23cab59f3faae18f41f01d68df5330e96",
+    "verification/proof/LoRunSamplesInversion.vo": "da429060d4bf6f6accca3298e88a9be42d016056e8f68bc8bae6bbc54d39eaf8",
+    "verification/reports/execution-inversion-kernel.log": "c37aceed0054d27da97eb98ebb11e070624d14fa5601fe665882a18eee522940"
+  }
+}

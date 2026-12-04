@@ -1,0 +1,33 @@
+{
+  "check": "coqc and Print Assumptions; not recursive coqchk",
+  "scope": "Actual adjacent edge views: capture8324 selects ISU PC8377 into EX PC7676, otherwise retains previous EX PC, both normalized with fit UInt39. No ISA correspondence or retirement-order claim.",
+  "modules": {
+    "DUTIssuePCBindings": {
+      "exit_code": 0,
+      "closed_theorems": 0,
+      "log": "verification/reports/DUTIssuePCBindings-agent-compile.log",
+      "sha256": {
+        "v": "d9c73cfbd2012e2a90a1e62436982c6ba91ad0ce4e5631e9610972ed6a73368d",
+        "vo": "1693900c80717b7e68329753ea60d5dff3ce851d8d9c3ec1ec13d4ada337d72c"
+      }
+    },
+    "DUTIssuePCTypes": {
+      "exit_code": 0,
+      "closed_theorems": 1,
+      "log": "verification/reports/DUTIssuePCTypes-agent-compile.log",
+      "sha256": {
+        "v": "69823bff8cbe246118b35b04a9cdd434c8b2503b8bb295db9dfe17af3dda4715",
+        "vo": "4fe012d4af482a3deaa1525683ab6d602c35ba2f8f34e21b9c2545284bc8e106"
+      }
+    },
+    "DUTIssuePCContract": {
+      "exit_code": 0,
+      "closed_theorems": 2,
+      "log": "verification/reports/DUTIssuePCContract-agent-compile.log",
+      "sha256": {
+        "v": "f5cbba5f871405ae164ebab4a150b45251f35ba957f1e128cdbe253561455783",
+        "vo": "6fd314a5b77a09e51c5901485f23cc09ef6680fe655ec84b1cc6b3fddc5fcd71"
+      }
+    }
+  }
+}

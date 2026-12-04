@@ -1,0 +1,19 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ScoreboardResidentWriterView"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 1,
+  "log": "scoreboard-resident-writer-view-compile.log",
+  "endpoints": {
+    "ScoreboardResidentWriterView": {
+      "v": "9b482bff3f895079a322778defe854b72c339cb236abe4d0706c84f9d076b3c0",
+      "vo": "002e4320d794bdaa7c29a7da08f94ac9bc862b48c9b5b0278aec9fc4aba28854"
+    }
+  },
+  "limitations": [
+    "Recursive coqchk pending",
+    "No original assertion completion"
+  ]
+}

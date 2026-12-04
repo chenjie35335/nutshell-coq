@@ -1,0 +1,19 @@
+{
+  "module": "ScoreboardCoverageHistory",
+  "status": "source prepared; not compiled",
+  "source_sha256": "d3a4e5c4d986f1cb3dbbfbceb021efad97d74bdbddaaa9164f9212a91f90cb20",
+  "dependencies": [
+    "ScoreboardCoverageBase",
+    "ScoreboardFirstEdgeBase",
+    "ScoreboardSecondEdgeBase",
+    "ScoreboardCoverageStep",
+    "ActualFlatEdgeView"
+  ],
+  "endpoints": [
+    "execute_samples_coverage",
+    "successful_run_coverage",
+    "successful_run_root_coverage"
+  ],
+  "scope": "Actual successful Initial plus execute_samples/run_circuit. Zero/one/two sample bases separated, >=3 samples via three actual views. Local pipeline writer-to-busy coverage only; no ISA or retirement-history claim.",
+  "pending": "Compile only after FirstEdgeBase, SecondEdgeBase and CoverageStep are validated."
+}

@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "PipelineValidInitialization"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 2,
+  "log": "pipeline-valid-initialization-compile.log",
+  "endpoints": {
+    "PipelineValidInitialization": {
+      "v": "35386a468f5510b3c43703668f32672d37a02e72fa0b765d33e134c0bcd1c7dd",
+      "vo": "972de00a28b5fe3ecb2f337b32180c2905c33cb4bcbb503033837c6e0709425f"
+    }
+  },
+  "note": "Actual Initial evaluator storage EXvalid/WBvalid zero; not an external-reset assumption or coverage preservation proof."
+}

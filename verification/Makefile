@@ -2,7 +2,7 @@
 TOOL := firrtl2coq
 COQFLAGS := -w -all -Q $(TOOL)/lib/simplssrlib simplssrlib -Q $(TOOL)/lib/nbits nbits -R $(TOOL)/src firrtl -Q proof NutProof
 
-.PHONY: tool export generate model local-proof proof-helpers original-alu original-lsu generated-proof check-generated require-complete
+.PHONY: tool export generate model local-proof proof-helpers original-alu original-lsu original-csr-id generated-proof check-generated require-complete
 
 tool:
 	cd $(TOOL) && coq_makefile -f _CoqProject -o Makefile
@@ -42,9 +42,22 @@ original-lsu:
 	coqc $(COQFLAGS) proof/OriginalLSUAssertion.v
 	coqchk -silent $(filter-out -w -all,$(COQFLAGS)) NutProof.OriginalLSUAssertion
 
+# Requires the existing execution, initialization and x0 type helpers.
+# Compile the CSR ID chain sequentially to limit peak memory consumption.
+original-csr-id:
+	coqc $(COQFLAGS) proof/CSRIdSemantics.v
+	coqc $(COQFLAGS) proof/CSRIdBindings.v
+	coqc $(COQFLAGS) proof/CSRIdConeBindings.v
+	coqc $(COQFLAGS) proof/CSRIdInitial.v
+	coqc $(COQFLAGS) proof/CSRIdEdge.v
+	coqc $(COQFLAGS) proof/CSRIdObservation.v
+	coqc $(COQFLAGS) proof/CSRIdHistory.v
+	coqc $(COQFLAGS) proof/OriginalCSRIdAssertions.v
+	coqchk -silent $(filter-out -w -all,$(COQFLAGS)) NutProof.OriginalCSRIdAssertions
+
 # Load proofs through the compiler, preserving the generated file's imports.
 generated-proof:
-	coqc $(COQFLAGS) -require NutProof.OriginalALUAssertion -require NutProof.OriginalLSUAssertion -require NutProof.OriginalX0Assertion NutCore.v
+	coqc $(COQFLAGS) -require NutProof.OriginalALUAssertion -require NutProof.OriginalLSUAssertion -require NutProof.OriginalX0Assertion -require NutProof.OriginalCSRIdAssertions NutCore.v
 
 check-generated:
 	python3 scripts/check-generated.py

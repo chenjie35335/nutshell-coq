@@ -1,0 +1,26 @@
+{
+  "status": "coqc_pass",
+  "exit_code": 0,
+  "session_id": 5154,
+  "closed_endpoints": [
+    "wb_valid_boolean",
+    "checker_valid_event",
+    "advance_preserves_slot_validity"
+  ],
+  "closed_count": 3,
+  "scope": "Conditional three-option-nat-slot validity preservation over actual views with reset/flush; actual WB bit-width derived internally",
+  "kernel_recursive_check": "not performed",
+  "remaining": [
+    "real execution initialization/history",
+    "identity freshness and order",
+    "payload/ISA relation"
+  ],
+  "hashes": {
+    "verification/proof/EXWBCheckerTokenStep.v": "d1ee88ab45c3dca5f0dae8f60ed2e8df51716ef9efa819823103980f897d92e0",
+    "verification/proof/EXWBCheckerTokenStep.vo": "418ef9f8fabad766091a146846ed04d665ab80bd491d049af2452d5b557f2710",
+    "verification/proof/EXConsumeCapture.vo": "6be056840ffdf45019b8668f38a56bd3e9e0a7d11f48f8d3aa15c37e65fb417e",
+    "verification/proof/GeneralCommitObservation.vo": "b48eed10a163612a252ff4495a30b36fabe9713086d9ea50ad9074f0fd5fe72d",
+    "verification/proof/ScoreboardWBWriterOrigin.vo": "eeabcac54ac6f84ca76dbd279e939d4ce8c1b40310d38bd6767fbd5a485fb161",
+    "verification/reports/ex-wb-checker-token-step-compile.log": "4ac04daf87a662666518fd0fcdb1bbd7d1940c7fdd5cfbf54b5a3df9a4e8db15"
+  }
+}

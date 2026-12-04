@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ScoreboardWBWriterOrigin"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 2,
+  "log": "scoreboard-wb-writer-origin-compile.log",
+  "endpoints": {
+    "ScoreboardWBWriterOrigin": {
+      "v": "3a1e26a18dc79907798048290cbc8e4f8146b118aec43b3c2cd9c6eb609d0366",
+      "vo": "eeabcac54ac6f84ca76dbd279e939d4ce8c1b40310d38bd6767fbd5a485fb161"
+    }
+  },
+  "note": "Adjacent actual views: next WB resident writer implies nonzero WB capture and same-index prior EX raw resident writer. Completion gating proved from actual 41702/8318/8256 cone; no external FU-completion or ISA premise."
+}

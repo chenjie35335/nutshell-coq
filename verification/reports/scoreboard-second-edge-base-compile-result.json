@@ -1,0 +1,19 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ScoreboardSecondEdgeBase"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 2,
+  "log": "scoreboard-second-edge-base-compile.log",
+  "endpoints": {
+    "ScoreboardSecondEdgeBase": {
+      "v": "65f9b48ec531a38f58d96672a1a3c9d91720966ab3cc783767acd0249b0c38f5",
+      "vo": "29883d552bb65c0bb01eaac83577fd5571d46e4d27fdc877fd51bcdd067f157e"
+    }
+  },
+  "limitations": [
+    "Recursive kernel check pending",
+    "No original assertion completed"
+  ]
+}

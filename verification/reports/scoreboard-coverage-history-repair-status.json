@@ -1,0 +1,12 @@
+{
+  "status": "coqc_passed",
+  "interrupted_session": 79161,
+  "interrupted_exit": 130,
+  "reason": "Related TokenHistory standard destruct also stalled on the concrete evaluator; replace model-specialized option elimination with checked generic execution inversion lemmas. Root interrupted while still importing dependencies to avoid known repeated expansion.",
+  "repair": "Three sample steps use execute_samples_cons_inv; full run uses successful_run_samples. Original theorem statements preserved.",
+  "source_sha256": "4a270d58031796742cc00e3f79e7f61c75e48c8c9993813565f0e1cafd20e18d",
+  "session": 47022,
+  "log": "scoreboard-coverage-history-inversion-compile.log",
+  "exit_code": 0,
+  "result": "scoreboard-coverage-history-compile-result.json"
+}

@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ReferenceRFSharedInvalidHold"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 3,
+  "log": "reference-rf-shared-invalid-hold-map-compile.log",
+  "endpoints": {
+    "ReferenceRFSharedInvalidHold": {
+      "v": "a8cef966c6a8ac4b7009d998b114486b74ae0dccea1deca0d723d05fc9a52228",
+      "vo": "493e2d7572a01edb6f2687a521236f71133bb4b7c9d47e35beefe600348c96d6"
+    }
+  },
+  "note": "All reference x1..31 invalid-commit port/next/cross-cycle hold; physical storage hold requires reference reset off. No CSR or PC hold."
+}

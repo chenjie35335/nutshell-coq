@@ -1,0 +1,133 @@
+{
+  "status": "all_five_modules_coqc_passed_conditional_transports_only",
+  "scope": "conditional transport of original assertions 21->35,22->34,23->39",
+  "original_assertions_completed": [],
+  "generated_file_changed": false,
+  "new_axioms_or_admissions": false,
+  "compile_order": [
+    "CSRDuplicateSemantics",
+    "CSRDuplicateBindings",
+    "CSRDuplicateTypes",
+    "CSRDuplicateView",
+    "OriginalCSRDuplicateTransport"
+  ],
+  "sources": {
+    "verification/proof/CSRDuplicateSemantics.v": "3f5a93cd3b1c6843f8270dff3122ac60f08c2a1757c8629354481e5a6e3589ff",
+    "verification/proof/CSRDuplicateBindings.v": "676e866010d90fae1bfc1ae3872c7292094ac13e825c27088c3395567d11d933",
+    "verification/proof/CSRDuplicateTypes.v": "da029fdbb1cca555cefbd8fd4f71816de9f122ae01f16d2a7b351777bb9e4727",
+    "verification/proof/CSRDuplicateView.v": "b5299759c513a94ef8b27c70b061cb2fcf33c81f21a6b334487003c6d2affb36",
+    "verification/proof/OriginalCSRDuplicateTransport.v": "fe3ec99dbd689b0a0de9ee212855b53aac0d1624285b58600cde9143e9d421f2"
+  },
+  "actual_semantic_binding": "18 original Snode statements: duplicate comparison bodies, duplicate reset-asUInt bodies, and corresponding reset==0 guard nodes; explicit checked-position/pending certificates in source.",
+  "endpoints": [
+    "OriginalCSRDuplicateTransport.assert35_from_assert21_edge",
+    "OriginalCSRDuplicateTransport.assert34_from_assert22_edge",
+    "OriginalCSRDuplicateTransport.assert39_from_assert23_edge"
+  ],
+  "remaining_hypotheses": [
+    "Source original assertion (21,22,23 respectively)",
+    "ActualFlatEdgeView.edge_view at the same choices, phase and states"
+  ],
+  "remaining_work": [
+    "Recursive kernel validation of frozen dependency closure",
+    "Optional lift to all successful runs: derive actual edge view for nonempty sample histories and separately prove Initial settlement conversion; current source does not claim this lift",
+    "Prove source original assertions21/22/23 via actual architectural CSR correspondence"
+  ],
+  "resource_note": "View and Transport compiled sequentially after observing22GiB and27GiB available respectively. Both exit0; no further jobs started.",
+  "semantics_validation": {
+    "status": "coqc_passed",
+    "session_id": 51032,
+    "exit_code": 0,
+    "elapsed_seconds": 15.87,
+    "maximum_resident_kbytes": 1994288,
+    "closed_assumption_audits": 3,
+    "recursive_kernel_check": false,
+    "repair": "Qualified Logic.eq_trans and Logic.eq_sym to avoid mathcomp eq_sym shadowing; statements unchanged. Initial attempt57869 exited1.",
+    "hashes": {
+      "verification/proof/CSRDuplicateSemantics.v": "3f5a93cd3b1c6843f8270dff3122ac60f08c2a1757c8629354481e5a6e3589ff",
+      "verification/proof/CSRDuplicateSemantics.vo": "f586efbadab1e34d7408d3501bdb9ecb35cb3fd2f54b0b3e8ffb09f36155faac",
+      "verification/reports/csr-duplicate-semantics-compile.log": "8c9ef19136681d313719cd11a7ced6c27327477f1bf7df410a525dc60419c835",
+      "verification/reports/csr-duplicate-semantics-logic-compile.log": "a0deaf1e23c452ce1547da3d7a3f6692fd277d75a837e0ce823807d37ecdacb1"
+    }
+  },
+  "bindings_validation": {
+    "status": "coqc_passed",
+    "session_id": 12665,
+    "exit_code": 0,
+    "elapsed_seconds": 26.89,
+    "maximum_resident_kbytes": 3406216,
+    "closed_assumption_audits": 1,
+    "recursive_kernel_check": false,
+    "repair": null,
+    "hashes": {
+      "verification/proof/CSRDuplicateBindings.v": "676e866010d90fae1bfc1ae3872c7292094ac13e825c27088c3395567d11d933",
+      "verification/proof/CSRDuplicateBindings.vo": "ff59bfd63ec222b382ab850163d67fe56db1cfa963982f71bc0a7a0068db3187",
+      "verification/reports/csr-duplicate-bindings-compile.log": "957b2fab201234c2444a9a705f8bd92dda01e1ea621ac251d7d1a84c518adc5e"
+    }
+  },
+  "pending_frame_scope_audit": {
+    "status": "read_only_source_audit_no_same_issue_found",
+    "files": {
+      "CSRDuplicateTypes": "da029fdbb1cca555cefbd8fd4f71816de9f122ae01f16d2a7b351777bb9e4727",
+      "CSRDuplicateView": "b5299759c513a94ef8b27c70b061cb2fcf33c81f21a6b334487003c6d2affb36",
+      "OriginalCSRDuplicateTransport": "fe3ec99dbd689b0a0de9ee212855b53aac0d1624285b58600cde9143e9d421f2",
+      "CSRDuplicateBindings": "676e866010d90fae1bfc1ae3872c7292094ac13e825c27088c3395567d11d933",
+      "CSRDuplicateSemantics": "3f5a93cd3b1c6843f8270dff3122ac60f08c2a1757c8629354481e5a6e3589ff"
+    },
+    "findings": [
+      "No invocation of x0_settle_type_frame, type_node_outside, or lane_type_from_frame exists in this chain.",
+      "CSRDuplicateTypes proves canonical complete_types over full lo_module_0_stmts using abstract_node_types_sound over the same full list; it does not assert a pending-settlement type frame.",
+      "CSRDuplicateView requests List.In actual_node (pending lo_module_0_stmts) and supplies CSRDuplicateBindings.pending, which explicitly constructs filtered membership from full-list membership plus ready_filter.",
+      "Actual view node equations use view_types consistently. Canonical types are separate in OriginalCSRDuplicateTransport; only Store.acc value equality is transported between those layers.",
+      "Generic equal_zero_comparisons obtains reset alias type equality from actual node equations, not from a full-list frame certificate."
+    ],
+    "proof_source_changes": false,
+    "compile_started": false,
+    "limitation": "Types/View/Transport remain uncompiled; this inspection rules out the reported list-scope mismatch pattern, not all tactic or conversion issues."
+  },
+  "types_validation": {
+    "status": "coqc_passed",
+    "session_id": 84727,
+    "exit_code": 0,
+    "elapsed_seconds": 20.42,
+    "maximum_resident_kbytes": 2167180,
+    "closed_assumption_audits": 12,
+    "recursive_kernel_check": false,
+    "repair": null,
+    "hashes": {
+      "verification/proof/CSRDuplicateTypes.v": "da029fdbb1cca555cefbd8fd4f71816de9f122ae01f16d2a7b351777bb9e4727",
+      "verification/proof/CSRDuplicateTypes.vo": "c909a9d58d1293ea06deb231e1af3fd40702a4d1da7dcd00434478f05a14b129",
+      "verification/reports/csr-duplicate-types-compile.log": "0e164386ca232d8f07ea8d2d13708c0576e54d556047d8496d4c3326041c1092"
+    }
+  },
+  "view_validation": {
+    "status": "coqc_passed",
+    "session_id": 26212,
+    "exit_code": 0,
+    "elapsed_seconds": 105.36,
+    "maximum_resident_kbytes": 8367012,
+    "closed_assumption_audits": 3,
+    "recursive_kernel_check": false,
+    "repair": null,
+    "hashes": {
+      "verification/proof/CSRDuplicateView.v": "b5299759c513a94ef8b27c70b061cb2fcf33c81f21a6b334487003c6d2affb36",
+      "verification/proof/CSRDuplicateView.vo": "aa7241ae266bd0e54c6cc46e37faaf111b6a7d459c1bbf84a718a802db055286",
+      "verification/reports/csr-duplicate-view-compile.log": "f986f125ae0ef01ac7145ba5eb6679d348ce25c23b85637a6a49e101d9c6cb67"
+    }
+  },
+  "transport_validation": {
+    "status": "coqc_passed",
+    "session_id": 80110,
+    "exit_code": 0,
+    "elapsed_seconds": 228.07,
+    "maximum_resident_kbytes": 11740568,
+    "closed_assumption_audits": 9,
+    "recursive_kernel_check": false,
+    "repair": null,
+    "hashes": {
+      "verification/proof/OriginalCSRDuplicateTransport.v": "fe3ec99dbd689b0a0de9ee212855b53aac0d1624285b58600cde9143e9d421f2",
+      "verification/proof/OriginalCSRDuplicateTransport.vo": "02a8c06105fd744b4691f7c003f7db87ed8d453f9481207e6d07e605372157c8",
+      "verification/reports/csr-duplicate-transport-compile.log": "938a67966a637befe66650216806ed4f3fa75d60218f71bd988eaaf1196dfb13"
+    }
+  }
+}

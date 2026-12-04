@@ -1,0 +1,9 @@
+{
+  "status": "recompiling_unverified",
+  "previous_session": 80227,
+  "previous_exit_code": 1,
+  "error": "Implicit n,m arguments in to_nat_from_nat_bounded were passed as explicit arguments.",
+  "repair": "Use @to_nat_from_nat_bounded 5 index Bound; isolated encoding lemma coqc exit0.",
+  "log": "scoreboard-coverage-step-encoding-compile.log",
+  "scope_unchanged": true
+}

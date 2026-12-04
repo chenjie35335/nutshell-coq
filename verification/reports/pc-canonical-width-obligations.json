@@ -1,0 +1,35 @@
+{
+  "status": "PCSignExtensionArithmetic and PCWidthObservation coqc passed; aggregate kernel recheck pending",
+  "scope": "Canonical PC sign extension and widths derived from actual predecessor views; no new final width assumption",
+  "sources": {
+    "PCSignExtensionArithmetic.v": "4c925eaad3a2eeef1324a112de14555dcdbb86072c5aa81769c786b0118563a6",
+    "PCWidthObservation.v": "c37af8c98c379e39692ab847bf4f61517339e92d42679299cdabf1582955848a"
+  },
+  "reused_lemmas": [
+    "NBits.extract_msb",
+    "NBits.is_zero_singleton",
+    "NBits.size_nseq",
+    "NBits.size_low",
+    "ParameterizedRFTransitionCone.fit_at_width",
+    "ParameterizedRFTransitionCone.fit_uint_low",
+    "DUTIssuePCContract.issue_pc_two_views",
+    "DUTIssuePCContract.issue_pc_hold_two_views",
+    "WBUPCContract.wbu_pc_two_views",
+    "WBUPCContract.wbu_pc_hold_two_views"
+  ],
+  "claims": [
+    "normalized_extension39 pc = sext 25 pc when size pc = 39",
+    "Actual WB/EX PC registers have width39 after one linked hardware transition",
+    "WB PC input7919 has width39 from its fitted connection in any actual view",
+    "checker PC8601 equals sext25 prior WB PC7919, no caller width premise",
+    "Four linked actual views with EX\u2192WB capture connect canonical sext25 EX PC to checker; extra predecessor discharges raw EX width"
+  ],
+  "limits": [
+    "No validity/flush/order or architectural reference PC correspondence claim",
+    "No recursive kernel check claimed for these two modules; see coqc result reports"
+  ],
+  "validation_reports": [
+    "pc-sign-extension-arithmetic-compile-result.json",
+    "pc-width-observation-compile-result.json"
+  ]
+}

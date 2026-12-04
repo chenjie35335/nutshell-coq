@@ -1,0 +1,10 @@
+{
+  "status": "interrupted_unverified",
+  "session": 80503,
+  "exit_code": 130,
+  "reason": "Parent-directed low priority memory guard triggered: available 1486225408 bytes (<2 GiB), swap 930611200 bytes and rising. Stopped to protect original assertions 40-43 kernel and main History validation.",
+  "log": "ex-wb-checker-token-order-compile.log",
+  "source_sha256": "c59b84e389b6b2b6b61d16d3ae66b42aab50de2b8bf7753f999407d245142b60",
+  "restarted": false,
+  "compiled_successfully": false
+}

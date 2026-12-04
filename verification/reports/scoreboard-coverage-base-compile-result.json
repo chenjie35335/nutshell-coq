@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ScoreboardCoverageBase"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 1,
+  "log": "scoreboard-coverage-base-compile.log",
+  "endpoints": {
+    "ScoreboardCoverageBase": {
+      "v": "db29703bed9767498a078395beb091ce93558335c65c049f8ea8a60d4db50576",
+      "vo": "b119edc580c8377f116793351433c7bb82d7e266b3f2267e09346b353a2a6a1d"
+    }
+  },
+  "note": "Initial local EX/WB resident-writer busy coverage only. Preservation and all older-writer residency/order remain unproved."
+}

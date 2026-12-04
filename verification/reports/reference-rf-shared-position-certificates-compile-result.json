@@ -1,0 +1,15 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ReferenceRFSharedPositionCertificates"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 2,
+  "note": "Reference all-lane positions and initial-known membership only; actual initialization proof pending.",
+  "endpoints": {
+    "ReferenceRFSharedPositionCertificates": {
+      "v": "44d7bb1f433dc0265ee27a906344213784045f655dcb7e1d57f8423509cf78af",
+      "vo": "b8f89985a3376c9e57ead98e4a3c6ea57f7ba5293b09ff6f41f50031643c0a6e"
+    }
+  }
+}

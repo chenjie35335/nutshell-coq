@@ -1,0 +1,173 @@
+--- before/verification/proof/EXWBCheckerTokenOrder.v
++++ after/verification/proof/EXWBCheckerTokenOrder.v
+@@ -5,7 +5,6 @@
+ From firrtl Require Import Env_with_implicit_widths.
+ From NutProof Require Import EXWBCheckerTokenStep.
+ Module EXWBCheckerTokenOrder.
+-Module T := EXWBCheckerTokenStep.EXWBCheckerTokenStep.
+ 
+ Definition bounded (k:nat) (slot:option nat) : Prop :=
+  match slot with Some id => Nat.lt id k | None => True end.
+@@ -23,20 +22,20 @@
+    bubbles and reset/flush gaps.
+    All pairwise slot comparisons are intentional: checker<EX is required
+    even when the intermediate WB slot is empty. *)
+-Definition token_order (k:nat) (last_seen:option nat) (t:T.tokens) : Prop :=
++Definition token_order (k:nat) (last_seen:option nat) (t:EXWBCheckerTokenStep.EXWBCheckerTokenStep.tokens) : Prop :=
+  bounded k last_seen /\
+- bounded k (T.ex_token t) /\
+- bounded k (T.wb_token t) /\
+- bounded k (T.checker_token t) /\
+- precedes last_seen (T.ex_token t) /\
+- precedes last_seen (T.wb_token t) /\
+- precedes last_seen (T.checker_token t) /\
+- precedes (T.checker_token t) (T.wb_token t) /\
+- precedes (T.checker_token t) (T.ex_token t) /\
+- precedes (T.wb_token t) (T.ex_token t).
++ bounded k (EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token t) /\
++ bounded k (EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token t) /\
++ bounded k (EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token t) /\
++ precedes last_seen (EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token t) /\
++ precedes last_seen (EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token t) /\
++ precedes last_seen (EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token t) /\
++ precedes (EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token t) (EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token t) /\
++ precedes (EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token t) (EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token t) /\
++ precedes (EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token t) (EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token t).
+ 
+-Definition remember_checker (last_seen:option nat) (t:T.tokens) : option nat :=
+- match T.checker_token t with Some id => Some id | None => last_seen end.
++Definition remember_checker (last_seen:option nat) (t:EXWBCheckerTokenStep.EXWBCheckerTokenStep.tokens) : option nat :=
++ match EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token t with Some id => Some id | None => last_seen end.
+ 
+ (* This is a property of the already implemented ghost update. It holds
+    for arbitrary actual stores, so no unproved circuit Step or handshake
+@@ -44,11 +43,11 @@
+    by TokenStep and attached to real execution by TokenHistory. *)
+ Theorem advance_preserves_token_order k s last_seen t :
+  token_order k last_seen t ->
+- token_order (S k) (remember_checker last_seen t) (T.advance_tokens k s t).
++ token_order (S k) (remember_checker last_seen t) (EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k s t).
+ Proof.
+  destruct t as [ex wb checker].
+- unfold token_order, remember_checker, T.advance_tokens.
+- cbn [T.ex_token T.wb_token T.checker_token].
++ unfold token_order, remember_checker, EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens.
++ cbn [EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token].
+  move=> Order.
+  case: (is_zero (Store.acc (1297%num) s));
+  case: (is_zero (Store.acc (8381%num) s));
+@@ -58,18 +57,18 @@
+  case: (is_zero (Store.acc (7922%num) s));
+  destruct ex as [ex|]; destruct wb as [wb|];
+  destruct checker as [checker|]; destruct last_seen as [last_seen|];
+- cbn [T.ex_token T.wb_token T.checker_token bounded precedes andb negb] in *;
++ cbn [EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token bounded precedes andb negb] in *;
+  intuition lia.
+ Qed.
+ 
+-Lemma empty_token_order k : token_order k None (T.Tokens None None None).
++Lemma empty_token_order k : token_order k None (EXWBCheckerTokenStep.EXWBCheckerTokenStep.Tokens None None None).
+ Proof. repeat split. Qed.
+ 
+ (* A nonempty checker observed now is later than the last nonempty checker
+    recorded before it, including when arbitrarily many bubbles intervened. *)
+ Theorem checker_after_last_seen k last t old current :
+  token_order k last t ->
+- last = Some old -> T.checker_token t = Some current -> Nat.lt old current.
++ last = Some old -> EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token t = Some current -> Nat.lt old current.
+ Proof.
+  move=> [_ [_ [_ [_ [_ [_ [Order _]]]]]]].
+  move=> Last Current. by rewrite Last Current in Order.
+@@ -77,13 +76,13 @@
+ 
+ Theorem next_checker_after_current k s last t old current :
+  token_order k last t ->
+- T.checker_token t = Some old ->
+- T.checker_token (T.advance_tokens k s t) = Some current -> Nat.lt old current.
++ EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token t = Some old ->
++ EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token (EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k s t) = Some current -> Nat.lt old current.
+ Proof.
+  move=> Order Old Current.
+  have Next := advance_preserves_token_order k s last t Order.
+  apply (checker_after_last_seen (S k) (remember_checker last t)
+-   (T.advance_tokens k s t) old current Next); last exact Current.
++   (EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k s t) old current Next); last exact Current.
+  by unfold remember_checker; rewrite Old.
+ Qed.
+ 
+@@ -95,12 +94,12 @@
+    execution or that token payloads implement ISA effects. *)
+ Theorem advance_order_and_observation k s last t :
+  token_order k last t ->
+- token_order (S k) (remember_checker last t) (T.advance_tokens k s t) /\
+- precedes (T.checker_token t) (T.checker_token (T.advance_tokens k s t)).
++ token_order (S k) (remember_checker last t) (EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k s t) /\
++ precedes (EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token t) (EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token (EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k s t)).
+ Proof.
+  move=> Order. split; first exact (advance_preserves_token_order k s last t Order).
+- case Old: (T.checker_token t) => [old|];
+- case Current: (T.checker_token (T.advance_tokens k s t)) => [current|];
++ case Old: (EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token t) => [old|];
++ case Current: (EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token (EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k s t)) => [current|];
+  cbn [precedes]; try exact I.
+  exact (next_checker_after_current k s last t old current Order Old Current).
+ Qed.
+--- before/verification/proof/EXWBCheckerOrderedHistory.v
++++ after/verification/proof/EXWBCheckerOrderedHistory.v
+@@ -9,38 +9,34 @@
+ Module C := LoCircuit.LoCircuit.
+ Module F := LoFormalExpr.LoFormalExpr.
+ Module R := LoFormalCircuit.LoFormalCircuit.
+-Module L := ActualRegisterLane.ActualRegisterLane.
+-Module T := EXWBCheckerTokenStep.EXWBCheckerTokenStep.
+-Module H := EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.
+-Module O := EXWBCheckerTokenOrder.EXWBCheckerTokenOrder.
+ Local Opaque lo_module_0 lo_module_0_ports lo_module_0_stmts R.eval_module.
+ 
+ (* Lift the ghost ordering through the actual execution provenance relation.
+    This does not identify token payloads with ISA effects or turn checker
+    validity into an architectural retirement event. *)
+ Theorem token_history_has_order choices k states tokens :
+- H.token_history choices k states tokens ->
+- exists last, O.token_order k last tokens.
++ EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.token_history choices k states tokens ->
++ exists last, EXWBCheckerTokenOrder.EXWBCheckerTokenOrder.token_order k last tokens.
+ Proof.
+  intro History.
+  induction History as
+    [initial_inputs initial k inputs states view Initialize Evaluate
+    |k older i0 s0 i1 s1 t v0 v1 History IH Evaluate].
+- - exists None. exact (O.empty_token_order k).
++ - exists None. exact (EXWBCheckerTokenOrder.EXWBCheckerTokenOrder.empty_token_order k).
+  - destruct IH as [last Order].
+-   exists (O.remember_checker last t).
+-   exact (O.advance_preserves_token_order k (L.lane_store v0) last t Order).
++   exists (EXWBCheckerTokenOrder.EXWBCheckerTokenOrder.remember_checker last t).
++   exact (EXWBCheckerTokenOrder.EXWBCheckerTokenOrder.advance_preserves_token_order k (ActualRegisterLane.ActualRegisterLane.lane_store v0) last t Order).
+ Qed.
+ 
+ Definition ordered_correspondence choices final : Prop :=
+  exists k t state last,
+- H.token_history choices k final t /\
++ EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.token_history choices k final t /\
+  C.state_at [::] final = Some state /\
+- T.slot_validity (C.current_values state) t /\
+- O.token_order k last t.
++ EXWBCheckerTokenStep.EXWBCheckerTokenStep.slot_validity (C.current_values state) t /\
++ EXWBCheckerTokenOrder.EXWBCheckerTokenOrder.token_order k last t.
+ 
+ Theorem history_correspondence_has_order choices final :
+- H.history_correspondence choices final -> ordered_correspondence choices final.
++ EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.history_correspondence choices final -> ordered_correspondence choices final.
+ Proof.
+  intros [k [t [state [History [Root Valid]]]]].
+  destruct (token_history_has_order choices k final t History) as [last Order].
+@@ -56,7 +52,7 @@
+ Proof.
+  intros Initialize Run.
+  apply history_correspondence_has_order.
+- exact (H.execute_nonempty_samples_tokens choices initial_inputs initial k sample samples final
++ exact (EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.execute_nonempty_samples_tokens choices initial_inputs initial k sample samples final
+    Initialize Run).
+ Qed.
+ Print Assumptions token_history_has_order.

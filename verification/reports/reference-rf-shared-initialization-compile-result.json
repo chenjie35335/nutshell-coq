@@ -1,0 +1,16 @@
+{
+  "check": "coqc and Print Assumptions",
+  "scope": [
+    "ReferenceRFSharedInitialization"
+  ],
+  "exit_code": 0,
+  "closed_theorems": 2,
+  "log": "reference-rf-shared-initialization-compile.log",
+  "endpoints": {
+    "ReferenceRFSharedInitialization": {
+      "v": "51d380ba9d1ada3a535ccd81ed89afb4ab21fb29382dad5e1067be324e8c1e5a",
+      "vo": "fb01fc3e7d0d3b5e267db0881418c517a06d23273557ee7d422f83853861dea4"
+    }
+  },
+  "note": "All reference x1..31 current/next storage zero in successful resetting=true Initial evaluation; not external reset or architectural privilege initialization."
+}

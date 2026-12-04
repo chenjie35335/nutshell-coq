@@ -1,0 +1,16 @@
+{
+  "status": "source_prepared_not_compiled",
+  "source": "verification/proof/EXWBCheckerOrderedHistory.v",
+  "source_sha256": "1e3be7813882b82d1c2c9d2888ddbfb64473cadec0c9f723c95a04ec90cf99d5",
+  "dependencies_pending": [
+    "EXWBCheckerTokenHistory",
+    "EXWBCheckerTokenOrder"
+  ],
+  "endpoints": [
+    "token_history_has_order",
+    "history_correspondence_has_order",
+    "execute_nonempty_samples_ordered"
+  ],
+  "scope": "Order invariant lifted through actual token_history; actual slot validity retained for nonempty execute_samples. No ISA payload correspondence or architectural retirement theorem.",
+  "original_assertions_completed": []
+}
