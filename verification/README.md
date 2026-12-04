@@ -46,6 +46,18 @@ and final proofs can compile concurrently after shared dependencies finish.
 `OriginalCSRIdAssertions.v` preserves the original public names as aliases.
 The generated model and assertion statements are unchanged by this split.
 
+`execution-prefix` restores the initial-settlement prefix and its checkpoint
+dependencies using the same parallel build. Checkpoint advancement remains
+sequential because each segment consumes the preceding segment's state.
+The advancement, compaction, and finish scripts accept `--memory-gib` and
+`--timeout` (seconds), retaining defaults of 12 GiB and 600 seconds. On a host
+with sufficient available memory, pass larger limits explicitly, for example
+`--memory-gib 64 --timeout 3600`. These limits are recorded in each build report.
+Before resuming, check the last compiled compact checkpoint and supply matching
+`--start` and `--consumed` values; the finish script's defaults do not establish
+that its starting checkpoint exists. A finished initial-settlement prefix alone
+does not prove a complete run or an assertion.
+
 The ongoing misa work has a separate `misa-local` target for its dependency
 closure and recursive kernel checks. These local certificates and cycle
 contracts do not discharge original assertion 44. Their checked scope and

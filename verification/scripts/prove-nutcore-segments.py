@@ -49,12 +49,13 @@ Lemma nut_segment_frozen_{n}_cache : known_cache_agrees
 Proof. exact(build_known_cache_correct(view_known nut_segment_view_{n})). Qed.
 '''
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--start-index',type=int,default=2);p.add_argument('--stop-index',type=int,default=15);p.add_argument('--timeout',type=int,default=600);p.add_argument('--chunk-size',type=int,default=4096);p.add_argument('--consumed',type=int);p.add_argument('--previous-state');p.add_argument('--previous-module');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--start-index',type=int,default=2);p.add_argument('--stop-index',type=int,default=15);p.add_argument('--timeout',type=int,default=600);p.add_argument('--chunk-size',type=int,default=4096);p.add_argument('--consumed',type=int);p.add_argument('--previous-state');p.add_argument('--previous-module');p.add_argument('--memory-gib',type=int,default=12);a=p.parse_args();
+ if a.memory_gib<=0 or a.timeout<=0:p.error("memory-gib and timeout must be positive")
  out=V/'build'/('nutcore-segments-'+time.strftime('%Y%m%d-%H%M%S'));out.mkdir(parents=True,exist_ok=False)
  flags=['-time','-w','-all','-Q',str(TOOL/'lib/simplssrlib'),'simplssrlib','-Q',str(TOOL/'lib/nbits'),'nbits','-R',str(TOOL/'src'),'firrtl','-Q',str(V/'proof'),'NutProof']
- r={'status':'running','model_sha256':sha(V/'proof/NutCoreModel.v'),'paired_source_sha256':sha(V/'proof/PairedLoSegments.v'),'segments':[],'kernel_verified_full_run':False}
+ r={'status':'running','memory_gib':a.memory_gib,'timeout_seconds':a.timeout,'model_sha256':sha(V/'proof/NutCoreModel.v'),'paired_source_sha256':sha(V/'proof/PairedLoSegments.v'),'segments':[],'kernel_verified_full_run':False}
  def save(): (out/'report.json').write_text(json.dumps(r,indent=2)+'\n')
- def limits(): resource.setrlimit(resource.RLIMIT_AS,(12*1024**3,12*1024**3));resource.setrlimit(resource.RLIMIT_STACK,(256*1024**2,256*1024**2))
+ def limits(): resource.setrlimit(resource.RLIMIT_AS,(a.memory_gib*1024**3,a.memory_gib*1024**3));resource.setrlimit(resource.RLIMIT_STACK,(256*1024**2,256*1024**2))
  for index in range(a.start_index,a.stop_index+1):
   consumed=(a.consumed if a.consumed is not None else 4224+(a.start_index-2)*a.chunk_size)+(index-a.start_index)*a.chunk_size
   count=min(a.chunk_size,57590-consumed)

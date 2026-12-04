@@ -77,18 +77,18 @@
       "source_sha256": "e23d6921812183718661eb7fcdcfaa0516d9a2eb79e7888b80bc1ee3028ba06d",
       "vo_sha256": "ce105d789e21d0b294677ed01ae3ebf4d58fe69c4732893bf37b414db10f2e3c",
       "coqc": "passed",
-      "recursive_coqchk": "not_yet_checked"
+      "recursive_coqchk": "passed"
     },
     {
       "module": "MisaPrivilegeNextRegister",
       "source_sha256": "86da2211911f8e58de3b54b4263ea332f193fa89d300ac3274c3da68eceaaf8a",
       "vo_sha256": "eb4e587ca754f008db68c0e0fc52533d2149e0af1c0e3066834c3a56054db5a6",
       "coqc": "passed",
-      "recursive_coqchk": "not_yet_checked"
+      "recursive_coqchk": "passed"
     }
   ],
   "remaining": [
-    "Full execution initialization and ordinary-cycle integration",
+    "Lift ordinary-cycle contracts to reset initialization and complete reachable histories",
     "CSR operation, instruction and operand correspondence",
     "Joint register history and delayed checker alignment",
     "Original assertion44 endpoint"

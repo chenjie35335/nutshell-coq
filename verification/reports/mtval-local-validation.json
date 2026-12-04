@@ -1,0 +1,14 @@
+{
+  "scope": "Local generated DUT address and mtval-driver calculation; not a reachable counterexample or original assertion proof",
+  "model_sha256": "63a3b29b066b1facaec134996ccefec3150922de3913c5265893710b3f41f3b4",
+  "module": "MtvalTruncationCone",
+  "source_sha256": "a0a9826fe43d0d58cc1a73ea5a5f7d9e2743b6d11b04d1ddfd65d7edf13b02ff",
+  "vo_sha256": "77c03f30e84422a4e97a1ff8e1000996af9d4d9f77c36ef46e8f6122e643fe96",
+  "coqc": "passed",
+  "recursive_coqchk": "passed",
+  "coqchk_exit_code": 0,
+  "coqchk_log": "/tmp/mtval-truncation-kernel.log",
+  "environment": "/home/chensj/.opam/nutshell-proof",
+  "original_assertion": 31,
+  "original_assertion_discharged": false
+}

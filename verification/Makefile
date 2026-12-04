@@ -8,9 +8,14 @@ COQFLAGS := -w -all -Q $(TOOL)/lib/simplssrlib simplssrlib -Q $(TOOL)/lib/nbits 
 # Build only the dependency closure of the original proved endpoints.
 .PHONY: original-endpoints
 original-endpoints:
-	coq_makefile $(filter-out -w -all,$(COQFLAGS)) $(wildcard proof/*.v) -o Makefile.proofs
+	coq_makefile $(filter-out -w -all,$(COQFLAGS)) $(wildcard proof/*.v proof/checkpoints/*.v) -o Makefile.proofs
 	$(MAKE) -f Makefile.proofs -B .Makefile.proofs.d
 	$(MAKE) -f Makefile.proofs -j$(JOBS) $(addprefix proof/,$(addsuffix .vo,$(ENDPOINTS)))
+
+# Restore the checked initial-execution prefix and its checkpoint dependencies.
+.PHONY: execution-prefix
+execution-prefix:
+	ulimit -s 262144 && $(MAKE) original-endpoints ENDPOINTS=NutCoreCheckedExecutionPrefix
 
 # Local misa obligations only; this does not prove original assertion 44.
 .PHONY: misa-local
