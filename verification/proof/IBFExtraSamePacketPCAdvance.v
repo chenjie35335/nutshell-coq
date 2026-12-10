@@ -1,0 +1,50 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
+From NutProof Require IBFExtraWaitingPCSources ActualFlatEdgeView ActualRegisterLane.
+Module IBFExtraSamePacketPCAdvance.
+Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
+Module A:=ActualRegisterLane.ActualRegisterLane.
+Module Extra:=IBFExtraWaitingPCSources.IBFExtraWaitingPCSources.
+Lemma upper_zero_adder upper:
+ full_adder_zip false(extzip0 upper[::])=(false,upper).
+Proof. rewrite /extzip0 extzip_zip /= ?subn0 ?sub0n ?cats0. exact(adcB0 upper). Qed.
+Lemma raw_two_plus_four upper:
+ LoFirrtl.addB_ext(cat(from_nat 3 2)upper)(from_nat 3 4)=rcons(cat(from_nat 3 6)upper)false.
+Proof.
+ change(LoFirrtl.addB_ext([::false;true;false]++upper)[::false;false;true]=rcons([::false;true;true]++upper)false).
+ unfold LoFirrtl.addB_ext,LoFirrtl.adcB_ext,LoFirrtl.full_adder_ext.
+ cbn [from_nat joinlsb cat extzip0 extzip full_adder_zip bool_adder].
+ rewrite upper_zero_adder. reflexivity.
+Qed.
+Lemma two_plus_four upper:size upper= 36 ->
+ low 39(LoFirrtl.addB_ext(cat(from_nat 3 2)upper)(from_nat 3 4))=cat(from_nat 3 6)upper.
+Proof.
+ move=>Width. rewrite raw_two_plus_four -cats1.
+ apply low_size_cat. by rewrite size_cat size_from_nat Width.
+Qed.
+(* The same-packet upper-PC condition is a local transition obligation. It is
+   not an execution-domain assumption: a consumed packet needs its new route. *)
+Theorem extra_two_to_six {choices p0 p1 older i0 s0 i1 s1}
+ (before:V.edge_view choices p0 older i0 s0)(after:V.edge_view choices p1 s0 i1 s1):
+ Store.acc 51294%num(A.lane_store before)=from_nat 2 1 ->
+ Store.acc 51292%num(A.lane_store before)=from_nat 3 2 ->
+ Store.acc 46488%num(A.lane_store before)=[::false] ->
+ Store.acc 51294%num(A.lane_store after)=from_nat 2 1 ->
+ Store.acc 51292%num(A.lane_store after)=from_nat 3 6 ->
+ Store.acc 46488%num(A.lane_store after)=[::false] ->
+ extract 38 3(Store.acc 46566%num(A.lane_store before))=
+ extract 38 3(Store.acc 46566%num(A.lane_store after)) ->
+ Store.acc 51299%num(A.lane_store after)=
+ low 39(LoFirrtl.addB_ext(Store.acc 51299%num(A.lane_store before))(from_nat 3 4)).
+Proof.
+ move=>State0 Offset0 Flush0 State1 Offset1 Flush1 Same.
+ rewrite(Extra.extra_pc before State0 Flush0)(Extra.extra_pc after State1 Flush1)Offset0 Offset1.
+ change(cat(from_nat 3 6)(extract 38 3(Store.acc 46566%num(A.lane_store after)))=
+ low 39(LoFirrtl.addB_ext(cat(from_nat 3 2)(extract 38 3(Store.acc 46566%num(A.lane_store before))))(from_nat 3 4))).
+ rewrite -Same two_plus_four;[reflexivity|exact(size_extract _ _ _)].
+Qed.
+Print Assumptions extra_two_to_six.
+End IBFExtraSamePacketPCAdvance.

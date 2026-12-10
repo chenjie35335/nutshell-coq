@@ -1,0 +1,42 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
+From NutProof Require DUTMemoryRequestPipelineSnapshotFlowBindings DUTMemoryRequestPipelineSnapshotCarry.
+Module DUTMemoryRequestPipelineSnapshotStep.
+Lemma drive_shape l:DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.drive_body l=@Eref VarOrder.T(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.next_node l).
+Proof. destruct l;reflexivity. Qed.
+Theorem clocked_hold {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)l:
+ Store.acc(DUTMemoryRequestPipelineSnapshotFlowBindings.DUTMemoryRequestPipelineSnapshotFlowBindings.gate l)(ActualRegisterLane.ActualRegisterLane.lane_store view)=[::false] ->
+ Store.acc(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.reg l)(LoCircuit.LoCircuit.next_registers(ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=LoCircuit.LoCircuit.fit(Fuint(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.width l))(Store.acc(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.reg l)(ActualRegisterLane.ActualRegisterLane.lane_store view)).
+Proof.
+ move=> Gate.
+ have Node:=ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.next_node l)(DUTMemoryRequestPipelineSnapshotFlowBindings.DUTMemoryRequestPipelineSnapshotFlowBindings.body l)(DUTMemoryRequestPipelineSnapshotFlowBindings.DUTMemoryRequestPipelineSnapshotFlowBindings.node_member l).
+ have[Typed Value]:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.next_node l)(DUTMemoryRequestPipelineSnapshotFlowBindings.DUTMemoryRequestPipelineSnapshotFlowBindings.body l)Node(erefl true).
+ unfold DUTMemoryRequestPipelineSnapshotFlowBindings.DUTMemoryRequestPipelineSnapshotFlowBindings.body in Value. rewrite ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux in Value.
+ cbn[LoFirrtl.type_of_fexpr]in Value.
+ rewrite(DUTMemoryRequestPipelineSnapshotFlowBindings.DUTMemoryRequestPipelineSnapshotFlowBindings.data_type view l)(DUTMemoryRequestPipelineSnapshotFlowBindings.DUTMemoryRequestPipelineSnapshotFlowBindings.reg_type view l)!ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref Gate in Value.
+ cbn in Value. rewrite ?Nat.max_id -?subnE ?subnn ?zext0 in Value.
+ have[word[Driver Next]]:=ActualRegisterLane.ActualRegisterLane.lane_driver_value view(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.reg l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.width l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.clock l)
+ (DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.decl_prefix l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.decl_suffix l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.drive_prefix l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.drive_suffix l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.drive_body l)
+ (DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.decl_split l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.drive_split l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.reg_member l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.decl_before l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.decl_after l)(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.drive_after l).
+ have Free:LoFormalExpr.LoFormalExpr.invalid_free(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.drive_body l)=true by destruct l.
+ rewrite(LoFormalExpr.LoFormalExpr.invalid_free_value(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.drive_body l)choices phase [::](LoFormalExpr.LoFormalExpr.ConnectionBody(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.reg l))(ActualRegisterLane.ActualRegisterLane.lane_store view)(ActualFlatEdgeView.ActualFlatEdgeView.view_types view)Free)in Driver.
+ rewrite drive_shape ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref in Driver.
+ have Same:=Some_inj Driver. rewrite -Same in Next.
+ rewrite Next Value ?maxnn. exact(ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent _ _).
+Qed.
+Theorem current_hold choices p0 p1 p2 older i0 s0 i1 s1 i2 s2
+ (before:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 s0)
+ (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 s0 i1 s1)
+ (after:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p2 s1 i2 s2)l:
+ Store.acc(DUTMemoryRequestPipelineSnapshotFlowBindings.DUTMemoryRequestPipelineSnapshotFlowBindings.gate l)(ActualRegisterLane.ActualRegisterLane.lane_store view)=[::false] ->
+ Store.acc(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.reg l)(ActualRegisterLane.ActualRegisterLane.lane_store after)=Store.acc(DUTMemoryRequestPipelineSnapshotBindings.DUTMemoryRequestPipelineSnapshotBindings.reg l)(ActualRegisterLane.ActualRegisterLane.lane_store view).
+Proof.
+ move=> Gate.
+ rewrite(DUTMemoryRequestPipelineSnapshotCarry.DUTMemoryRequestPipelineSnapshotCarry.current_carry choices p1 p2 s0 i1 s1 i2 s2 view after l)(clocked_hold view l Gate).
+ exact(ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width _ _(DUTMemoryRequestPipelineSnapshotCarry.DUTMemoryRequestPipelineSnapshotCarry.current_width choices p0 p1 older i0 s0 i1 s1 before view l)).
+Qed.
+Print Assumptions current_hold.
+End DUTMemoryRequestPipelineSnapshotStep.

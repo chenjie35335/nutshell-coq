@@ -1,0 +1,84 @@
+{
+  "status": "accepted",
+  "dry_run": false,
+  "failures": [],
+  "current_stage_counts": {
+    "unconditional": 8,
+    "conditional": 73,
+    "accepted": 81
+  },
+  "required_targets": [
+    "NutProof.OriginalPCAndGPRNormalNetConditional",
+    "NutProof.IMMemoryNormalNetRunEndpoints"
+  ],
+  "proposed_conditional_ids": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    79,
+    80,
+    82
+  ],
+  "proposed_stage_counts": {
+    "unconditional": 8,
+    "conditional": 73,
+    "accepted": 81,
+    "TLB_deferred": 20
+  },
+  "counts_modified": true,
+  "evidence_copied": true,
+  "input_evidence_sha256": {
+    "/mnt/sda/proof/nutshell-coq/verification/build/pc-gpr-normal-net-final-kernel/kernel-validation.json": "60092af78199780367d7b90189d5a30da2b77ceb11fdeb26b89f4c377294d259",
+    "/mnt/sda/proof/nutshell-coq/verification/build/pc-gpr-normal-net-final-kernel/kernel-artifact-audit.json": "7051475f816ec81769df437ebf742dbce0b85fddc97ca981a8cc3298d98a3f0a",
+    "/mnt/sda/proof/nutshell-coq/verification/build/pc-gpr-normal-net-final-kernel/reviewed-source-bindings.json": "62487535764aec32d5b752695b8fd7ee1f20738d053e1d7713a29e55bc0cf4bf"
+  },
+  "script_sha256": "998834ef884f5aacd60232e2f6cfece1f5a2cfb63211a6946a7212711271aaa9",
+  "retained_evidence": [
+    {
+      "source": "/mnt/sda/proof/nutshell-coq/verification/build/pc-gpr-normal-net-final-kernel/kernel-validation.json",
+      "retained": "verification/reports/final-pc-gpr-memory-kernel-validation.json",
+      "sha256": "60092af78199780367d7b90189d5a30da2b77ceb11fdeb26b89f4c377294d259"
+    },
+    {
+      "source": "/mnt/sda/proof/nutshell-coq/verification/build/pc-gpr-normal-net-final-kernel/kernel-artifact-audit.json",
+      "retained": "verification/reports/final-pc-gpr-memory-kernel-artifact-audit.json",
+      "sha256": "7051475f816ec81769df437ebf742dbce0b85fddc97ca981a8cc3298d98a3f0a"
+    },
+    {
+      "source": "/mnt/sda/proof/nutshell-coq/verification/build/pc-gpr-normal-net-final-kernel/reviewed-source-bindings.json",
+      "retained": "verification/reports/final-pc-gpr-memory-canonical-bindings.json",
+      "sha256": "62487535764aec32d5b752695b8fd7ee1f20738d053e1d7713a29e55bc0cf4bf"
+    }
+  ],
+  "stage_acceptance_delta": 35,
+  "unconditional_original_delta": 0
+}

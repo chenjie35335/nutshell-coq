@@ -1,7 +1,7 @@
 # Run from the repository root using make -C verification <target>.
 TOOL := firrtl2coq
 JOBS ?= 32
-ENDPOINTS ?= OriginalALUAssertion OriginalLSUAssertion OriginalX0Assertion OriginalCSRIdAssertions
+ENDPOINTS ?= OriginalALUAssertion OriginalLSUAssertion OriginalX0Assertion OriginalCSRIdAssertions OriginalTLBLevelZeroAssertion
 .DEFAULT_GOAL := tool
 COQFLAGS := -w -all -Q $(TOOL)/lib/simplssrlib simplssrlib -Q $(TOOL)/lib/nbits nbits -R $(TOOL)/src firrtl -Q proof NutProof
 
@@ -10,18 +10,29 @@ COQFLAGS := -w -all -Q $(TOOL)/lib/simplssrlib simplssrlib -Q $(TOOL)/lib/nbits 
 original-endpoints:
 	coq_makefile $(filter-out -w -all,$(COQFLAGS)) $(wildcard proof/*.v proof/checkpoints/*.v) -o Makefile.proofs
 	$(MAKE) -f Makefile.proofs -B .Makefile.proofs.d
-	$(MAKE) -f Makefile.proofs -j$(JOBS) $(addprefix proof/,$(addsuffix .vo,$(ENDPOINTS)))
+	ulimit -s 262144 && $(MAKE) -f Makefile.proofs -j$(JOBS) $(addprefix proof/,$(addsuffix .vo,$(ENDPOINTS)))
 
 # Restore the checked initial-execution prefix and its checkpoint dependencies.
 .PHONY: execution-prefix
 execution-prefix:
 	ulimit -s 262144 && $(MAKE) original-endpoints ENDPOINTS=NutCoreCheckedExecutionPrefix
 
+# Build the bridges needed to consume a completed initialization checkpoint.
+.PHONY: execution-completion
+execution-completion:
+	ulimit -s 262144 && $(MAKE) original-endpoints ENDPOINTS="NutCoreExecutionCompletion NutCoreStaticGuards CheckpointTerminal"
+
 # Local misa obligations only; this does not prove original assertion 44.
 .PHONY: misa-local
 misa-local:
 	$(MAKE) original-endpoints ENDPOINTS="MisaInitialEdgeValues MisaRegisterStep MisaWriteMaskNode MisaUpdatePositions"
 	coqchk -silent $(filter-out -w -all,$(COQFLAGS)) NutProof.MisaInitialEdgeValues NutProof.MisaRegisterStep NutProof.MisaWriteMaskNode NutProof.MisaUpdatePositions
+
+# Conditional mtval contracts only; original assertion 31 remains open.
+.PHONY: mtval-local
+mtval-local:
+	$(MAKE) original-endpoints ENDPOINTS="ReferenceMtvalCandidateCone ReferenceLDFormalCandidate MtvalRegisterHistory"
+	coqchk -silent $(filter-out -w -all,$(COQFLAGS)) NutProof.ReferenceMtvalCandidateCone NutProof.ReferenceLDFormalCandidate NutProof.MtvalRegisterHistory
 
 .PHONY: tool export generate model local-proof proof-helpers original-alu original-lsu original-csr-id generated-proof check-generated require-complete
 
@@ -71,7 +82,7 @@ original-csr-id:
 
 # Load proofs through the compiler, preserving the generated file's imports.
 generated-proof:
-	coqc $(COQFLAGS) -require NutProof.OriginalALUAssertion -require NutProof.OriginalLSUAssertion -require NutProof.OriginalX0Assertion -require NutProof.OriginalCSRIdAssertions NutCore.v
+	coqc $(COQFLAGS) -require NutProof.OriginalALUAssertion -require NutProof.OriginalLSUAssertion -require NutProof.OriginalX0Assertion -require NutProof.OriginalCSRIdAssertions -require NutProof.OriginalTLBLevelZeroAssertion NutCore.v
 
 check-generated:
 	python3 scripts/check-generated.py

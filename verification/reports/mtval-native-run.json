@@ -1,0 +1,36 @@
+{
+  "status": "stopped_cycle_returned_none",
+  "recorded_at_utc": "2026-12-04T13:13:27.038043+00:00",
+  "build_report": "verification/build/mtval-trace-native-20261204/report.json",
+  "binary": "verification/build/mtval-trace-native-20261204/mtval-trace-diagnostic",
+  "binary_sha256": "f813414ac7baa50f3e98886d8f3c2990ec77bc807e3752a3e65509cb4daf8438",
+  "trace": "verification/build/mtval-trace-native-20261204/first-trace.jsonl",
+  "cycles_cap": 200,
+  "wall_seconds_limit": 14400,
+  "memory_gib_limit": 64,
+  "stack_mib": 256,
+  "initial_zero_sample": true,
+  "reset_cycles": [
+    1,
+    2
+  ],
+  "kernel_verified": false,
+  "original_assertion_discharged": false,
+  "initial_result": {
+    "returned": "Some",
+    "seconds": 140.590386,
+    "kernel_verified": false
+  },
+  "current_stage": "Cycle 0 terminal",
+  "exit_code": 2,
+  "cycle_zero_result": {
+    "returned": "None",
+    "seconds": 237.145858
+  },
+  "diagnostic_counterexample_found": false,
+  "tool_semantics_source_sha256": {
+    "LoCircuit.v": "df31087013365b26c7b0a8500952d394dfc50fd34b97b651af3e66728fba2f73",
+    "LoFormalExpr.v": "d70ecf0653bc6a60b80b2a86bdd9ec36fc8750590f00a7ce5b2718f4e3cf98c1",
+    "LoFormalCircuit.v": "3e4b7ca1402be292c4fc1db6df8356adb8c1fb75c1cea7d61466baf7c042a2fd"
+  }
+}

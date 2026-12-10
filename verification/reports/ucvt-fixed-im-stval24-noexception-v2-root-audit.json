@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "kernel_report": "verification/reports/ucvt-fixed-im-stval24-noexception-v2-kernel-validation.json",
+  "kernel_report_sha256": "9223867dcf0e4aa0b9ff4c1ae25281f0c8ca7092de46614aac827de27c0c9f82",
+  "kernel_recursive": true,
+  "hash_checks": 2550,
+  "audited_at_unix": 1796842778.1959584,
+  "claim": "Original24 full generated-run endpoint, including Initial and zero input cycles, under shared user IM/no-effective-exception/zero external IRQ boundary. No added NoPF, alignment, target-no-write or final-value equality premise.",
+  "targets": [
+    "NutProof.OriginalSTValCSRIMNoExceptionConditional"
+  ],
+  "original_completion_delta": 0,
+  "IM_stage_acceptance_delta": 0
+}

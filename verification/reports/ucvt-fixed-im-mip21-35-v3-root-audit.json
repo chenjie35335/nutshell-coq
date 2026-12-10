@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "kernel_report": "verification/reports/ucvt-fixed-im-mip21-35-v3-kernel-validation.json",
+  "kernel_report_sha256": "579a7096a3cc52c21dba2286fb951ed36b3a69186c41279202b5a8195c988001",
+  "kernel_recursive": true,
+  "hash_checks": 2356,
+  "audited_at_unix": 1796845563.8329113,
+  "claim": "Original21 sip and35 mip full generated runs including Initial and zero samples under frontend65IM domain only; no extra noexception/noIRQ/no-write/final-equality premises.",
+  "targets": [
+    "NutProof.OriginalMipCSRFrontendIMConditional"
+  ],
+  "original_completion_delta": 0,
+  "IM_stage_acceptance_delta": 0
+}

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "kernel_report": "verification/reports/ucvt-fixed-im-misa44-v3-kernel-validation.json",
+  "kernel_report_sha256": "90a53e915ee7a2e966afdcaf47d2a6cea6a467259b5a66ea8dd95afbce6c7adb",
+  "kernel_recursive": true,
+  "hash_checks": 2754,
+  "audited_at_unix": 1796830340.364004,
+  "claim": "Conditional original44 over full generated run including Initial; actual frontend65IM domain only, common runtime reset and two-clock MISA observation proved internally; no reset-seen/noTrap/noIRQ/final-equality premise.",
+  "targets": [
+    "NutProof.OriginalMisaFrontendIMConditional"
+  ],
+  "original_completion_delta": 0,
+  "IM_stage_acceptance_delta": 0
+}

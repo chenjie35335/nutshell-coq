@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "semantic_version": "UInt-cvt-zero-extension-fixed",
+  "kernel_report": "ucvt-fixed-original-eight-kernel-validation.json",
+  "kernel_artifacts": 79,
+  "files_rehashed": 158,
+  "public_source_files_rehashed": 52,
+  "mismatches": [],
+  "generated_integration_byte_identical": true,
+  "generated_integration_coqc_exit_code": 0,
+  "proof_vo_from_previous_ABI_reused": 0,
+  "completed_original_ids": [
+    40,
+    41,
+    42,
+    43,
+    77,
+    94,
+    98,
+    99
+  ]
+}

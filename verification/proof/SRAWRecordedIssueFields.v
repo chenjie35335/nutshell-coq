@@ -1,0 +1,73 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
+From NutProof Require SRAWSelectedSourceFields SRAWInstructionClassDecode SRAWFunctionFaultClear CSRProofSupportMscratchCapturedIssue RecordedIssueRightFields CSRRegisterSourceKindRoute MscratchInstructionFields.
+Module SRAWRecordedIssueFields.
+Module A:=ActualRegisterLane.ActualRegisterLane.
+Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
+Module D:=SRAWInstructionClassDecode.SRAWInstructionClassDecode.
+Module R:=DUTRawSourceKinds.DUTRawSourceKinds.
+Local Opaque NutCoreModel.lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env.
+Theorem same_owner_left_fields choices cycle states tokens stores previous inputs
+ (dut:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)previous inputs states)owner:
+ EXFunctionHistory.EXFunctionHistory.origin_history choices cycle states tokens stores ->
+ EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token tokens=Some owner ->
+ Store.acc 41539%num(A.lane_store dut)=from_nat 7 45 ->
+ D.pattern(Store.acc 7678%num(A.lane_store dut)) ->
+ exists issue,stores owner=Some issue /\
+ Store.acc 8103%num issue=[::false] /\
+ Store.acc 8099%num issue=extract 19 15(Store.acc 7678%num(A.lane_store dut)).
+Proof.
+ move=>History Owner Operation Pattern.
+ have[issue[enqueue[second[source[At[Issue[Earlier[Capture[Word[Function[Kind Index]]]]]]]]]]]:=
+ CSRProofSupportMscratchCapturedIssue.CSRProofSupportMscratchCapturedIssue.same_history_captured_source choices cycle states tokens stores previous inputs dut owner History Owner.
+ rewrite Word in Pattern. apply(proj1(SRAWSelectedSourceFields.SRAWSelectedSourceFields.pattern_fit _))in Pattern.
+ rewrite Operation in Function.
+ destruct Capture as[older[samples[past[prior[capture[Prefix[Same[position[Position Event]]]]]]]]]. subst source.
+ have FunctionSource:LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.input_id second)(A.lane_store capture))=from_nat 7 45 by symmetry;exact Function.
+ rewrite(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.fitted_input_function capture second)in FunctionSource.
+ have PatternSource:D.pattern(Store.acc(DUTRawRegisterSource.DUTRawRegisterSource.instruction second)(A.lane_store capture))by exact Pattern.
+ have Clear:=SRAWFunctionFaultClear.SRAWFunctionFaultClear.selected_sraw_fault_clear capture second FunctionSource.
+ have Class:=D.actual_class capture second PatternSource Clear.
+ have ActualKind:R.kind1 second(A.lane_store capture)=false.
+ { rewrite /R.kind1 Class /SourceKindTableSemantics.SourceKindTableSemantics.pc_source. by rewrite andbF. }
+ have [ActualIndex _]:=SRAWSelectedSourceFields.SRAWSelectedSourceFields.actual_source_fields capture second PatternSource FunctionSource.
+ rewrite ActualKind in Kind. rewrite ActualIndex in Index.
+ exists issue. split;first exact At. split;first exact Kind.
+ rewrite Index Word /DUTRawRegisterSource.DUTRawRegisterSource.instruction_word
+ (MscratchInstructionFields.MscratchInstructionFields.same_token_field _ 19 15(Logic.eq_refl true)).
+ exact(ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 5 _(size_extract 19 15 _)).
+Qed.
+Theorem same_owner_right_fields choices cycle states tokens stores previous inputs
+ (dut:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)previous inputs states)owner:
+ EXFunctionHistory.EXFunctionHistory.origin_history choices cycle states tokens stores ->
+ EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token tokens=Some owner ->
+ Store.acc 41539%num(A.lane_store dut)=from_nat 7 45 ->
+ D.pattern(Store.acc 7678%num(A.lane_store dut)) ->
+ exists issue,stores owner=Some issue /\
+ Store.acc 8102%num issue=[::false] /\
+ Store.acc 8098%num issue=extract 24 20(Store.acc 7678%num(A.lane_store dut)).
+Proof.
+ move=>History Owner Operation Pattern.
+ have[issue[enqueue[second[source[At[Issue[Earlier[Capture[Word[Function[Kind Index]]]]]]]]]]]:=
+ RecordedIssueRightFields.RecordedIssueRightFields.same_history_captured_source choices cycle states tokens stores previous inputs dut owner History Owner.
+ rewrite Word in Pattern. apply(proj1(SRAWSelectedSourceFields.SRAWSelectedSourceFields.pattern_fit _))in Pattern.
+ rewrite Operation in Function.
+ destruct Capture as[older[samples[past[prior[capture[Prefix[Same[position[Position Event]]]]]]]]]. subst source.
+ have FunctionSource:LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.input_id second)(A.lane_store capture))=from_nat 7 45 by symmetry;exact Function.
+ rewrite(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.fitted_input_function capture second)in FunctionSource.
+ have PatternSource:D.pattern(Store.acc(DUTRawRegisterSource.DUTRawRegisterSource.instruction second)(A.lane_store capture))by exact Pattern.
+ have Clear:=SRAWFunctionFaultClear.SRAWFunctionFaultClear.selected_sraw_fault_clear capture second FunctionSource.
+ have Class:=D.actual_class capture second PatternSource Clear.
+ have ActualKind:R.kind2 second(A.lane_store capture)=false.
+ { by rewrite /R.kind2 Class /SourceKindTableSemantics.SourceKindTableSemantics.immediate_source. }
+ have [_ ActualIndex]:=SRAWSelectedSourceFields.SRAWSelectedSourceFields.actual_source_fields capture second PatternSource FunctionSource.
+ rewrite ActualKind in Kind. rewrite ActualIndex in Index.
+ exists issue. split;first exact At. split;first exact Kind.
+ rewrite Index Word /DUTRawRegisterSource.DUTRawRegisterSource.instruction_word
+ (MscratchInstructionFields.MscratchInstructionFields.same_token_field _ 24 20(Logic.eq_refl true)).
+ exact(ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 5 _(size_extract 24 20 _)).
+Qed.
+End SRAWRecordedIssueFields.

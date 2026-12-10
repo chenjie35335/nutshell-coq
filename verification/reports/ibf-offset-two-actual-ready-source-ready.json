@@ -1,0 +1,10 @@
+{
+  "status": "fullmodule_standalone_coqc_passed_formal_namespace_pending",
+  "source": "verification/proof/IBFOffsetTwoActualReady.v",
+  "sha256": "a96ac649b291905281ed51052608c357447f58e4898af93738bc59bdddd86c7b",
+  "probe_root": "/tmp/nutshell-ibf-extra-ready-root-v2",
+  "claim": "Actual point API derives all intermediate bit-vector/typed frontier facts internally: idle/extra effectiveoffset2 ordinary32 branchIndex1false actualvalidinput unflushed implies physical queue Ready = actual outputFire AND (actual input PNPC low3 ==4). No caller Boolean-field/extract/type hypotheses or queue-ready equality.",
+  "remaining": "These are local actual FSM branch conditions, not final execution-domain restrictions. Same-S consumer must perform the retained/force-load case split and maintain retirement frontier.",
+  "original_completion_delta": 0,
+  "stage_acceptance_delta": 0
+}

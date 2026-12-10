@@ -1,0 +1,1543 @@
+{
+  "acceptance": "conditional proofs explicitly authorized by user",
+  "rows": [
+    {
+      "original_assertion": 6,
+      "endpoint": "NutProof.OriginalEventIMNoExceptionConditional.OriginalEventIMNoExceptionConditional.generated_assert6",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-event-four-final-v10-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-event-four-final-v10-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "No extra event-valid, output-equality, alignment, NoPF, target-no-write or ResetSeen premise; actual event-valid/reset history derived internally.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ"
+    },
+    {
+      "original_assertion": 7,
+      "endpoint": "NutProof.OriginalEventIMNoExceptionConditional.OriginalEventIMNoExceptionConditional.generated_assert7",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-event-four-final-v10-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-event-four-final-v10-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "No extra event-valid, output-equality, alignment, NoPF, target-no-write or ResetSeen premise; actual event-valid/reset history derived internally.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ"
+    },
+    {
+      "original_assertion": 8,
+      "endpoint": "NutProof.OriginalEventIMNoExceptionConditional.OriginalEventIMNoExceptionConditional.generated_assert8",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-event-four-final-v10-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-event-four-final-v10-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "No extra event-valid, output-equality, alignment, NoPF, target-no-write or ResetSeen premise; actual event-valid/reset history derived internally.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ"
+    },
+    {
+      "original_assertion": 9,
+      "endpoint": "NutProof.OriginalIntrNOFrontendIMConditional.OriginalIntrNOFrontendIMConditional.generated_assert9",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-event9-supervisor2-v6-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-event9-supervisor2-v6-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 10,
+      "endpoint": "NutProof.OriginalEventIMNoExceptionConditional.OriginalEventIMNoExceptionConditional.generated_assert10",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-event-four-final-v10-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-event-four-final-v10-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "No extra event-valid, output-equality, alignment, NoPF, target-no-write or ResetSeen premise; actual event-valid/reset history derived internally.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ"
+    },
+    {
+      "original_assertion": 11,
+      "endpoint": "NutProof.OriginalPMPFrontendIMConditional.OriginalPMPFrontendIMConditional.generated_assert11",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-pmp-eight-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-pmp-eight-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 12,
+      "endpoint": "NutProof.OriginalPMPFrontendIMConditional.OriginalPMPFrontendIMConditional.generated_assert12",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-pmp-eight-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-pmp-eight-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 13,
+      "endpoint": "NutProof.OriginalPMPFrontendIMConditional.OriginalPMPFrontendIMConditional.generated_assert13",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-pmp-eight-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-pmp-eight-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 14,
+      "endpoint": "NutProof.OriginalPMPFrontendIMConditional.OriginalPMPFrontendIMConditional.generated_assert14",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-pmp-eight-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-pmp-eight-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 15,
+      "endpoint": "NutProof.OriginalPMPFrontendIMConditional.OriginalPMPFrontendIMConditional.generated_assert15",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-pmp-eight-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-pmp-eight-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 16,
+      "endpoint": "NutProof.OriginalPMPFrontendIMConditional.OriginalPMPFrontendIMConditional.generated_assert16",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-pmp-eight-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-pmp-eight-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 17,
+      "endpoint": "NutProof.OriginalPMPFrontendIMConditional.OriginalPMPFrontendIMConditional.generated_assert17",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-pmp-eight-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-pmp-eight-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 18,
+      "endpoint": "NutProof.OriginalPMPFrontendIMConditional.OriginalPMPFrontendIMConditional.generated_assert18",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-pmp-eight-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-pmp-eight-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 19,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert19",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 20,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert20",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 21,
+      "endpoint": "NutProof.OriginalMipCSRFrontendIMConditional.OriginalMipCSRFrontendIMConditional.generated_assert21",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-mip21-35-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-mip21-35-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only frontend65IM domain; no extra no-exception, no-IRQ, no-write, ResetSeen or output-equality premise. Current export external IRQ sinks are actual constant zero.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "IM_domain_only"
+    },
+    {
+      "original_assertion": 22,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert22",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 23,
+      "endpoint": "NutProof.OriginalMstatusCSRIMNoExceptionConditional.OriginalMstatusCSRIMNoExceptionConditional.generated_assert23",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-mstatus-full-noexception-v10-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-mstatus-full-noexception-v10-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only unified user IM/no-effective-exception/zero-external-IRQ boundary. No extra NoPF, alignment, target-no-write, ResetSeen or final-value-equality premise.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ"
+    },
+    {
+      "original_assertion": 24,
+      "endpoint": "NutProof.OriginalSTValCSRIMNoExceptionConditional.OriginalSTValCSRIMNoExceptionConditional.generated_assert24",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-stval24-noexception-v2-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-stval24-noexception-v2-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "No additional alignment, NoPF, target-CSR-no-write, ResetSeen, operand or final-value-equality premise.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ"
+    },
+    {
+      "original_assertion": 25,
+      "endpoint": "NutProof.OriginalSupervisorCSRFrontendIMConditional.OriginalSupervisorCSRFrontendIMConditional.generated_assert25",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-event9-supervisor2-v6-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-event9-supervisor2-v6-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 26,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert26",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 27,
+      "endpoint": "NutProof.OriginalSupervisorCSRFrontendIMConditional.OriginalSupervisorCSRFrontendIMConditional.generated_assert27",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-event9-supervisor2-v6-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-event9-supervisor2-v6-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 28,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert28",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 29,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert29",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 30,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert30",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 31,
+      "endpoint": "NutProof.OriginalMTValCSRIMNoExceptionConditional.OriginalMTValCSRIMNoExceptionConditional.generated_assert31",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-mtval-final-v12-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-mtval-final-v12-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only unified user IM/no-effective-exception/zero-external-IRQ boundary. No extra NoPF, alignment, target-no-write, ResetSeen or final-value-equality premise.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ"
+    },
+    {
+      "original_assertion": 32,
+      "endpoint": "NutProof.OriginalMTrapCSRIMNoExceptionConditional.OriginalMTrapCSRIMNoExceptionConditional.generated_assert32",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-mtrap32-33-noexception-v6-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-mtrap32-33-noexception-v6-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "No additional alignment, NoPF, target-CSR-no-write, ResetSeen, operand or final-value-equality premise.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ"
+    },
+    {
+      "original_assertion": 33,
+      "endpoint": "NutProof.OriginalMTrapCSRIMNoExceptionConditional.OriginalMTrapCSRIMNoExceptionConditional.generated_assert33",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-mtrap32-33-noexception-v6-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-mtrap32-33-noexception-v6-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "No additional alignment, NoPF, target-CSR-no-write, ResetSeen, operand or final-value-equality premise.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ"
+    },
+    {
+      "original_assertion": 34,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert34",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 35,
+      "endpoint": "NutProof.OriginalMipCSRFrontendIMConditional.OriginalMipCSRFrontendIMConditional.generated_assert35",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-mip21-35-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-mip21-35-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only frontend65IM domain; no extra no-exception, no-IRQ, no-write, ResetSeen or output-equality premise. Current export external IRQ sinks are actual constant zero.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "IM_domain_only"
+    },
+    {
+      "original_assertion": 36,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert36",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 37,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert37",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 38,
+      "endpoint": "NutProof.OriginalSoftwareCSRFrontendIMConditional.OriginalSoftwareCSRFrontendIMConditional.generated_assert38",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-software-csr11-v4-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-software-csr11-v4-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 39,
+      "endpoint": "NutProof.OriginalMstatusCSRIMNoExceptionConditional.OriginalMstatusCSRIMNoExceptionConditional.generated_assert39",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-mstatus-full-noexception-v10-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-mstatus-full-noexception-v10-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only unified user IM/no-effective-exception/zero-external-IRQ boundary. No extra NoPF, alignment, target-no-write, ResetSeen or final-value-equality premise.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ"
+    },
+    {
+      "original_assertion": 44,
+      "endpoint": "NutProof.OriginalMisaFrontendIMConditional.OriginalMisaFrontendIMConditional.generated_assert44",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "At every actual reached frontend observation with valid46226 and nonreset46225, instruction47213 belongs to the full52 RV64I+13 RV64M domain (71 encoding-mask rows)."
+      ],
+      "instruction_boundary": "All65 stage-one IM instructions. C, CSR instructions and xRET are outside this stage domain. Traps, external IRQ inputs and reset are retained.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-misa44-v3-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-misa44-v3-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "Only stage instruction-domain restriction; no target-CSR-nowrite, noTrap, noIRQ, reset-seen or final-value-equality premise.",
+      "counts_as_stage_accepted": true
+    },
+    {
+      "original_assertion": 45,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 46,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 47,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 48,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 49,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 50,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 51,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 52,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 53,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 54,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 55,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 56,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 57,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 58,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 59,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 60,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 61,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 62,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 63,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 64,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 65,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 66,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 67,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 68,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 69,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 70,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 71,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 72,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 73,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 74,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 75,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 76,
+      "endpoint": "NutProof.OriginalPCAndGPRNormalNetConditional.OriginalPCAndGPRNormalNetConditional.generated_original_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 78,
+      "endpoint": "NutProof.OriginalMemoryWidthIMNoExceptionConditional.OriginalMemoryWidthIMNoExceptionConditional.generated_assert78",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-memory-width-noexception-v5-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-memory-width-noexception-v5-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "No extra uninterrupted-capture, globalSafety, trap-window, NoPF, address alignment, ResetSeen, final-value-equality or old RF policy premise; actual same-original-history supports derived internally.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ",
+      "previous_scoped_certifications": [
+        {
+          "original_assertion": 78,
+          "endpoint": "NutProof.OriginalMemoryWidthObservedCompleteConditional.OriginalMemoryWidthObservedCompleteConditional.generated_assert78",
+          "scope": "Entire generated run including zero input cycles and Initial",
+          "extra_conditions": [
+            "Actual uninterrupted memory capture/decode-clear support",
+            "Observed own-memory completion trap-clear window",
+            "Pending-memory trap-clear window",
+            "Accepted owner reference observation safety: not blocked, legal partner when required, required address alignment unless future reset relaxes the observation"
+          ],
+          "instruction_boundary": "No opcode whitelist or RFPhaseMixedTraceV4 policy in observed width support; includes ordinary and compressed memory selectors under the listed conditions; M instructions are not independently banned.",
+          "compiler_status": "passed",
+          "kernel_report": "ucvt-fixed-memory-width-final-conditional-kernel-validation.json",
+          "kernel_status": "passed",
+          "counts_as_unconditional_original": false,
+          "final_conditional_acceptance": "kernel_certified_conditions_pending_minimization",
+          "excluded_cases_note": "Trap/blocked/reference fault/required alignment failures outside support are recorded as excluded scope; not each such case is a proven counterexample.",
+          "root_audit": "ucvt-fixed-memory-width-final-conditional-root-audit.json",
+          "counts_as_stage_accepted": false,
+          "acceptance_exclusion_reason": "User requires unnecessary support restrictions removed; trap windows/capture and reference safety conditions have not been shown irreducible."
+        }
+      ]
+    },
+    {
+      "original_assertion": 79,
+      "endpoint": "NutProof.IMMemoryNormalNetRunEndpoints.IMMemoryNormalNetRunEndpoints.generated_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。仅最终原79启用时SB/SH/SW低8/16/32 payload为零；SD任意、源高位任意。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net_final_memory_observation",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 80,
+      "endpoint": "NutProof.IMMemoryNormalNetRunEndpoints.IMMemoryNormalNetRunEndpoints.generated_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。仅最终原80启用时对应实际reference计算虚地址canonical39。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net_final_memory_observation",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 81,
+      "endpoint": "NutProof.OriginalMemoryWidthIMNoExceptionConditional.OriginalMemoryWidthIMNoExceptionConditional.generated_assert81",
+      "scope": "Entire generated run including zero input cycles and Initial",
+      "extra_conditions": [
+        "Actual reached valid, nonreset frontend instruction belongs to the full65 IM instruction domain.",
+        "At actual reached cycles, backend reset1297 clear and instrValid41496 implies DUT raiseException42038 zero; reference reset8902 clear and valid9772 implies raiseExceptionIntr14810 zero.",
+        "External IRQ sinks43594/44340/44346 zero; current export constant-zero nodes are independently proved by ActualExternalIRQZero."
+      ],
+      "instruction_boundary": "Full65 IM under user-requested no-effective-exception and zero-external-IRQ scope. Reset and invalid bubbles remain unrestricted by no-exception conditions.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-memory-width-noexception-v5-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-memory-width-noexception-v5-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "excluded_cases_note": "No extra uninterrupted-capture, globalSafety, trap-window, NoPF, address alignment, ResetSeen, final-value-equality or old RF policy premise; actual same-original-history supports derived internally.",
+      "counts_as_stage_accepted": true,
+      "acceptance_scope_kind": "user_IM_noexception_noIRQ",
+      "previous_scoped_certifications": [
+        {
+          "original_assertion": 81,
+          "endpoint": "NutProof.OriginalMemoryWidthObservedCompleteConditional.OriginalMemoryWidthObservedCompleteConditional.generated_assert81",
+          "scope": "Entire generated run including zero input cycles and Initial",
+          "extra_conditions": [
+            "Actual uninterrupted memory capture/decode-clear support",
+            "Observed own-memory completion trap-clear window",
+            "Pending-memory trap-clear window",
+            "Accepted owner reference observation safety: not blocked, legal partner when required, required address alignment unless future reset relaxes the observation"
+          ],
+          "instruction_boundary": "No opcode whitelist or RFPhaseMixedTraceV4 policy in observed width support; includes ordinary and compressed memory selectors under the listed conditions; M instructions are not independently banned.",
+          "compiler_status": "passed",
+          "kernel_report": "ucvt-fixed-memory-width-final-conditional-kernel-validation.json",
+          "kernel_status": "passed",
+          "counts_as_unconditional_original": false,
+          "final_conditional_acceptance": "kernel_certified_conditions_pending_minimization",
+          "excluded_cases_note": "Trap/blocked/reference fault/required alignment failures outside support are recorded as excluded scope; not each such case is a proven counterexample.",
+          "root_audit": "ucvt-fixed-memory-width-final-conditional-root-audit.json",
+          "counts_as_stage_accepted": false,
+          "acceptance_exclusion_reason": "User requires unnecessary support restrictions removed; trap windows/capture and reference safety conditions have not been shown irreducible."
+        }
+      ]
+    },
+    {
+      "original_assertion": 82,
+      "endpoint": "NutProof.IMMemoryNormalNetRunEndpoints.IMMemoryNormalNetRunEndpoints.generated_assertions",
+      "scope": "Entire successful real generated run, including Initial and zero input cycles; complete original predicate",
+      "extra_conditions": [
+        "原generated assumptions；full65 IM、实际有效无异常/外部IRQ0、Cycle0复位随后清零、观察到的signed DIV兼容边界、启用PC比较时reference CURRENT signed39格式、新normal历史NoRedirect下真实已观察首后继净边界。仅最终原82启用时对应实际reference计算虚地址canonical39。"
+      ],
+      "instruction_boundary": "Full65 IM stage; C and deferred TLB outside current target",
+      "compiler_status": "passed",
+      "kernel_status": "passed",
+      "kernel_report": "final-pc-gpr-memory-kernel-validation.json",
+      "root_audit": "final-pc-gpr-memory-kernel-artifact-audit.json",
+      "canonical_mapping_report": "final-pc-gpr-memory-canonical-bindings.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_explicit_recorded_conditions",
+      "acceptance_scope_kind": "IM_noexception_startup_DIV_PCformat_guarded_net_final_memory_observation",
+      "excluded_cases_note": "No user Infrastructure/RF/ledger/headGood invariant; original generated Admitted remains; no absolute weakest-domain or full reachable counterexample claim."
+    },
+    {
+      "original_assertion": 101,
+      "endpoint": "NutProof.OriginalIBF101ProtocolConditional.OriginalIBF101ProtocolConditional.generated_assert101",
+      "scope": "Complete generated run including zero input samples and Initial",
+      "extra_conditions": [
+        "At the actual final observation, protocol=reset OR NOT(dangerous_input) OR branchIndexBit3; dangerous_input=(IBF mode idle/extra AND offset6 AND ordinary32 AND NOT branchIndexBit2 AND actual inputValid). No flush/output/RF/PC equality is assumed."
+      ],
+      "instruction_boundary": "No opcode whitelist in this endpoint; covers IM and wider instruction choices under the explicit local control protocol. Does not follow from the user IM/noexception/IRQ0 boundary alone.",
+      "compiler_status": "passed",
+      "kernel_report": "ucvt-fixed-im-ibf101-final-v9-kernel-validation.json",
+      "kernel_status": "passed",
+      "root_audit": "ucvt-fixed-im-ibf101-final-v9-root-audit.json",
+      "counts_as_unconditional_original": false,
+      "counts_as_stage_accepted": true,
+      "final_conditional_acceptance": "certified_under_exact_local_control_protocol",
+      "acceptance_scope_kind": "exact_local_IBF_protocol",
+      "minimality_evidence": "IBF101ProtocolSemantics.actual_protocol_iff and edge_protocol_iff: protocol iff actual enable implies actual predicate, under successful evaluation node equations.",
+      "minimality_scope_limit": "Exact characterization of local control configurations; not a full reachable counterexample certificate or a proof that the bad configuration is reachable under every input ISA scope.",
+      "excluded_cases_note": "Only the actual offset6/ordinary32/nonsequential-prediction corner described above is excluded; reset cycles are allowed. No blanket branch/alignment/operand restriction.",
+      "full_reachable_counterexample_constructed": false
+    }
+  ],
+  "unconditional_original_count": 8,
+  "all_IMC_complete": false,
+  "push_status": "pending",
+  "conditional_assertions_certified": 73,
+  "assertions_with_certified_unconditional_or_recorded_conditional_endpoints": 81,
+  "stage_one_required_extensions": [
+    "I",
+    "M"
+  ],
+  "C_required": false,
+  "kernel_checked_scoped_endpoints_not_counted_as_IM_stage_completion": [
+    {
+      "original_assertion": 79,
+      "status": "recursive_kernel_passed; source/vo audit recorded separately",
+      "kernel_report": "ucvt-fixed-memory-final-conditional-kernel-validation.json",
+      "root_audit": "ucvt-fixed-memory-final-conditional-root-audit.json",
+      "remaining": "Current shared instruction policy is not complete65-IM; preserve explicit bus-compatibility/VM/canonical39 restrictions; original82 here remains LD-only; wider seven-load82 checked separately",
+      "scope_report": "memory-imc-final-conditional-boundary-audit.json"
+    },
+    {
+      "original_assertion": 80,
+      "status": "recursive_kernel_passed; source/vo audit recorded separately",
+      "kernel_report": "ucvt-fixed-memory-final-conditional-kernel-validation.json",
+      "root_audit": "ucvt-fixed-memory-final-conditional-root-audit.json",
+      "remaining": "Current shared instruction policy is not complete65-IM; preserve explicit bus-compatibility/VM/canonical39 restrictions; original82 here remains LD-only; wider seven-load82 checked separately",
+      "scope_report": "memory-imc-final-conditional-boundary-audit.json"
+    },
+    {
+      "original_assertion": 82,
+      "status": "recursive_kernel_passed; source/vo audit recorded separately",
+      "kernel_report": "ucvt-fixed-memory-final-conditional-kernel-validation.json",
+      "root_audit": "ucvt-fixed-memory-final-conditional-root-audit.json",
+      "remaining": "Current shared instruction policy is not complete65-IM; preserve explicit bus-compatibility/VM/canonical39 restrictions; original82 here remains LD-only; wider seven-load82 checked separately",
+      "scope_report": "memory-imc-final-conditional-boundary-audit.json",
+      "wider_seven_load_validation": {
+        "instructions": [
+          "LB",
+          "LH",
+          "LW",
+          "LD",
+          "LBU",
+          "LHU",
+          "LWU"
+        ],
+        "kernel_report": "ucvt-fixed-memory-seven-load-address-v3-kernel-validation.json",
+        "root_audit": "ucvt-fixed-memory-seven-load-address-v3-root-audit.json",
+        "status": "passed under explicit supported run, actual VM gates and canonical39 restrictions; shared instruction domain still needs full IM integration"
+      }
+    }
+  ],
+  "kernel_checked_GPR_endpoints_not_counted_as_IM_stage_completion": {
+    "original_assertions": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76
+    ],
+    "endpoint": "OriginalGPRIMAllLoadsScope.all_generated_assertions",
+    "kernel_report": "ucvt-fixed-im-seven-load-joint-v6-kernel-validation.json",
+    "root_audit": "ucvt-fixed-im-seven-load-joint-v6-root-audit.json",
+    "scope": "Complete generated run including Initial under explicit prior mixed M/I policy plus all seven ordinary loads LB/LH/LW/LD/LBU/LHU/LWU. Unified frontend65IM domain, AUIPC/JAL/JALR PC-RF closure and inherited local support restrictions remain; C coverage deferred.",
+    "status": "Full recursive kernel and5740 independent source/vo hash checks passed; not unrestricted originals or full IM acceptance."
+  },
+  "kernel_checked_endpoint_inventory": {
+    "unconditional_originals": 8,
+    "other_distinct_assertions_with_conditional_or_scoped_endpoint": 72,
+    "distinct_total_any_scope": 80,
+    "stage_accepted_distinct": 46,
+    "note": "Any-scope inventory counts existence only; strict stage acceptance separately excludes unminimized memory support."
+  },
+  "execution_evidence_status": {
+    "status": "current_abi_one_cycle_idle_joint_execution_kernel_certified",
+    "kernel_report": "ucvt-fixed-im-ibf101-final-v9-kernel-validation.json",
+    "root_audit": "ucvt-fixed-im-ibf101-final-v9-root-audit.json",
+    "theorem": "IMIdleOneSampleSupport.actual_run_assumptions_and_support",
+    "meaning": "A concrete one-cycle idle execution succeeds under original assumptions, frontendIM domain and old GPR joint support. This is not a nonidle committed-IM program witness or automatic certification of all newer noexception boundaries."
+  },
+  "pending_intermediate_kernel_batches": {},
+  "certified_intermediate_batches": {
+    "pcrf_v12": {
+      "build_report": "ucvt-fixed-im-pcrf-v12-complete-build.json",
+      "kernel_report": "ucvt-fixed-im-pcrf-v12-kernel-validation.json",
+      "targets": [
+        "JumpJointEvenRFStep",
+        "PCPendingHalfwordNextFrontier",
+        "IBFWaitingPhysicalPair"
+      ],
+      "status": "full recursive kernel passed and independent root hash audit passed",
+      "original_or_stage_count_delta": 0,
+      "kernel_wall_seconds": 1840.6609651250765,
+      "root_audit": "ucvt-fixed-im-pcrf-v12-root-audit.json",
+      "hash_checks": 1748
+    },
+    "ucvt-fixed-im-frontend-owner-v1": {
+      "status": "full_recursive_kernel_and_independent_hash_audit_passed",
+      "root_audit": "ucvt-fixed-im-frontend-owner-v1-root-audit.json",
+      "hash_checks": 1412,
+      "scope": "Intermediate actual-run 65-IM frontend owner transport and conditional JALR redirect lowbit; no original assertion completion",
+      "original_or_stage_count_delta": 0
+    },
+    "ucvt-fixed-im-frontend-owner-v2": {
+      "status": "full_recursive_kernel_and_independent_hash_audit_passed",
+      "root_audit": "ucvt-fixed-im-frontend-owner-v2-root-audit.json",
+      "hash_checks": 2362,
+      "scope": "Intermediate same-actual-run frontend IM to MISA history and same-owner JALR operands/parity; no complete IM assertion endpoint",
+      "original_or_stage_count_delta": 0
+    }
+  },
+  "all_IM_complete": false,
+  "accepted_count_semantics": "81 stage accepted=8 unconditional+73 explicitly conditional;20 TLB deferred. Not all101 originals or81 unconditional proofs.",
+  "strict_stage_accepted_conditional_count": 73,
+  "current_non_TLB_IM_stage_complete": true
+}

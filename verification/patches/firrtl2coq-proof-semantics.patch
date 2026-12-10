@@ -1,0 +1,27 @@
+diff --git a/src/Firrtl_with_implicit_widths.v b/src/Firrtl_with_implicit_widths.v
+index f734451..873db73 100644
+--- a/src/Firrtl_with_implicit_widths.v
++++ b/src/Firrtl_with_implicit_widths.v
+@@ -559,7 +559,7 @@ Module MakeFirrtl
+     | Ushr n => fun b => if (n < size b) then high (size b - n) b else [::msb b]
+     | Ucvt =>  fun b =>
+                  (match t with
+-                  | Fuint w => sext 1 b
++                  | Fuint w => zext 1 b
+                   | _ => b
+                   end)
+     | Uneg => fun b => (match t with
+diff --git a/src/LoCircuit.v b/src/LoCircuit.v
+index a945b6d..908f3f7 100644
+--- a/src/LoCircuit.v
++++ b/src/LoCircuit.v
+@@ -244,8 +244,8 @@ Fixpoint writes (ps : seq (fwriter_port VarOrder.T)) (m : fmem VarOrder.T) (s :
+   match ps with
+   | [::] => Some mem
+   | p::tl =>
+-      if Store.acc (clk0 p) s != [::true] then None else
+       if (Store.acc (en0 p) s == [::false]) || (Store.acc (mask p) s == [::false]) then writes tl m s mem used
++      else if Store.acc (clk0 p) s != [::true] then None
+       else let a := Store.acc (addr0 p) s in
+         if (Store.acc (en0 p) s == [::true]) && (Store.acc (mask p) s == [::true]) &&
+            (to_nat a < depth m) && ~~ (a \in used) then

@@ -1,0 +1,10 @@
+{
+  "status": "gated-fullmodule-probes-passed-root-namespace-pending",
+  "files": {
+    "verification/proof/ReferenceJALRClearedTarget.v": "a442dad0f00d8787e76c5978ce96b8e934d29400929e207124e36b97939e4757",
+    "verification/proof/JALRRawLowTargetCompatibility.v": "3d77d6aebb420908dd3d579a69652261778b494ad84e3f505c9bf95ed52e3c7f",
+    "verification/proof/JALRThreeViewTargetCompatibility.v": "698c83cc77f6a537983806cc3a052a31e012621b198f9ad4b5b6158e5006fdc2"
+  },
+  "proof_boundary": "Exact local target compatibility as conclusion, not a run assumption or assertion45 endpoint. Full target observation compatibility iff raw sum bit0 clear and raw sum sign-canonical39. Odd target may prevent later valid CF observation; no reachable violation claimed.",
+  "probe_root": "/tmp/pc-jalr-target-compat-probe"
+}

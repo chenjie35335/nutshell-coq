@@ -1,0 +1,50 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths
+ LoCircuit LoFormalExpr LoFormalCircuit LoFormalNodeEquations LoFormalExecutionFacts.
+From NutProof Require Import NutCoreModel NutCoreStatic OriginalX0Assertion
+ LoRFRegisterFacts TLBRegisterProjection.
+Module DUTLSUOwnerStateBindings.
+Module C := LoCircuit.LoCircuit.
+Module E := LoRFRegisterFacts.LoRFRegisterFacts.
+Strategy -100 [nut_pending nut_initial_known].
+Inductive lane := OwnerState.
+Definition reg (l:lane) : VarOrder.T := 44938%num.
+Definition width (l:lane) : nat := 3.
+Definition clock (l:lane) : VarOrder.T := 41575%num.
+Definition next_node (l:lane) : VarOrder.T := 44937%num.
+Definition drive_body (l:lane) := @Emux VarOrder.T (@Eref VarOrder.T (41574%num)) (@Econst VarOrder.T (Fuint 3) [::false;false;false]) (@Eref VarOrder.T (44937%num)).
+Definition decl_position (l:lane) : nat := 17876.
+Definition decl_prefix (l:lane) := take (decl_position l) lo_module_0_stmts.
+Definition decl_suffix (l:lane) := drop (decl_position l).+1 lo_module_0_stmts.
+Definition drive_position (l:lane) : nat := 18114.
+Definition drive_prefix (l:lane) := take (drive_position l) lo_module_0_stmts.
+Definition drive_suffix (l:lane) := drop (drive_position l).+1 lo_module_0_stmts.
+Lemma decl_nth l : nth (@Sskip VarOrder.T) lo_module_0_stmts (decl_position l) =
+ @Sreg VarOrder.T (E.inactive_self_register (reg l) (width l) (clock l)).
+Proof. destruct l; vm_compute; reflexivity. Qed.
+Lemma drive_nth l : nth (@Sskip VarOrder.T) lo_module_0_stmts (drive_position l) =
+ @Sfcnct VarOrder.T (reg l) (drive_body l).
+Proof. destruct l; vm_compute; reflexivity. Qed.
+Lemma decl_bound l : decl_position l < size lo_module_0_stmts.
+Proof. destruct l; vm_compute; reflexivity. Qed.
+Lemma drive_bound l : drive_position l < size lo_module_0_stmts.
+Proof. destruct l; vm_compute; reflexivity. Qed.
+Lemma decl_split l : lo_module_0_stmts = decl_prefix l ++
+ @Sreg VarOrder.T (E.inactive_self_register (reg l) (width l) (clock l)) :: decl_suffix l.
+Proof. rewrite (E.nth_split _ (@Sskip VarOrder.T) _ _ (decl_bound l)) (decl_nth l). reflexivity. Qed.
+Lemma drive_split l : lo_module_0_stmts = drive_prefix l ++
+ @Sfcnct VarOrder.T (reg l) (drive_body l) :: drive_suffix l.
+Proof. rewrite (E.nth_split _ (@Sskip VarOrder.T) _ _ (drive_bound l)) (drive_nth l). reflexivity. Qed.
+Lemma reg_member l : reg l \in C.reg_ids lo_module_0_stmts.
+Proof. destruct l; vm_compute; reflexivity. Qed.
+Lemma decl_before l : all (E.reg_outside (reg l)) (decl_prefix l) = true.
+Proof. destruct l; vm_compute; reflexivity. Qed.
+Lemma decl_after l : all (E.reg_outside (reg l)) (decl_suffix l) = true.
+Proof. destruct l; vm_compute; reflexivity. Qed.
+Lemma drive_after l : all (register_outside (reg l)) (drive_suffix l) = true.
+Proof. destruct l; vm_compute; reflexivity. Qed.
+Print Assumptions drive_split.
+End DUTLSUOwnerStateBindings.

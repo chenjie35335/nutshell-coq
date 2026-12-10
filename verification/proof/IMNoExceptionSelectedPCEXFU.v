@@ -1,0 +1,56 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
+From NutProof Require Import NutCoreModel.
+From NutProof Require IMNoExceptionArithmeticFU LoadSynchronizedReceiptExecution EXFunctionPacketOrigin EXFunctionJointHistory EXFunctionHistoryRaw EXMemoryPendingFlowExecution EXMemoryRequestPipelineOwner ReferenceMInstructionThreeViews ReferenceMInstructionFields WordAddCaptureCausality CSRResetBubbles MscratchPhaseControl WBUControlFields RFPhaseMixedMAllCAddiwTrace WordAddCausalMixedStep MInstructionCausalMixedStep.
+From NutProof Require ReferenceADDINoExceptionUnblocked ReferenceADDThreeViewIndices ReferenceADDIThreeViewFields IMNoExceptionSelectedArithmeticWB IMPCArithmeticCapture IMRegisterArithmeticReferenceViews IMNoExceptionPCArithmeticFU.
+
+Module IMNoExceptionSelectedPCEXFU.
+Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
+Module A:=ActualRegisterLane.ActualRegisterLane.
+Module C:=LoCircuit.LoCircuit.
+Module F:=LoFormalExpr.LoFormalExpr.
+Module R:=LoFormalCircuit.LoFormalCircuit.
+Module S:=LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.
+Module Point:=EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.
+Module T:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.
+Module Q:=MemoryQueueControlEdge.MemoryQueueControlEdge.
+Module D:=IMNoExceptionExecutionDomain.IMNoExceptionExecutionDomain.
+Module I:=IMPCArithmeticCapture.IMPCArithmeticCapture.
+Module O:=IMNoExceptionSelectedArithmeticWB.IMNoExceptionSelectedArithmeticWB.
+Module FU:=IMNoExceptionPCArithmeticFU.IMNoExceptionPCArithmeticFU.
+Module Legacy:=RFPhaseMixedMAllCAddiwTrace.RFPhaseMixedMAllCAddiwTrace.
+Section Actual.
+Context choices inputs initial current records
+ (Execution:S.execution choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)current records).
+Hypothesis Init:R.eval_module choices F.Initial 1[::lo_module_0]0%num[::][::](head(C.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial.
+Hypothesis Domain:D.domain choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs).
+Let dut:=Point.actual choices current.
+Let k:=Point.cycle choices current.
+Let tokens:=Point.tokens choices current.
+Let stores:=Point.stores choices current.
+Let states:=Point.states choices current.
+Let previous:=Point.previous choices current.
+Let edge_inputs:=Point.inputs choices current.
+Theorem selected_ex_fu middle_inputs middle_states reference_inputs reference_states
+ (middle:V.edge_view choices(F.Cycle k.+1)states middle_inputs middle_states)
+ (reference:V.edge_view choices(F.Cycle k.+2)middle_states reference_inputs reference_states)owner op:
+ T.ex_token tokens=Some owner ->is_zero(Store.acc(I.guard op)(A.lane_store reference))=false ->Store.acc 7967%num(A.lane_store dut)=from_nat 3 0.
+Proof.
+ move=>Slot Selected.
+ have Origin:=@O.actual_origin choices inputs initial current records Execution.
+ have Trace:=@O.actual_trace choices inputs initial current records Execution.
+ have Valid:=I.active_fields reference op Selected.
+ have[Reset[Flush Consume]]:=@O.selected_gates choices current middle_inputs middle_states reference_inputs reference_states middle reference Valid.
+ have[issue At]:=EXFunctionPacketOrigin.EXFunctionPacketOrigin.history_has_recorded_store choices k states tokens stores Origin owner Slot.
+ have Pattern:=I.selected_pattern choices(F.Cycle k)(F.Cycle k.+1)(F.Cycle k.+2)previous edge_inputs states middle_inputs middle_states reference_inputs reference_states dut middle reference op Selected.
+ have Word:=@O.owner_word choices inputs initial current records Execution owner issue Slot At.
+ rewrite Word in Pattern. apply(proj1(I.pattern_fit op _))in Pattern.
+ have Normal:=FU.normal_fu Q.LoadQueue choices inputs initial k states tokens stores(Point.entry choices current)(Point.labels choices current)(Point.cache choices current)(Point.query choices current)(Point.output choices current)previous edge_inputs dut owner issue Init Domain Trace Slot At Reset Flush op Pattern.
+ exact Normal.
+Qed.
+End Actual.
+Print Assumptions selected_ex_fu.
+End IMNoExceptionSelectedPCEXFU.

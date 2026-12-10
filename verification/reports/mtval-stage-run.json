@@ -1,0 +1,40 @@
+{
+  "status": "completed_diagnostic_failure_identified",
+  "binary": "verification/build/mtval-stage-native-20261204/stage-trace-diagnostic",
+  "binary_sha256": "c2fe24c9b72ca102c034a38dc85da3177034d8526c5bbf5c7e8c874f2d6600d4",
+  "trace": "verification/build/mtval-stage-native-20261204/stage-first.jsonl",
+  "planned_samples": [
+    "Initial",
+    "Cycle 0"
+  ],
+  "input": "zero_sample, clock true and all other inputs zero",
+  "wall_seconds_limit": 3600,
+  "memory_gib_limit": 64,
+  "stack_mib": 256,
+  "tool_LoCircuit_sha256": "df31087013365b26c7b0a8500952d394dfc50fd34b97b651af3e66728fba2f73",
+  "kernel_verified_run": false,
+  "exit_code": 2,
+  "results": [
+    {
+      "event": "sample_result",
+      "phase": "Initial",
+      "index": 0,
+      "seconds": 181.504836,
+      "returned": "Some",
+      "stage_code": 0,
+      "kernel_verified": false
+    },
+    {
+      "event": "sample_result",
+      "phase": "Cycle",
+      "index": 0,
+      "seconds": 298.456716,
+      "returned": "None",
+      "stage_code": 8,
+      "kernel_verified": false
+    }
+  ],
+  "failed_stage": "edge_memories",
+  "disabled_writer_count": 15,
+  "trace_sha256": "811e7e73cc9d77b1d62f41eb52f02a39cb58fbc29f55c4e68d39989b07d87484"
+}

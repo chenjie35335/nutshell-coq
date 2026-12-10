@@ -1,0 +1,83 @@
+From Coq Require Import List ZArith Lia.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalNodeEquations.
+From NutProof Require Import NutCoreModel LoExpressionFacts.
+From NutProof Require ReferenceMemoryStoreNoWriteBindings FenceInstruction ReferenceMemoryInstructionView DecoderMaskDisjoint DecoderMaskMismatchProjection MscratchWriteOwnerZero ParameterizedRFTransitionCone BooleanNodeZero.
+Module ReferenceFenceNoWriteGuards.
+Module B:=ReferenceMemoryStoreNoWriteBindings.ReferenceMemoryStoreNoWriteBindings.
+Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
+Module L:=ActualRegisterLane.ActualRegisterLane.
+Definition padded_mask e:=zext(32-B.mask_width e)(B.mask_bits e).
+Definition padded_literal e:=zext(32-B.literal_width e)(B.literal_bits e).
+Lemma padded_mask_size e:B.facts e ->size(padded_mask e)=32.
+Proof. move=>F. by rewrite /padded_mask size_zext (@B.mask_size e F)(subnKC(@B.mask_bound e F)). Qed.
+Lemma padded_mask_low e:B.facts e ->low 32(padded_mask e)=padded_mask e.
+Proof. move=>F. rewrite -(padded_mask_size e F). exact(low_size _). Qed.
+Lemma padded_literal_size e:B.facts e ->size(padded_literal e)=32.
+Proof. move=>F. by rewrite /padded_literal size_zext (@B.literal_size e F)(subnKC(@B.literal_bound e F)). Qed.
+Lemma padded_literal_low e:B.facts e ->low 32(padded_literal e)=padded_literal e.
+Proof. move=>F. rewrite -(padded_literal_size e F). exact(low_size _). Qed.
+Definition disjoint_check size e:=andB(FenceInstruction.FenceInstruction.fence_literal size)(padded_mask e)!=andB(padded_literal e)FenceInstruction.FenceInstruction.fence_mask.
+Lemma disjoint_table:all(fun size=>all(disjoint_check size)B.entries)(iota 0 1)=true.
+Proof. vm_compute. reflexivity. Qed.
+Lemma disjoint size e:size<1 ->List.In e B.entries ->disjoint_check size e=true.
+Proof. move=>/ltP Bound M. have Row:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ size disjoint_table ltac:(apply List.in_seq;split;lia). exact(LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ e Row M). Qed.
+Section Actual.
+Context {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states).
+Definition source_word:=low 32(Store.acc 14936%num(L.lane_store view)).
+Lemma mask_equation e:List.In e B.entries ->LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase[::](V.view_types view)(L.lane_store view)(B.mask_id e)(@Eprim_binop VarOrder.T Band(@Eref VarOrder.T 14936%num)(@Econst VarOrder.T(Fuint(B.mask_width e))(B.mask_bits e))).
+Proof. move=>M. apply V.view_nodes. apply(B.entry_member e);first exact M. unfold B.entry_nodes. apply List.in_or_app. left. left;reflexivity. Qed.
+Lemma compare_equation e:List.In e B.entries ->LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase[::](V.view_types view)(L.lane_store view)(B.compare_id e)(@Eprim_binop VarOrder.T(Bcomp Beq)(@Econst VarOrder.T(Fuint(B.literal_width e))(B.literal_bits e))(@Eref VarOrder.T(B.mask_id e))).
+Proof. move=>M. apply V.view_nodes. apply(B.entry_member e);first exact M. unfold B.entry_nodes. apply List.in_or_app. left. right. left;reflexivity. Qed.
+Lemma band_left_zero sink lhs rhs:
+ is_zero(Store.acc lhs(L.lane_store view))=true ->
+ LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase[::](V.view_types view)(L.lane_store view)sink(@Eprim_binop VarOrder.T Band(@Eref VarOrder.T lhs)(@Eref VarOrder.T rhs)) ->is_zero(Store.acc sink(L.lane_store view))=true.
+Proof.
+ move=>Zero Node. have[_ Value]:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy _ _ _ _ _ _ _ Node Logic.eq_refl.
+ rewrite Value. apply MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_fit.
+ rewrite value_binary !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref.
+ exact(MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_band_left _ _ _ _ Zero).
+Qed.
+Theorem entry_zero sz e:sz<1 ->FenceInstruction.FenceInstruction.fence_pattern sz(Store.acc 14936%num(L.lane_store view)) ->List.In e B.entries ->is_zero(Store.acc(B.guard_id e)(L.lane_store view))=true.
+Proof.
+ move=>Bound Pattern Member.
+ have RF:=(proj1(List.Forall_forall _ _) B.all_facts)e Member.
+ have DMaskSize:size(FenceInstruction.FenceInstruction.fence_mask)=32 by reflexivity.
+ have DLiteralSize:size(FenceInstruction.FenceInstruction.fence_literal sz)=32 by rewrite /FenceInstruction.FenceInstruction.fence_literal size_from_nat.
+ have Match:andB source_word(FenceInstruction.FenceInstruction.fence_mask)=FenceInstruction.FenceInstruction.fence_literal sz:=Pattern.
+ have Different:=disjoint sz e Bound Member.
+ have RMaskSize:size(padded_mask e)=32 by exact(padded_mask_size e RF).
+ have DLiteralLow:=low_size(FenceInstruction.FenceInstruction.fence_literal sz). rewrite DLiteralSize in DLiteralLow.
+ have Projected:=f_equal(low 32) Match. rewrite DLiteralLow in Projected.
+ have Selected:FenceInstruction.FenceInstruction.fence_literal sz == low 32(andB source_word(FenceInstruction.FenceInstruction.fence_mask)).
+ { apply/eqP. symmetry. exact Projected. }
+ have Disjoint:=DecoderMaskDisjoint.DecoderMaskDisjoint.disjoint_matches 32 source_word (FenceInstruction.FenceInstruction.fence_mask)(padded_mask e)(FenceInstruction.FenceInstruction.fence_literal sz)(padded_literal e)
+ DMaskSize RMaskSize Different Selected.
+ have ProductSize:size(andB source_word(padded_mask e))=32.
+ { by rewrite size_andB /source_word size_low RMaskSize maxnn. }
+ have ProductLow:=low_size(andB source_word(padded_mask e)). rewrite ProductSize in ProductLow.
+ rewrite ProductLow in Disjoint.
+ have Bad:low 32(padded_literal e) != andB source_word(low 32(padded_mask e)).
+ { rewrite(padded_literal_low e RF)(padded_mask_low e RF). exact Disjoint. }
+ have SourceType:=ReferenceMemoryInstructionView.ReferenceMemoryInstructionView.instruction_type view.
+ have Known:low 32(Store.acc 14936%num(L.lane_store view))=source_word by reflexivity.
+ have FalseCompare:=DecoderMaskMismatchProjection.DecoderMaskMismatchProjection.actual_masked_mismatch_low choices phase [::](V.view_types view)(L.lane_store view)
+ (B.mask_id e)(B.compare_id e)14936%num 32 32 (B.mask_width e)(B.mask_bits e)(B.literal_width e)(B.literal_bits e) source_word
+ Logic.eq_refl (@B.mask_bound e RF)(@B.mask_size e RF)(@B.literal_bound e RF)(@B.literal_size e RF) SourceType (mask_equation e Member)(compare_equation e Member) Known Bad.
+ destruct(B.partner e)as[other|]eqn:Partner.
+ - have N:=V.view_nodes view(B.guard_id e)(@Eprim_binop VarOrder.T Band(@Eref VarOrder.T(B.compare_id e))(@Eref VarOrder.T other))ltac:(apply(B.entry_member e);first exact Member;unfold B.entry_nodes;rewrite Partner;apply List.in_or_app;right;left;reflexivity).
+   exact(band_left_zero(B.guard_id e)(B.compare_id e)other ltac:(rewrite FalseCompare;reflexivity)N).
+ - have Shape:=@B.shape e RF. rewrite Partner in Shape. rewrite Shape FalseCompare. reflexivity.
+Qed.
+Theorem disabled_zero:is_zero(Store.acc 26816%num(L.lane_store view))=true.
+Proof.
+ have Left:=V.view_nodes view 39865%num (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 14) [:: true; false; false; false; false; false; false; false; false; false; false; false; false; true]) (@Eref VarOrder.T (39866%num))) ltac:(apply B.pending_member;unfold B.statements;apply List.in_or_app;right;cbn[List.In];tauto).
+ have Node:=V.view_nodes view 26816%num (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (39865%num)) (@Econst VarOrder.T (Fuint 1) [:: false])) ltac:(apply B.pending_member;unfold B.statements;apply List.in_or_app;right;cbn[List.In];tauto).
+ have Typ:=proj1 Left. change(TE.vtyp 39865%num(V.view_types view)=Fuint 1)in Typ.
+ have False:=BooleanNodeZero.BooleanNodeZero.and_false_literal choices phase[::](V.view_types view)(L.lane_store view)26816%num 39865%num Typ Node.
+ by rewrite False.
+Qed.
+End Actual.
+End ReferenceFenceNoWriteGuards.

@@ -1,0 +1,29 @@
+{
+  "status": "source-analysis-only-not-a-reachable-assertion-violation",
+  "scope": "Current Frontend_inorder -> IFU_inorder + BPU_inorder + NaiveRVCAlignBuffer; IM/no-exception/IRQ0. No concrete trace constructed.",
+  "correction": "IFU.scala FixInvalidBranchPredict=false belongs to IFU_ooo and is not evidence about current IFU_inorder. This analysis uses only the current classes.",
+  "sources": {
+    "src/main/scala/nutcore/frontend/Frontend.scala": "940d77c231ad1854939b3d105b5f73a68da35bcb88a7528e4de7dd988c379b24",
+    "src/main/scala/nutcore/frontend/IFU.scala": "01da22e53f0642c1e0ef8dbc4152eb00e22922f242ccb002312ecaff94590d2c",
+    "src/main/scala/nutcore/frontend/BPU.scala": "cab9e84245cb5547cb4e328897900bc95a3153e9ace429d5494fe80b021206b7",
+    "src/main/scala/nutcore/frontend/NaiveIBF.scala": "1fe86b343f2a3cd4b93e9c53a2eb63ec26414aea62766ca393577c667a8a7089"
+  },
+  "current_path": {
+    "Frontend.scala": "Frontend_inorder instantiates IFU_inorder and NaiveRVCAlignBuffer, routes only IDU in0; in1 DontCare.",
+    "IFU.scala": "IFU_inorder lines309\u2013397: npc selects redirect, crossline latch, bp1 prediction or sequential; request user carries npc and rawPC; response directly passes returned user PC/PNPC/brIdx; bpFlush=false. No current returned instruction decoder/filter in this class.",
+    "BPU.scala": "BPU_inorder IO reads PC, flush and historical bpuUpdateReq; no current returned instruction port. BTB hit checks valid/tag/flush/read-fire plus !(pcLatch(1)&&btbRead.brIdx(0)). TableAddr.padLen=2 for inorder, so PC0mod4 andPC2mod4 share BTB key. Historical update brIdx = Cat(pcLow3==6&&!isRVC, pc(1), !pc(1)).",
+    "NaiveIBF.scala": "32bit pcOffset0 or4 makes rvcFinish=true, emittedPNPC takes inputPNPC. Output brIdx only tests emittedPNPC against PC+4 (or PC+2 forRVC), not semantic branch class."
+  },
+  "precise_local_candidate": {
+    "alias_mechanism": "A trained BTB record at word+2 has brIdx bit1 set and bit0 clear. A request at word+0 shares index/tag; the implemented guard only excludes pcLatch.bit1=1 with old brIdx.bit0=1, so it does not itself reject this opposite overlap. This does not prove such a record and current response jointly reachable.",
+    "required_local_controls": [
+      "Actual enabled BTB valid/tag/read-fire hit, not flushed; branchPHT or jump/RAS output-valid gates satisfied.",
+      "Current actual request PC bit1=0; stored branch-index bit1=1 and bit0=0; predictor target differs from current semantic sequential successor.",
+      "Current actually observed instruction at pcOffset0/4 is a legal 32bit non-BRU IM instruction.",
+      "Its actual FU0/class controls do not request a corrective ALU redirect; higher-priority CSR/MOU/trap controls are clear in the actual normal branch.",
+      "A later actual CF owner follows that predicted request, remains uncancelled, and is observed; no global eventual-ready assumption is made."
+    ],
+    "minimal_boundary_form": "Only the observed, uncancelled non-BRU prediction/stream compatibility must be resolved; do not ban all BPU predictions, all halfword PC states, all jumps, or assume final PC equality."
+  },
+  "formal_progress": "CFPendingSameRunSource and JALR sameowner fulltarget formally compiled by root; CFPendingSequentialPrediction standalonefullprobe0 derives recordedPNPC=recordedPC+4 on the actual recorded brIdxzero branch. Complete physical CF successor ordering and full64 canonical39 observation still pending."
+}

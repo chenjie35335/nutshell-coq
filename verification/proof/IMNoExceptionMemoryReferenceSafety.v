@@ -1,0 +1,66 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
+From NutProof Require Import NutCoreModel.
+From NutProof Require IMReferenceMemoryNormalization IMMemoryReferencePartner IMNoExceptionMemoryAlignment IMNoExceptionMemoryReachedPoint IMNoExceptionExecutionDomain FrontendIMStrictJointRun ReferenceMemoryForwardValidMask ActualReferenceReset MemoryQueueResetReference MemorySuccessfulReferenceSafetyV2 EXMemoryCheckerIssueWord EXTokenHistoryValidity EXFunctionHistoryRaw.
+Module IMNoExceptionMemoryReferenceSafety.
+Module C:=LoCircuit.LoCircuit.
+Module F:=LoFormalExpr.LoFormalExpr.
+Module R:=LoFormalCircuit.LoFormalCircuit.
+Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
+Module A:=ActualRegisterLane.ActualRegisterLane.
+Module D:=IMNoExceptionExecutionDomain.IMNoExceptionExecutionDomain.
+Module B:=ReferenceMemoryInstructionRowsBindings.ReferenceMemoryInstructionRowsBindings.
+Module W:=ReferenceMemoryWidthFromMask.ReferenceMemoryWidthFromMask.
+Module N:=ReferenceInstructionNormalization.ReferenceInstructionNormalization.
+Module E:=EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.
+Module Trace:=EXMemoryRequestPipelineTrace.EXMemoryRequestPipelineTrace.
+Module EF:=EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.
+Local Opaque lo_module_0_stmts C.type_env C.reg_ids TE.vtyp.
+Theorem observed_owner_safe q choices inputs initial k previous edge_inputs states
+ (view:V.edge_view choices(F.Cycle k)previous edge_inputs states)
+ tokens stores entry labels cache query output owner issue r:
+ R.eval_module choices F.Initial 1[::lo_module_0]0%num[::][::]
+ (head(C.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial ->
+ D.domain choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs) ->
+ Trace.history q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)k states tokens stores entry labels cache query output ->
+ EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token tokens=Some owner ->stores owner=Some issue ->
+ MemoryQueueHistory.MemoryQueueHistory.normal(MemoryQueueHistory.MemoryQueueHistory.event_of q(V.view_state view))=true ->
+ List.In r B.selectors ->andB(low 32(Store.acc 8378%num issue))(W.ref_mask r)=W.ref_literal r ->
+ MemorySuccessfulReferenceSafety.MemorySuccessfulReferenceSafety.safe_observation issue(A.lane_store view)r.
+Proof.
+ move=>Init Domain History Slot Recorded Normal Member Pattern.
+ have Reached:=Trace.current_reached q choices initial _ k states tokens stores entry labels cache query output History(V.view_state view)(V.view_root view).
+ have Unblocked:=IMReferenceMemoryNormalization.IMReferenceMemoryNormalization.reached_unblocked choices inputs initial k(A.lane_store view)Init Domain Reached.
+ have Pipeline:=Trace.projects_pipeline q choices initial _ k states tokens stores entry labels cache query output History.
+ have Cache:=EXMemoryRequestPipelineHistory.EXMemoryRequestPipelineHistory.projects_same_cache q choices k states tokens stores entry labels cache query output Pipeline.
+ have Queue:=EXMemoryCacheCreditHistory.EXMemoryCacheCreditHistory.projects_same_queue q choices k states tokens stores entry labels cache Cache.
+ have Joint:=EXMemoryReportQueueHistory.EXMemoryReportQueueHistory.projects_same_joint q choices k states tokens stores entry labels Queue.
+ have Origin:=EXMemoryReportJointHistory.EXMemoryReportJointHistory.projects_same_origin choices k states tokens stores entry Joint.
+ have TokenHistory:=EXFunctionHistoryRaw.EXFunctionHistoryRaw.history_projects_tokens choices k states tokens stores Origin.
+ have[_[_ Valid]]:=EXTokenHistoryValidity.EXTokenHistoryValidity.history_slot_validity choices k states tokens TokenHistory(V.view_state view)(V.view_root view).
+ have Checker:is_zero(Store.acc 9772%num(A.lane_store view))=false.
+ { rewrite Slot in Valid. change(true= ~~is_zero(Store.acc 9772%num(A.lane_store view)))in Valid.
+   case Zero:(is_zero(Store.acc 9772%num(A.lane_store view)))in Valid;first discriminate. exact Zero. }
+ have[other[At Raw]]:=EXMemoryCheckerIssueWord.EXMemoryCheckerIssueWord.actual_checker_issue_word choices k states tokens stores(V.view_state view)owner Origin(V.view_root view)Slot.
+ rewrite Recorded in At. inversion At;subst other.
+ have RawPattern:andB(low 32(Store.acc 9773%num(A.lane_store view)))(W.ref_mask r)=W.ref_literal r.
+ { by rewrite Raw(low_low _ (leqnn 32)). }
+ have[current[records[Execution[Cycle Source]]]]:=IMNoExceptionMemoryReachedPoint.IMNoExceptionMemoryReachedPoint.recover choices inputs initial k(A.lane_store view)Init Reached.
+ have[_ RawIM]:=FrontendIMStrictJointRun.FrontendIMStrictJointRun.valid_im_at_point choices _ initial _ Init(D.im_domain choices _ _ Domain)current records Execution.
+ have CheckerAt:is_zero(Store.acc 9772%num(A.lane_store(E.actual choices current)))=false.
+ { by rewrite -Source. }
+ have Allowed:=RawIM CheckerAt. rewrite -Source in Allowed.
+ have Partner:=IMMemoryReferencePartner.IMMemoryReferencePartner.im_matched_partner_none _ r Allowed Member RawPattern.
+ have Decode:=N.actual_decode view. cbn zeta in Decode. rewrite Checker Unblocked in Decode.
+ have Guard:=ReferenceMemoryForwardValidMask.ReferenceMemoryForwardValidMask.actual_class_without_partner view r Member Partner ltac:(rewrite Decode;exact RawPattern).
+ have Clear:D.reference_clear(A.lane_store view):=D.reached_reference_clear choices _ _ k _ Domain Reached.
+ have Reset:is_zero(Store.acc 8902%num(A.lane_store view))=true.
+ { rewrite(ActualReferenceReset.ActualReferenceReset.reference_reset_equal view).
+   rewrite -(MemoryQueueResetReference.MemoryQueueResetReference.normal_reference_reset view q). exact Normal. }
+ have Alignment:=IMNoExceptionMemoryAlignment.IMNoExceptionMemoryAlignment.selected_alignment view r Member Clear Reset Checker ltac:(by rewrite Guard).
+ split;first exact Unblocked. split;last exact Alignment. rewrite Partner. exact I.
+Qed.
+End IMNoExceptionMemoryReferenceSafety.

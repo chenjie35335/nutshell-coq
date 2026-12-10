@@ -1,0 +1,73 @@
+{
+  "status": "small-manifest-reuse-validation-passed",
+  "tests": [
+    {
+      "case": "all_source_vo_external_hashes_rechecked",
+      "status": "passed",
+      "hash_checks": 3
+    },
+    {
+      "case": "legacy_root_field_inferred_only_from_exact_namespace_command",
+      "status": "passed"
+    },
+    {
+      "case": "source_change",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "vo_change",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "external_change",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "targets_change",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "root_change",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "unsafe_command",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "not_recursive",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "admit",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "norec",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "running_manifest",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "missing_external_list",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "missing_actual_target",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "manifest_only_reuse_starts_neither_coqdep_nor_kernel",
+      "status": "passed"
+    }
+  ],
+  "actual_large_manifest_or_kernel_started": false,
+  "existing_session80482_restarted": false,
+  "validation_scope": "Synthetic byte/hash fixtures and manifest-only branch; not a compiled artifact/kernel certificate.",
+  "script_sha256": {
+    "check-kernel-closure.py": "3b5f3781868e68d158aca30779f97f9beeb3a80b561200291fb60d0a48d9567b",
+    "prepare-pc-gpr-normal-net-kernel.py": "12cbb2f06e39a5ce735088c93150cd301fe0ebdfc66697ac36f66ae82ad22e28"
+  }
+}

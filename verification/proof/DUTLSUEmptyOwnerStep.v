@@ -1,0 +1,43 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
+From NutProof Require Import ActualFlatEdgeView DUTLSUInputOwner DUTLSUOwnerStateEdge
+ EXWBCheckerTokenStep EXValidFields EXValidBindings MemoryQueueStateCarry DUTAdd64Cone.
+Module DUTLSUEmptyOwnerStep.
+Module C := LoCircuit.LoCircuit.
+Module V := ActualFlatEdgeView.ActualFlatEdgeView.
+Module T := EXWBCheckerTokenStep.EXWBCheckerTokenStep.
+Theorem empty_ex_no_lsu_input choices phase previous inputs states
+ (view:V.edge_view choices phase previous inputs states) tokens :
+ T.slot_validity (C.current_values (V.view_state view)) tokens ->
+ T.ex_token tokens=None ->
+ Store.acc (41573%num) (C.current_values (V.view_state view))=[::false].
+Proof.
+ move=> [EX Other] Empty.
+ have Observed : Store.acc (8009%num) (C.current_values (V.view_state view))=
+ C.fit (Fuint 1) (Store.acc (7680%num) (C.current_values (V.view_state view))).
+ { apply EXValidFields.EXValidFields.control_reference;
+   [cbn [EXValidBindings.EXValidBindings.control_equation_statements List.In]; tauto |
+    cbn [EXValidBindings.EXValidBindings.control_frontier List.In]; tauto]. }
+ have Width : size (Store.acc (8009%num) (C.current_values (V.view_state view))) = 1.
+ { by rewrite Observed dut_fit_uint_low size_low. }
+ have [bit Word] := MemoryQueueStateCarry.MemoryQueueStateCarry.singleton_of_size _ Width.
+ rewrite Empty in EX. unfold T.occupied,T.active in EX. rewrite Word in EX.
+ destruct bit; first discriminate.
+ exact (DUTLSUInputOwner.DUTLSUInputOwner.invalid_ex_disables_lsu choices phase previous inputs states view Word).
+Qed.
+Theorem empty_ex_preserves_idle choices p0 p1 older i0 s0 i1 s1
+ (before:V.edge_view choices p0 older i0 s0) (after:V.edge_view choices p1 s0 i1 s1) tokens :
+ T.slot_validity (C.current_values (V.view_state before)) tokens ->
+ T.ex_token tokens=None ->
+ Store.acc (44938%num) (C.current_values (V.view_state before))=[::false;false;false] ->
+ Store.acc (44938%num) (C.current_values (V.view_state after))=[::false;false;false].
+Proof.
+ move=> Valid Empty Idle.
+ exact (DUTLSUOwnerStateEdge.DUTLSUOwnerStateEdge.idle_preserved choices p0 p1 older i0 s0 i1 s1 before after
+ Idle (empty_ex_no_lsu_input choices p0 older i0 s0 before tokens Valid Empty)).
+Qed.
+Print Assumptions empty_ex_preserves_idle.
+End DUTLSUEmptyOwnerStep.

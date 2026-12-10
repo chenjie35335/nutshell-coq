@@ -1,0 +1,10 @@
+{
+  "status": "source-only; not compiled",
+  "sources": [
+    {
+      "path": "verification/proof/MisaNonCSRReferenceStep.v",
+      "sha256": "5639f23b548a1b91522f13c3ad99059fa54561288b0e85b96337dec83746a752"
+    }
+  ],
+  "scope": "Actual reference MISA C-bit reset/hold step. no_csr_instruction is six real instruction guard inactive, not final result equality; needs derivation from IM opcode domain in joint run."
+}

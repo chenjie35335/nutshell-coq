@@ -1,0 +1,52 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
+From NutProof Require Import NutCoreModel.
+From NutProof Require IMFetchNextInputSpan IMFetchRequestConsumeAnchor IMFetchRequestHeadChainFields.
+Module IMFetchConsumedRequestNextInput.
+Module N:=IMFetchNextInputSpan.IMFetchNextInputSpan.
+Module Consume:=IMFetchRequestConsumeAnchor.IMFetchRequestConsumeAnchor.
+Module Fields:=IMFetchRequestHeadChainFields.IMFetchRequestHeadChainFields.
+Module H:=IMFetchActivePendingHistory.IMFetchActivePendingHistory.
+Module P:=EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.
+Module A:=ActualRegisterLane.ActualRegisterLane.
+Module D:=FrontendIMInstructionDomain.FrontendIMInstructionDomain.
+Module S:=LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.
+Module C:=IMFetchActivePendingStep.IMFetchActivePendingStep.
+Module O:=IMFetchPhysicalRequestOrder.IMFetchPhysicalRequestOrder.
+Module J:=FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.
+Module W:=IBFWaitingFirstConsumer.IBFWaitingFirstConsumer.
+Theorem actual_next_input choices reset_sample initial whole before after current records cache relay q seed pending:
+ LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]reset_sample true=Some initial ->
+ D.domain choices initial whole ->S.execution choices initial whole before records ->H.history choices initial whole before cache relay q seed pending ->
+ P.link MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial whole before after ->
+ W.segment choices initial whole after current ->
+ is_zero(Store.acc 46570%num(A.lane_store(P.actual choices before)))=false ->
+ Store.acc 46318%num(A.lane_store(P.actual choices before))=[::true] ->
+ Store.acc 46399%num(A.lane_store(P.actual choices before))=[::false] ->
+ Store.acc 46316%num(A.lane_store(P.actual choices before))=[::false] ->
+ exists entry rest id request pivot cache1 relay1 q1 pending1,
+ O.queued choices before q=Some entry::rest /\J.request_tag entry=Some(id,request) /\
+ N.quiet choices initial whole after pivot /\W.segment choices initial whole pivot current /\
+ H.history choices initial whole pivot cache1 relay1 q1 seed pending1 /\
+ (C.cancel(A.lane_store(P.actual choices pivot))=true \/
+ (is_zero(Store.acc 46570%num(A.lane_store(P.actual choices pivot)))=false /\Store.acc 46566%num(A.lane_store(P.actual choices pivot))=Store.acc 46564%num(A.lane_store(P.actual choices before))) \/
+ (pivot=current /\is_zero(Store.acc 46570%num(A.lane_store(P.actual choices pivot)))=true /\C.cancel(A.lane_store(P.actual choices pivot))=false)).
+Proof.
+ move=>Init Domain Run Trace Link Path Active Ready Reset Flush.
+ have[entry0[rest0[id0[request0[Queue0[Tag0[Accepted[PC[NPC Tail]]]]]]]]]:=Fields.actual_head choices reset_sample initial whole before cache relay q seed pending Init Domain Trace Active.
+ have[entry[rest[id[request[aftercache[afterrelay[afterq[afterpending[Queue[Tag[AfterTrace Anchor]]]]]]]]]]]:=Consume.actual_consumption choices reset_sample initial whole before after records cache relay q seed pending Init Domain Run Trace Link Active Ready Reset Flush.
+ rewrite Queue0 in Queue. inversion Queue;subst entry rest.
+ rewrite Tag0 in Tag. inversion Tag;subst id request.
+ have[pivot[cache1[relay1[q1[pending1[Quiet[Suffix[PivotTrace[PivotAnchor Event]]]]]]]]]:=N.first_input choices reset_sample initial whole after current aftercache afterrelay afterq seed afterpending _ Init Domain Path AfterTrace Anchor.
+ exists entry0,rest0,id0,request0,pivot,cache1,relay1,q1,pending1.
+ split;first exact Queue0. split;first exact Tag0. split;first exact Quiet. split;first exact Suffix. split;first exact PivotTrace.
+ destruct Event as[Cancel|[[Input PCAt]|Still]].
+ - by left.
+ - right;left. split;first exact Input. exact(Logic.eq_trans PCAt(Logic.eq_sym NPC)).
+ - right;right. exact Still.
+Qed.
+Print Assumptions actual_next_input.
+End IMFetchConsumedRequestNextInput.

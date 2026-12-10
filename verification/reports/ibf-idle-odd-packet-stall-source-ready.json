@@ -1,0 +1,15 @@
+{
+  "status": "standalone_gated_full_coqc_exit0_Closed",
+  "source": "verification/proof/IBFIdleOddPacketStall.v",
+  "sha256": "7a76e0f332168596f6fa97e8cf18140a6255405e0413daf980eab20fda90fd88",
+  "base": "ucvt-fixed-all-accepted-and-pc-v81",
+  "exports": [
+    "actual_ready_false",
+    "actual_two_views"
+  ],
+  "result": "Actual Idle with odd raw inputPC, valid input and clear local flush has real inputReady=false and remains Idle across the actual clock. Arbitrary instruction/prediction/ready fields are restored internally. Reset clear is unnecessary for the state conclusion because reset also selects Idle.",
+  "scope": "Local actual packet/phase branch facts; no global even-JALR, NoBPU, ready-liveness or final PC equality assumption.",
+  "method": "Raw PC to effective-offset bridge; exact 48-node special-flag certificates; existing actual output-invalid/state proofs; exact ready/load gates and connections.",
+  "formal_kernel_status": "pending",
+  "original_assertion_delta": 0
+}

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "kernel_report": "verification/reports/ucvt-fixed-im-memory-width-noexception-v5-kernel-validation.json",
+  "kernel_report_sha256": "fe4bde413289ab3fe49492ceb41564a195b6bfd57076275dd6ffd51fbd7b34a8",
+  "kernel_recursive": true,
+  "hash_checks": 3056,
+  "audited_at_unix": 1796851723.4399374,
+  "claim": "Original78 memory-write width and81 memory-read width complete generated runs including Initial and zero samples under unified user frontend65IM/no-effective-exception/zero external IRQ boundary only. Old global uninterrupted-capture/Safety/NoTrap supports eliminated internally along the same actual original history; no extra alignment, NoPF, target-no-write, ResetSeen or final-value-equality premises.",
+  "targets": [
+    "NutProof.OriginalMemoryWidthIMNoExceptionConditional"
+  ],
+  "original_completion_delta": 0,
+  "IM_stage_acceptance_delta": 0
+}

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "kernel_report": "verification/reports/ucvt-fixed-im-mtrap32-33-noexception-v6-kernel-validation.json",
+  "kernel_report_sha256": "40de16ce84e7432f53231896980a4669a9dcd1d20ee6a7634e752de523074505",
+  "kernel_recursive": true,
+  "hash_checks": 2528,
+  "audited_at_unix": 1796841767.2963562,
+  "claim": "Full generated-run original32/33 under shared user IM plus valid-nonreset no-exception and zero external IRQ boundary; Initial and zero input samples included. Also checks actual IRQ-zero and DUT event-valid history helpers.",
+  "targets": [
+    "NutProof.OriginalMTrapCSRIMNoExceptionConditional",
+    "NutProof.ActualExternalIRQZero",
+    "NutProof.DUTEventValidNoException"
+  ],
+  "original_completion_delta": 0,
+  "IM_stage_acceptance_delta": 0
+}

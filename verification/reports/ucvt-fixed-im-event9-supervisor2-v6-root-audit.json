@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "kernel_report": "verification/reports/ucvt-fixed-im-event9-supervisor2-v6-kernel-validation.json",
+  "kernel_report_sha256": "2ac7e4b6fa2c5385a07b4bd69daa058b9825b5701b235e29b6749945565289d8",
+  "kernel_recursive": true,
+  "hash_checks": 2524,
+  "audited_at_unix": 1796836664.6246634,
+  "claim": "Full initialized generated runs under frontend65IM domain only; original event9 and supervisor sepc25/scause27; no additional IRQ/trap/reset restrictions.",
+  "targets": [
+    "NutProof.OriginalIntrNOFrontendIMConditional",
+    "NutProof.OriginalSupervisorCSRFrontendIMConditional"
+  ],
+  "original_completion_delta": 0,
+  "IM_stage_acceptance_delta": 0
+}

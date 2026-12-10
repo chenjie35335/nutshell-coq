@@ -1,0 +1,61 @@
+{
+  "status": "native-coqc-exit0-new-source",
+  "base": "verification/build/ucvt-fixed-im-normal-frontier-v114/verification",
+  "modules": [
+    {
+      "module": "IMPCNormalRetirementFrontier",
+      "source": "verification/proof/IMPCNormalRetirementFrontier.v",
+      "sha256": "b603d8fa32ce73326b2c10edd5ca09ca5ff34d87457c873956bd7038e230e886",
+      "native_exit": 0,
+      "log": "verification/build/im-normal-boundary-audit-probe/IMPCNormalRetirementFrontier.log",
+      "memory": {
+        "peak_rss_bytes": 1895641088,
+        "wall_seconds": 11.546142401639372,
+        "exit_code": 0,
+        "stopped_for_host_memory_pressure": false,
+        "address_space_hard_limit_bytes": 34359738368,
+        "initial_reservation_bytes": 34359738368
+      }
+    },
+    {
+      "module": "IMPCNormalSuccessorFrontier",
+      "source": "verification/proof/IMPCNormalSuccessorFrontier.v",
+      "sha256": "5d26ba6cd650cd7cfebcbf447a4ed8dcd6c3610ae9fa13abeecfb726bea3e457",
+      "native_exit": 0,
+      "log": "verification/build/im-normal-boundary-audit-probe/IMPCNormalSuccessorFrontier.log",
+      "memory": {
+        "peak_rss_bytes": 1878732800,
+        "wall_seconds": 10.987677420023829,
+        "exit_code": 0,
+        "stopped_for_host_memory_pressure": false,
+        "address_space_hard_limit_bytes": 34359738368,
+        "initial_reservation_bytes": 34359738368
+      }
+    },
+    {
+      "module": "IMPCObservedNormalNetSuccessorBoundary",
+      "source": "verification/proof/IMPCObservedNormalNetSuccessorBoundary.v",
+      "sha256": "82093594392e341a70f33e0b077513ccc154e640ae43d39faf91bc0ecf4079f1",
+      "native_exit": 0,
+      "log": "verification/build/im-normal-boundary-audit-probe/IMPCObservedNormalNetSuccessorBoundary.log",
+      "memory": {
+        "peak_rss_bytes": 1875718144,
+        "wall_seconds": 11.50508103100583,
+        "exit_code": 0,
+        "stopped_for_host_memory_pressure": false,
+        "address_space_hard_limit_bytes": 34359738368,
+        "initial_reservation_bytes": 34359738368
+      }
+    }
+  ],
+  "proved": [
+    "normal provenance retains same historical retirement NoRedirect",
+    "normal/frontier/entry/carries forget old APIs",
+    "quiet/capture/payload transport",
+    "guarded raw normal_head",
+    "old raw implies guarded new raw"
+  ],
+  "scope": "conditional acceptance candidate; not absolute weakest, no complete counterexample, no endpoint completion increment",
+  "kernel_validation": "not performed by this isolated native compile; final consistent closure pending parent",
+  "frozen_sources_modified": false
+}

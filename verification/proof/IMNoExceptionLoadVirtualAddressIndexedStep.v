@@ -1,0 +1,75 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalVerification LoFormalCircuit.
+From NutProof Require Import NutCoreModel.
+From NutProof Require RFOperandIndexedSelectedRead RFOperandIndexedReadBridge IMNoExceptionExecutionDomain EXMemoryNoExceptionFinalOldHead.
+From NutProof Require DUTMemoryLoadRecordedFields ReferenceMemoryLoadLeftIndex MemoryAddressPointSource MemoryLoadAddressPointOldHead MemoryLoadAddressEnableWidthGate DUTMemoryReportAddressRoute DUTMemoryRequestAddress MemoryOrdinaryLoadInstruction ReferenceMemoryActiveInstruction EXMemoryCheckerIssueWord EXMemoryObservedOldHead MemoryDataPointOldHead MemoryDataPointDoubleStore MemoryStoreDataAssertionBridge ReferenceMemoryStoreDoubleActiveData MemoryStoreDataEnableWidthGate RFPhaseDirectSelectedRead ReferenceMemoryStoreSourceIndex DUTMemoryStoreRegisterSourceIssue.
+Module IMNoExceptionLoadVirtualAddressIndexedStep.
+Import ReferenceRFActiveEffect.ReferenceRFActiveEffect.
+Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
+Module L:=ActualRegisterLane.ActualRegisterLane.
+Module T:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.
+Section Actual.
+Context {choices cycle older i0 s0 i1 s1}
+ (before:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)older i0 s0)
+ (after:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)s0 i1 s1)
+ (before_tokens:T.tokens)(before_stores:nat->option Store.t)(events:seq ledger_event).
+Let k:=cycle.+1.
+Let view:=after.
+Let states:=s1.
+Let previous:=s0.
+Let edge_inputs:=i1.
+Let tokens:=T.advance_tokens cycle(L.lane_store before)before_tokens.
+Let stores:=EXFunctionHistory.EXFunctionHistory.record_issue cycle(L.lane_store before)before_stores.
+Theorem supported_load_virtual_address inputs initial entry labels cache query output:
+ ledger_history choices cycle s0 before_tokens before_stores events ->
+ LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::](head(LoCircuit.LoCircuit.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial ->
+ lo_assumptions_along choices inputs ->
+ IMNoExceptionExecutionDomain.IMNoExceptionExecutionDomain.domain choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs) ->
+ EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.execution MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)k previous edge_inputs states view tokens stores entry labels cache query output ->
+ LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle k)1[::lo_module_0]0%num[::]previous edge_inputs false=Some states ->
+ LoFormalVerification.LoFormalVerification.expr_true choices(LoFormalExpr.LoFormalExpr.Cycle k)[::](LoFormalExpr.LoFormalExpr.PropertyEnable 82)lo_module_0_ports lo_module_0_stmts lo_assert_82_enable(V.view_state view) ->
+ MemoryOrdinaryLoadInstruction.MemoryOrdinaryLoadInstruction.ordinary(Store.acc 14936%num(L.lane_store view)) ->
+ (is_zero(Store.acc 1297%num(L.lane_store before))=true ->RFOperandIndexedReadBridge.RFOperandIndexedReadBridge.indexed_relation(to_nat(Store.acc 21679%num(L.lane_store view)))(V.view_state before)) ->
+ Store.acc 9140%num(L.lane_store view)=DUTMemoryReportAddressRoute.DUTMemoryReportAddressRoute.address_format(LoCircuit.LoCircuit.fit(Fuint 39)(LoCircuit.LoCircuit.fit(Fuint 64)(LoFirrtl.addB_ext(Store.acc 20102%num(L.lane_store view))(DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_i(Store.acc 14936%num(L.lane_store view)))))).
+Proof.
+ move=>Ledger Initialize Along Scope Execution Evaluate Enabled Pattern IH.
+ have WidthEnabled:=MemoryLoadAddressEnableWidthGate.MemoryLoadAddressEnableWidthGate.address_enable_width_enable view Enabled.
+ have[owner[issue[captured[old[Link[Head[Token[Slot At]]]]]]]]:=EXMemoryNoExceptionFinalOldHead.EXMemoryNoExceptionFinalOldHead.read_enabled_old_head k view inputs initial tokens stores entry labels cache query output Initialize Along Scope Execution WidthEnabled.
+ have Later:=ledger_next choices cycle older i0 s0 i1 s1 before_tokens before_stores events before after Ledger Evaluate.
+ have Origin:=ReferenceRFEventReads.ReferenceRFEventReads.ledger_origin choices cycle.+1 s1 _ _ _ Later.
+ have Valid:=MemoryWidthEnableReferenceValid.MemoryWidthEnableReferenceValid.read_enable_valid view WidthEnabled.
+ have[actual[Recorded Word]]:=EXMemoryCheckerIssueWord.EXMemoryCheckerIssueWord.actual_checker_issue_word choices k states tokens stores(V.view_state view)owner Origin(V.view_root view)Slot.
+ rewrite At in Recorded. injection Recorded as Same. subst actual.
+ have[Checker[Unblocked Decoded]]:=ReferenceMemoryActiveInstruction.ReferenceMemoryActiveInstruction.active_instruction_unblocked view(or_intror Valid).
+ have IssuePattern:MemoryOrdinaryLoadInstruction.MemoryOrdinaryLoadInstruction.ordinary(Store.acc 8378%num issue).
+ { destruct Pattern as[size[Bound Match]]. exists size. split;first exact Bound.
+   unfold MemoryOrdinaryLoadInstruction.MemoryOrdinaryLoadInstruction.pattern in Match|-*.
+   rewrite Decoded Word(low_low _ (leqnn 32))in Match. exact Match. }
+ have[FU Captured]:=MemoryAddressPointSource.MemoryAddressPointSource.same_link_old_address_source MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices inputs initial old(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point_of view tokens stores entry labels cache query output)captured[::]owner issue Initialize Along Link Head Token At.
+ have Address:=MemoryLoadAddressPointOldHead.MemoryLoadAddressPointOldHead.same_link_old_head_address choices inputs initial old(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point_of view tokens stores entry labels cache query output)captured[::]Link Head Evaluate Valid.
+ have[Kind[DUTIndex Imm]]:=DUTMemoryLoadRecordedFields.DUTMemoryLoadRecordedFields.recorded_load_fields choices k states tokens stores Origin owner issue At FU IssuePattern.
+ have RefIndex:=ReferenceMemoryLoadLeftIndex.ReferenceMemoryLoadLeftIndex.actual_load_left_source view Pattern Checker.
+ have Index:Store.acc 21679%num(L.lane_store view)=Store.acc 8099%num issue.
+ { rewrite RefIndex DUTIndex Decoded Word. unfold extract. by rewrite(low_low _ (erefl true:20<= 32)). }
+ have[ex1[wb1[ex2[wb2[Flags Rest]]]]]:=EXIssueOperandSelection.EXIssueOperandSelection.recorded_register_operands choices k states tokens stores Origin owner issue At.
+ have Wanted:EXIssueOperandSelection.EXIssueOperandSelection.source_index false issue=to_nat(Store.acc 21679%num(L.lane_store view)).
+ { unfold EXIssueOperandSelection.EXIssueOperandSelection.source_index. cbn[ForwardingWriterMatchCone.ForwardingWriterMatchCone.source]. by rewrite -Index. }
+ have SourceIH:is_zero(Store.acc 1297%num(L.lane_store before))=true ->RFOperandIndexedReadBridge.RFOperandIndexedReadBridge.indexed_relation(EXIssueOperandSelection.EXIssueOperandSelection.source_index false issue)(V.view_state before).
+ { by rewrite Wanted. }
+ have Read:=RFOperandIndexedSelectedRead.RFOperandIndexedSelectedRead.selected_read_from_before_indexed choices cycle older i0 s0 i1 s1 before_tokens before_stores events Ledger before after owner issue ex1 wb1 ex2 wb2 false Evaluate Slot At Flags Kind Index SourceIH.
+ have Selected:=RFSelectedRegisterReadAgreement.RFSelectedRegisterReadAgreement.recorded_left_selected choices k states tokens stores Origin owner issue ex1 wb1 ex2 wb2 At Flags Kind.
+ rewrite Selected in Read.
+ have CurrentImm:DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_i(Store.acc 8378%num issue)=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_i(Store.acc 14936%num(L.lane_store view)).
+ { unfold DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_i,DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_i_payload.
+   rewrite Decoded Word /extract(low_low _ (erefl true:32<= 32)). reflexivity. }
+ have ImmWidth:size(DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_i(Store.acc 14936%num(L.lane_store view)))= 64.
+ { rewrite -DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_i_value. exact(DUTImmediatePayloadExpressions.DUTImmediatePayloadExpressions.size_word_50211 _). }
+ rewrite Address. unfold EXMemoryReportQueueLoadAddress.EXMemoryReportQueueLoadAddress.captured_address_value.
+ rewrite Captured Read Imm CurrentImm(ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width _ _ ImmWidth) DUTMemoryRequestAddress.DUTMemoryRequestAddress.fit39_over64. reflexivity.
+Qed.
+End Actual.
+Print Assumptions supported_load_virtual_address.
+End IMNoExceptionLoadVirtualAddressIndexedStep.

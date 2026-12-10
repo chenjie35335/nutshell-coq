@@ -1,0 +1,34 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
+From NutProof Require Import NutCoreModel DUTSub64OutputContract.
+From NutProof Require EXFunctionHistory ActualFlatEdgeView ActualRegisterLane.
+Module DUTSub64HistoryOutput.
+Module C:=LoCircuit.LoCircuit.
+Module R:=LoFormalCircuit.LoFormalCircuit.
+Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
+Module L:=ActualRegisterLane.ActualRegisterLane.
+(* The successful evaluation is recovered from the actual history.  No
+   register numbers or operand values are fixed by this bridge. *)
+Theorem actual_output choices k states tokens stores
+ (History:EXFunctionHistory.EXFunctionHistory.origin_history choices k states tokens stores)
+ previous inputs (view:V.edge_view choices (LoFormalExpr.LoFormalExpr.Cycle k) previous inputs states):
+ Store.acc 41617%num(L.lane_store view)=from_nat 7 8 ->
+ to_Zpos(Store.acc 41695%num(L.lane_store view))=
+ ((to_Zpos(Store.acc 41619%num(L.lane_store view))-
+ to_Zpos(Store.acc 41618%num(L.lane_store view))) mod 2^64)%Z.
+Proof.
+ have Observation:sub64_output_observation states.
+ { destruct History as
+ [initial_inputs initial cycle sample result actual Initialize Evaluate
+ |cycle older i0 s0 i1 s1 t origin v0 v1 Older Evaluate];
+ eapply sub64_output_successful_evaluation;exact Evaluate. }
+ destruct Observation as[state[Root Output]].
+ have Same:state=V.view_state view.
+ { have Actual:=V.view_root view. rewrite Root in Actual. inversion Actual;reflexivity. }
+ subst state. exact Output.
+Qed.
+Print Assumptions actual_output.
+End DUTSub64HistoryOutput.

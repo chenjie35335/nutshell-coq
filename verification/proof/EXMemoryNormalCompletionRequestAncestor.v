@@ -1,0 +1,126 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
+From NutProof Require Import NutCoreModel.
+From NutProof Require EXMemoryCompletionLocalSources EXMemoryReportExecutionAncestorPartial
+ EXMemoryReportExecutionAncestorFacts EXMemoryBackendReportReceipt EXMemoryReceiptRetention EXMemoryBackendRequestClient.
+Module EXMemoryNormalCompletionRequestAncestor.
+Module P:=EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.
+Module PF:=EXMemoryReportExecutionAncestorFacts.EXMemoryReportExecutionAncestorFacts.
+Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
+Module A:=ActualRegisterLane.ActualRegisterLane.
+Module C:=LoCircuit.LoCircuit.
+Module J:=EXMemoryReportJointHistory.EXMemoryReportJointHistory.
+Module H:=MemoryQueueHistory.MemoryQueueHistory.
+Module R:=EXMemoryReceiptRetention.EXMemoryReceiptRetention.
+Module B:=EXMemoryBackendReportReceipt.EXMemoryBackendReportReceipt.
+Module CS:=EXMemoryCompletionLocalSources.EXMemoryCompletionLocalSources.
+Definition point_store {choices}(p:P.point choices):=A.lane_store(P.actual choices p).
+Definition point_event {choices}q(p:P.point choices):=H.event_of q(V.view_state(P.actual choices p)).
+(* State3 is a real previous partial response, not a free-standing completed
+   phase. No global noTrap profile or receipt-exists premise is used. *)
+Theorem normal_phase_backend_ancestor q choices inputs initial(p:P.point choices):
+ LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]
+ (head(C.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial ->
+ lo_assumptions_along choices inputs ->
+ PF.actual_execution q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)p ->
+ CS.completion_phase(point_store p) ->
+ exists n response,n<2 /\
+ P.ancestor q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)n response p /\
+ PF.actual_execution q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)response /\
+ Store.acc 45243%num(point_store response)=from_nat 2 2 /\
+ is_zero(Store.acc 1068%num(point_store response))=false.
+Proof.
+ destruct p as[k older edge_inputs states view tokens stores entry labels cache query output].
+ move=>Initialize Along E Phase.
+ destruct Phase as[[Mode Backend]|Partial].
+ - exists 0,(P.point_of view tokens stores entry labels cache query output).
+   split;first reflexivity. split;first apply P.here.
+   exact(conj E(conj Mode Backend)).
+ - have[r[previous[samples[past[ptokens[pstores[pentry[plabels[pcache[pquery[poutput[pv[PE Rest]]]]]]]]]]]]]:=
+ EXMemoryReportExecutionAncestorPartial.EXMemoryReportExecutionAncestorPartial.partial_same_execution_predecessor
+ q choices inputs initial k states tokens stores entry labels cache query output older edge_inputs view Initialize Along E Partial.
+   destruct Rest as[Offset[Older[Tokens[Stores[Entries[Cache[Query[Output[Labels[Mode[Backend[PartialFlag[Reset Link]]]]]]]]]]]]].
+   exists 1,(P.point_of pv ptokens pstores pentry plabels pcache pquery poutput).
+   split;first reflexivity. split.
+   + eapply P.earlier;first exact Link. apply P.here.
+   + exact(conj PE(conj Mode Backend)).
+Qed.
+(* The internal CPU backend response cannot appear without a real prior cache
+   request. This comes from the actual cache-state history, not a bus axiom. *)
+Theorem backend_point_request_origin q choices inputs initial(response:P.point choices):
+ LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]
+ (head(C.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial ->
+ lo_assumptions_along choices inputs ->
+ PF.actual_execution q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)response ->
+ is_zero(Store.acc 1068%num(point_store response))=false ->
+ exists credit captured id issue,
+ P.cache choices response=Some credit /\ P.entry choices response=Some captured /\
+ J.capture_token captured=Some id /\P.stores choices response id=Some issue /\
+ EXMemoryCacheRetainedOwnerOrigin.EXMemoryCacheRetainedOwnerOrigin.request_origin q choices initial
+ (LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)credit captured /\
+ is_zero(Store.acc 3517%num(EXMemoryCacheCreditHistory.EXMemoryCacheCreditHistory.capture_store credit))=false /\
+ EXMemoryCacheCreditHistory.EXMemoryCacheCreditHistory.capture_cycle credit<P.cycle choices response /\
+ C.fit(Fuint 2)(Store.acc 7258%num(EXMemoryCacheCreditHistory.EXMemoryCacheCreditHistory.capture_store credit))=[::false;false] /\
+ Store.acc(MemoryQueueControlEdge.MemoryQueueControlEdge.input_valid(B.queue_of_write(J.capture_write captured)))(point_store response)=[::true] /\
+ Store.acc 41561%num(point_store response)=[::false] /\
+ (B.queue_of_write(J.capture_write captured)=q ->
+ H.normal(point_event q response)=true ->H.enqueue(point_event q response)=true ->
+ List.In(Some captured)(P.labels choices response)).
+Proof.
+ destruct response as[k previous edge_inputs states view tokens stores entry labels cache query output].
+ move=>Initialize Along E Backend.
+ have[credit[captured[id[issue[Cache[Entry[Token[At[Origin[Input PFclear]]]]]]]]]]:=
+ B.backend_report_same_retained_instruction q choices inputs initial k previous edge_inputs states view tokens stores entry labels cache query output Initialize Along E Backend.
+ have History:=EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.projects_trace _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ E.
+ have Pipeline:=EXMemoryRequestPipelineTrace.EXMemoryRequestPipelineTrace.projects_pipeline _ _ _ _ _ _ _ _ _ _ _ _ _ History.
+ have CacheHistory:=EXMemoryRequestPipelineHistory.EXMemoryRequestPipelineHistory.projects_same_cache _ _ _ _ _ _ _ _ _ _ _ Pipeline.
+ have[actual_credit[ActualCache[Witness[Fire Chosen]]]]:=
+ EXMemoryBackendRequestClient.EXMemoryBackendRequestClient.backend_has_same_request_client q choices k states tokens stores entry labels cache
+ (LoFormalExpr.LoFormalExpr.Cycle k)previous edge_inputs view CacheHistory Backend.
+ rewrite Cache in ActualCache. injection ActualCache as Same. subst actual_credit.
+ have Age:=EXMemoryCacheCreditHistory.EXMemoryCacheCreditHistory.capture_earlier q choices k states tokens stores entry labels cache CacheHistory credit Cache.
+ have[accepted_credit[accepted_capture[accepted_id[accepted_issue[AcceptedCache[AcceptedEntry[AcceptedToken[AcceptedAt[AcceptedOrigin Accepted]]]]]]]]]:=
+ R.backend_accepted_label q choices inputs initial k previous edge_inputs states view tokens stores entry labels cache query output Initialize Along E Backend.
+ rewrite Entry in AcceptedEntry. injection AcceptedEntry as Same. subst accepted_capture.
+ exists credit,captured,id,issue.
+ split;first exact Cache. split;first exact Entry. split;first exact Token. split;first exact At.
+ split;first exact Origin. split;first exact Fire. split;first exact Age. split;first exact Chosen.
+ split;first exact Input. split;first exact PFclear.
+ move=>Kind Normal Enqueue. exact(Accepted Kind Enqueue Normal).
+Qed.
+Theorem normal_phase_has_actual_request_ancestor q choices inputs initial(p:P.point choices):
+ LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]
+ (head(C.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial ->
+ lo_assumptions_along choices inputs ->
+ PF.actual_execution q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)p ->
+ CS.completion_phase(point_store p) ->
+ exists n response credit captured id issue,n<2 /\
+ P.ancestor q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)n response p /\
+ PF.actual_execution q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)response /\
+ is_zero(Store.acc 1068%num(point_store response))=false /\
+ P.cache choices response=Some credit /\P.entry choices response=Some captured /\
+ J.capture_token captured=Some id /\P.stores choices response id=Some issue /\
+ EXMemoryCacheRetainedOwnerOrigin.EXMemoryCacheRetainedOwnerOrigin.request_origin q choices initial
+ (LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)credit captured /\
+ is_zero(Store.acc 3517%num(EXMemoryCacheCreditHistory.EXMemoryCacheCreditHistory.capture_store credit))=false /\
+ EXMemoryCacheCreditHistory.EXMemoryCacheCreditHistory.capture_cycle credit<P.cycle choices response /\
+ (B.queue_of_write(J.capture_write captured)=q ->
+ H.normal(point_event q response)=true ->H.enqueue(point_event q response)=true ->
+ List.In(Some captured)(P.labels choices response)).
+Proof.
+ move=>Initialize Along E Phase.
+ have[n[response[Bound[Chain[Actual[Mode Backend]]]]]]:=normal_phase_backend_ancestor q choices inputs initial p Initialize Along E Phase.
+ have[credit[captured[id[issue[Cache[Entry[Token[At[Origin[Fire[Age[Chosen[Input[PFclear Accepted]]]]]]]]]]]]]]:=
+ backend_point_request_origin q choices inputs initial response Initialize Along Actual Backend.
+ exists n,response,credit,captured,id,issue.
+ split;first exact Bound. split;first exact Chain. split;first exact Actual. split;first exact Backend.
+ split;first exact Cache. split;first exact Entry. split;first exact Token. split;first exact At.
+ split;first exact Origin. split;first exact Fire. split;first exact Age. exact Accepted.
+Qed.
+Print Assumptions normal_phase_backend_ancestor.
+Print Assumptions backend_point_request_origin.
+Print Assumptions normal_phase_has_actual_request_ancestor.
+End EXMemoryNormalCompletionRequestAncestor.

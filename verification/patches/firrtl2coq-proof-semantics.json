@@ -1,0 +1,22 @@
+{
+  "submodule_base_head": "2ee42d30bcf8ac18f9308cb87d6644168ac2b4da",
+  "patch": "verification/patches/firrtl2coq-proof-semantics.patch",
+  "patch_sha256": "b67ff3537398a8883d9f2b7d13b71ecf57d24597387fcf75a9139de9077d0c60",
+  "targets": [
+    {
+      "path": "src/Firrtl_with_implicit_widths.v",
+      "before_sha256": "e8f22370ab86514f7418c486a921062f25a39c936d0e1de615993207ed472d4b",
+      "after_sha256": "7c25fe666f7ec52d82e3f8c69597956151cc27ffeeb31809e247d7af345e090c"
+    },
+    {
+      "path": "src/LoCircuit.v",
+      "before_sha256": "df31087013365b26c7b0a8500952d394dfc50fd34b97b651af3e66728fba2f73",
+      "after_sha256": "03027938605be586176a090132950c61086fe50e2427f9dd427a57cb8161387b"
+    }
+  ],
+  "bug_records": [
+    "verification/reports/firrtl2coq-ucvt-uint-zero-extension.md",
+    "verification/reports/tool-disabled-memory-clock.md"
+  ],
+  "scope": "Preserves the two already applied evaluator corrections without changing the third-party gitlink. Rebuild and kernel-check dependent artifacts under corrected semantics."
+}

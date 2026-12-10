@@ -1,0 +1,31 @@
+{
+  "status": "already-applied-idempotence-path-passed",
+  "result": {
+    "status": "already_applied",
+    "submodule_head": "2ee42d30bcf8ac18f9308cb87d6644168ac2b4da",
+    "source_sha256": {
+      "src/Firrtl_with_implicit_widths.v": "7c25fe666f7ec52d82e3f8c69597956151cc27ffeeb31809e247d7af345e090c",
+      "src/LoCircuit.v": "03027938605be586176a090132950c61086fe50e2427f9dd427a57cb8161387b"
+    },
+    "patch_sha256": "b67ff3537398a8883d9f2b7d13b71ecf57d24597387fcf75a9139de9077d0c60",
+    "submodule_written": false
+  },
+  "submodule_before": {
+    "status": " M src/Firrtl_with_implicit_widths.v\nM  src/LoCircuit.v\n",
+    "HEAD_diff_sha256": "b67ff3537398a8883d9f2b7d13b71ecf57d24597387fcf75a9139de9077d0c60",
+    "index_diff_sha256": "3bb031c80a1bfdd2fe47b7be042e753099e268c67c828e95b952f739a0a6031d"
+  },
+  "submodule_after": {
+    "status": " M src/Firrtl_with_implicit_widths.v\nM  src/LoCircuit.v\n",
+    "HEAD_diff_sha256": "b67ff3537398a8883d9f2b7d13b71ecf57d24597387fcf75a9139de9077d0c60",
+    "index_diff_sha256": "3bb031c80a1bfdd2fe47b7be042e753099e268c67c828e95b952f739a0a6031d"
+  },
+  "submodule_or_index_changed": false,
+  "apply_script_sha256": "e5c3bd1f6940bfedc3afd74d5d8a7c51f9c62e49feb8c1e3fe6c2d728b874964",
+  "patch_manifest": "verification/patches/firrtl2coq-proof-semantics.json",
+  "bug_records": [
+    "verification/reports/firrtl2coq-ucvt-uint-zero-extension.md",
+    "verification/reports/tool-disabled-memory-clock.md"
+  ],
+  "validation_scope": "Current already-applied path only. No patch application or submodule write performed; no compile/kernel claim."
+}

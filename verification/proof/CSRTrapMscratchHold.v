@@ -1,0 +1,53 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
+From NutProof Require Import NutCoreModel LoExpressionFacts.
+From NutProof Require MscratchReadWriteAddressSignal MscratchWritePrivilegeBindings MscratchDataTypes MscratchWriteOwnerSignal MscratchWriteOwnerBindings MscratchWriteOwnerZero MscratchWriteHold.
+Module CSRTrapMscratchHold.
+Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
+Module A:=ActualRegisterLane.ActualRegisterLane.
+Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
+Module Z:=MscratchWriteOwnerZero.MscratchWriteOwnerZero.
+Module B:=MscratchWritePrivilegeBindings.MscratchWritePrivilegeBindings.
+Local Opaque lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env TE.vtyp.
+(* This is a local consequence of the actual default-function branch, not a
+   proposed caller/environment restriction for the original assertion. *)
+Lemma default_function_disables_write {choices phase previous inputs states}
+ (view:V.edge_view choices phase previous inputs states):
+ Store.acc 41539%num(A.lane_store view)=from_nat 7 0 ->
+ is_zero(Store.acc 43834%num(A.lane_store view))=true.
+Proof.
+ move=>Function.
+ have N:=V.view_nodes view 44045%num (@Eprim_binop VarOrder.T(Bcomp Bneq)(@Eref VarOrder.T 41539%num)(@Econst VarOrder.T(Fuint 1)[::false])) ltac:(apply B.pending;cbn[B.statements List.In];tauto).
+ have[TypeRight Value]:=P.node_legacy choices phase[::]_ _ 44045%num _ N(erefl true).
+ rewrite LoExpressionFacts.value_binary P.value_ref P.value_literal in Value.
+ cbn[LoFirrtl.type_of_fexpr]in Value.
+ rewrite(MscratchDataTypes.MscratchDataTypes.wire_type view 41539%num(Fuint 7)(or_introl(erefl _)))Function in Value.
+ have Clear:is_zero(Store.acc 44045%num(A.lane_store view))=true by rewrite Value;reflexivity.
+ have Node:=V.view_nodes view 44042%num (@Eprim_binop VarOrder.T Band(@Eref VarOrder.T 41543%num)(@Eref VarOrder.T 44045%num)) ltac:(apply MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.pending;cbn[MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.statements List.In];tauto).
+ have[_ Band]:=P.node_legacy choices phase[::]_ _ 44042%num _ Node(erefl true).
+ rewrite LoExpressionFacts.value_binary !P.value_ref in Band.
+ cbn[LoFirrtl.type_of_fexpr]in TypeRight,Band.
+ rewrite(MscratchReadWriteAddressSignal.MscratchReadWriteAddressSignal.wire_type view) TypeRight in Band.
+ have Z42:is_zero(Store.acc 44042%num(A.lane_store view))=true.
+ { rewrite Band. apply Z.zero_fit. exact(Z.zero_band_uint_right _ _ _ _ Clear). }
+ have Z40:=MscratchWriteOwnerSignal.MscratchWriteOwnerSignal.node_band_zero_left view 44040%num 44042%num 44041%num ltac:(apply MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.pending;cbn[MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.statements List.In];tauto)Z42.
+ have Z314:=MscratchWriteOwnerSignal.MscratchWriteOwnerSignal.node_band_zero_left view 43314%num 44040%num 44039%num ltac:(apply MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.pending;cbn[MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.statements List.In];tauto)Z40.
+ have Z804:=MscratchWriteOwnerSignal.MscratchWriteOwnerSignal.node_band_zero_left view 43804%num 43314%num 44026%num ltac:(apply MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.pending;cbn[MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.statements List.In];tauto)Z314.
+ exact(MscratchWriteOwnerSignal.MscratchWriteOwnerSignal.node_band_zero_left view 43834%num 43804%num 43839%num ltac:(apply MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.pending;cbn[MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.statements List.In];tauto)Z804).
+Qed.
+Lemma default_function_holds {choices phase previous inputs states}
+ (view:V.edge_view choices phase previous inputs states):
+ is_zero(Store.acc 41544%num(A.lane_store view))=true ->
+ Store.acc 41539%num(A.lane_store view)=from_nat 7 0 ->
+ Store.acc 41899%num(LoCircuit.LoCircuit.next_registers(V.view_state view))=
+ LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 41899%num(A.lane_store view)).
+Proof.
+ move=>Reset Function.
+ exact(MscratchWriteHold.MscratchWriteHold.hold view Reset(default_function_disables_write view Function)).
+Qed.
+Print Assumptions default_function_disables_write.
+Print Assumptions default_function_holds.
+End CSRTrapMscratchHold.

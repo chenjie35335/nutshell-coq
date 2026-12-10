@@ -1,0 +1,11 @@
+{
+  "status": "standalone_gated_full_coqc_exit0_Closed",
+  "source": "verification/proof/IMIdleOddHeadRetained.v",
+  "sha256": "84ed2d275f205ee1d9ae2e200ebbdecbc25ef7e2f4fcf9c20787b6b01e72d699",
+  "base": "ucvt-fixed-all-accepted-and-pc-v81",
+  "new_dependency": "IBFIdleOddPacketStall",
+  "result": "Same actual physical tag flow and real link: valid odd Idle head with queue reset/flush clear entails no input readiness, next Idle, next input valid, and exact input PC retention. Concurrent responses/new requests cannot replace the active head.",
+  "scope": "Local real queue reset/flush branch facts; IBF output mask derived internally. No final equality, no even-JALR or prediction-disable premise.",
+  "formal_kernel_status": "pending",
+  "original_assertion_delta": 0
+}

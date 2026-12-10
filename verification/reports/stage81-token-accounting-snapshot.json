@@ -1,0 +1,943 @@
+{
+  "snapshot_utc": "2026-12-10T16:01:32.753851+00:00",
+  "root_thread": "01a23fec-8546-7cb2-8c82-8636ad667089",
+  "scope": "Root thread and recursive database spawn descendants; latest cumulative token counters per thread, not sum of cumulative events. Cache read is a subset of input, not added twice.",
+  "usage_total": {
+    "input_tokens": 10604864518,
+    "cached_input_tokens": 10515432448,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 25304379,
+    "reasoning_output_tokens": 12900012,
+    "total_tokens": 10630168897
+  },
+  "uncached_input_tokens": 89432070,
+  "thread_count": 32,
+  "observed_thread_count": 32,
+  "threads": [
+    {
+      "thread_id": "01a23fec-8546-7cb2-8c82-8636ad667089",
+      "agent_path": null,
+      "created_at_unix": 1796368804,
+      "updated_at_unix": 1796918487,
+      "database_tokens_used": 3187854568,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-10T16:01:27.537Z",
+      "usage_event_count": 16896,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 3182067031,
+        "cached_input_tokens": 3161018112,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5787537,
+        "reasoning_output_tokens": 2679282,
+        "total_tokens": 3187854568
+      }
+    },
+    {
+      "thread_id": "01a24089-a4b0-7972-a671-6c5925467369",
+      "agent_path": "/root/next_assertion",
+      "created_at_unix": 1796379092,
+      "updated_at_unix": 1796393622,
+      "database_tokens_used": 50592570,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-04T14:10:01.796Z",
+      "usage_event_count": 372,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 50517438,
+        "cached_input_tokens": 50049408,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 75132,
+        "reasoning_output_tokens": 13030,
+        "total_tokens": 50592570
+      }
+    },
+    {
+      "thread_id": "01a24094-2180-7f43-8c0e-fdb14ffa5d8a",
+      "agent_path": "/root/misa_register_step",
+      "created_at_unix": 1796379779,
+      "updated_at_unix": 1796393130,
+      "database_tokens_used": 63422670,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-04T14:05:30.808Z",
+      "usage_event_count": 469,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 63319784,
+        "cached_input_tokens": 62798080,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 102886,
+        "reasoning_output_tokens": 23143,
+        "total_tokens": 63422670
+      }
+    },
+    {
+      "thread_id": "01a2411e-afe8-7c82-a109-962cfe7517ac",
+      "agent_path": "/root/static_guard_split",
+      "created_at_unix": 1796388859,
+      "updated_at_unix": 1796393622,
+      "database_tokens_used": 23203216,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-04T14:06:23.354Z",
+      "usage_event_count": 144,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 23123283,
+        "cached_input_tokens": 22811520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 79933,
+        "reasoning_output_tokens": 36765,
+        "total_tokens": 23203216
+      }
+    },
+    {
+      "thread_id": "01a2416f-76a4-73c2-9d9c-6e7d2422bb12",
+      "agent_path": "/root/assert94_finish",
+      "created_at_unix": 1796394158,
+      "updated_at_unix": 1796395475,
+      "database_tokens_used": 10652355,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-04T14:44:35.291Z",
+      "usage_event_count": 87,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 10642385,
+        "cached_input_tokens": 10595968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9970,
+        "reasoning_output_tokens": 2844,
+        "total_tokens": 10652355
+      }
+    },
+    {
+      "thread_id": "01a24170-3b01-7381-be07-890cf2e9ad3a",
+      "agent_path": "/root/assert97",
+      "created_at_unix": 1796394208,
+      "updated_at_unix": 1796395461,
+      "database_tokens_used": 12420097,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-04T14:44:21.320Z",
+      "usage_event_count": 76,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 12386161,
+        "cached_input_tokens": 12308864,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 33936,
+        "reasoning_output_tokens": 13748,
+        "total_tokens": 12420097
+      }
+    },
+    {
+      "thread_id": "01a2417d-4ffd-7603-a8f9-051ed0fc0eeb",
+      "agent_path": "/root/assert101_audit",
+      "created_at_unix": 1796395061,
+      "updated_at_unix": 1796395459,
+      "database_tokens_used": 5111180,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-04T14:44:19.921Z",
+      "usage_event_count": 29,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 5102978,
+        "cached_input_tokens": 4922624,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8202,
+        "reasoning_output_tokens": 1089,
+        "total_tokens": 5111180
+      }
+    },
+    {
+      "thread_id": "01a2460d-b773-7000-9993-86cb6f36aeb9",
+      "agent_path": "/root/valid89_93",
+      "created_at_unix": 1796471633,
+      "updated_at_unix": 1796471951,
+      "database_tokens_used": 2215308,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-05T11:59:11.519Z",
+      "usage_event_count": 37,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 2209641,
+        "cached_input_tokens": 2138240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5667,
+        "reasoning_output_tokens": 1066,
+        "total_tokens": 2215308
+      }
+    },
+    {
+      "thread_id": "01a24612-93e7-7f11-a13d-d31428dac1e4",
+      "agent_path": "/root/rf_priority",
+      "created_at_unix": 1796471952,
+      "updated_at_unix": 1796597791,
+      "database_tokens_used": 632117877,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-06T22:56:31.760Z",
+      "usage_event_count": 4646,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 630396586,
+        "cached_input_tokens": 625859968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1721291,
+        "reasoning_output_tokens": 689270,
+        "total_tokens": 632117877
+      }
+    },
+    {
+      "thread_id": "01a24612-c1aa-7f82-b1fd-d58d0ad91594",
+      "agent_path": "/root/memory_priority",
+      "created_at_unix": 1796471964,
+      "updated_at_unix": 1796477731,
+      "database_tokens_used": 51308633,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-05T13:35:31.483Z",
+      "usage_event_count": 417,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 51171654,
+        "cached_input_tokens": 50826752,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 136979,
+        "reasoning_output_tokens": 40352,
+        "total_tokens": 51308633
+      }
+    },
+    {
+      "thread_id": "01a24616-9a21-7202-b5e4-5e97104ebc1e",
+      "agent_path": "/root/csr_priority",
+      "created_at_unix": 1796472216,
+      "updated_at_unix": 1796477732,
+      "database_tokens_used": 41922960,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-05T13:34:52.245Z",
+      "usage_event_count": 266,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 41784362,
+        "cached_input_tokens": 41434496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 138598,
+        "reasoning_output_tokens": 74642,
+        "total_tokens": 41922960
+      }
+    },
+    {
+      "thread_id": "01a246ac-8b00-7203-9f6d-4d29b0d85ecd",
+      "agent_path": "/root/csr_resume",
+      "created_at_unix": 1796482042,
+      "updated_at_unix": 1796487725,
+      "database_tokens_used": 58261609,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-05T16:22:05.802Z",
+      "usage_event_count": 186,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 58136548,
+        "cached_input_tokens": 57968384,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 125061,
+        "reasoning_output_tokens": 74394,
+        "total_tokens": 58261609
+      }
+    },
+    {
+      "thread_id": "01a246ac-ba37-79a2-802c-2a3a25a05f94",
+      "agent_path": "/root/memory_resume",
+      "created_at_unix": 1796482054,
+      "updated_at_unix": 1796737374,
+      "database_tokens_used": 1328981848,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-08T13:42:54.185Z",
+      "usage_event_count": 6387,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 1325096631,
+        "cached_input_tokens": 1314009088,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3885217,
+        "reasoning_output_tokens": 2426927,
+        "total_tokens": 1328981848
+      }
+    },
+    {
+      "thread_id": "01a24704-4731-7a62-b2a6-4c6df179d66f",
+      "agent_path": "/root/data_equalities",
+      "created_at_unix": 1796487792,
+      "updated_at_unix": 1796727236,
+      "database_tokens_used": 1196993756,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-08T10:52:56.557Z",
+      "usage_event_count": 5748,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 1193392434,
+        "cached_input_tokens": 1184029696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3601322,
+        "reasoning_output_tokens": 2203117,
+        "total_tokens": 1196993756
+      }
+    },
+    {
+      "thread_id": "01a24e49-963c-7c82-9c67-8fc56e471d87",
+      "agent_path": "/root/memory_resume/query_launch_control",
+      "created_at_unix": 1796609775,
+      "updated_at_unix": 1796671620,
+      "database_tokens_used": 352728129,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-07T19:27:00.204Z",
+      "usage_event_count": 1547,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 351785007,
+        "cached_input_tokens": 348924800,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 943122,
+        "reasoning_output_tokens": 555094,
+        "total_tokens": 352728129
+      }
+    },
+    {
+      "thread_id": "01a251fe-5a8c-7bf0-91a2-c1dd3758d7f0",
+      "agent_path": "/root/add_reference_effect",
+      "created_at_unix": 1796671953,
+      "updated_at_unix": 1796737356,
+      "database_tokens_used": 533326296,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-08T13:42:36.403Z",
+      "usage_event_count": 2552,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 531899602,
+        "cached_input_tokens": 528427648,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1426694,
+        "reasoning_output_tokens": 826176,
+        "total_tokens": 533326296
+      }
+    },
+    {
+      "thread_id": "01a2554e-4964-7212-a40e-4e3fdeca7c70",
+      "agent_path": "/root/csr_miss_continue",
+      "created_at_unix": 1796727523,
+      "updated_at_unix": 1796737328,
+      "database_tokens_used": 38019229,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-08T13:42:08.511Z",
+      "usage_event_count": 180,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 37915540,
+        "cached_input_tokens": 36909568,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 103689,
+        "reasoning_output_tokens": 45293,
+        "total_tokens": 38019229
+      }
+    },
+    {
+      "thread_id": "01a255e6-36c8-7371-9c9a-f0932094b37f",
+      "agent_path": "/root/signed_remainder_source",
+      "created_at_unix": 1796737480,
+      "updated_at_unix": 1796739043,
+      "database_tokens_used": 12951416,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-08T14:10:43.967Z",
+      "usage_event_count": 70,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 12923850,
+        "cached_input_tokens": 12654336,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27566,
+        "reasoning_output_tokens": 7728,
+        "total_tokens": 12951416
+      }
+    },
+    {
+      "thread_id": "01a255ea-0996-7e50-a5d9-953e3ac0a11d",
+      "agent_path": "/root/memory_fetch_deadline",
+      "created_at_unix": 1796737730,
+      "updated_at_unix": 1796737899,
+      "database_tokens_used": 2824540,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-08T13:51:39.490Z",
+      "usage_event_count": 15,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 2819545,
+        "cached_input_tokens": 2776320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4995,
+        "reasoning_output_tokens": 1177,
+        "total_tokens": 2824540
+      }
+    },
+    {
+      "thread_id": "01a255f3-59ea-7fc3-9621-d61a94456530",
+      "agent_path": "/root/signed_word_source",
+      "created_at_unix": 1796738341,
+      "updated_at_unix": 1796740287,
+      "database_tokens_used": 25848295,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-08T14:31:27.621Z",
+      "usage_event_count": 93,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 25801274,
+        "cached_input_tokens": 25702528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47021,
+        "reasoning_output_tokens": 18218,
+        "total_tokens": 25848295
+      }
+    },
+    {
+      "thread_id": "01a255f5-c088-7f02-a0cd-72889696fa14",
+      "agent_path": "/root/pc_correspondence_source",
+      "created_at_unix": 1796738498,
+      "updated_at_unix": 1796739702,
+      "database_tokens_used": 5164193,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-08T14:21:42.366Z",
+      "usage_event_count": 22,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 5157660,
+        "cached_input_tokens": 4793600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6533,
+        "reasoning_output_tokens": 1692,
+        "total_tokens": 5164193
+      }
+    },
+    {
+      "thread_id": "01a255f7-48f7-7262-911c-f4bfd1bd0714",
+      "agent_path": "/root/signed_div_source",
+      "created_at_unix": 1796738599,
+      "updated_at_unix": 1796740238,
+      "database_tokens_used": 15092004,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-08T14:30:38.785Z",
+      "usage_event_count": 56,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 15065680,
+        "cached_input_tokens": 14935040,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 26324,
+        "reasoning_output_tokens": 7098,
+        "total_tokens": 15092004
+      }
+    },
+    {
+      "thread_id": "01a25605-4cd2-7a13-ad39-d6f7ceec8514",
+      "agent_path": "/root/gpr_unsigned_policy_union",
+      "created_at_unix": 1796739517,
+      "updated_at_unix": 1796892593,
+      "database_tokens_used": 758770775,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-10T08:49:53.148Z",
+      "usage_event_count": 3364,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 756874096,
+        "cached_input_tokens": 747655040,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1896679,
+        "reasoning_output_tokens": 922461,
+        "total_tokens": 758770775
+      }
+    },
+    {
+      "thread_id": "01a25613-3fe7-7580-8c2c-f14750a9f4d6",
+      "agent_path": "/root/csr_captured_fault_bridge",
+      "created_at_unix": 1796740431,
+      "updated_at_unix": 1796740737,
+      "database_tokens_used": 6015640,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-08T14:38:57.931Z",
+      "usage_event_count": 16,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 6005755,
+        "cached_input_tokens": 5635456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9885,
+        "reasoning_output_tokens": 4149,
+        "total_tokens": 6015640
+      }
+    },
+    {
+      "thread_id": "01a2561e-5206-7230-9eb1-5949d08ce087",
+      "agent_path": "/root/gpr_all_m_union",
+      "created_at_unix": 1796741157,
+      "updated_at_unix": 1796892750,
+      "database_tokens_used": 952716478,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-10T08:52:30.912Z",
+      "usage_event_count": 4017,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 950557063,
+        "cached_input_tokens": 939116160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2159415,
+        "reasoning_output_tokens": 951470,
+        "total_tokens": 952716478
+      }
+    },
+    {
+      "thread_id": "01a2562e-2457-7ac3-90aa-fb69cf943c8f",
+      "agent_path": "/root/pc_m_control_semantics",
+      "created_at_unix": 1796742194,
+      "updated_at_unix": 1796892900,
+      "database_tokens_used": 917662228,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-10T08:55:00.885Z",
+      "usage_event_count": 3993,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 915513637,
+        "cached_input_tokens": 907444352,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2148591,
+        "reasoning_output_tokens": 1036556,
+        "total_tokens": 917662228
+      }
+    },
+    {
+      "thread_id": "01a25f29-690d-77f1-93a4-b4b0c1a4e40d",
+      "agent_path": "/root/backend_astra_low",
+      "created_at_unix": 1796892879,
+      "updated_at_unix": 1796903626,
+      "database_tokens_used": 106177937,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-10T11:53:46.666Z",
+      "usage_event_count": 781,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 105986548,
+        "cached_input_tokens": 105207680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 191389,
+        "reasoning_output_tokens": 48026,
+        "total_tokens": 106177937
+      }
+    },
+    {
+      "thread_id": "01a25f29-e698-7750-890b-7732db1310c3",
+      "agent_path": "/root/frontend_astra_low",
+      "created_at_unix": 1796892911,
+      "updated_at_unix": 1796903636,
+      "database_tokens_used": 91591421,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-10T11:52:28.947Z",
+      "usage_event_count": 690,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 91412249,
+        "cached_input_tokens": 90486528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 179172,
+        "reasoning_output_tokens": 39386,
+        "total_tokens": 91591421
+      }
+    },
+    {
+      "thread_id": "01a25f2a-4db7-7fe2-84c9-1b0c8cab791e",
+      "agent_path": "/root/pc_astra_low",
+      "created_at_unix": 1796892937,
+      "updated_at_unix": 1796903670,
+      "database_tokens_used": 87598767,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-10T11:54:05.352Z",
+      "usage_event_count": 680,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 87342371,
+        "cached_input_tokens": 86602880,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 256396,
+        "reasoning_output_tokens": 95563,
+        "total_tokens": 87598767
+      }
+    },
+    {
+      "thread_id": "01a25fce-0f27-7690-a4e2-e488b6d0c645",
+      "agent_path": "/root/pc_sol_low",
+      "created_at_unix": 1796903669,
+      "updated_at_unix": 1796918487,
+      "database_tokens_used": 11791277,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-10T12:53:33.780Z",
+      "usage_event_count": 163,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 11770461,
+        "cached_input_tokens": 11561856,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 20816,
+        "reasoning_output_tokens": 3858,
+        "total_tokens": 11791277
+      }
+    },
+    {
+      "thread_id": "01a25fce-65e5-7bf0-b241-805717ed48e4",
+      "agent_path": "/root/frontend_sol_low",
+      "created_at_unix": 1796903691,
+      "updated_at_unix": 1796906645,
+      "database_tokens_used": 17410109,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-10T12:44:05.202Z",
+      "usage_event_count": 202,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 17385677,
+        "cached_input_tokens": 17260416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 24432,
+        "reasoning_output_tokens": 3871,
+        "total_tokens": 17410109
+      }
+    },
+    {
+      "thread_id": "01a25fce-c611-79d1-ae5a-bb355dc84b2d",
+      "agent_path": "/root/backend_sol_low",
+      "created_at_unix": 1796903716,
+      "updated_at_unix": 1796918491,
+      "database_tokens_used": 29421516,
+      "status": "observed",
+      "latest_usage_timestamp": "2026-12-10T16:01:31.203Z",
+      "usage_event_count": 208,
+      "cumulative_counter_decreases": 0,
+      "reported_usage_fields": [
+        "cache_write_input_tokens",
+        "cached_input_tokens",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens",
+        "total_tokens"
+      ],
+      "usage": {
+        "input_tokens": 29301587,
+        "cached_input_tokens": 28567040,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 119929,
+        "reasoning_output_tokens": 52527,
+        "total_tokens": 29421516
+      }
+    }
+  ],
+  "generated_primary_files": [
+    {
+      "path": "verification/NutCore.v",
+      "physical_lines": 66308,
+      "sha256": "706241c59f45413567252f66999603f610cb13bb804b4bf38f243221c5927e90"
+    }
+  ],
+  "proof_directory": {
+    "source_file_count": 8758,
+    "physical_lines": 1150494,
+    "note": "Includes extracted model and unvalidated development sources; not a count of certified proof lines."
+  },
+  "limitations": [
+    "Live snapshot excludes usage recorded after collection.",
+    "Cumulative counter decreases and missing rollouts must be reviewed before claiming complete accounting.",
+    "Database ancestry is the attribution boundary; unrelated sessions are excluded.",
+    "Null cache-write usage means the session logs do not report that counter completely; it must not be interpreted as zero."
+  ],
+  "usage_field_reporting": {
+    "input_tokens": {
+      "reported_threads": 32,
+      "observed_threads": 32,
+      "all_threads_reported": true
+    },
+    "cached_input_tokens": {
+      "reported_threads": 32,
+      "observed_threads": 32,
+      "all_threads_reported": true
+    },
+    "cache_write_input_tokens": {
+      "reported_threads": 32,
+      "observed_threads": 32,
+      "all_threads_reported": true
+    },
+    "output_tokens": {
+      "reported_threads": 32,
+      "observed_threads": 32,
+      "all_threads_reported": true
+    },
+    "reasoning_output_tokens": {
+      "reported_threads": 32,
+      "observed_threads": 32,
+      "all_threads_reported": true
+    },
+    "total_tokens": {
+      "reported_threads": 32,
+      "observed_threads": 32,
+      "all_threads_reported": true
+    }
+  },
+  "noncached_input_plus_output_tokens": 114736449,
+  "usage_interpretation": {
+    "input_includes_cached_input": true,
+    "reasoning_is_subset_of_output": true,
+    "billing_estimate": false
+  },
+  "proof_time": {
+    "root_thread_created_at_unix": 1796368804,
+    "root_thread_wall_elapsed_seconds": 549688.9985589981,
+    "definition": "Elapsed wall time since root thread creation, including waits and idle periods; not CPU time or a sum of parallel compiler times."
+  }
+}

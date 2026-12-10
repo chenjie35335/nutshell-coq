@@ -1,0 +1,67 @@
+{
+  "status": "frozen-native-coqc0",
+  "original_assertion_delta": 0,
+  "sources": [
+    {
+      "path": "verification/proof/IMPCNetBankNextStep.v",
+      "sha256": "c4fff0e9e5dfaaba434d5cf4e195d999ca744483b6f0e6b78a397935cc0d4e08",
+      "log": "verification/build/im-execution-startup-probe/IMPCNetBankNextStep.log",
+      "metrics": {
+        "peak_rss_bytes": 1869590528,
+        "wall_seconds": 8.28603582503274,
+        "exit_code": 0,
+        "stopped_for_host_memory_pressure": false,
+        "address_space_hard_limit_bytes": 34359738368,
+        "initial_reservation_bytes": 34359738368
+      }
+    },
+    {
+      "path": "verification/proof/IMPCNetOriginal45Observation.v",
+      "sha256": "c168009ec29098717e1e7fe0f92dcefc8c6b2cdf3c40bee1221a8a50ac86fd3a",
+      "log": "verification/build/im-execution-startup-probe/IMPCNetOriginal45Observation.log",
+      "metrics": {
+        "peak_rss_bytes": 1877958656,
+        "wall_seconds": 8.28606482502073,
+        "exit_code": 0,
+        "stopped_for_host_memory_pressure": false,
+        "address_space_hard_limit_bytes": 34359738368,
+        "initial_reservation_bytes": 34359738368
+      }
+    },
+    {
+      "path": "verification/proof/IMPCNetBankExecutionAssembly.v",
+      "sha256": "5110b59f0dd4b11c3f867d5ecc2fac062a3a3765ad347cc9387b267a7bad46e7",
+      "log": "verification/build/im-execution-startup-probe/IMPCNetBankExecutionAssembly.log",
+      "metrics": {
+        "peak_rss_bytes": 1875673088,
+        "wall_seconds": 9.713076076935977,
+        "exit_code": 0,
+        "stopped_for_host_memory_pressure": false,
+        "address_space_hard_limit_bytes": 34359738368,
+        "initial_reservation_bytes": 34359738368
+      }
+    },
+    {
+      "path": "verification/proof/OriginalGPRNetInfrastructureAssembly.v",
+      "sha256": "419f77274c2555e6822c86d206d6776fdb363da38204df1342078aedee9e89b4",
+      "log": "verification/build/im-execution-startup-probe/OriginalGPRNetInfrastructureAssembly.log",
+      "metrics": {
+        "peak_rss_bytes": 1811070976,
+        "wall_seconds": 8.894953474868089,
+        "exit_code": 0,
+        "stopped_for_host_memory_pressure": false,
+        "address_space_hard_limit_bytes": 34359738368,
+        "initial_reservation_bytes": 34359738368
+      }
+    }
+  ],
+  "interfaces": [
+    "IMPCNetBankNextStep.actual_next_rf: actual observed WB headGood plus original internal RF IH, actual reference ledger, IM/NoException/Along/DIV/Format -> next internal RF",
+    "IMPCNetBankNextStep.actual_next_ledger_and_original_bank: additionally next real ledger and unchanged original GPR assertion rows",
+    "IMPCNetOriginal45Observation.actual_original_predicate: unchanged original full64 assert45 comparison",
+    "IMPCNetBankExecutionAssembly.execution_bank/original_at_point: internal net-head infrastructure only",
+    "OriginalGPRNetInfrastructureAssembly.assemble_generated_assertions: unchanged generated-run/original GPR endpoint"
+  ],
+  "scope": "Net.view_of consumer only; does not modify actual execution or joint ledger. supported_run is definitionally the old OriginalGPRHeadInfrastructureAssembly.supported_run. No extra final-PC/environment condition; headGood and RF are unresolved internal simultaneous induction facts until constructed by main execution proof.",
+  "remaining": "Main joint RF induction and full original-assertion kernel closure remain separate obligations."
+}

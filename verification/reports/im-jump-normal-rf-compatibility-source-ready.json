@@ -1,0 +1,87 @@
+{
+  "status": "source-only jump control/RF compatibility18 frozen; await root compiler",
+  "files": [
+    {
+      "path": "verification/proof/JALInstructionClasses.v",
+      "sha256": "b752dee970c4f42793d74074325b6c6bb90ccb488767cf61551f51100c5deb78"
+    },
+    {
+      "path": "verification/proof/JALCaptureWritebackFields.v",
+      "sha256": "d7fcbec45bef664ef203342404f6025fe8067895cde05afcd6025d0f892f38a8"
+    },
+    {
+      "path": "verification/proof/ReferenceJALDestination.v",
+      "sha256": "d7254f9fd6c34a6b5c9afad328b80313b1c62427179eba3703f19ec117dc414c"
+    },
+    {
+      "path": "verification/proof/JALRecordedWritebackFields.v",
+      "sha256": "a04c93a3c7bc0cab94484b622ae634aad75bad27a73a5ab0193094fd05b3fee7"
+    },
+    {
+      "path": "verification/proof/JALSelectedWritebackDirectBefore.v",
+      "sha256": "0691dc2aca920efc0e29d0a73313a82c7a913f3a2aa4a9a4aa420e2e908f840e"
+    },
+    {
+      "path": "verification/proof/JALNormalWritebackPCFields.v",
+      "sha256": "5c05b477a163860298a259c87e89de7bac6527e0578b7bb6dfafddb7b81f81b8"
+    },
+    {
+      "path": "verification/proof/CheckerJALActualNext.v",
+      "sha256": "89da2e1c2cd6b624fac654c8fd50f34c4919d9aab04c4f92769ae8f46e881154"
+    },
+    {
+      "path": "verification/proof/JALRFWriteCompatibility.v",
+      "sha256": "73c0636572c1b5e18d0f971934c05eb26a8c81a28d2bdec83bbaee6f1c317311"
+    },
+    {
+      "path": "verification/proof/JALNormalRFCompatibility.v",
+      "sha256": "71526dc848ba58a2c2dd3e754216237ab62a4abcc3a8b5e3bdda8dfde517dde0"
+    },
+    {
+      "path": "verification/proof/JALRInstructionClasses.v",
+      "sha256": "4a125ccb87a9ede585b57fa6eabea36747c005a7118ecab593c7f03de3234632"
+    },
+    {
+      "path": "verification/proof/JALRCaptureWritebackFields.v",
+      "sha256": "325aa1334db40d35ac60dbcf411e4a8d17207788a24ddaa42669adff182bfbea"
+    },
+    {
+      "path": "verification/proof/ReferenceJALRDestination.v",
+      "sha256": "bb331486d9c9decbd02600deb51f14f5de0f5777edb174dbe9bcd26a54586ca3"
+    },
+    {
+      "path": "verification/proof/JALRRecordedWritebackFields.v",
+      "sha256": "728c8ecb96e715465739a44a0424620abe618206af666db87a0e05ae3cf806ea"
+    },
+    {
+      "path": "verification/proof/JALRSelectedWritebackDirectBefore.v",
+      "sha256": "9670ae2f69ba8c29cdec37990745ff82ccac7173a52228bed0a65de16e7c036c"
+    },
+    {
+      "path": "verification/proof/JALRNormalWritebackPCFields.v",
+      "sha256": "edee5ced4bf41ed69f01f5d1b7b3ff1fc59dbd2fa69e37cd42896914a1ce9a59"
+    },
+    {
+      "path": "verification/proof/CheckerJALRActualNext.v",
+      "sha256": "e56669f7b3be5dbcd57ed42015a4b31b9eb57e7979c1d525fae225034cf2cbeb"
+    },
+    {
+      "path": "verification/proof/JALRRFWriteCompatibility.v",
+      "sha256": "bed240fb16abb633959d7f1fc253ef6e42ef7956ccd492c90a09fbd30eba5022"
+    },
+    {
+      "path": "verification/proof/JALRNormalRFCompatibility.v",
+      "sha256": "ad2a5746b65961ebbd8669e726407ad9145e2cffb61cf5d5d58b9a1a7371989a"
+    }
+  ],
+  "final_apis": [
+    "JALNormalWritebackPCFields.actual_fields",
+    "JALRNormalWritebackPCFields.actual_fields",
+    "JALNormalRFCompatibility.actual_lane_iff",
+    "JALRNormalRFCompatibility.actual_lane_iff"
+  ],
+  "actual_controls": "Selected Ref plus actual normal WB FU0 recover actual WENtrue and full5 rd=actual Ref rd internally, no caller WEN/rd equality. Data is actualcheckerPC+4; actual result=Ref link iff checkerPC equals RefArchPC as conclusion. Handles RAS call/ret without rd/rs1 cut.",
+  "precise_RF_conclusion": "For each actually selected destination lane, if Ref target success flag true then RF compatibility iff actualcheckerPC matches RefArchPC; if target flag false then RF compatibility iff physical new link equals old target value. Nonselected lanes compatible. Observation resetclear explicit; prefix RF is IH. These equalities are conclusions, never assumptions.",
+  "remaining": "Still no normal jump mixed admission claiming shared PC correspondence. Need actual joint PC history induction, plus physical/reference target-fault alignment for unrestricted jump observations. No complete counterexample constructed or claimed reachable.",
+  "nonselected_branch_fix": "Explicit andbF reduces actual Ref targetflag && false before compatible; no branch removed or assumption added."
+}

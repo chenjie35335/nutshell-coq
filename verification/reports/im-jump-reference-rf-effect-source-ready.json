@@ -1,0 +1,32 @@
+{
+  "status": "source-only six reference jump RF effect modules frozen",
+  "files": [
+    {
+      "path": "verification/proof/ReferenceJALGuardExclusion.v",
+      "sha256": "2aecedd431acdd1298052b3908b40f3dbe1849e49789e965292b0c562792c8cd"
+    },
+    {
+      "path": "verification/proof/ReferenceJALRGuardExclusion.v",
+      "sha256": "a84cfb881e6ebbd9b48b0e737fb877572378845ad6d809bfe2c60778d50de604"
+    },
+    {
+      "path": "verification/proof/ReferenceJALRowEffect.v",
+      "sha256": "8e4eedf8d11ccc7f7cb46301d08341f136d2ff4be84cd1c0409f1a0d3a3627d7"
+    },
+    {
+      "path": "verification/proof/ReferenceJALRRowEffect.v",
+      "sha256": "e3642cec426c45ab5243f513ac322d08830aa6177d74d6bfb09cee04db5c3986"
+    },
+    {
+      "path": "verification/proof/CheckerJALReferenceEffect.v",
+      "sha256": "ca248bcdd0df62e7df30e2322f833cf734dc605ae5beb449b93e5bc273ef8fb2"
+    },
+    {
+      "path": "verification/proof/CheckerJALRReferenceEffect.v",
+      "sha256": "668b1de359d369fdfbb672b9b838264f5b85f1aea51e8797f2fde7b554028e85"
+    }
+  ],
+  "scope": "Actual selected JAL/JALR row effect, preserving real target-success qualifier33088/32968 as an evaluated boolean in the conclusion; no caller assumption of reference write enable. Other opcode rows internally excluded.",
+  "remaining": "Physical destination/write-intent and exact local RF compatibility still to join. Whole PC history still open.",
+  "v3_fix": "Restore rewrite-token separation; row effect uses actual ReferenceBitwiseGuardExclusion.targets underlying new JAL/JALR family_excludes, not unloaded SLLW helper. No passed guard modules changed."
+}

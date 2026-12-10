@@ -1,0 +1,35 @@
+{
+  "status": "native-coqc-exit0-frozen",
+  "modules": [
+    {
+      "module": "IMPCObservedNetSuccessorBoundary",
+      "source": "verification/proof/IMPCObservedNetSuccessorBoundary.v",
+      "sha256": "16c4f27dea3f29bfaedc8dccf507a9f8ba26cb1bb748a4434d40dfa5856d0650",
+      "native_exit": 0,
+      "frozen": true,
+      "log": "verification/build/im-execution-retire-capture-probe/IMPCObservedNetSuccessorBoundary.log",
+      "memory": {
+        "peak_rss_bytes": 1879064576,
+        "wall_seconds": 10.298472203779966,
+        "exit_code": 0,
+        "stopped_for_host_memory_pressure": false,
+        "address_space_hard_limit_bytes": 34359738368,
+        "initial_reservation_bytes": 34359738368
+      }
+    }
+  ],
+  "boundary_status": "candidate conditional acceptance boundary, not installed in supported_run and not claimed absolutely weakest or unconditionally derivable",
+  "raw_signals": [
+    "actual retiring WB PC7919",
+    "actual retiring saved target46586",
+    "same owner issue word8378",
+    "actual first successor CF PC51299"
+  ],
+  "selection": "same G owner capture producer; real producer link; safeSpan with no CF/no cancellation until actual child capture; exact same child capture subsequently bound to actually observed WB owner",
+  "preserves": [
+    "unobserved or cancelled speculative paths",
+    "compensating intermediate cause mismatches whose net successor address agrees"
+  ],
+  "proved": "normal_head derives receipt successor equals actual first child PC from this raw event boundary and internally generated normal frontier; no arbitrary R/SL/EC quantifier in boundary",
+  "remaining": "whole-run construction, redirect internal head proof and final endpoint integration remain open"
+}

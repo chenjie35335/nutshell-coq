@@ -1,0 +1,13 @@
+{
+  "status": "gated-fullmodule-pipeline-passed-root-namespace-pending",
+  "files": {
+    "verification/proof/PredictionJALRRecoveryMask.v": "08d698b87dee051d0ddad4541c4a0ab6c2d8e177e1d2d50888660417fd49a93b",
+    "verification/proof/IFUAcceptedPredictionRecovery.v": "26f99778addb3f2b595986e08ac7163b558816c8bbf4062dd6ec28d6a9999de6"
+  },
+  "result": "Real accepted IFU request, no live redirect, no held-crossline target, active BPU valid with no current crossline forces actual fetch nextPC=low39(actualBPUtarget51641). Compatibility with raw JALR sum cleared target is exactly raw BPU target bit0 zero and its upper38 low39 bits equal corresponding raw sum bits; iff is a conclusion, never a scope assumption.",
+  "boundary": "Other true reset/redirect/held-crossline/current-crossline selections remain real alternative branches; source proof does not declare them illegal. BPU target provenance can include an older BTB/RAS target, so NoException alone does not establish compatible_mask. No full reachable violation or45 completion claimed.",
+  "probes": [
+    "/tmp/pc-prediction-jalr-recovery-probe/PredictionJALRRecoveryMask.log",
+    "/tmp/pc-prediction-jalr-recovery-probe/IFUAcceptedPredictionRecovery.log"
+  ]
+}

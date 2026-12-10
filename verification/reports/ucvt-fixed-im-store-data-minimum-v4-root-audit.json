@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "kernel_report": "verification/reports/ucvt-fixed-im-store-data-minimum-v4-kernel-validation.json",
+  "kernel_report_sha256": "cc532cc86056deb7617fa85b07b5947975edbbfe94e89d274835dc9f07be9ce1",
+  "kernel_recursive": true,
+  "hash_checks": 2178,
+  "audited_at_unix": 1796825164.0884721,
+  "claim": "Necessary and sufficient narrow-store full64 bus-format compatibility under existing same-owner direct-before scope; SD arbitrary, SB/SH/SW low payload zero. Not complete original79/fullIM or a reachable counterexample.",
+  "targets": [
+    "NutProof.MemoryStoreFullBusCompatibilityDirectBefore"
+  ],
+  "original_completion_delta": 0,
+  "IM_stage_acceptance_delta": 0
+}

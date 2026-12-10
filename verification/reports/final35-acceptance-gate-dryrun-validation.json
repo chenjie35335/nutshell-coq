@@ -1,0 +1,40 @@
+{
+  "status": "dryrun_and_temporary_draft_checks_passed_no_acceptance",
+  "tests": [
+    {
+      "case": "library_first_Q_uses_explicit_NutProof_mapping",
+      "status": "passed"
+    },
+    {
+      "case": "mismatched_verification_root",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "mismatched_transformation_root",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "duplicate_proof_mapping",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "missing_proof_mapping",
+      "status": "correctly_rejected"
+    },
+    {
+      "case": "temporary_draft81_matrix_8_unconditional73_conditional20_TLB",
+      "status": "passed",
+      "published": false
+    },
+    {
+      "case": "all_current_counter_reports_byte_unchanged",
+      "status": "passed"
+    }
+  ],
+  "current_count_files_modified": false,
+  "counts_promoted": false,
+  "evidence_copied": false,
+  "actual_kernel_or_compilation_started": false,
+  "script_sha256": "998834ef884f5aacd60232e2f6cfece1f5a2cfb63211a6946a7212711271aaa9",
+  "matrix_generator_sha256": "06424ad78c01b7c5f3e33ea51005b4cb698c05fd3c153ebf1efcae5b5e64d916"
+}
