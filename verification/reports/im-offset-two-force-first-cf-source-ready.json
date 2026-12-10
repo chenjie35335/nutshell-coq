@@ -1,7 +1,0 @@
-{
-  "status": "standalone gated native fullmodule coqc exit 0; Closed; source frozen; formal/kernel pending",
-  "sha256": "e09ceac19893fc850259d5e5c4ba2298bbfdff0b37748e5f350cfbe562a5c4b9",
-  "result": "actual captured IM ordinary32 offset2 force-load branch (Idle or Extra) internally derives physical ready/pop and actual nextExtraR6, then same-history arbitrary-stall carry/wait firstCF theorem gives real later CF source PC or actual cancellation/still pending",
-  "local_case_guards": "actual FSM Idle/Extra/effectiveoffset2/brIdx1false/inputPNPC.low3=4; these are branch classification, not added final environment assumptions",
-  "remaining": "combine raw PNPC compatibility iff, retained/Wait2resume/ordinary finish branches and architectural WB/RefNEXT joint invariant"
-}

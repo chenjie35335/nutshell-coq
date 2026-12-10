@@ -1,8 +1,0 @@
-{
-  "source": "verification/proof/LoUIntMuxNode.v",
-  "sha256": "180c68c2d339af96a4f69be9ab078c3924c41ef8530bee5578bf9adc87aa12ce",
-  "coqc": "passed session81425 exit0",
-  "assumptions": "Closed under the global context",
-  "claim": "Generic UInt64 mux Snode preserves the branch selected by the exact formal condition evaluation, including explicit invalid-choice site/path context.",
-  "remaining": "Instantiate actual reference path and discharge 78 control decisions/type premises."
-}

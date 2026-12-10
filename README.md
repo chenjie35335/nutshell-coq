@@ -1,53 +1,44 @@
-# NutShell Formal Verification
+# 第一阶段 IM 证明
 
-This project is a case study using
-[riscv-spec-core](https://github.com/iscas-tis/riscv-spec-core) on Nutshell for
-formal verification.
+## 统计
 
-## NutShell (果壳)
+统计包括主 agent 和子 agent，共32个线程；token采用第一阶段结束时快照，缓存读取已包含在input中，不重复相加。
 
-[NutShell](https://github.com/OSCPU/NutShell) is a processor developed by the
-OSCPU (Open Source Chip Project by University) team.
-Currently, it supports riscv64/32.
-More information about NutShell see its
-[GitHub repo](https://github.com/OSCPU/NutShell).
+| 项目 | 数值 |
+|---|---:|
+| Input tokens | 10,604,864,518 |
+| Output tokens | 25,304,379 |
+| Cache read tokens | 10,515,432,448 |
+| Cache write tokens | 0 |
+| 第一阶段历时（含等待） | 549,740.48秒，约152.71小时 |
+| 最终PC/GPR/内存联合递归内核检查 | 8,368.79秒 |
+| 证明Coq代码 | 372,722行，4,072个文件 |
+| firrtl2coq生成Coq代码 | 66,308行 |
+| DUT Chisel/Scala代码 | 11,482行 |
+| 参考模型Chisel/Scala代码 | 3,768行 |
+| DUT＋参考模型合计 | 15,250行 |
 
-## Run Verification Directly
+代码行数为含空行、注释的物理行数。生成代码按`verification/NutCore.v`计一次；证明目录中的`NutCoreModel.v`为66,106行重复生成前缀，不计入证明行数，也不重复计入生成行数。DUT范围为`src/main/scala/nutcore`、Settings/Emit入口及本地bus/utils；参考范围为`riscv-spec-core`中的core/checker，包含文件内未选配置分支，不是仅实例化语句数。
 
-### Install Dependency
+## 条件证明的验收条件
 
-Install btormc:
+已验收81/101条原始断言：8条无条件、73条有条件；20条TLB断言暂缓。下列条件分别适用，不叠加到不相关断言。所有证明保留生成模型原有前提；条件端点不表示原始无条件断言已成立。
 
-```shell
-git clone https://github.com/Boolector/boolector.git
-cd boolector
-./contrib/setup-lingeling.sh
-./contrib/setup-btor2tools.sh
-./configure.sh && cd build && make -j$(nproc)
-sudo make install
-cd ../..
-```
+| 原始断言编号 | 数量 | 额外条件 |
+|---|---:|---|
+| 40–43、77、94、98、99 | 8 | 无 |
+| 9、11–22、25–30、34–38、44 | 25 | IM输入域 |
+| 6–8、10、23、24、31–33、39、78、81 | 12 | IM输入域、无有效异常、外部IRQ为零 |
+| 101 | 1 | 下述NaiveIBF局部输入协议 |
+| 45–76 | 32 | IM输入域、无有效异常、外部IRQ为零、启动复位协议、DIV条件、PC表示条件、净后继条件 |
+| 79 | 1 | 同45–76；最终原比较使能成立时，SB/SH/SW源数据低8/16/32位分别为零；高位自由，SD任意 |
+| 80、82 | 2 | 同45–76；最终原比较使能成立时，所比较store/load的虚拟有效地址为signed39 canonical |
 
-### Initialize This Project
-
-```shell
-git clone https://github.com/iscas-tis/nutshell-fv
-cd nutshell-fv
-git submodule update --init --recursive
-```
-
-### Run Verification
-
-In this project, run:
-
-```shell
-mill chiselModule.test.testOnly formal.NutCoreFormalSpec
-```
-
-This will run the test case `formal.NutCoreFormalSpec`, which transforms NutCore
-(core computing unit) with assertions and `SpecCore` in riscv-spec-core to a
-transaction system and then passes it to the formal verification backend.
-
-## Modifications On NutShell
-
-Search `Formal` in source code to see the main modifications.
+- **IM输入域**：前端实际`valid && !reset`时输入属于65条RV64IM指令，包括ECALL/EBREAK；即使未ready也适用，不额外限制寄存器编号或操作数。异常条件排除了ECALL/EBREAK实际产生异常的执行。
+- **无有效异常及零IRQ**：两端实际非复位有效事件不产生有效异常；气泡中的异常候选不受限制。三个外部中断输入均为零。
+- **启动复位**：实际Cycle 0顶层reset为1，后续cycle为0；独立formal Initial不算Cycle 0。
+- **DIV条件**：实际非复位有效的64位有符号DIV观察且`rd≠x0`时，排除操作数对`(+2^31, -1)`。这是已发现的参考模型常量错误，不是通常的`INT64_MIN / -1`；未观察事件及`rd=x0`不受此限制。
+- **PC表示条件**：仅原断言45实际使能时，参考模型当前PC等于其低39位按bit38符号扩展到64位的结果。
+- **净后继条件**：历史实际无redirect的退休事件，其后首个实际捕获的指令若后来被观察，则该捕获的原始PC低39位等于退休指令规范化后继PC低39位。后继为普通指令`PC+4`、branch/JAL保存目标、JALR保存目标清bit0；不要求中间每次预测正确。
+- **NaiveIBF协议**：最终观察非复位、处于Idle/Extra、有效输入、offset=6、当前为32位指令且`brIdx(2)=0`时，要求`brIdx(3)=1`。
+- **内存表示条件**：signed39 canonical表示64位地址高25位均复制bit38，包含正负地址。79仍比较完整64位总线；80/82只限制最终实际比较事件的虚拟有效地址。以上条件保留了已发现的数据总线/地址表示mismatch的适用边界，不声称这些无条件原始断言成立。

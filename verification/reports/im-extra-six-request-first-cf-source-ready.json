@@ -1,9 +1,0 @@
-{
-  "status": "standalone gated native fullmodule coqc exit 0; Closed; source frozen; formal/kernel pending",
-  "sha256": "0dd65e0a29bf621361cc2de22cd368a6afff68a96891e0d7ed858b0a7f66b666",
-  "result": "true same-H-history physical head consumption to later first CF: across arbitrary finite same-S cache/request stalls, preserves Extra6 cursor, restores first next packetPC=consumed PNPC, actual overwrite/carry enters waiting and existing first-consumer transports source PC to actual later CF",
-  "actual_cf_pc": "fit UInt39(cat(from_nat 3 6,extract 38 3 consumed.actualInputPNPC))",
-  "cases": "real reset/redirect cancel; input still pending; valid-input endpoint with no subsequent clock edge yet; or waiting phase real canceled/first capturing CF with derived PC/still pending; no eventualready requirement",
-  "scope": "only actual initialized IM run/history and local real input consume controls plus actual afterExtra/R6 case; no source/final PC equality, held-state, global alignment/BPU/NoDebt assumptions",
-  "remaining": "classify ordinary/force/retained producers, exact raw prediction compatibility and Wait2resume, then CF/issued/WB RefNEXT joint frontier; original45 not complete"
-}
