@@ -1,0 +1,19 @@
+{
+  "status": "stage81_pushed",
+  "remote": "https://github.com/chenjie35335/nutshell-coq.git",
+  "branch": "nut-proof",
+  "verified_remote_commit": "49f54ea9cf29ce80893b8ea8b37b6c1ec81b73a0",
+  "stage_accepted": 81,
+  "unconditional": 8,
+  "conditional": 73,
+  "TLB_deferred": 20,
+  "whole_goal_complete": false,
+  "delivery_protocol": "SSH; HTTPS VSCode credential socket unavailable",
+  "evidence_sha256": {
+    "final-pc-gpr-memory-kernel-validation.json": "60092af78199780367d7b90189d5a30da2b77ceb11fdeb26b89f4c377294d259",
+    "final-pc-gpr-memory-kernel-artifact-audit.json": "7051475f816ec81769df437ebf742dbce0b85fddc97ca981a8cc3298d98a3f0a",
+    "final-pc-gpr-memory-canonical-bindings.json": "62487535764aec32d5b752695b8fd7ee1f20738d053e1d7713a29e55bc0cf4bf"
+  },
+  "additional_checks": "Five additional recursive checks still running; combined final endpoint kernel already passed",
+  "recorded_unix": 1796919457.264526
+}

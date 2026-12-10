@@ -1,0 +1,315 @@
+{
+  "status": "committed-source-prepare-only-passed",
+  "audited_commit": "49f54ea9cf29ce80893b8ea8b37b6c1ec81b73a0",
+  "submodule_gitlink": "2ee42d30bcf8ac18f9308cb87d6644168ac2b4da",
+  "snapshot_utc": "2026-12-10T16:30:35.608885+00:00",
+  "source_provenance": {
+    "main": "git archive exact committed49f54ea tree, not working-tree copy",
+    "submodule": "fresh local --shared --no-hardlinks --no-checkout clone, detached checkout exact gitlink; shared immutable Git object storage only, no untracked workspace files or project compiled artifacts used as rebuild inputs",
+    "submodule_status_before_patch": "",
+    "workspace_dirty_proof_copied": false,
+    "previous_project_vo_reused": false,
+    "old_build_directory_used_as_input": false
+  },
+  "audit_directory": "/home/chensj/nutshell-49f54ea-prepare-y_5hzp3x",
+  "source_root": "/home/chensj/nutshell-49f54ea-prepare-y_5hzp3x/source",
+  "prepared_root": "/home/chensj/nutshell-49f54ea-prepare-y_5hzp3x/prepared",
+  "command": [
+    "sh",
+    "verification/scripts/build-final-normal-net-endpoints.sh",
+    "--output-dir",
+    "/home/chensj/nutshell-49f54ea-prepare-y_5hzp3x/prepared",
+    "--prepare-only"
+  ],
+  "exit_code": 0,
+  "prepare_wall_seconds": 399.25554794073105,
+  "targets": [
+    "NutProof.OriginalPCAndGPRNormalNetConditional",
+    "NutProof.IMMemoryNormalNetRunEndpoints"
+  ],
+  "proof_sources_prepared": 3863,
+  "generic_sources_snapshotted": 51,
+  "generic_sources_in_required_topology": 27,
+  "generic_topological_order": [
+    "lib/nbits/AuxLemmas.v",
+    "lib/simplssrlib/Tactics.v",
+    "lib/simplssrlib/Types.v",
+    "lib/nbits/NBitsDef.v",
+    "lib/simplssrlib/Lists.v",
+    "lib/simplssrlib/SsrOrder.v",
+    "lib/nbits/NBitsOp.v",
+    "lib/simplssrlib/HList.v",
+    "lib/simplssrlib/Nats.v",
+    "lib/simplssrlib/Seqs.v",
+    "lib/nbits/NBits.v",
+    "lib/simplssrlib/FSets.v",
+    "lib/simplssrlib/ZAriths.v",
+    "lib/simplssrlib/FMaps.v",
+    "lib/simplssrlib/Var.v",
+    "lib/simplssrlib/Env.v",
+    "lib/simplssrlib/Store.v",
+    "src/Env_with_implicit_widths.v",
+    "src/Firrtl_with_implicit_widths.v",
+    "src/LoCircuit.v",
+    "src/LoFormalExpr.v",
+    "src/LoVerification.v",
+    "src/LoFormalCircuit.v",
+    "src/LoFormalExecutionFacts.v",
+    "src/LoFormalVerification.v",
+    "src/LoFormalNodeEquations.v",
+    "src/LoFormalSnapshots.v"
+  ],
+  "generic_coqdep_graph": {
+    "lib/nbits/NBits.v": [
+      "lib/nbits/NBitsDef.v",
+      "lib/nbits/NBitsOp.v"
+    ],
+    "lib/simplssrlib/Store.v": [
+      "lib/simplssrlib/Env.v",
+      "lib/simplssrlib/FMaps.v",
+      "lib/simplssrlib/FSets.v",
+      "lib/simplssrlib/HList.v",
+      "lib/simplssrlib/SsrOrder.v",
+      "lib/simplssrlib/Tactics.v",
+      "lib/simplssrlib/Types.v",
+      "lib/simplssrlib/ZAriths.v"
+    ],
+    "lib/simplssrlib/Var.v": [
+      "lib/simplssrlib/FMaps.v",
+      "lib/simplssrlib/FSets.v",
+      "lib/simplssrlib/Nats.v",
+      "lib/simplssrlib/SsrOrder.v",
+      "lib/simplssrlib/ZAriths.v"
+    ],
+    "src/Env_with_implicit_widths.v": [
+      "lib/nbits/NBits.v",
+      "lib/simplssrlib/FMaps.v",
+      "lib/simplssrlib/FSets.v",
+      "lib/simplssrlib/SsrOrder.v",
+      "lib/simplssrlib/Store.v",
+      "lib/simplssrlib/Tactics.v",
+      "lib/simplssrlib/Types.v",
+      "lib/simplssrlib/Var.v"
+    ],
+    "src/Firrtl_with_implicit_widths.v": [
+      "lib/nbits/NBits.v",
+      "lib/simplssrlib/FMaps.v",
+      "lib/simplssrlib/FSets.v",
+      "lib/simplssrlib/SsrOrder.v",
+      "lib/simplssrlib/Store.v",
+      "lib/simplssrlib/Tactics.v",
+      "lib/simplssrlib/Types.v",
+      "lib/simplssrlib/Var.v",
+      "src/Env_with_implicit_widths.v"
+    ],
+    "src/LoCircuit.v": [
+      "lib/nbits/NBits.v",
+      "lib/simplssrlib/SsrOrder.v",
+      "lib/simplssrlib/Types.v",
+      "lib/simplssrlib/Var.v",
+      "src/Env_with_implicit_widths.v",
+      "src/Firrtl_with_implicit_widths.v"
+    ],
+    "src/LoFormalCircuit.v": [
+      "lib/nbits/NBits.v",
+      "lib/simplssrlib/SsrOrder.v",
+      "lib/simplssrlib/Store.v",
+      "lib/simplssrlib/Types.v",
+      "lib/simplssrlib/Var.v",
+      "src/Env_with_implicit_widths.v",
+      "src/Firrtl_with_implicit_widths.v",
+      "src/LoCircuit.v",
+      "src/LoFormalExpr.v"
+    ],
+    "src/LoFormalExecutionFacts.v": [
+      "lib/nbits/NBits.v",
+      "lib/simplssrlib/Store.v",
+      "lib/simplssrlib/Var.v",
+      "src/Env_with_implicit_widths.v",
+      "src/Firrtl_with_implicit_widths.v",
+      "src/LoCircuit.v",
+      "src/LoFormalCircuit.v",
+      "src/LoFormalExpr.v"
+    ],
+    "src/LoFormalExpr.v": [
+      "lib/nbits/NBits.v",
+      "lib/simplssrlib/Store.v",
+      "lib/simplssrlib/Var.v",
+      "src/Env_with_implicit_widths.v",
+      "src/Firrtl_with_implicit_widths.v",
+      "src/LoCircuit.v"
+    ],
+    "src/LoFormalNodeEquations.v": [
+      "lib/nbits/NBits.v",
+      "lib/simplssrlib/Store.v",
+      "lib/simplssrlib/Var.v",
+      "src/Env_with_implicit_widths.v",
+      "src/Firrtl_with_implicit_widths.v",
+      "src/LoCircuit.v",
+      "src/LoFormalCircuit.v",
+      "src/LoFormalExecutionFacts.v",
+      "src/LoFormalExpr.v"
+    ],
+    "src/LoFormalSnapshots.v": [
+      "lib/nbits/NBits.v",
+      "lib/simplssrlib/Store.v",
+      "lib/simplssrlib/Var.v",
+      "src/Env_with_implicit_widths.v",
+      "src/Firrtl_with_implicit_widths.v",
+      "src/LoCircuit.v",
+      "src/LoFormalCircuit.v",
+      "src/LoFormalExecutionFacts.v",
+      "src/LoFormalExpr.v",
+      "src/LoFormalNodeEquations.v"
+    ],
+    "src/LoFormalVerification.v": [
+      "lib/nbits/NBits.v",
+      "lib/simplssrlib/Store.v",
+      "lib/simplssrlib/Var.v",
+      "src/Env_with_implicit_widths.v",
+      "src/Firrtl_with_implicit_widths.v",
+      "src/LoCircuit.v",
+      "src/LoFormalCircuit.v",
+      "src/LoFormalExpr.v",
+      "src/LoVerification.v"
+    ],
+    "src/LoVerification.v": [
+      "lib/nbits/NBits.v",
+      "lib/simplssrlib/Store.v",
+      "lib/simplssrlib/Var.v",
+      "src/Env_with_implicit_widths.v",
+      "src/Firrtl_with_implicit_widths.v",
+      "src/LoCircuit.v"
+    ],
+    "lib/nbits/NBitsDef.v": [
+      "lib/nbits/AuxLemmas.v"
+    ],
+    "lib/nbits/NBitsOp.v": [
+      "lib/nbits/AuxLemmas.v",
+      "lib/nbits/NBitsDef.v"
+    ],
+    "lib/simplssrlib/Env.v": [
+      "lib/simplssrlib/FMaps.v",
+      "lib/simplssrlib/FSets.v",
+      "lib/simplssrlib/HList.v",
+      "lib/simplssrlib/SsrOrder.v",
+      "lib/simplssrlib/Types.v",
+      "lib/simplssrlib/Var.v",
+      "lib/simplssrlib/ZAriths.v"
+    ],
+    "lib/simplssrlib/FMaps.v": [
+      "lib/simplssrlib/FSets.v",
+      "lib/simplssrlib/Lists.v",
+      "lib/simplssrlib/SsrOrder.v",
+      "lib/simplssrlib/Tactics.v",
+      "lib/simplssrlib/Types.v"
+    ],
+    "lib/simplssrlib/FSets.v": [
+      "lib/simplssrlib/Lists.v",
+      "lib/simplssrlib/Seqs.v",
+      "lib/simplssrlib/SsrOrder.v"
+    ],
+    "lib/simplssrlib/HList.v": [
+      "lib/simplssrlib/Lists.v"
+    ],
+    "lib/simplssrlib/Nats.v": [
+      "lib/simplssrlib/SsrOrder.v",
+      "lib/simplssrlib/Types.v"
+    ],
+    "lib/simplssrlib/SsrOrder.v": [
+      "lib/simplssrlib/Types.v"
+    ],
+    "lib/simplssrlib/Tactics.v": [],
+    "lib/simplssrlib/Types.v": [],
+    "lib/simplssrlib/ZAriths.v": [
+      "lib/simplssrlib/Nats.v",
+      "lib/simplssrlib/SsrOrder.v",
+      "lib/simplssrlib/Types.v"
+    ],
+    "lib/nbits/AuxLemmas.v": [],
+    "lib/simplssrlib/Lists.v": [
+      "lib/simplssrlib/Tactics.v"
+    ],
+    "lib/simplssrlib/Seqs.v": [
+      "lib/simplssrlib/SsrOrder.v"
+    ]
+  },
+  "topological_violations": [],
+  "canonical_and_prepared_hash_mismatches": [],
+  "prepared_vs_accepted_v123_source_differences": [],
+  "all3863_prepared_sources_byte_identical_to_accepted_v123": true,
+  "generic_snapshot_source_mismatches": [],
+  "retained_alias_count": 0,
+  "audited_include_repairs": [
+    {
+      "source": "DUTRFSharedFrameCertificates.v",
+      "aliases": {
+        "P": "ParameterizedRFTransitionCone.ParameterizedRFTransitionCone",
+        "M": "DUTRFSharedMetadata.DUTRFSharedMetadata",
+        "I": "IndexedRegisterFrames.IndexedRegisterFrames",
+        "R": "LoRFRegisterFacts.LoRFRegisterFacts",
+        "C": "LoCircuit.LoCircuit",
+        "N": "LoFormalNodeEquations.LoFormalNodeEquations",
+        "E": "LoFormalExecutionFacts.LoFormalExecutionFacts"
+      },
+      "before_sha256": "5fc4d111478b5f5c85b2d4492831eb20d473885577e72c996a38cee4eee0470c",
+      "after_sha256": "f9b825cb554ffb897fc05cb7f52f9f73577b82ad5f29896d4cb49a19bfa1510d"
+    },
+    {
+      "source": "ReferenceRFSharedFrameCertificates.v",
+      "aliases": {
+        "M": "ReferenceRFSharedMetadata.ReferenceRFSharedMetadata",
+        "I": "IndexedRegisterFrames.IndexedRegisterFrames",
+        "R": "LoRFRegisterFacts.LoRFRegisterFacts",
+        "C": "LoCircuit.LoCircuit",
+        "N": "LoFormalNodeEquations.LoFormalNodeEquations",
+        "E": "LoFormalExecutionFacts.LoFormalExecutionFacts"
+      },
+      "before_sha256": "4c6f7cbb0bfe11a005198589c07791d5eab09cea9ce1e9504bbc853b6672726d",
+      "after_sha256": "fe3002d022f7bb512ab0de0d056019394d2f6bb56e626f6beb137e00ff3b8103"
+    }
+  ],
+  "compiled_artifacts_before": [],
+  "compiled_artifacts_after": [],
+  "coqc_started": false,
+  "coqchk_started": false,
+  "existing_coqchk_processes_interrupted": false,
+  "files_or_scripts_missing": [],
+  "reproduction_script_fixes_needed": false,
+  "submodule_status_after_in_fresh_clone": " M src/Firrtl_with_implicit_widths.v\n M src/LoCircuit.v\n",
+  "original_workspace_submodule_written": false,
+  "committed_reproduction_input_hashes": {
+    "verification/scripts/build-final-normal-net-endpoints.sh": "a981ad5ae321da49e3d8077ca17522f2b161f4f7e6561b679ff65d118beebef4",
+    "verification/scripts/build-final-normal-net-endpoints.py": "ee4f75d576f2c7cc489f65ae8caf3d52ba0235a6eb6cd3f6069d78a47231c0c0",
+    "verification/scripts/prepare-semantic-rebuild.py": "83d2da7a33ec117ded56c776ca31b6817edabda6d7462729f5cc822567774019",
+    "verification/scripts/prepare-alias-free-memory.py": "06f64aeca158b75a1bf3cbb809a4f2dd3c456f8be1baf435e5fc64009498ae55",
+    "verification/scripts/prepare-alias-free-extension-cached.py": "e0f2c406b473b91f55501fd6c7a573e6f49aced1c3abfd788ae268a58d2af200",
+    "verification/scripts/apply-firrtl2coq-proof-semantics.py": "e5c3bd1f6940bfedc3afd74d5d8a7c51f9c62e49feb8c1e3fe6c2d728b874964",
+    "verification/patches/firrtl2coq-proof-semantics.patch": "b67ff3537398a8883d9f2b7d13b71ecf57d24597387fcf75a9139de9077d0c60",
+    "verification/patches/firrtl2coq-proof-semantics.json": "62a92b7dc26d8b7182d4f966e3da380b1d809d747937b0135c218e9aff999aca",
+    "verification/patches/final-net-include-alias-repairs.json": "bddb60046c4123ab9f8ef713ec96677cb58cbe928903df14166330aa88a90b44"
+  },
+  "local_evidence_hashes": {
+    "setup": "7aec3a31e9d616068165d1602aa87748237a5fafadb86d01222ab31662a4dd3f",
+    "log": "d3e5e17ff14e4b95a19950a44575751138c92d1a699f22f4dc4545a6b1045ee4",
+    "outcome": "36ceeddce3c1a2e9270cfc9abd16be15706fc8d06fa75ec2beb37e5dbce4883c",
+    "rebuild_plan": "0d48b36837678fb4b4f037dca10954a139af3e3f59dbff5b8acb448fa8a7c734",
+    "transformation": "a40d3ff64a26d80185342bee4a2ca696e52347bb77c01abd582be797390ec3f0",
+    "accepted_committed_v123_transformation": "44fd2f5ee42566cefa12e6c57cf6ee8b16cb602b9392b2470f42d719ebfbecf6"
+  },
+  "scope_note": "已提交核心源码的prepare-only真实复现通过；只确认source冻结、alias展开与coqdep拓扑准备。没有重复编译3863模块，也没有重复kernel。本审计不改变81项阶段验收或20TLB暂缓状态。",
+  "stage_scope": {
+    "accepted": 81,
+    "unconditional": 8,
+    "conditional": 73,
+    "TLB_deferred": 20,
+    "whole_goal_complete": false
+  },
+  "commit_performed": false,
+  "push_performed": false,
+  "proof_source_hash_binding_count": 3863,
+  "proof_source_hash_bindings_sha256": "5a6750b34a861e66d964058cfefd97957aab53f38df75cb08f0315df9e723ebb",
+  "large_transformation_copied_into_repository": false,
+  "full_local_transformation_path": "/home/chensj/nutshell-49f54ea-prepare-y_5hzp3x/prepared/transformation.json",
+  "committed_accepted_transformation_path": "verification/reports/ucvt-fixed-im-final-endpoints-v123-transformation.json"
+}
