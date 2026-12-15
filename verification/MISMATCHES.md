@@ -1,6 +1,6 @@
-# 冻结电路的 mismatch 记录（交付草稿）
+# 冻结电路的 mismatch 记录
 
-本记录不构造完整可达执行反例，也不把局部表示差异一概归为 ISA 违例。第二阶段的 81 条原始谓词保持不变；条件证明的验收仍须完成全部编译、端点/假设审计和联合内核检查。
+本记录不构造完整可达执行反例，也不把局部表示差异一概归为 ISA 违例。第二阶段101条原始谓词保持不变，已按README所列条件完成正常编译与完整递归内核检查。下述第三阶段分析仍在推进，尚不构成第三阶段验收。
 
 ## 被检查的版本
 
@@ -24,10 +24,12 @@
 
 1. **压缩访存未对齐策略**：冻结参考端的八个 C 访存处理没有普通 I 访存的对齐检查，DUT LSU 存在未对齐异常路径。执行环境策略会影响 ISA 判断，目前只记源码/策略差异；事件端点尚未最终编译与内核验收，不称普遍 ISA 违例。
 2. **取指访问异常覆盖与优先级**：DUT 有取指访问异常传播路径，而冻结参考模型 machine/bare 事件路径缺少对应覆盖。普通 EBREAK 与 C.EBREAK 必须分开分析。cause 与 TVAL 的拟议逐断言条件不同，当前都不能当作已验收的第三阶段结果。
+3. **C.EBREAK的事件与cause应分别判断**：冻结参考端把遗漏的C.EBREAK执行行归入非法指令，cause为2；DUT断点路径的cause为3。两端都产生事件不代表cause相同。第三阶段事件标志的候选条件保留该编码，cause条件另行约束。这是局部分支差异分析，未证明完整初始化轨迹的可达性。
+4. **异常MTVAL地址宽度**：在所选普通未对齐内存异常分支中，DUT将低39位地址符号扩展，参考端保留64位有效地址。第三阶段MTVAL历史路线只在相关触发窗口要求signed39 canonical；另有允许覆盖后保留结果的零值/X0后缀路线。压缩基址对齐、异常覆盖及预测历史的其他限制仍是证明充分条件，不声称所有被排除的轨迹都违反断言。
 
 ## 可追溯证据
 
-完整分类、局部分析和证据哈希保存在同目录的 `scope-and-mismatches.json`；参考版本来源见 `reference-source-provenance.json`。BPU 与异常分析分别见会话 `stage3/evidence/IMCExceptionNetReview.*`、`IMCExceptionPaths.md`、`IMCExceptionReferenceCompressed.md`、`IMCExceptionSystem.md`。这些分析文件不替代当前源码绑定的编译与内核验收。
+详细会话证据保存在仓库外的 `/mnt/sda/proof/nutshell-coq-work/session-data/`，以保持verification目录清洁。历史BPU与异常分析在 `stage3/evidence/`；当前第三阶段条件展开和分支证据在 `stage3-resume/evidence/dut/scope.md`、`stage3-resume/evidence/reference/endpoint-map.md`、`condition-source.json`及`branch-evidence.json`。这些分析文件不替代当前源码绑定的编译与内核验收，也不代表已证明所有附加条件最小。
 
 ## TLB响应与记录协议（原始断言0–5）
 
