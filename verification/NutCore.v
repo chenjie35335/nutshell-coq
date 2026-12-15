@@ -66185,13 +66185,13 @@ Admitted.
 Lemma lo_assert_backend_wbu_checker_assert_58_39_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_58_39 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
 Admitted.
 Lemma lo_assert_backend_wbu_checker_assert_57_40_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_57_40 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
-Proof. exact NutProof.OriginalCSRIdAssertions.OriginalCSRIdAssertions.nutcore_assert40. Qed.
+Require NutProof.OriginalCSRIdAssertions. Proof. exact NutProof.OriginalCSRIdAssertions.OriginalCSRIdAssertions.nutcore_assert40. Qed.
 Lemma lo_assert_backend_wbu_checker_assert_56_41_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_56_41 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
-Proof. exact NutProof.OriginalCSRIdAssertions.OriginalCSRIdAssertions.nutcore_assert41. Qed.
+Require NutProof.OriginalCSRIdAssertions. Proof. exact NutProof.OriginalCSRIdAssertions.OriginalCSRIdAssertions.nutcore_assert41. Qed.
 Lemma lo_assert_backend_wbu_checker_assert_55_42_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_55_42 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
-Proof. exact NutProof.OriginalCSRIdAssertions.OriginalCSRIdAssertions.nutcore_assert42. Qed.
+Require NutProof.OriginalCSRIdAssertions. Proof. exact NutProof.OriginalCSRIdAssertions.OriginalCSRIdAssertions.nutcore_assert42. Qed.
 Lemma lo_assert_backend_wbu_checker_assert_54_43_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_54_43 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
-Proof. exact NutProof.OriginalCSRIdAssertions.OriginalCSRIdAssertions.nutcore_assert43. Qed.
+Require NutProof.OriginalCSRIdAssertions. Proof. exact NutProof.OriginalCSRIdAssertions.OriginalCSRIdAssertions.nutcore_assert43. Qed.
 Lemma lo_assert_backend_wbu_checker_assert_53_44_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_53_44 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
 Admitted.
 Lemma lo_assert_backend_wbu_checker_assert_52_45_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_52_45 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
@@ -66259,7 +66259,7 @@ Admitted.
 Lemma lo_assert_backend_wbu_checker_assert_21_76_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_21_76 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
 Admitted.
 Lemma lo_assert_backend_wbu_checker_assert_20_77_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_20_77 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
-Proof. exact NutProof.OriginalX0Assertion.nutcore_assert77. Qed.
+Require NutProof.OriginalX0Assertion. Proof. exact NutProof.OriginalX0Assertion.nutcore_assert77. Qed.
 Lemma lo_assert_backend_wbu_checker_assert_19_78_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_19_78 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
 Admitted.
 Lemma lo_assert_backend_wbu_checker_assert_18_79_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_18_79 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
@@ -66293,7 +66293,7 @@ Admitted.
 Lemma lo_assert_backend_wbu_checker_assert_4_93_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_4_93 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
 Admitted.
 Lemma lo_assert_backend_wbu_checker_assert_3_94_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_3_94 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
-Proof. exact NutProof.OriginalTLBLevelZeroAssertion.OriginalTLBLevelZeroAssertion.nutcore_assert94. Qed.
+Require NutProof.OriginalTLBLevelZeroAssertion. Proof. exact NutProof.OriginalTLBLevelZeroAssertion.OriginalTLBLevelZeroAssertion.nutcore_assert94. Qed.
 Lemma lo_assert_backend_wbu_checker_assert_2_95_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_2_95 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
 Admitted.
 Lemma lo_assert_backend_wbu_checker_assert_1_96_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_1_96 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
@@ -66301,8 +66301,8 @@ Admitted.
 Lemma lo_assert_backend_wbu_checker_assert_97_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_wbu_checker_assert_97 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
 Admitted.
 Lemma lo_assert_backend_exu_lsu_assert_98_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_exu_lsu_assert_98 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
-Proof. exact NutProof.OriginalLSUAssertion.nutcore_assert98. Qed.
+Require NutProof.OriginalLSUAssertion. Proof. exact NutProof.OriginalLSUAssertion.nutcore_assert98. Qed.
 Lemma lo_assert_backend_exu_alu_assert_99_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_backend_exu_alu_assert_99 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
-Proof. exact NutProof.OriginalALUAssertion.nutcore_assert99. Qed.
+Require NutProof.OriginalALUAssertion. Proof. exact NutProof.OriginalALUAssertion.nutcore_assert99. Qed.
 Lemma lo_assert_frontend_ibf_assert_101_valid : forall choices inputs result, generated_lo_run choices inputs = Some result -> lo_assumptions_along choices inputs -> lo_assert_frontend_ibf_assert_101 choices (LoFormalCircuit.observation_phase inputs) (LoCircuit.final_state result).
 Admitted.
