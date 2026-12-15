@@ -6,10 +6,10 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths
 From NutProof Require Import NutCoreModel ActualRegisterLane
  EXWBCheckerTokenStep EXWBCheckerTokenHistory EXWBCheckerTokenOrder.
 Module EXWBCheckerOrderedHistory.
-Module C := LoCircuit.LoCircuit.
-Module F := LoFormalExpr.LoFormalExpr.
-Module R := LoFormalCircuit.LoFormalCircuit.
-Local Opaque lo_module_0 lo_module_0_ports lo_module_0_stmts R.eval_module.
+
+
+
+Local Opaque lo_module_0 lo_module_0_ports lo_module_0_stmts firrtl.LoFormalCircuit.LoFormalCircuit.eval_module.
 
 (* Lift the ghost ordering through the actual execution provenance relation.
    This does not identify token payloads with ISA effects or turn checker
@@ -31,8 +31,8 @@ Qed.
 Definition ordered_correspondence choices final : Prop :=
  exists k t state last,
  EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.token_history choices k final t /\
- C.state_at [::] final = Some state /\
- EXWBCheckerTokenStep.EXWBCheckerTokenStep.slot_validity (C.current_values state) t /\
+ firrtl.LoCircuit.LoCircuit.state_at [::] final = Some state /\
+ EXWBCheckerTokenStep.EXWBCheckerTokenStep.slot_validity (firrtl.LoCircuit.LoCircuit.current_values state) t /\
  EXWBCheckerTokenOrder.EXWBCheckerTokenOrder.token_order k last t.
 
 Theorem history_correspondence_has_order choices final :
@@ -45,9 +45,9 @@ Proof.
 Qed.
 
 Theorem execute_nonempty_samples_ordered choices initial_inputs initial k sample samples final :
- R.eval_module choices F.Initial 1 [::lo_module_0] (0%num) [::] [::]
+ firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices firrtl.LoFormalExpr.LoFormalExpr.Initial 1 [::lo_module_0] (0%num) [::] [::]
    initial_inputs true = Some initial ->
- R.execute_samples choices k [::lo_module_0] (0%num) (sample::samples) initial = Some final ->
+ firrtl.LoFormalCircuit.LoFormalCircuit.execute_samples choices k [::lo_module_0] (0%num) (sample::samples) initial = Some final ->
  ordered_correspondence choices final.
 Proof.
  intros Initialize Run.

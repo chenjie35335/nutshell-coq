@@ -5,8 +5,8 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Import ActualFlatEdgeView MemoryQueueControlStep MemoryQueueControlBindings MemoryQueueStateBindings MemoryQueueStateCarry MemoryQueueOccupancy.
 Module MemoryQueueControlEdge.
-Module V := ActualFlatEdgeView.ActualFlatEdgeView.
-Module C := LoCircuit.LoCircuit.
+
+
 Inductive queue := LoadQueue | StoreQueue.
 Definition enq_lane q := match q with LoadQueue=>MemoryQueueStateBindings.MemoryQueueStateBindings.LoadEnq | StoreQueue=>MemoryQueueStateBindings.MemoryQueueStateBindings.StoreEnq end.
 Definition deq_lane q := match q with LoadQueue=>MemoryQueueStateBindings.MemoryQueueStateBindings.LoadDeq | StoreQueue=>MemoryQueueStateBindings.MemoryQueueStateBindings.StoreDeq end.
@@ -31,20 +31,20 @@ Lemma fire_guards e d f iv ready :
  (deq_fire e d f ready = true -> MemoryQueueOccupancy.MemoryQueueOccupancy.empty e d f=false).
 Proof. destruct e,d,f,iv,ready; vm_compute; intuition discriminate. Qed.
 Lemma combinational q choices phase previous inputs states
- (view:V.edge_view choices phase previous inputs states) e d f iv ready :
- Store.acc (enq_reg q) (C.current_values (V.view_state view))=[::e] ->
- Store.acc (deq_reg q) (C.current_values (V.view_state view))=[::d] ->
- Store.acc (full_reg q) (C.current_values (V.view_state view))=[::f] ->
- Store.acc (input_valid q) (C.current_values (V.view_state view))=[::iv] ->
- Store.acc (output_ready q) (C.current_values (V.view_state view))=[::ready] ->
- TE.vtyp (enq_node q) (V.view_types view)=Fuint 1 /\
- TE.vtyp (deq_node q) (V.view_types view)=Fuint 1 /\
- TE.vtyp (full_node q) (V.view_types view)=Fuint 1 /\
- Store.acc (enq_fire_wire q) (C.current_values (V.view_state view))=[::enq_fire e d f iv] /\
- Store.acc (deq_fire_wire q) (C.current_values (V.view_state view))=[::deq_fire e d f ready] /\
- Store.acc (enq_node q) (C.current_values (V.view_state view))=[::xorb e (enq_fire e d f iv)] /\
- Store.acc (deq_node q) (C.current_values (V.view_state view))=[::xorb d (deq_fire e d f ready)] /\
- Store.acc (full_node q) (C.current_values (V.view_state view))=[::MemoryQueueOccupancy.MemoryQueueOccupancy.next_maybe_full f (enq_fire e d f iv) (deq_fire e d f ready)].
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) e d f iv ready :
+ Store.acc (enq_reg q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::e] ->
+ Store.acc (deq_reg q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::d] ->
+ Store.acc (full_reg q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::f] ->
+ Store.acc (input_valid q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::iv] ->
+ Store.acc (output_ready q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::ready] ->
+ TE.vtyp (enq_node q) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 1 /\
+ TE.vtyp (deq_node q) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 1 /\
+ TE.vtyp (full_node q) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 1 /\
+ Store.acc (enq_fire_wire q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::enq_fire e d f iv] /\
+ Store.acc (deq_fire_wire q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::deq_fire e d f ready] /\
+ Store.acc (enq_node q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::xorb e (enq_fire e d f iv)] /\
+ Store.acc (deq_node q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::xorb d (deq_fire e d f ready)] /\
+ Store.acc (full_node q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::MemoryQueueOccupancy.MemoryQueueOccupancy.next_maybe_full f (enq_fire e d f iv) (deq_fire e d f ready)].
 Proof.
  destruct q.
  - exact (MemoryQueueControlStep.MemoryQueueControlStep.load_combinational_control choices phase previous inputs states view e d f iv ready).
@@ -55,22 +55,22 @@ Qed.
    their actual fitted connections. Reset clears the next occupancy.
    This does not assert that reference requests always find a queue head. *)
 Theorem successful_control_edge q choices p0 p1 older i0 s0 i1 s1
- (before:V.edge_view choices p0 older i0 s0) (after:V.edge_view choices p1 s0 i1 s1) :
+ (before:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 s0) (after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 s0 i1 s1) :
  exists e d f iv ready,
  let E := enq_fire e d f iv in
  let D := deq_fire e d f ready in
- let normal := is_zero (Store.acc (reset_wire q) (C.current_values (V.view_state after))) in
+ let normal := is_zero (Store.acc (reset_wire q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))) in
  let ne := if normal then xorb e E else false in
  let nd := if normal then xorb d D else false in
  let nf := if normal then MemoryQueueOccupancy.MemoryQueueOccupancy.next_maybe_full f E D else false in
- Store.acc (enq_reg q) (C.current_values (V.view_state after))=[::e] /\
- Store.acc (deq_reg q) (C.current_values (V.view_state after))=[::d] /\
- Store.acc (full_reg q) (C.current_values (V.view_state after))=[::f] /\
- Store.acc (enq_fire_wire q) (C.current_values (V.view_state after))=[::E] /\
- Store.acc (deq_fire_wire q) (C.current_values (V.view_state after))=[::D] /\
- Store.acc (enq_reg q) (C.next_registers (V.view_state after))=[::ne] /\
- Store.acc (deq_reg q) (C.next_registers (V.view_state after))=[::nd] /\
- Store.acc (full_reg q) (C.next_registers (V.view_state after))=[::nf] /\
+ Store.acc (enq_reg q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))=[::e] /\
+ Store.acc (deq_reg q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))=[::d] /\
+ Store.acc (full_reg q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))=[::f] /\
+ Store.acc (enq_fire_wire q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))=[::E] /\
+ Store.acc (deq_fire_wire q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))=[::D] /\
+ Store.acc (enq_reg q) (firrtl.LoCircuit.LoCircuit.next_registers (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))=[::ne] /\
+ Store.acc (deq_reg q) (firrtl.LoCircuit.LoCircuit.next_registers (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))=[::nd] /\
+ Store.acc (full_reg q) (firrtl.LoCircuit.LoCircuit.next_registers (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))=[::nf] /\
  (E=true -> MemoryQueueOccupancy.MemoryQueueOccupancy.full e d f=false) /\
  (D=true -> MemoryQueueOccupancy.MemoryQueueOccupancy.empty e d f=false) /\
  MemoryQueueOccupancy.MemoryQueueOccupancy.count ne nd nf =
@@ -96,7 +96,7 @@ Proof.
  have [GE GD] := fire_guards e d f iv ready.
  exists e,d,f,iv,ready. cbn zeta.
  repeat split; try assumption.
- destruct (is_zero (Store.acc (reset_wire q) (C.current_values (V.view_state after)))) eqn:Normal; last reflexivity.
+ destruct (is_zero (Store.acc (reset_wire q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after)))) eqn:Normal; last reflexivity.
  exact (MemoryQueueOccupancy.MemoryQueueOccupancy.count_step e d f (enq_fire e d f iv) (deq_fire e d f ready) GE GD).
 Qed.
 Print Assumptions successful_control_edge.

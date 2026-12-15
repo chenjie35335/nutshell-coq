@@ -6,71 +6,71 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel ActualRegisterLane ParameterizedRFTransitionCone.
 From NutProof Require LoadSynchronizedLDHeadData LoadLDReferenceAlignedData LoadRFWriteCompatibility.
 Module LoadSynchronizedLDRFDataStep.
-Module S:=LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.
-Module P:=EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.
-Module EF:=EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.
-Module H:=LoadDataReceiptHistory.LoadDataReceiptHistory.
-Module J:=EXMemoryReportJointHistory.EXMemoryReportJointHistory.
-Module T:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module F:=LoFormalExpr.LoFormalExpr.
-Module R:=LoFormalCircuit.LoFormalCircuit.
-Module Q:=MemoryQueueControlEdge.MemoryQueueControlEdge.
-Module L:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module Comp:=LoadRFWriteCompatibility.LoadRFWriteCompatibility.
-Module Math:=MisaRFWriteCompatibility.MisaRFWriteCompatibility.
-Module DM:=DUTRFSharedMetadata.DUTRFSharedMetadata.
-Module RM:=ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.
-Module RB:=ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.
-Module Shape:=ReferenceLDDataShape.ReferenceLDDataShape.
-Definition store {choices}(point:P.point choices):=A.lane_store(P.actual choices point).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Definition store {choices}(point:NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices):=NutProof.ActualRegisterLane.ActualRegisterLane.lane_store(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices point).
 Import ReferenceRFActiveEffect.ReferenceRFActiveEffect.
 
 (* The normal data path is proved, not assumed. The residual RF criterion
    contains only actual write selections, reset and the old lane value. *)
 Theorem actual_rf_data_step choices inputs initial current captured value tail next_inputs next_states
- (after:V.edge_view choices(F.Cycle(P.cycle choices current).+1)(P.states choices current)next_inputs next_states)
+ (after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(firrtl.LoFormalExpr.LoFormalExpr.Cycle(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current).+1)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)next_inputs next_states)
  events owner:
- R.eval_module choices F.Initial 1[::lo_module_0]0%num[::][::]
-  (head(C.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial ->
+ firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices firrtl.LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]
+  (head(firrtl.LoCircuit.LoCircuit.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial ->
  lo_assumptions_along choices inputs ->
- S.execution choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)current((Some captured,value)::tail) ->
- ledger_history choices(P.cycle choices current)(P.states choices current)(P.tokens choices current)(P.stores choices current)events ->
- R.eval_module choices(F.Cycle(P.cycle choices current).+1)1[::lo_module_0]0%num[::]
-  (P.states choices current)next_inputs false=Some next_states ->
- is_zero(Store.acc 28347%num(A.lane_store after))=false ->
- (is_zero(Store.acc 1297%num(store current))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(V.view_state(P.actual choices current))) ->
- J.capture_token captured=Some owner ->T.wb_token(P.tokens choices current)=Some owner ->
+ NutProof.LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.execution choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)current((Some captured,value)::tail) ->
+ ledger_history choices(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current)events ->
+ firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices(firrtl.LoFormalExpr.LoFormalExpr.Cycle(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current).+1)1[::lo_module_0]0%num[::]
+  (NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)next_inputs false=Some next_states ->
+ is_zero(Store.acc 28347%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after))=false ->
+ (is_zero(Store.acc 1297%num(store current))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current))) ->
+ NutProof.EXMemoryReportJointHistory.EXMemoryReportJointHistory.capture_token captured=Some owner ->NutProof.EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)=Some owner ->
  exists before response steps,
- P.link Q.LoadQueue choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)before response /\
- P.ancestor Q.LoadQueue choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)steps response current /\
- (T.ex_token(P.tokens choices response)<>Some owner \/
+ NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.link NutProof.MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)before response /\
+ NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.ancestor NutProof.MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)steps response current /\
+ (NutProof.EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices response)<>Some owner \/
   is_zero(Store.acc 8256%num(store before))=false \/
-  (Store.acc 8025%num(store current)=value /\Store.acc 28499%num(A.lane_store after)=value /\
-   forall p d,List.In p DM.lanes ->List.In d RB.lanes ->L.rf_index p=RM.lane_index(RB.lane_reference d) ->
-   (Store.acc(L.rf_register p)(A.lane_store after)=Store.acc(RM.current_register(RB.lane_reference d))(C.next_registers(V.view_state after)) <->
-    Math.compatible(Store.acc(L.rf_register p)(store current))value value
-     (Comp.dut_selected p(store current))(L.rf_index p==to_nat(Store.acc 15936%num(A.lane_store after)))
-     (is_zero(Store.acc 1297%num(A.lane_store after)))))).
+  (Store.acc 8025%num(store current)=value /\Store.acc 28499%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after)=value /\
+   forall p d,List.In p NutProof.DUTRFSharedMetadata.DUTRFSharedMetadata.lanes ->List.In d NutProof.ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.lanes ->NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_index p=NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.lane_index(NutProof.ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.lane_reference d) ->
+   (Store.acc(NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after)=Store.acc(NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.current_register(NutProof.ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.lane_reference d))(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after)) <->
+    NutProof.MisaRFWriteCompatibility.MisaRFWriteCompatibility.compatible(Store.acc(NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p)(store current))value value
+     (NutProof.LoadRFWriteCompatibility.LoadRFWriteCompatibility.dut_selected p(store current))(NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_index p==to_nat(Store.acc 15936%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after)))
+     (is_zero(Store.acc 1297%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after)))))).
 Proof.
  move=>Initialize Along Execution Ledger Evaluate Selected IH Token WB.
- have DataHistory:=S.data_history choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)current((Some captured,value)::tail)Execution.
- have CurrentExecution:=S.actual_execution choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)current((Some captured,value)::tail)Execution.
- have Trace:=EF.projects_trace Q.LoadQueue choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)
-  (P.cycle choices current)(P.previous choices current)(P.inputs choices current)(P.states choices current)(P.actual choices current)
-  (P.tokens choices current)(P.stores choices current)(P.entry choices current)(P.labels choices current)(P.cache choices current)(P.query choices current)(P.output choices current)CurrentExecution.
- have Erased:=S.erased_labels choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)current((Some captured,value)::tail)Execution.
- have DataTrace:EXMemoryRequestPipelineTrace.EXMemoryRequestPipelineTrace.history Q.LoadQueue choices initial
-  (LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)(P.cycle choices current)(P.states choices current)
-  (P.tokens choices current)(P.stores choices current)(P.entry choices current)(H.erase((Some captured,value)::tail))
-  (P.cache choices current)(P.query choices current)(P.output choices current).
+ have DataHistory:=NutProof.LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.data_history choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)current((Some captured,value)::tail)Execution.
+ have CurrentExecution:=NutProof.LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.actual_execution choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)current((Some captured,value)::tail)Execution.
+ have Trace:=NutProof.EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.projects_trace NutProof.MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)
+  (NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.previous choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)
+  (NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.entry choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.labels choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cache choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.query choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.output choices current)CurrentExecution.
+ have Erased:=NutProof.LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.erased_labels choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)current((Some captured,value)::tail)Execution.
+ have DataTrace:EXMemoryRequestPipelineTrace.EXMemoryRequestPipelineTrace.history NutProof.MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial
+  (LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)
+  (NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.entry choices current)(NutProof.LoadDataReceiptHistory.LoadDataReceiptHistory.erase((Some captured,value)::tail))
+  (NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cache choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.query choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.output choices current).
  { rewrite Erased. exact Trace. }
  have[Aligned[Read[Address RefData]]]:=LoadLDReferenceAlignedData.LoadLDReferenceAlignedData.actual_head_reference_data
-  choices inputs initial(P.cycle choices current)(P.previous choices current)(P.inputs choices current)(P.states choices current)next_inputs next_states
-  (P.actual choices current)after(P.tokens choices current)(P.stores choices current)events(P.entry choices current)captured value tail
-  (P.cache choices current)(P.query choices current)(P.output choices current)owner
+  choices inputs initial(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.previous choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)next_inputs next_states
+  (NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)after(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current)events(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.entry choices current)captured value tail
+  (NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cache choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.query choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.output choices current)owner
   Ledger Initialize Along DataHistory DataTrace Evaluate Selected IH Token WB.
  have[before[response[steps[Born[Path[Entry[Payload Cases]]]]]]]:=LoadSynchronizedLDHeadData.LoadSynchronizedLDHeadData.actual_ld_head_data
   choices inputs initial current captured value tail next_inputs next_states after events owner
@@ -80,17 +80,17 @@ Proof.
  - left. exact Departed.
  - right;left. exact Previous.
  - right;right. split;first exact Data. split;first exact RefData.
-   have Widths:=H.actual_widths choices(P.cycle choices current)(P.states choices current)(P.tokens choices current)(P.stores choices current)
-    (P.entry choices current)((Some captured,value)::tail)DataHistory.
+   have Widths:=NutProof.LoadDataReceiptHistory.LoadDataReceiptHistory.actual_widths choices(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current)
+    (NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.entry choices current)((Some captured,value)::tail)DataHistory.
    have Width:=List.Forall_inv Widths. change(size value=64)in Width.
    have Low:low 64 value=value by rewrite -{1}Width low_size.
    move=>p d DMember RMember Index.
-   have Equation:=Comp.actual_lane_iff choices(P.cycle choices current)(P.previous choices current)(P.inputs choices current)
-    (P.states choices current)next_inputs next_states(P.tokens choices current)(P.stores choices current)events Ledger
-    (P.actual choices current)after p d Evaluate Selected IH DMember RMember Index.
-   unfold Comp.lane_criterion in Equation.
-   rewrite -(Shape.actual_leaf after)Data RefData L.fit_uint_low !Low in Equation.
-   unfold Comp.reference_selected in Equation. rewrite Aligned /= in Equation.
+   have Equation:=NutProof.LoadRFWriteCompatibility.LoadRFWriteCompatibility.actual_lane_iff choices(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.previous choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices current)
+    (NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)next_inputs next_states(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current)events Ledger
+    (NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)after p d Evaluate Selected IH DMember RMember Index.
+   unfold NutProof.LoadRFWriteCompatibility.LoadRFWriteCompatibility.lane_criterion in Equation.
+   rewrite -(NutProof.ReferenceLDDataShape.ReferenceLDDataShape.actual_leaf after)Data RefData NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low !Low in Equation.
+   unfold NutProof.LoadRFWriteCompatibility.LoadRFWriteCompatibility.reference_selected in Equation. rewrite Aligned /= in Equation.
    exact Equation.
 Qed.
 Print Assumptions actual_rf_data_step.

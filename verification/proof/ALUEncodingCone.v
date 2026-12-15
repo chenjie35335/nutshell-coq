@@ -6,11 +6,11 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths
   LoCircuit LoVerification LoFormalExpr LoFormalVerification.
 From NutProof Require Import NutCoreModel LoExpressionFacts.
 
-Module AC := LoCircuit.LoCircuit.
-Module AL := LoFirrtl.
-Module AF := LoFormalExpr.LoFormalExpr.
-Module AV := LoVerification.LoVerification.
-Module AP := LoFormalVerification.LoFormalVerification.
+
+
+
+
+
 
 (* These are the actual generated Snode declarations, in source dependency
    order. The two frontier wires are the instruction and valid inputs; their
@@ -41,13 +41,13 @@ Proof. vm_compute. reflexivity. Qed.
    its declared/inferred output type and the evaluator's fit. It is not an
    assertion premise, equality between checker inputs, or reachability axiom.
    Deriving these equations from an actual settled execution is still pending. *)
-Definition alu_typed_node_equation choices phase path te s (st : AC.stmt) : Prop :=
+Definition alu_typed_node_equation choices phase path te s (st : firrtl.LoCircuit.LoCircuit.stmt) : Prop :=
   match st with
   | Snode sink body =>
-      TE.vtyp sink te = AL.type_of_fexpr body te /\
+      TE.vtyp sink te = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body te /\
       exists word,
-        AF.formal_value choices phase path (AF.NodeBody sink) body s te = Some word /\
-        Store.acc sink s = AC.fit (AL.type_of_fexpr body te) word
+        firrtl.LoFormalExpr.LoFormalExpr.formal_value choices phase path (firrtl.LoFormalExpr.LoFormalExpr.NodeBody sink) body s te = Some word /\
+        Store.acc sink s = firrtl.LoCircuit.LoCircuit.fit (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body te) word
   | _ => False
   end.
 Definition alu_cone_equations choices phase path te s : Prop :=
@@ -55,12 +55,12 @@ Definition alu_cone_equations choices phase path te s : Prop :=
 
 Lemma alu_node_equation_legacy choices phase path te s sink body :
   alu_typed_node_equation choices phase path te s (@Snode VarOrder.T sink body) ->
-  AF.invalid_free body = true ->
-  TE.vtyp sink te = AL.type_of_fexpr body te /\
-  Store.acc sink s = AC.fit (AL.type_of_fexpr body te) (AC.value body s te).
+  firrtl.LoFormalExpr.LoFormalExpr.invalid_free body = true ->
+  TE.vtyp sink te = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body te /\
+  Store.acc sink s = firrtl.LoCircuit.LoCircuit.fit (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body te) (firrtl.LoCircuit.LoCircuit.value body s te).
 Proof.
   intros [NodeType [word [Value Sink]]] Free. split; [exact NodeType|].
-  rewrite (AF.invalid_free_value body choices phase path (AF.NodeBody sink) s te Free) in Value.
+  rewrite (firrtl.LoFormalExpr.LoFormalExpr.invalid_free_value body choices phase path (firrtl.LoFormalExpr.LoFormalExpr.NodeBody sink) s te Free) in Value.
   inversion Value; subst word. exact Sink.
 Qed.
 
@@ -75,23 +75,23 @@ Lemma alu_value_literal t word s te :
 Proof. reflexivity. Qed.
 
 Lemma alu_fitted_comparison_complement a b :
-  AC.fit (Fuint 1)
-    (L.ebinop_op Bor (Fuint 1) (Fuint 1)
-      (AC.fit (Fuint 1) (L.ebinop_op (Bcomp Beq) (Fuint 2) (Fuint 2) a b))
-      (AC.fit (Fuint 1) (L.ebinop_op (Bcomp Bneq) (Fuint 2) (Fuint 2) a b))) = [::true].
+  firrtl.LoCircuit.LoCircuit.fit (Fuint 1)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Bor (Fuint 1) (Fuint 1)
+      (firrtl.LoCircuit.LoCircuit.fit (Fuint 1) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op (Bcomp Beq) (Fuint 2) (Fuint 2) a b))
+      (firrtl.LoCircuit.LoCircuit.fit (Fuint 1) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op (Bcomp Bneq) (Fuint 2) (Fuint 2) a b))) = [::true].
 Proof.
-  cbn [L.ebinop_op L.binop_bcmp].
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op firrtl.Firrtl_with_implicit_widths.LoFirrtl.binop_bcmp].
   destruct (zext (maxn (size a) (size b) - size a) a ==
     zext (maxn (size a) (size b) - size b) b); reflexivity.
 Qed.
 
 Lemma alu_or_true_fitted word :
-  AC.fit (Fuint 1)
-    (L.ebinop_op Bor (Fuint 1) (Fuint 1) [::true]
-      (AC.fit (Fuint 1) word)) = [::true].
+  firrtl.LoCircuit.LoCircuit.fit (Fuint 1)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Bor (Fuint 1) (Fuint 1) [::true]
+      (firrtl.LoCircuit.LoCircuit.fit (Fuint 1) word)) = [::true].
 Proof.
   destruct word as [|bit tail]; [reflexivity|].
-  cbn [AC.fit sizeof_fgtyp].
+  cbn [firrtl.LoCircuit.LoCircuit.fit sizeof_fgtyp].
   have Width : (1 - size (bit :: tail) = 0)%nat.
   { change (1 - (size tail).+1 = 0)%nat. rewrite subSS sub0n. reflexivity. }
   have One : take 1 (bit :: tail) = [::bit].
@@ -102,8 +102,8 @@ Qed.
 (* Abstract only the store and type environment, never the actual expressions. *)
 Lemma alu_encoding_value_from_actual_driver_equations choices phase path te s :
   alu_cone_equations choices phase path te s ->
-  AL.type_of_fexpr lo_assert_99_predicate te = Fuint 1 /\
-  AF.formal_value choices phase path (AF.PropertyPredicate 99)
+  firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr lo_assert_99_predicate te = Fuint 1 /\
+  firrtl.LoFormalExpr.LoFormalExpr.formal_value choices phase path (firrtl.LoFormalExpr.LoFormalExpr.PropertyPredicate 99)
     lo_assert_99_predicate s te = Some [::true].
 Proof.
   intros Equations.
@@ -123,7 +123,7 @@ Proof.
   pose proof (alu_node_equation_legacy choices phase path te s _ _ E6 Logic.eq_refl) as [T6 V6].
   cbn [lo_module_0_stmt_17091 lo_module_0_stmt_17092 lo_module_0_stmt_17093
     lo_module_0_stmt_17094 lo_module_0_stmt_17095 lo_module_0_stmt_17096
-    lo_module_0_stmt_17097 AL.type_of_fexpr] in T0,T1,T2,T3,T4,T5,T6.
+    lo_module_0_stmt_17097 firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T0,T1,T2,T3,T4,T5,T6.
   rewrite T3 T1 in T4. rewrite T4 T5 in T6.
   split.
   - exact T6.
@@ -133,7 +133,7 @@ Proof.
       lo_module_0_stmt_17094 lo_module_0_stmt_17095 lo_module_0_stmt_17096
       lo_module_0_stmt_17097] in V0,V1,V2,V3,V4,V5,V6.
     rewrite !value_binary in V1,V3,V4,V5,V6.
-    cbn [AL.type_of_fexpr] in V1,V3,V4,V5,V6.
+    cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V1,V3,V4,V5,V6.
     rewrite T0 in V1. rewrite T2 in V3. rewrite T3 T1 in V4.
     rewrite T4 T5 in V6.
     rewrite !alu_value_ref !alu_value_literal in V1,V3,V4,V5,V6.
@@ -146,21 +146,21 @@ Qed.
 (* These seven equations must still be derived from the selected formal
    runner, including its successful settling and final type reconstruction.
    This condition is explicit and is NOT an original-assertion completion. *)
-Definition alu_observation_equations choices phase path (state : AC.module_state) : Prop :=
-  let te := AV.complete_types (size lo_module_0_stmts) lo_module_0_stmts
-    (AC.type_env lo_module_0_ports lo_module_0_stmts) in
-  alu_cone_equations choices phase path te (AC.current_values state).
+Definition alu_observation_equations choices phase path (state : firrtl.LoCircuit.LoCircuit.module_state) : Prop :=
+  let te := firrtl.LoVerification.LoVerification.complete_types (size lo_module_0_stmts) lo_module_0_stmts
+    (firrtl.LoCircuit.LoCircuit.type_env lo_module_0_ports lo_module_0_stmts) in
+  alu_cone_equations choices phase path te (firrtl.LoCircuit.LoCircuit.current_values state).
 
 Theorem alu_original_local_property_from_driver_equations choices phase path state :
   alu_observation_equations choices phase path state ->
-  AP.local_property 99 choices phase path lo_module_0_ports lo_module_0_stmts
+  firrtl.LoFormalVerification.LoFormalVerification.local_property 99 choices phase path lo_module_0_ports lo_module_0_stmts
     lo_assert_99_enable lo_assert_99_predicate state.
 Proof.
-  intros Equations _. unfold AP.expr_true.
+  intros Equations _. unfold firrtl.LoFormalVerification.LoFormalVerification.expr_true.
   exact (alu_encoding_value_from_actual_driver_equations choices phase path
-    (AV.complete_types (size lo_module_0_stmts) lo_module_0_stmts
-      (AC.type_env lo_module_0_ports lo_module_0_stmts))
-    (AC.current_values state) Equations).
+    (firrtl.LoVerification.LoVerification.complete_types (size lo_module_0_stmts) lo_module_0_stmts
+      (firrtl.LoCircuit.LoCircuit.type_env lo_module_0_ports lo_module_0_stmts))
+    (firrtl.LoCircuit.LoCircuit.current_values state) Equations).
 Qed.
 
 Print Assumptions alu_cone_is_actual_ast_slice.

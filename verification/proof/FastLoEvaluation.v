@@ -9,11 +9,11 @@ From NutProof Require Import FastKeyCertificates.
 (* Additional evaluators, never a replacement definition of the selected
    semantics.  All optimizations below retain the exact chosen statement,
    remainder order, stored values, phase, path, and failure behavior. *)
-Module FC := LoCircuit.LoCircuit.
-Module FF := LoFormalExpr.LoFormalExpr.
-Module FR := LoFormalCircuit.LoFormalCircuit.
-Module FN := LoFormalNodeEquations.LoFormalNodeEquations.
-Module FL := LoFirrtl.
+
+
+
+
+
 
 Lemma fast_set_mem_add key added seen :
   VS.mem key (VS.add added seen) = (key == added) || VS.mem key seen.
@@ -55,51 +55,51 @@ Proof.
 Qed.
 
 Definition fast_all_known keys cache := all (fun key => VS.mem key cache) keys.
-Definition fast_ready e cache := fast_all_known (FC.refs e) cache.
+Definition fast_ready e cache := fast_all_known (firrtl.LoCircuit.LoCircuit.refs e) cache.
 Definition fast_read_ready (memory : fmem VarOrder.T) cache :=
   if read_latency memory == 0 then
     all (fun port => fast_all_known [::@addr VarOrder.T port; en port; clk port] cache)
       (reader memory)
   else true.
-Definition fast_action_ready (statement : FC.stmt) cache :=
+Definition fast_action_ready (statement : firrtl.LoCircuit.LoCircuit.stmt) cache :=
   match statement with
   | Snode _ e | Sfcnct _ e => fast_ready e cache
   | Sinvalid _ => true
   | Smem memory => fast_read_ready memory cache
   | Sinst instance => fast_all_known
-      (map FC.port_id (filter FC.is_input (iports instance))) cache
+      (map firrtl.LoCircuit.LoCircuit.port_id (filter firrtl.LoCircuit.LoCircuit.is_input (iports instance))) cache
   | _ => false end.
 
 Lemma fast_all_known_correct keys known cache :
-  known_cache_agrees known cache -> fast_all_known keys cache = FC.all_known keys known.
+  known_cache_agrees known cache -> fast_all_known keys cache = firrtl.LoCircuit.LoCircuit.all_known keys known.
 Proof.
-  intros Agree. unfold fast_all_known, FC.all_known.
+  intros Agree. unfold fast_all_known, firrtl.LoCircuit.LoCircuit.all_known.
   elim: keys => [|head rest IH] //=. rewrite Agree IH. reflexivity.
 Qed.
 
 Lemma fast_ready_correct e known cache :
-  known_cache_agrees known cache -> fast_ready e cache = FC.ready e known.
-Proof. intros Agree. exact (fast_all_known_correct (FC.refs e) known cache Agree). Qed.
+  known_cache_agrees known cache -> fast_ready e cache = firrtl.LoCircuit.LoCircuit.ready e known.
+Proof. intros Agree. exact (fast_all_known_correct (firrtl.LoCircuit.LoCircuit.refs e) known cache Agree). Qed.
 
 Lemma fast_read_ready_correct memory known cache :
-  known_cache_agrees known cache -> fast_read_ready memory cache = FC.read_ready memory known.
+  known_cache_agrees known cache -> fast_read_ready memory cache = firrtl.LoCircuit.LoCircuit.read_ready memory known.
 Proof.
-  intros Agree. unfold fast_read_ready, FC.read_ready.
+  intros Agree. unfold fast_read_ready, firrtl.LoCircuit.LoCircuit.read_ready.
   case: (read_latency memory == 0); last reflexivity.
   elim: (reader memory) => [|port rest IH] //=.
-  rewrite /fast_all_known /FC.all_known /= !Agree IH. reflexivity.
+  rewrite /fast_all_known /firrtl.LoCircuit.LoCircuit.all_known /= !Agree IH. reflexivity.
 Qed.
 
 Lemma fast_action_ready_correct statement known cache :
   known_cache_agrees known cache ->
-  fast_action_ready statement cache = FC.action_ready statement known.
+  fast_action_ready statement cache = firrtl.LoCircuit.LoCircuit.action_ready statement known.
 Proof.
   intros Agree. destruct statement; try reflexivity;
     first [apply fast_ready_correct | apply fast_all_known_correct | apply fast_read_ready_correct];
     exact Agree.
 Qed.
 
-Fixpoint fast_choose_action (todo : seq FC.stmt) cache : option (FC.stmt * seq FC.stmt) :=
+Fixpoint fast_choose_action (todo : seq firrtl.LoCircuit.LoCircuit.stmt) cache : option (firrtl.LoCircuit.LoCircuit.stmt * seq firrtl.LoCircuit.LoCircuit.stmt) :=
   match todo with
   | [::] => None
   | statement::rest => if fast_action_ready statement cache then Some (statement,rest)
@@ -109,22 +109,22 @@ Fixpoint fast_choose_action (todo : seq FC.stmt) cache : option (FC.stmt * seq F
 
 Theorem fast_choose_action_correct todo known cache :
   known_cache_agrees known cache ->
-  fast_choose_action todo cache = FC.choose_action todo known.
+  fast_choose_action todo cache = firrtl.LoCircuit.LoCircuit.choose_action todo known.
 Proof.
   intros Agree. elim: todo => [|head rest IH] //=.
   rewrite (fast_action_ready_correct head known cache Agree) IH. reflexivity.
 Qed.
 
-Definition fast_pending (ss : seq FC.stmt) :=
-  let registers := key_set (FC.reg_ids ss) in
+Definition fast_pending (ss : seq firrtl.LoCircuit.LoCircuit.stmt) :=
+  let registers := key_set (firrtl.LoCircuit.LoCircuit.reg_ids ss) in
   filter (fun statement => match statement with
     | Sskip | Swire _ _ | Sreg _ => false
     | Sfcnct sink _ | Sinvalid sink => ~~ VS.mem sink registers
     | _ => true end) ss.
 
-Theorem fast_pending_correct ss : fast_pending ss = FC.pending ss.
+Theorem fast_pending_correct ss : fast_pending ss = firrtl.LoCircuit.LoCircuit.pending ss.
 Proof.
-  unfold fast_pending, FC.pending. apply eq_filter. intros statement.
+  unfold fast_pending, firrtl.LoCircuit.LoCircuit.pending. apply eq_filter. intros statement.
   destruct statement; try reflexivity; rewrite fast_key_set_mem; reflexivity.
 Qed.
 
@@ -168,22 +168,22 @@ Proof.
   - have Unique := proj1 (fresh_keys_sound keys VS.empty Fast).
     symmetry. exact (fast_NoDup_implies_uniq keys Unique).
   - case Unique: (uniq keys); last reflexivity.
-    have ND := FN.uniq_implies_NoDup keys Unique.
+    have ND := firrtl.LoFormalNodeEquations.LoFormalNodeEquations.uniq_implies_NoDup keys Unique.
     have Fresh : fresh_keys keys VS.empty = true.
     { apply fresh_keys_complete; [exact ND|]. intros key _. exact (VS.Lemmas.mem_empty key). }
     unfold fast_uniq in Fast. rewrite Fresh in Fast. discriminate Fast.
 Qed.
 
 Fixpoint fast_settle choices phase path modules memories reads child
-  (fuel : nat) (todo : seq FC.stmt) (known : seq VarOrder.T) (cache : VS.t)
-  store types children : option FR.settlement_result :=
+  (fuel : nat) (todo : seq firrtl.LoCircuit.LoCircuit.stmt) (known : seq VarOrder.T) (cache : VS.t)
+  store types children : option firrtl.LoFormalCircuit.LoFormalCircuit.settlement_result :=
   match todo with
   | [::] => Some (store,types,known,children)
   | _ => match fuel with
     | 0 => None
     | S remaining => match fast_choose_action todo cache with
       | Some (chosen,rest) =>
-        match FR.settle_action choices phase path modules memories reads child
+        match firrtl.LoFormalCircuit.LoFormalCircuit.settle_action choices phase path modules memories reads child
           chosen store types children with
         | Some (next_store,next_types,produced,next_children) =>
           fast_settle choices phase path modules memories reads child remaining rest
@@ -196,14 +196,14 @@ Theorem fast_settle_correct choices phase path modules memories reads child fuel
   forall todo known cache store types children,
   known_cache_agrees known cache ->
   fast_settle choices phase path modules memories reads child fuel todo known cache store types children =
-  FR.settle choices phase path modules memories reads child fuel todo known store types children.
+  firrtl.LoFormalCircuit.LoFormalCircuit.settle choices phase path modules memories reads child fuel todo known store types children.
 Proof.
   elim: fuel => [|fuel IH] todo known cache store types children Agree;
     case: todo => [|head tail]; try reflexivity.
-  cbn [fast_settle FR.settle].
+  cbn [fast_settle firrtl.LoFormalCircuit.LoFormalCircuit.settle].
   rewrite (fast_choose_action_correct (head::tail) known cache Agree).
-  case Pick: (FC.choose_action (head::tail) known) => [[chosen rest]|] //.
-  case Step: (FR.settle_action choices phase path modules memories reads child chosen store types children)
+  case Pick: (firrtl.LoCircuit.LoCircuit.choose_action (head::tail) known) => [[chosen rest]|] //.
+  case Step: (firrtl.LoFormalCircuit.LoFormalCircuit.settle_action choices phase path modules memories reads child chosen store types children)
     => [[[[next_store next_types] produced] next_children]|] //.
   apply IH. exact (extend_known_cache_correct produced known cache Agree).
 Qed.
@@ -213,7 +213,7 @@ Print Assumptions fast_pending_correct.
 Print Assumptions fast_choose_action_correct.
 Print Assumptions fast_settle_correct.
 
-Import FC FR.
+Import firrtl.LoCircuit.LoCircuit firrtl.LoFormalCircuit.LoFormalCircuit.
 Definition fast_eval_module (choices : F.invalid_choices) phase (fuel : nat) (ms : seq modul) (mi : VarOrder.T)
   (p : path) (previous : circuit_state) (inputs : sample) (resetting : bool)
   : option circuit_state :=
@@ -254,10 +254,10 @@ Definition fast_eval_module (choices : F.invalid_choices) phase (fuel : nat) (ms
 
 Theorem fast_eval_module_correct choices phase fuel ms mi p previous inputs resetting :
   fast_eval_module choices phase fuel ms mi p previous inputs resetting =
-  FR.eval_module choices phase fuel ms mi p previous inputs resetting.
+  firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices phase fuel ms mi p previous inputs resetting.
 Proof.
   case: fuel => [|fuel]; first reflexivity.
-  cbn [fast_eval_module FR.eval_module].
+  cbn [fast_eval_module firrtl.LoFormalCircuit.LoFormalCircuit.eval_module].
   case: (find_module mi ms) => [m|]; last reflexivity.
   destruct m; try reflexivity.
   rewrite !fast_uniq_correct fast_pending_correct.
@@ -280,12 +280,12 @@ Fixpoint fast_execute_samples (choices : F.invalid_choices) index ms top inputs 
 
 Theorem fast_execute_samples_correct choices inputs : forall index ms top state,
  fast_execute_samples choices index ms top inputs state =
- FR.execute_samples choices index ms top inputs state.
+ firrtl.LoFormalCircuit.LoFormalCircuit.execute_samples choices index ms top inputs state.
 Proof.
  elim: inputs => [|sample tail IH] index ms top state; first reflexivity.
- cbn [fast_execute_samples FR.execute_samples].
+ cbn [fast_execute_samples firrtl.LoFormalCircuit.LoFormalCircuit.execute_samples].
  rewrite fast_eval_module_correct.
- case: (FR.eval_module _ _ _ _ _ _ _ _ _) => [next|]; last reflexivity.
+ case: (firrtl.LoFormalCircuit.LoFormalCircuit.eval_module _ _ _ _ _ _ _ _ _) => [next|]; last reflexivity.
  exact (IH _ _ _ _).
 Qed.
 
@@ -311,22 +311,22 @@ Definition fast_run_circuit (choices : F.invalid_choices) (c : circuit)
 
 
 Theorem fast_run_circuit_correct choices c inputs :
- fast_run_circuit choices c inputs = FR.run_circuit choices c inputs.
+ fast_run_circuit choices c inputs = firrtl.LoFormalCircuit.LoFormalCircuit.run_circuit choices c inputs.
 Proof.
- destruct c as [top ms]. unfold fast_run_circuit, FR.run_circuit.
+ destruct c as [top ms]. unfold fast_run_circuit, firrtl.LoFormalCircuit.LoFormalCircuit.run_circuit.
  case: (find_module top ms) => [m|]; last reflexivity.
  destruct m; try reflexivity.
  rewrite !fast_uniq_correct.
  case: (_ && _ && _ && _); last reflexivity.
  case: (all _ _); last reflexivity.
  rewrite fast_eval_module_correct.
- case: (FR.eval_module _ _ _ _ _ _ _ _ _) => [initial|]; last reflexivity.
+ case: (firrtl.LoFormalCircuit.LoFormalCircuit.eval_module _ _ _ _ _ _ _ _ _) => [initial|]; last reflexivity.
  rewrite fast_execute_samples_correct. reflexivity.
 Qed.
 
 Corollary fast_success_is_original_success choices c inputs result :
  fast_run_circuit choices c inputs = Some result ->
- FR.run_circuit choices c inputs = Some result.
+ firrtl.LoFormalCircuit.LoFormalCircuit.run_circuit choices c inputs = Some result.
 Proof. rewrite fast_run_circuit_correct. exact (fun H => H). Qed.
 
 Example fast_duplicate_rejected : fast_uniq [:: 7%num; 2%num; 7%num] = false.

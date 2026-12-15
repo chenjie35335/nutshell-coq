@@ -11,45 +11,45 @@ From NutProof Require CheckerCBasicImmediateCompletePacket CheckerRVCBitwiseJoin
 From NutProof Require ReferenceCLIDestination RFPhaseCLIWritebackLocalStep.
 From NutProof Require CLIActualResultAgreement CLIThreeViewOperands.
 Module RFPhaseCLINormalLocalStep.
-Module Row:=ReferenceCLIRowEffect.ReferenceCLIRowEffect.
+
 Import ReferenceRFActiveEffect.ReferenceRFActiveEffect.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module T:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.
-Module E:=EXFunctionHistory.EXFunctionHistory.
+
+
+
+
 Local Opaque NutCoreModel.lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env TE.vtyp.
 Theorem normal_step choices k older i0 s0 i1 s1 tokens stores events
  (Ledger:ledger_history choices k s0 tokens stores events)
- (before:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)older i0 s0)
- (after:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k.+1)s0 i1 s1)owner:
+ (before:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)older i0 s0)
+ (after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k.+1)s0 i1 s1)owner:
  LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle k.+1)1[::NutCoreModel.lo_module_0]0%num[::]s0 i1 false=Some s1 ->
- T.checker_token(T.advance_tokens k(L.lane_store before)tokens)=Some owner ->
- is_zero(Store.acc(26604%num)(L.lane_store after))=false ->
- is_zero(Store.acc 1297%num(L.lane_store after))=true ->
- Store.acc 7879%num(L.lane_store before)=from_nat 3 0 ->
- (is_zero(Store.acc 1297%num(L.lane_store before))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(V.view_state before)) ->
- RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(V.view_state after).
+ NutProof.EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token(NutProof.EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)tokens)=Some owner ->
+ is_zero(Store.acc(26604%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after))=false ->
+ is_zero(Store.acc 1297%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after))=true ->
+ Store.acc 7879%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)=from_nat 3 0 ->
+ (is_zero(Store.acc 1297%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state before)) ->
+ RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after).
 Proof.
  move=>Evaluate Slot Active Reset Unit Previous.
  have History:=ReferenceRFEventReads.ReferenceRFEventReads.ledger_origin choices k s0 tokens stores events Ledger.
- have CurrentHistory:=E.origin_next choices k older i0 s0 i1 s1 tokens stores before after History Evaluate.
+ have CurrentHistory:=NutProof.EXFunctionHistory.EXFunctionHistory.origin_next choices k older i0 s0 i1 s1 tokens stores before after History Evaluate.
  have[issue_store[enqueue[source_store[At[Earlier[Capture[Instruction[RD[WEN[Function FU]]]]]]]]]]:=CheckerCBasicImmediateCompletePacket.CheckerCBasicImmediateCompletePacket.same_owner_destination choices k.+1 s1 _ _ CurrentHistory after owner CBasicImmediateSelection.CBasicImmediateSelection.CLI Slot Active.
  have[cycle[previous[a0[t0[a1[slots[origin[ex_view[mid_view[EvalMiddle[SameBefore[Cycle[Past[EXSlot[Preserve[MidHistory[WBSlot[CurrentWB Data]]]]]]]]]]]]]]]]]]:=CheckerPastWritebackDirectBefore.CheckerPastWritebackDirectBefore.checker_writeback_direct_before choices k older i0 s0 i1 s1 tokens stores History before after owner Evaluate Slot.
  have[before_issue BeforeAt]:=WBIssueStoreOrigin.WBIssueStoreOrigin.wb_has_recorded_issue_store choices k s0 tokens stores History owner CurrentWB.
  have[last[_[_[BoundWB _]]]]:=EXWBCheckerOrderedHistory.EXWBCheckerOrderedHistory.token_history_has_order _ _ _ _(EXFunctionHistoryRaw.EXFunctionHistoryRaw.history_projects_tokens _ _ _ _ _ History).
- have CurrentAt:E.record_issue k(L.lane_store before)stores owner=Some before_issue.
- { rewrite(E.record_issue_old k _ stores _ owner BoundWB CurrentWB). exact BeforeAt. }
- change(E.record_issue k(L.lane_store before)stores owner=Some issue_store)in At.
+ have CurrentAt:NutProof.EXFunctionHistory.EXFunctionHistory.record_issue k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)stores owner=Some before_issue.
+ { rewrite(NutProof.EXFunctionHistory.EXFunctionHistory.record_issue_old k _ stores _ owner BoundWB CurrentWB). exact BeforeAt. }
+ change(NutProof.EXFunctionHistory.EXFunctionHistory.record_issue k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)stores owner=Some issue_store)in At.
  rewrite At in CurrentAt. injection CurrentAt as Equal. subst before_issue.
  have PastAt:origin owner=Some issue_store by rewrite -Preserve.
  subst k.
- have SameStore:L.lane_store before=L.lane_store mid_view by unfold L.lane_store;rewrite SameBefore.
+ have SameStore:NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before=NutProof.ActualRegisterLane.ActualRegisterLane.lane_store mid_view by unfold NutProof.ActualRegisterLane.ActualRegisterLane.lane_store;rewrite SameBefore.
  have EXRD:=EXDestinationHistory.EXDestinationHistory.same_issue_history_destination choices cycle t0 slots origin Past(ActualFlatEdgeView.ActualFlatEdgeView.view_state ex_view)(ActualFlatEdgeView.ActualFlatEdgeView.view_root ex_view)owner EXSlot.
  rewrite PastAt in EXRD. cbn[EXFunctionHistory.EXFunctionHistory.field_value]in EXRD.
  have CaptureActive:=CheckerBitwiseWritebackDestination.CheckerBitwiseWritebackDestination.wb_capture_active _ _ _ _ WBSlot.
  have [FuCaptured[WBTarget WBEnable]]:=WBUControlFields.WBUControlFields.control_fields_two_views choices(LoFormalExpr.LoFormalExpr.Cycle cycle)(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)previous a0 t0 a1 s0 ex_view mid_view CaptureActive.
- have FitRD:LoCircuit.LoCircuit.fit(Fuint 5)(if is_zero(Store.acc 50659%num source_store)then extract 11 7(Store.acc 9773%num(L.lane_store after))else zeros 5)=
- (if is_zero(Store.acc 50659%num source_store)then extract 11 7(Store.acc 9773%num(L.lane_store after))else zeros 5).
+ have FitRD:LoCircuit.LoCircuit.fit(Fuint 5)(if is_zero(Store.acc 50659%num source_store)then extract 11 7(Store.acc 9773%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after))else zeros 5)=
+ (if is_zero(Store.acc 50659%num source_store)then extract 11 7(Store.acc 9773%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after))else zeros 5).
  { case:(is_zero(Store.acc 50659%num source_store));apply ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width;[apply size_extract|apply size_zeros]. }
  rewrite EXRD ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent RD FitRD in WBTarget.
  have ReferenceRD:=ReferenceCLIDestination.ReferenceCLIDestination.actual_destination after Active.
@@ -63,29 +63,29 @@ Proof.
  { rewrite EXFU CheckerBitwiseControlPacket.CheckerBitwiseControlPacket.fit_fu in FuCaptured.
    rewrite -SameStore Unit in FuCaptured.
    destruct(is_zero(Store.acc 50659%num source_store));first reflexivity. discriminate FuCaptured. }
- have ActualALU:Store.acc 7967%num(L.lane_store ex_view)=from_nat 3 0 by rewrite EXFU Normal.
- have ActualRaw:Store.acc 7963%num(L.lane_store ex_view)=[::true] by rewrite EXWEN Normal.
- have Slots:=EXTokenHistoryValidity.EXTokenHistoryValidity.history_slot_validity choices cycle.+1 s0 _(EXFunctionHistoryRaw.EXFunctionHistoryRaw.history_projects_tokens _ _ _ _ _ MidHistory)_(V.view_root mid_view).
- destruct Slots as[_[Valid _]]. rewrite WBSlot in Valid. cbn[T.occupied]in Valid.
- have WBValid:Store.acc 7921%num(L.lane_store mid_view)=[::true] by rewrite(T.wb_valid_boolean mid_view) -Valid.
+ have ActualALU:Store.acc 7967%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store ex_view)=from_nat 3 0 by rewrite EXFU Normal.
+ have ActualRaw:Store.acc 7963%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store ex_view)=[::true] by rewrite EXWEN Normal.
+ have Slots:=EXTokenHistoryValidity.EXTokenHistoryValidity.history_slot_validity choices cycle.+1 s0 _(EXFunctionHistoryRaw.EXFunctionHistoryRaw.history_projects_tokens _ _ _ _ _ MidHistory)_(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_root mid_view).
+ destruct Slots as[_[Valid _]]. rewrite WBSlot in Valid. cbn[NutProof.EXWBCheckerTokenStep.EXWBCheckerTokenStep.occupied]in Valid.
+ have WBValid:Store.acc 7921%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store mid_view)=[::true] by rewrite(NutProof.EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_valid_boolean mid_view) -Valid.
  have Effective:=ALURawWriteIntent.ALURawWriteIntent.alu_raw_write_enabled ex_view ActualALU ActualRaw.
- have WBWrite:Store.acc 7875%num(L.lane_store mid_view)=[::true] by rewrite WBEnable Effective.
+ have WBWrite:Store.acc 7875%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store mid_view)=[::true] by rewrite WBEnable Effective.
  have Qualified:=EffectiveWriteIntent.EffectiveWriteIntent.wb_qualified_write mid_view.
- have Write:Store.acc 8029%num(L.lane_store mid_view)=[::true] by rewrite Qualified WBValid WBWrite.
- have ActualData:Store.acc 8025%num(L.lane_store before)=LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc(26675%num)(L.lane_store after)).
+ have Write:Store.acc 8029%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store mid_view)=[::true] by rewrite Qualified WBValid WBWrite.
+ have ActualData:Store.acc 8025%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)=LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc(26675%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after)).
  {
    have ActualFunction:=EXFunctionHistoryRaw.EXFunctionHistoryRaw.history_function_correspondence choices cycle t0 slots origin Past _ (ActualFlatEdgeView.ActualFlatEdgeView.view_root ex_view) owner EXSlot.
    rewrite PastAt in ActualFunction. cbn[EXFunctionHistory.EXFunctionHistory.field_value]in ActualFunction.
    rewrite Function Normal CheckerBitwiseIssueFunction.CheckerBitwiseIssueFunction.fit_nat in ActualFunction.
-   have Selected:Store.acc 41617%num(L.lane_store ex_view)=from_nat 7 64 by rewrite ActualFunction.
+   have Selected:Store.acc 41617%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store ex_view)=from_nat 7 64 by rewrite ActualFunction.
    have[ActualLeft ActualRight]:=CLIThreeViewOperands.CLIThreeViewOperands.actual_three_view_operands choices cycle t0 slots origin previous a0 a1 s0 i1 s1 ex_view mid_view after owner Past EvalMiddle Evaluate EXSlot Selected Active.
    have Agree:=CLIActualResultAgreement.CLIActualResultAgreement.actual_result choices cycle t0 slots origin Past previous a0 ex_view _ _ _ _ after Selected ActualLeft ActualRight.
 
-   have FUZero:Store.acc 7967%num(L.lane_store ex_view)=from_nat 3 0 by rewrite EXFU Normal.
+   have FUZero:Store.acc 7967%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store ex_view)=from_nat 3 0 by rewrite EXFU Normal.
    rewrite(Data FUZero). exact Agree.
  }
- have ActualWrite:Store.acc 8029%num(L.lane_store before)=[::true] by rewrite SameStore Write.
- have ActualRD:Store.acc 8027%num(L.lane_store before)=Store.acc(15936%num)(L.lane_store after) by rewrite SameStore WBTarget Normal.
+ have ActualWrite:Store.acc 8029%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)=[::true] by rewrite SameStore Write.
+ have ActualRD:Store.acc 8027%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)=Store.acc(15936%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after) by rewrite SameStore WBTarget Normal.
  exact(RFPhaseCLIWritebackLocalStep.RFPhaseCLIWritebackLocalStep.add_step choices cycle.+1 older i0 s0 i1 s1 tokens stores events before after owner Ledger Evaluate Slot Active Reset Previous ActualWrite ActualRD ActualData).
 Qed.
 End RFPhaseCLINormalLocalStep.

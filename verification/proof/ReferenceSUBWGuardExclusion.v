@@ -6,7 +6,7 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import TypeFlowCertificates LoExpressionFacts.
 From NutProof Require ReferenceBitwiseGuardExclusionBindings ReferenceBitwiseGuardExclusionTypes DecoderMaskSelectedLow DecoderMaskDisjoint DecoderMaskSemantics DecoderMaskProjection UIntForwardingFacts.
 Module ReferenceSUBWGuardExclusion.
-Module TFN:=LoFormalNodeEquations.LoFormalNodeEquations.
+
 Import ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.
 Definition family := [::29145%num].
 Definition mask32 r:=zext(32-mask_width r)(mask_bits r).
@@ -41,7 +41,7 @@ Lemma compare_false r {choices phase previous inputs states}
 Proof.
  intros Member Different Active.
  have Selected:=selected_pattern row_29145 view selected_member Active.
- have CrossDifferent:=TFN.all_list_member _ _ _ _ disjoint_table Member.
+ have CrossDifferent:=firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ disjoint_table Member.
  move/negbTE:Different=>Different. rewrite Different orFb in CrossDifferent.
  have [MB [MS [LB LS]]]:=proj1(List.Forall_forall _ _) facts r Member.
  have [MT MV]:=DecoderMaskSemantics.DecoderMaskSemantics.band_literal_node choices phase [::] _ _ (mask_id r)(14936%num)32(mask_width r)(mask_bits r)MB MS
@@ -61,8 +61,8 @@ Lemma actual_type r {choices phase previous inputs states}
  List.In r all_rows -> List.In id(type_targets r) -> TE.vtyp id(ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 1.
 Proof.
  intros RM Member. apply(ReferenceBitwiseGuardExclusionTypes.ReferenceBitwiseGuardExclusionTypes.actual_type view).
- have Row:=TFN.all_list_member _ _ _ _ types_certificate RM.
- exact(ReferenceRFSharedTypeCertificates.ReferenceRFSharedTypeCertificates.typed_mem_to_list_in _ _ _ (TFN.all_list_member _ _ _ _ Row Member)).
+ have Row:=firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ types_certificate RM.
+ exact(ReferenceRFSharedTypeCertificates.ReferenceRFSharedTypeCertificates.typed_mem_to_list_in _ _ _ (firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ Row Member)).
 Qed.
 Theorem excludes_row r {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
@@ -85,7 +85,7 @@ Proof.
    cbn[LoFirrtl.ebinop_op] in Value. rewrite ?zext0 in Value.
    change(Store.acc(class_id r)(ActualRegisterLane.ActualRegisterLane.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 1)(andB(Store.acc(guard_id r)(ActualRegisterLane.ActualRegisterLane.lane_store view))(Store.acc other(ActualRegisterLane.ActualRegisterLane.lane_store view))))in Value.
    rewrite FalseCompare UIntForwardingFacts.UIntForwardingFacts.fit_one_head UIntForwardingFacts.UIntForwardingFacts.head_andB in Value. exact Value.
- - have Same:=TFN.all_list_member _ _ _ _ simple_classes Member. rewrite Shape in Same. move/eqP:Same=>Same. by rewrite Same.
+ - have Same:=firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ simple_classes Member. rewrite Shape in Same. move/eqP:Same=>Same. by rewrite Same.
 Qed.
 
 Definition targets := map class_id all_rows++[::(26816%num)].

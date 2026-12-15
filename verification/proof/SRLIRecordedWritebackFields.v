@@ -5,14 +5,14 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require ADDRecordedWritebackFields CheckerBitwiseControlPacket SRLICaptureWritebackFields ReferenceSRLIGuardExclusion ReferenceSRLISourceIndices SRLISelectedSourceFields.
 Module SRLIRecordedWritebackFields.
-Module D:=SRLIInstructionClassDecode.SRLIInstructionClassDecode.
-Module B:=ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.
+
+
 Lemma from_low32 word:
- andB(low 32 word)(low 32 D.mask)=ReferenceSRLIGuardExclusion.ReferenceSRLIGuardExclusion.literal32 B.row_30039 ->D.pattern word.
+ andB(low 32 word)(low 32 SRLIInstructionClassDecode.SRLIInstructionClassDecode.mask)=ReferenceSRLIGuardExclusion.ReferenceSRLIGuardExclusion.literal32 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_30039 ->SRLIInstructionClassDecode.SRLIInstructionClassDecode.pattern word.
 Proof.
- move=>Match. unfold D.pattern. apply/eqP.
+ move=>Match. unfold SRLIInstructionClassDecode.SRLIInstructionClassDecode.pattern. apply/eqP.
  rewrite DecoderMaskProjection.DecoderMaskProjection.low_andB.
- have Mask:low 64 D.mask=zext 32(low 32 D.mask) by vm_compute.
+ have Mask:low 64 SRLIInstructionClassDecode.SRLIInstructionClassDecode.mask=zext 32(low 32 SRLIInstructionClassDecode.SRLIInstructionClassDecode.mask) by vm_compute.
  rewrite Mask(DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.andB_narrow 32 32 _ _ (size_low _ _))Match.
  reflexivity.
 Qed.
@@ -35,11 +35,11 @@ Proof.
  destruct Capture as[o[i[s[origins[source_view[Prefix[Same Captured]]]]]]]. subst source.
  change(Store.acc 9773%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=DUTRawRegisterSource.DUTRawRegisterSource.instruction_word false(ActualRegisterLane.ActualRegisterLane.lane_store source_view))in Instruction.
  have[Checker[Accept Decode]]:=ReferenceSRLISourceIndices.ReferenceSRLISourceIndices.active_instruction view Active.
- have Match:=ReferenceSRLIGuardExclusion.ReferenceSRLIGuardExclusion.selected_pattern B.row_30039 view ReferenceSRLIGuardExclusion.ReferenceSRLIGuardExclusion.selected_member Active.
- change(andB(low 32(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(low 32 D.mask)=ReferenceSRLIGuardExclusion.ReferenceSRLIGuardExclusion.literal32 B.row_30039)in Match.
+ have Match:=ReferenceSRLIGuardExclusion.ReferenceSRLIGuardExclusion.selected_pattern ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_30039 view ReferenceSRLIGuardExclusion.ReferenceSRLIGuardExclusion.selected_member Active.
+ change(andB(low 32(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(low 32 SRLIInstructionClassDecode.SRLIInstructionClassDecode.mask)=ReferenceSRLIGuardExclusion.ReferenceSRLIGuardExclusion.literal32 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_30039)in Match.
  rewrite Decode Instruction(DUTBitwiseImmediateI.DUTBitwiseImmediateI.source_word_low source_view)(low_low _ (leqnn 32))in Match.
  have RawPattern:=from_low32 _ Match.
- have Pattern:D.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store source_view)).
+ have Pattern:SRLIInstructionClassDecode.SRLIInstructionClassDecode.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store source_view)).
  { rewrite(DUTRawRegisterIndex.DUTRawRegisterIndex.raw_instruction_0 source_view). exact(proj2(SRLISelectedSourceFields.SRLISelectedSourceFields.pattern_fit _)RawPattern). }
  rewrite(DUTQueueFunctionDecoderRoute.DUTQueueFunctionDecoderRoute.queue_input_function source_view false)(DUTDecoderLSUNonAtomic.DUTDecoderLSUNonAtomic.function_port_source source_view false)!ALUWritebackPipelineContracts.ALUWritebackPipelineContracts.uint_fit_idempotent in Function.
  have[_[FunctionSize _]]:=DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.field_49908 source_view.

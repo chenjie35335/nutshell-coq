@@ -18,27 +18,27 @@ Proof.
  move=> AddEq TailEq LeftType RightType LeftSize RightSize.
  have [AddType AddValue] := dut_add64_node_legacy_value choices phase path te store _ _ AddEq (Logic.eq_refl true).
  have [_ TailValue] := dut_add64_node_legacy_value choices phase path te store _ _ TailEq (Logic.eq_refl true).
- cbn [DAL.type_of_fexpr] in AddType. rewrite LeftType RightType in AddType.
+ cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in AddType. rewrite LeftType RightType in AddType.
  change (TE.vtyp (34914%num) te = Fuint 65) in AddType.
  change (Store.acc (34914%num) store = DAC.fit
- (DAL.type_of_fexpr (@Eprim_binop VarOrder.T Badd (@Eref VarOrder.T (34915%num)) (@Eref VarOrder.T (23896%num))) te)
- (DAL.ebinop_op Badd (TE.vtyp (34915%num) te) (TE.vtyp (23896%num) te)
+ (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr (@Eprim_binop VarOrder.T Badd (@Eref VarOrder.T (34915%num)) (@Eref VarOrder.T (23896%num))) te)
+ (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Badd (TE.vtyp (34915%num) te) (TE.vtyp (23896%num) te)
  (Store.acc (34915%num) store) (Store.acc (23896%num) store))) in AddValue.
- cbn [DAL.type_of_fexpr] in AddValue. rewrite LeftType RightType in AddValue.
+ cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in AddValue. rewrite LeftType RightType in AddValue.
  change (Store.acc (34914%num) store = DAC.fit (Fuint 65)
- (DAL.addB_ext (Store.acc (34915%num) store) (Store.acc (23896%num) store))) in AddValue.
- have SumSize : size (DAL.addB_ext (Store.acc (34915%num) store) (Store.acc (23896%num) store)) = 65%nat.
- { by rewrite DAL.size_addB_ext LeftSize RightSize. }
+ (firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext (Store.acc (34915%num) store) (Store.acc (23896%num) store))) in AddValue.
+ have SumSize : size (firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext (Store.acc (34915%num) store) (Store.acc (23896%num) store)) = 65%nat.
+ { by rewrite firrtl.Firrtl_with_implicit_widths.LoFirrtl.size_addB_ext LeftSize RightSize. }
  rewrite (dut_fit_at_width _ _ SumSize) in AddValue.
  change (Store.acc (34686%num) store = DAC.fit
- (DAL.type_of_fexpr (@Eprim_unop VarOrder.T (Utail 1) (@Eref VarOrder.T (34914%num))) te)
- (DAL.eunop_op (Utail 1) (TE.vtyp (34914%num) te) (Store.acc (34914%num) store))) in TailValue.
- cbn [DAL.type_of_fexpr] in TailValue. rewrite AddType in TailValue.
+ (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr (@Eprim_unop VarOrder.T (Utail 1) (@Eref VarOrder.T (34914%num))) te)
+ (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Utail 1) (TE.vtyp (34914%num) te) (Store.acc (34914%num) store))) in TailValue.
+ cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in TailValue. rewrite AddType in TailValue.
  change (Store.acc (34686%num) store = DAC.fit (Fuint 64)
  (low (size (Store.acc (34914%num) store) - 1) (Store.acc (34914%num) store))) in TailValue.
  rewrite AddValue SumSize in TailValue.
  change (Store.acc (34686%num) store = DAC.fit (Fuint 64)
- (low 64 (DAL.addB_ext (Store.acc (34915%num) store) (Store.acc (23896%num) store)))) in TailValue.
+ (low 64 (firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext (Store.acc (34915%num) store) (Store.acc (23896%num) store)))) in TailValue.
  rewrite dut_fit_uint_low low_low in TailValue; last reflexivity.
  rewrite TailValue. exact (dut_add64_modular_value _ _).
 Qed.

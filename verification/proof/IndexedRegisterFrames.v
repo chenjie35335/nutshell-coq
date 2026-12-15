@@ -5,7 +5,7 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 
 (* Generic positional certificates, independent of any generated circuit. *)
 Module IndexedRegisterFrames.
-Module C := LoCircuit.LoCircuit.
+
 
 Lemma all_from_indexed (A:Type) (fallback:A) (pred:A -> bool) (ss:seq A) :
  (forall j, Nat.lt j (size ss) -> pred (nth fallback ss j) = true) ->
@@ -62,14 +62,14 @@ Proof.
      cbn [nth] in Fact. apply Fact; cbn [size]; lia.
 Qed.
 
-Lemma declaration_in_reg_ids (ss:seq C.stmt) (reg:freg VarOrder.T) :
- List.In (@Sreg VarOrder.T reg) ss -> rid reg \in C.reg_ids ss.
+Lemma declaration_in_reg_ids (ss:seq firrtl.LoCircuit.LoCircuit.stmt) (reg:freg VarOrder.T) :
+ List.In (@Sreg VarOrder.T reg) ss -> rid reg \in firrtl.LoCircuit.LoCircuit.reg_ids ss.
 Proof.
  induction ss as [|head tail IH]; simpl; first contradiction.
  intros [Equal|Member].
- - subst head. rewrite /C.reg_ids /=. by rewrite in_cons eqxx.
+ - subst head. rewrite /firrtl.LoCircuit.LoCircuit.reg_ids /=. by rewrite in_cons eqxx.
  - have Tail := IH Member.
-   destruct head; cbn [C.reg_ids flatten map]; try exact Tail.
+   destruct head; cbn [firrtl.LoCircuit.LoCircuit.reg_ids flatten map]; try exact Tail.
    by rewrite in_cons Tail orbT.
 Qed.
 
@@ -82,13 +82,13 @@ Proof.
    + by left.
    + right. apply IH. cbn [size] in Bound. lia.
 Qed.
-Lemma declaration_at_reg_ids (ss:seq C.stmt) (reg:freg VarOrder.T) index :
+Lemma declaration_at_reg_ids (ss:seq firrtl.LoCircuit.LoCircuit.stmt) (reg:freg VarOrder.T) index :
  Nat.lt index (size ss) ->
  nth (@Sskip VarOrder.T) ss index = @Sreg VarOrder.T reg ->
- rid reg \in C.reg_ids ss.
+ rid reg \in firrtl.LoCircuit.LoCircuit.reg_ids ss.
 Proof.
  move=> Bound At. apply declaration_in_reg_ids.
- rewrite -At. exact (nth_in_list C.stmt (@Sskip VarOrder.T) ss index Bound).
+ rewrite -At. exact (nth_in_list firrtl.LoCircuit.LoCircuit.stmt (@Sskip VarOrder.T) ss index Bound).
 Qed.
 Print Assumptions outside_except_index_frames.
 Print Assumptions outside_after_index_frame.

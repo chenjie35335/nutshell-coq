@@ -6,23 +6,23 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import ActualFlatEdgeView ActualRegisterLane ScoreboardSetMask
  ScoreboardOnehotBits ScoreboardBusyBitView ScoreboardBusyBindings.
 Module ScoreboardCaptureSetsBusy.
-Module V := ActualFlatEdgeView.ActualFlatEdgeView.
-Module L := ActualRegisterLane.ActualRegisterLane.
-Module C := LoCircuit.LoCircuit.
+
+
+
 Theorem capture_sets_next_busy choices p0 p1 older i0 s0 i1 s1
- (v0:V.edge_view choices p0 older i0 s0)
- (v1:V.edge_view choices p1 s0 i1 s1) :
- is_zero (Store.acc (8144%num) (L.lane_store v1)) = true ->
- is_zero (Store.acc (8013%num) (L.lane_store v1)) = true ->
- is_zero (Store.acc (8324%num) (L.lane_store v1)) = false ->
- 0 < to_nat (Store.acc (8332%num) (L.lane_store v1)) ->
- nth false (Store.acc (45968%num) (C.next_registers (V.view_state v1)))
-   (to_nat (Store.acc (8332%num) (L.lane_store v1))) = true.
+ (v0:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 s0)
+ (v1:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 s0 i1 s1) :
+ is_zero (Store.acc (8144%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1)) = true ->
+ is_zero (Store.acc (8013%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1)) = true ->
+ is_zero (Store.acc (8324%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1)) = false ->
+ 0 < to_nat (Store.acc (8332%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1)) ->
+ nth false (Store.acc (45968%num) (firrtl.LoCircuit.LoCircuit.next_registers (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state v1)))
+   (to_nat (Store.acc (8332%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1))) = true.
 Proof.
  move=> Reset Flush Capture Positive.
  have [Width Alias] := ScoreboardSetMask.ScoreboardSetMask.issue_rd_views v1.
- have RDWidth : size (Store.acc (8332%num) (L.lane_store v1)) = 5 by rewrite Alias.
- have Bound := to_nat_bounded (Store.acc (8332%num) (L.lane_store v1)).
+ have RDWidth : size (Store.acc (8332%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1)) = 5 by rewrite Alias.
+ have Bound := to_nat_bounded (Store.acc (8332%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1)).
  rewrite RDWidth in Bound.
  apply (ScoreboardBusyBitView.ScoreboardBusyBitView.busy_next_set_wins
    choices p0 p1 older i0 s0 i1 s1 v0 v1 _ Reset Flush Positive Bound).
@@ -30,21 +30,21 @@ Proof.
  exact (ScoreboardOnehotBits.ScoreboardOnehotBits.onehot_destination _ RDWidth).
 Qed.
 Theorem capture_sets_busy_three_views choices p0 p1 p2 older i0 s0 i1 s1 i2 s2
- (v0:V.edge_view choices p0 older i0 s0)
- (v1:V.edge_view choices p1 s0 i1 s1)
- (v2:V.edge_view choices p2 s1 i2 s2) :
- is_zero (Store.acc (8144%num) (L.lane_store v1)) = true ->
- is_zero (Store.acc (8013%num) (L.lane_store v1)) = true ->
- is_zero (Store.acc (8324%num) (L.lane_store v1)) = false ->
- 0 < to_nat (Store.acc (8332%num) (L.lane_store v1)) ->
- nth false (Store.acc (45968%num) (L.lane_store v2))
-   (to_nat (Store.acc (8332%num) (L.lane_store v1))) = true.
+ (v0:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 s0)
+ (v1:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 s0 i1 s1)
+ (v2:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p2 s1 i2 s2) :
+ is_zero (Store.acc (8144%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1)) = true ->
+ is_zero (Store.acc (8013%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1)) = true ->
+ is_zero (Store.acc (8324%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1)) = false ->
+ 0 < to_nat (Store.acc (8332%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1)) ->
+ nth false (Store.acc (45968%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v2))
+   (to_nat (Store.acc (8332%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1))) = true.
 Proof.
  move=> Reset Flush Capture Positive.
- have Carry := L.lane_current_carry v2 (45968%num) 32 (8145%num)
+ have Carry := NutProof.ActualRegisterLane.ActualRegisterLane.lane_current_carry v2 (45968%num) 32 (8145%num)
    ScoreboardBusyBindings.ScoreboardBusyBindings.busy_decl_prefix
    ScoreboardBusyBindings.ScoreboardBusyBindings.busy_decl_suffix
-   (V.view_state v1) (V.view_root v1)
+   (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state v1) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_root v1)
    ScoreboardBusyBindings.ScoreboardBusyBindings.busy_decl_split
    ScoreboardBusyBindings.ScoreboardBusyBindings.busy_decl_after
    ScoreboardBusyBindings.ScoreboardBusyBindings.busy_pending_frame.

@@ -5,11 +5,11 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalNodeEquations.
 From NutProof Require Import LoExpressionFacts ParameterizedRFTransitionCone.
 Module UIntNodeEquality.
-Module C:=LoCircuit.LoCircuit.
+
 Lemma equal_value_compare te store left right width :
  TE.vtyp left te=Fuint width -> TE.vtyp right te=Fuint width ->
  Store.acc left store=Store.acc right store ->
- C.value (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T left) (@Eref VarOrder.T right)) store te=[::true].
+ firrtl.LoCircuit.LoCircuit.value (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T left) (@Eref VarOrder.T right)) store te=[::true].
 Proof.
  move=> Left Right Equal.
  rewrite value_binary. cbv beta iota zeta delta [LoFirrtl.type_of_fexpr].

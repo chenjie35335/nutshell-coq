@@ -6,10 +6,10 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel.
 From NutProof Require EXMemoryAcceptedEpochContext EXMemoryPendingOwnerEpochTrap EXMemoryAcceptedCausalContext EXMemoryCacheOwnerCompletion PipelineResetCoherence EXMemoryAcceptedOwnerTiming EXMemorySuccessfulReportResetOrigin EXMemoryPendingPartialControlStep EXMemoryRetainedPartialFlag EXMemoryReportCheckerTiming.
 Module LoadAcceptedPartialEpochHold.
-Module CC:=EXMemoryAcceptedEpochContext.EXMemoryAcceptedEpochContext.
-Module Backend:=EXMemoryAcceptedCausalContext.EXMemoryAcceptedCausalContext.
-Module CH:=EXMemoryPendingOwnerEpochTrap.EXMemoryPendingOwnerEpochTrap.
-Module P:=EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.
+
+
+
+
 Lemma execution_prefix q choices initial whole k older edge_inputs states view tokens stores entry labels cache query output:
  EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.execution q choices initial whole k older edge_inputs states view tokens stores entry labels cache query output ->
  EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.prefix_execution choices initial whole states.
@@ -40,15 +40,15 @@ Theorem accepted_partial_epoch_hold q choices inputs initial k states tokens sto
  EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token nt=None /\ne=Some e /\
  Store.acc 45243%num(ActualRegisterLane.ActualRegisterLane.lane_store next)=from_nat 2 3 /\
  Store.acc 45304%num(ActualRegisterLane.ActualRegisterLane.lane_store next)=[::true]) \/
- CH.current_epoch_trap q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)(P.point_of view tokens stores entry labels cache query output)).
+ EXMemoryPendingOwnerEpochTrap.EXMemoryPendingOwnerEpochTrap.current_epoch_trap q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point_of view tokens stores entry labels cache query output)).
 Proof.
  move=>Initialize Along E NextE Accepted Normal Partial.
  have[credit[e[id[issue[Cache[Entry[Token[Recorded[Origin Context]]]]]]]]]:=
- CC.accepted_receipt_owned_context_or_epoch_trap q choices inputs initial k older edge_inputs states view tokens stores entry labels cache query output Initialize Along E Accepted Normal.
+ EXMemoryAcceptedEpochContext.EXMemoryAcceptedEpochContext.accepted_receipt_owned_context_or_epoch_trap q choices inputs initial k older edge_inputs states view tokens stores entry labels cache query output Initialize Along E Accepted Normal.
  exists e,id,issue. split;first exact Entry. split;first exact Token. split;first exact Recorded.
  destruct Context as[Owned|Trap];last by right.
  left. destruct Owned as[Slot[WB[State[TrapOff[CurrentReset CurrentRawReset]]]]].
- have Response:=Backend.execution_enqueue_is_backend q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)k older edge_inputs states view tokens stores entry labels cache query output E Accepted.
+ have Response:=EXMemoryAcceptedCausalContext.EXMemoryAcceptedCausalContext.execution_enqueue_is_backend q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)k older edge_inputs states view tokens stores entry labels cache query output E Accepted.
  have Reset:=CurrentReset.
  have History:=EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.projects_trace _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ E.
  have NextHistory:=EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.projects_trace _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ NextE.

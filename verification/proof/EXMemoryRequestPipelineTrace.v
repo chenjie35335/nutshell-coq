@@ -4,7 +4,7 @@ From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require Import NutCoreModel.
-From NutProof Require EXMemoryRequestPipelineOwner EXMemoryRequestPipelineExecution.
+From NutProof Require EXMemoryRequestPipelineExecution DUTQueuePacketOriginWitness LoRunPrefixSamples.
 Module EXMemoryRequestPipelineTrace.
 Inductive history(q:MemoryQueueControlEdge.MemoryQueueControlEdge.queue)(choices:LoFormalExpr.LoFormalExpr.invalid_choices)(initial:LoCircuit.LoCircuit.circuit_state)(whole:seq(seq(VarOrder.T*bits))):
  nat->LoCircuit.LoCircuit.circuit_state->EXWBCheckerTokenStep.EXWBCheckerTokenStep.tokens->(nat->option Store.t)->

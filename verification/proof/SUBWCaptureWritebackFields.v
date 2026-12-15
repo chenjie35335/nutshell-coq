@@ -5,14 +5,14 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require SUBWCaptureFunctionFields SUBWInstructionClassDecode SUBWSelectedSourceFields SUBWFunctionFaultClear DUTBitwiseFunctionSelection DUTBitwiseDestinationIndex DUTBitwiseDestinationTypes DUTBitwiseDestinationPorts DUTDestinationControlBindings DUTClassBitPatternTags DUTQueueFUDecoderRoute DUTDecoderLSUNonAtomic.
 Module SUBWCaptureWritebackFields.
-Module D:=SUBWInstructionClassDecode.SUBWInstructionClassDecode.
-Module S:=DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.
+
+
 Section Actual.
 Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
-Lemma normal_fu:D.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->Store.acc 50655%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 3 0.
+Lemma normal_fu:NutProof.SUBWInstructionClassDecode.SUBWInstructionClassDecode.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->Store.acc 50655%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 3 0.
 Proof. move=>P. exact(proj2(SUBWCaptureFunctionFields.SUBWCaptureFunctionFields.base_fields view P)). Qed.
 Theorem selected_fields:
- D.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ NutProof.SUBWInstructionClassDecode.SUBWInstructionClassDecode.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
  Store.acc 49908%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7 40 ->
  Store.acc 3342%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=extract 11 7(Store.acc 48390%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) /\
  Store.acc 3343%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=[::true] /\
@@ -20,7 +20,7 @@ Theorem selected_fields:
 Proof.
  move=>Pattern Function.
  have Clear:=SUBWFunctionFaultClear.SUBWFunctionFaultClear.selected_subw_fault_clear view false Function.
- have Class:=D.actual_class view false Pattern Clear.
+ have Class:=NutProof.SUBWInstructionClassDecode.SUBWInstructionClassDecode.actual_class view false Pattern Clear.
  have ActualClass:=DUTClassBitPatternTags.DUTClassBitPatternTags.actual_class view false.
  change(Store.acc 49965%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 4(DUTDecodedInstructionSources.DUTDecodedInstructionSources.class_tag false(ActualRegisterLane.ActualRegisterLane.lane_store view)))in ActualClass.
  rewrite Class in ActualClass.
@@ -60,11 +60,11 @@ Proof.
  rewrite Clear. cbn[is_zero]. rewrite ?ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent ?Fit;reflexivity.
  }
  have NormalFU:=normal_fu Pattern.
- have[_ Copy]:=S.fault_copies view.
+ have[_ Copy]:=NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.fault_copies view.
  have[_[Size Value]]:=DUTFUPriorityLane0.DUTFUPriorityLane0.field_49909 view.
  have[_[NS NV]]:=DUTFUPriorityLane0.DUTFUPriorityLane0.field_50655 view.
- rewrite(S.low_from_size _ _ NS)NormalFU in NV.
- rewrite(S.low_from_size _ _ Size)/DUTFUPriorityLane0.DUTFUPriorityLane0.value_49909 -NV Copy Clear in Value.
+ rewrite(NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.low_from_size _ _ NS)NormalFU in NV.
+ rewrite(NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.low_from_size _ _ Size)/DUTFUPriorityLane0.DUTFUPriorityLane0.value_49909 -NV Copy Clear in Value.
  have FU:Store.acc 3347%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 3 0.
  { rewrite(DUTQueueFUDecoderRoute.DUTQueueFUDecoderRoute.queue_input_function view false)(DUTDecoderLSUNonAtomic.DUTDecoderLSUNonAtomic.fu_port_source view false)!ALUWritebackPipelineContracts.ALUWritebackPipelineContracts.uint_fit_idempotent Value. reflexivity. }
  exact(conj Destination(conj WEN FU)).

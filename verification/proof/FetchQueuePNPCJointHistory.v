@@ -6,80 +6,80 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel.
 From NutProof Require FetchRequestQueueJointHistory FetchQueuePNPCLaneContracts FetchQueuePNPCSelectionBindings FetchQueueOriginState LoExecuteSamplesInversion ActualFlatEdgeView ActualRegisterLane ParameterizedRFTransitionCone.
 Module FetchQueuePNPCJointHistory.
-Module C:=LoCircuit.LoCircuit.
-Module F:=LoFormalExpr.LoFormalExpr.
-Module R:=LoFormalCircuit.LoFormalCircuit.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module J:=FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.
-Module Q:=FetchQueueOriginState.FetchQueueOriginState.
-Module S:=FetchQueuePNPCSelectionBindings.FetchQueuePNPCSelectionBindings.
-Module L:=FetchQueuePNPCLaneContracts.FetchQueuePNPCLaneContracts.
-Module T:=FetchRequestTagHistory.FetchRequestTagHistory.
-Definition payloads values(q:J.queue):Prop:=forall position entry,position<4 ->q position=Some entry ->
- Store.acc(S.source 1 position)values=C.fit(Fuint 39)(Store.acc 46392%num(J.capture_store entry)).
-Definition payload_state states q:Prop:=exists root,C.state_at[::]states=Some root /\payloads(C.next_registers root)q.
-Definition joint choices k states cache relay q:Prop:=J.joint choices k states cache relay q /\payload_state states q.
+
+
+
+
+
+
+
+
+
+
+
+Definition payloads values(q:NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.queue):Prop:=forall position entry,position<4 ->q position=Some entry ->
+ Store.acc(NutProof.FetchQueuePNPCSelectionBindings.FetchQueuePNPCSelectionBindings.source 1 position)values=firrtl.LoCircuit.LoCircuit.fit(Fuint 39)(Store.acc 46392%num(NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.capture_store entry)).
+Definition payload_state states q:Prop:=exists root,firrtl.LoCircuit.LoCircuit.state_at[::]states=Some root /\payloads(firrtl.LoCircuit.LoCircuit.next_registers root)q.
+Definition joint choices k states cache relay q:Prop:=NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.joint choices k states cache relay q /\payload_state states q.
 Theorem initialized choices inputs states:
- R.eval_module choices F.Initial 1[::lo_module_0]0%num[::][::]inputs true=Some states ->
- joint choices 0 states None None J.cleared.
+ firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices firrtl.LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]inputs true=Some states ->
+ joint choices 0 states None None NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.cleared.
 Proof.
- move=>Initialize. have Base:=J.initialized choices inputs states Initialize.
+ move=>Initialize. have Base:=NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.initialized choices inputs states Initialize.
  split;first exact Base. destruct Base as[History[Good Entries]].
  destruct Good as[root[head[tail[maybe[Root Rest]]]]].
  exists root. split;first exact Root. move=>position entry Bound At. discriminate At.
 Qed.
 Theorem actual_step choices k previous inputs states cache relay q
- (view:V.edge_view choices(F.Cycle k)previous inputs states):
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(firrtl.LoFormalExpr.LoFormalExpr.Cycle k)previous inputs states):
  joint choices k previous cache relay q ->
  exists head enq reset,
- head<4 /\Store.acc 47263%num(A.lane_store view)=from_nat 2 head /\
- Store.acc 48096%num(A.lane_store view)=[::enq] /\Store.acc 46399%num(A.lane_store view)=[::reset] /\
- joint choices k.+1 states(T.next_cache k(A.lane_store view)cache relay)(T.next_relay k(A.lane_store view)relay)
- (J.update q reset head enq(J.Entry k(A.lane_store view)cache)).
+ head<4 /\Store.acc 47263%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 2 head /\
+ Store.acc 48096%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=[::enq] /\Store.acc 46399%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=[::reset] /\
+ joint choices k.+1 states(NutProof.FetchRequestTagHistory.FetchRequestTagHistory.next_cache k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)cache relay)(NutProof.FetchRequestTagHistory.FetchRequestTagHistory.next_relay k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)relay)
+ (NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.update q reset head enq(NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.Entry k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)cache)).
 Proof.
  move=>[Old[root[Root Values]]].
- have[head[enq[reset[Bound[Head[Enq[Reset Next]]]]]]]:=J.actual_step choices k previous inputs states cache relay q view Old.
+ have[head[enq[reset[Bound[Head[Enq[Reset Next]]]]]]]:=NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.actual_step choices k previous inputs states cache relay q view Old.
  exists head,enq,reset. split;first exact Bound. split;first exact Head. split;first exact Enq. split;first exact Reset.
- split;first exact Next. exists(V.view_state view). split;first exact(V.view_root view).
+ split;first exact Next. exists(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view). split;first exact(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_root view).
  move=>position entry Position At.
- have Write:=L.actual_write view 1 position head enq reset(erefl true)Position Bound Head Enq Reset.
- change(Store.acc(S.source 1 position)(C.next_registers(V.view_state view))=C.fit(Fuint 39)
- (if reset then from_nat 39 0 else if enq&&(position==head)then Store.acc 46392%num(A.lane_store view)else Store.acc(S.source 1 position)(A.lane_store view)))in Write.
- unfold J.update in At. destruct reset;first discriminate At.
+ have Write:=NutProof.FetchQueuePNPCLaneContracts.FetchQueuePNPCLaneContracts.actual_write view 1 position head enq reset(erefl true)Position Bound Head Enq Reset.
+ change(Store.acc(NutProof.FetchQueuePNPCSelectionBindings.FetchQueuePNPCSelectionBindings.source 1 position)(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=firrtl.LoCircuit.LoCircuit.fit(Fuint 39)
+ (if reset then from_nat 39 0 else if enq&&(position==head)then Store.acc 46392%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)else Store.acc(NutProof.FetchQueuePNPCSelectionBindings.FetchQueuePNPCSelectionBindings.source 1 position)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)))in Write.
+ unfold NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.update in At. destruct reset;first discriminate At.
  case Fresh:(enq&&(position==head))in At.
  - inversion At;subst entry. rewrite Write Fresh. reflexivity.
- - rewrite Write Fresh(L.actual_carry view 1 position root(erefl true)Position Root)(Values position entry Position At).
-   exact(P.fit_idempotent 39 _).
+ - rewrite Write Fresh(NutProof.FetchQueuePNPCLaneContracts.FetchQueuePNPCLaneContracts.actual_carry view 1 position root(erefl true)Position Root)(Values position entry Position At).
+   exact(NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent 39 _).
 Qed.
 Theorem current_payload choices k previous inputs states cache relay q
- (view:V.edge_view choices(F.Cycle k)previous inputs states)position entry:
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(firrtl.LoFormalExpr.LoFormalExpr.Cycle k)previous inputs states)position entry:
  joint choices k previous cache relay q ->position<4 ->q position=Some entry ->
- Store.acc(S.source 1 position)(A.lane_store view)=C.fit(Fuint 39)(Store.acc 46392%num(J.capture_store entry)).
+ Store.acc(NutProof.FetchQueuePNPCSelectionBindings.FetchQueuePNPCSelectionBindings.source 1 position)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit(Fuint 39)(Store.acc 46392%num(NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.capture_store entry)).
 Proof.
  move=>[_[root[Root Values]]]Bound At.
- by rewrite(L.actual_carry view 1 position root(erefl true)Bound Root)(Values position entry Bound At).
+ by rewrite(NutProof.FetchQueuePNPCLaneContracts.FetchQueuePNPCLaneContracts.actual_carry view 1 position root(erefl true)Bound Root)(Values position entry Bound At).
 Qed.
 Lemma execute_tail choices samples:forall k initial cache relay q final,
- joint choices k initial cache relay q ->R.execute_samples choices k[::lo_module_0]0%num samples initial=Some final ->
+ joint choices k initial cache relay q ->firrtl.LoFormalCircuit.LoFormalCircuit.execute_samples choices k[::lo_module_0]0%num samples initial=Some final ->
  exists last cache relay q,joint choices last final cache relay q.
 Proof.
  induction samples as[|sample samples IH];move=>k initial cache relay q final History Run.
- - cbn[R.execute_samples]in Run. inversion Run;subst final. by exists k,cache,relay,q.
+ - cbn[firrtl.LoFormalCircuit.LoFormalCircuit.execute_samples]in Run. inversion Run;subst final. by exists k,cache,relay,q.
  - have[next[Evaluate Tail]]:=LoExecuteSamplesInversion.LoExecuteSamplesInversion.execute_samples_cons_inv _ _ _ _ _ _ _ _ Run.
-   have[view _]:=V.successful_edge_view _ _ _ _ _ Evaluate.
+   have[view _]:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.successful_edge_view _ _ _ _ _ Evaluate.
    have[head[enq[reset[_[_[_[_ New]]]]]]]:=actual_step choices k initial sample next cache relay q view History.
-   exact(IH k.+1 next(T.next_cache k(A.lane_store view)cache relay)(T.next_relay k(A.lane_store view)relay)
-   (J.update q reset head enq(J.Entry k(A.lane_store view)cache))final New Tail).
+   exact(IH k.+1 next(NutProof.FetchRequestTagHistory.FetchRequestTagHistory.next_cache k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)cache relay)(NutProof.FetchRequestTagHistory.FetchRequestTagHistory.next_relay k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)relay)
+   (NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.update q reset head enq(NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.Entry k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)cache))final New Tail).
 Qed.
 Theorem execute_joint choices initial_inputs initial samples final:
- R.eval_module choices F.Initial 1[::lo_module_0]0%num[::][::]initial_inputs true=Some initial ->
- R.execute_samples choices 0[::lo_module_0]0%num samples initial=Some final ->
+ firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices firrtl.LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]initial_inputs true=Some initial ->
+ firrtl.LoFormalCircuit.LoFormalCircuit.execute_samples choices 0[::lo_module_0]0%num samples initial=Some final ->
  exists last cache relay q,joint choices last final cache relay q.
 Proof.
  move=>Initialize Run.
- exact(execute_tail choices samples 0 initial None None J.cleared final(initialized choices initial_inputs initial Initialize)Run).
+ exact(execute_tail choices samples 0 initial None None NutProof.FetchRequestQueueJointHistory.FetchRequestQueueJointHistory.cleared final(initialized choices initial_inputs initial Initialize)Run).
 Qed.
 Print Assumptions actual_step.
 Print Assumptions current_payload.

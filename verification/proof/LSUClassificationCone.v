@@ -6,29 +6,29 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel LoExpressionFacts.
 
 
-Module AC := LoCircuit.LoCircuit.
-Module AL := LoFirrtl.
-Module AF := LoFormalExpr.LoFormalExpr.
-Module AV := LoVerification.LoVerification.
-Module AP := LoFormalVerification.LoFormalVerification.
-Definition lsu_generic_typed_node_equation choices phase path te s (st : AC.stmt) : Prop :=
+
+
+
+
+
+Definition lsu_generic_typed_node_equation choices phase path te s (st : firrtl.LoCircuit.LoCircuit.stmt) : Prop :=
   match st with
   | Snode sink body =>
-      TE.vtyp sink te = AL.type_of_fexpr body te /\
+      TE.vtyp sink te = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body te /\
       exists word,
-        AF.formal_value choices phase path (AF.NodeBody sink) body s te = Some word /\
-        Store.acc sink s = AC.fit (AL.type_of_fexpr body te) word
+        firrtl.LoFormalExpr.LoFormalExpr.formal_value choices phase path (firrtl.LoFormalExpr.LoFormalExpr.NodeBody sink) body s te = Some word /\
+        Store.acc sink s = firrtl.LoCircuit.LoCircuit.fit (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body te) word
   | _ => False
   end.
 
 Lemma lsu_generic_node_equation_legacy choices phase path te s sink body :
   lsu_generic_typed_node_equation choices phase path te s (@Snode VarOrder.T sink body) ->
-  AF.invalid_free body = true ->
-  TE.vtyp sink te = AL.type_of_fexpr body te /\
-  Store.acc sink s = AC.fit (AL.type_of_fexpr body te) (AC.value body s te).
+  firrtl.LoFormalExpr.LoFormalExpr.invalid_free body = true ->
+  TE.vtyp sink te = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body te /\
+  Store.acc sink s = firrtl.LoCircuit.LoCircuit.fit (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body te) (firrtl.LoCircuit.LoCircuit.value body s te).
 Proof.
   intros [NodeType [word [Value Sink]]] Free. split; [exact NodeType|].
-  rewrite (AF.invalid_free_value body choices phase path (AF.NodeBody sink) s te Free) in Value.
+  rewrite (firrtl.LoFormalExpr.LoFormalExpr.invalid_free_value body choices phase path (firrtl.LoFormalExpr.LoFormalExpr.NodeBody sink) s te Free) in Value.
   inversion Value; subst word. exact Sink.
 Qed.
 
@@ -57,16 +57,16 @@ Proof. reflexivity. Qed.
 Definition lsu_cone_equations choices phase path te s :=
  List.Forall (lsu_generic_typed_node_equation choices phase path te s) lsu_cone_stmts.
 
-Lemma lsu_fit_one word : AC.fit (Fuint 1) word = [::lsb word].
+Lemma lsu_fit_one word : firrtl.LoCircuit.LoCircuit.fit (Fuint 1) word = [::lsb word].
 Proof.
  destruct word as [|bit tail]; [reflexivity|].
- cbn [AC.fit sizeof_fgtyp].
+ cbn [firrtl.LoCircuit.LoCircuit.fit sizeof_fgtyp].
  have Width : (1 - size (bit :: tail) = 0)%nat.
  { change (1 - (size tail).+1 = 0)%nat. rewrite subSS sub0n. reflexivity. }
  rewrite Width zext0 take_cons take0. reflexivity.
 Qed.
 Lemma lsu_and_one word b :
- AC.fit (Fuint 1) (L.ebinop_op Band (Fuint 1) (Fuint 1) word [::b]) = [::lsb word && b].
+ firrtl.LoCircuit.LoCircuit.fit (Fuint 1) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Band (Fuint 1) (Fuint 1) word [::b]) = [::lsb word && b].
 Proof.
  rewrite lsu_fit_one. destruct word as [|a tail]; destruct b; reflexivity.
 Qed.
@@ -74,8 +74,8 @@ Qed.
 Lemma lsu_classification_from_actual_driver_equations choices phase path te s :
  TE.vtyp (41573%num) te = Fuint 1 ->
  lsu_cone_equations choices phase path te s ->
- AL.type_of_fexpr lo_assert_98_predicate te = Fuint 1 /\
- AF.formal_value choices phase path (AF.PropertyPredicate 98) lo_assert_98_predicate s te = Some [::true].
+ firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr lo_assert_98_predicate te = Fuint 1 /\
+ firrtl.LoFormalExpr.LoFormalExpr.formal_value choices phase path (firrtl.LoFormalExpr.LoFormalExpr.PropertyPredicate 98) lo_assert_98_predicate s te = Some [::true].
 Proof.
  intros ValidType Equations.
  inversion Equations as [|a0 l0 E0 Tail0]; subst.
@@ -120,7 +120,7 @@ Proof.
  pose proof (lsu_generic_node_equation_legacy choices phase path te s _ _ E18 Logic.eq_refl) as [T18 V18].
  pose proof (lsu_generic_node_equation_legacy choices phase path te s _ _ E19 Logic.eq_refl) as [T19 V19].
  pose proof (lsu_generic_node_equation_legacy choices phase path te s _ _ E20 Logic.eq_refl) as [T20 V20].
- cbn [lo_module_0_stmt_17852 lo_module_0_stmt_17853 lo_module_0_stmt_17854 lo_module_0_stmt_17855 lo_module_0_stmt_17856 lo_module_0_stmt_17857 lo_module_0_stmt_17858 lo_module_0_stmt_17859 lo_module_0_stmt_17860 lo_module_0_stmt_17861 lo_module_0_stmt_17862 lo_module_0_stmt_17863 lo_module_0_stmt_17864 lo_module_0_stmt_17865 lo_module_0_stmt_17896 lo_module_0_stmt_17897 lo_module_0_stmt_17898 lo_module_0_stmt_17899 lo_module_0_stmt_17900 lo_module_0_stmt_17901 lo_module_0_stmt_17902 AL.type_of_fexpr] in T0,T1,T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14,T15,T16,T17,T18,T19,T20.
+ cbn [lo_module_0_stmt_17852 lo_module_0_stmt_17853 lo_module_0_stmt_17854 lo_module_0_stmt_17855 lo_module_0_stmt_17856 lo_module_0_stmt_17857 lo_module_0_stmt_17858 lo_module_0_stmt_17859 lo_module_0_stmt_17860 lo_module_0_stmt_17861 lo_module_0_stmt_17862 lo_module_0_stmt_17863 lo_module_0_stmt_17864 lo_module_0_stmt_17865 lo_module_0_stmt_17896 lo_module_0_stmt_17897 lo_module_0_stmt_17898 lo_module_0_stmt_17899 lo_module_0_stmt_17900 lo_module_0_stmt_17901 lo_module_0_stmt_17902 firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T0,T1,T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14,T15,T16,T17,T18,T19,T20.
  rewrite ?ValidType  in T0.
  rewrite ?ValidType ?T0 in T1.
  rewrite ?ValidType ?T0 ?T1 in T2.
@@ -145,52 +145,52 @@ Proof.
  split; [exact T20|].
  change (Some (Store.acc (44908%num) s) = Some [::true]). f_equal.
  cbn [lo_module_0_stmt_17852 lo_module_0_stmt_17853 lo_module_0_stmt_17854 lo_module_0_stmt_17855 lo_module_0_stmt_17856 lo_module_0_stmt_17857 lo_module_0_stmt_17858 lo_module_0_stmt_17859 lo_module_0_stmt_17860 lo_module_0_stmt_17861 lo_module_0_stmt_17862 lo_module_0_stmt_17863 lo_module_0_stmt_17864 lo_module_0_stmt_17865 lo_module_0_stmt_17896 lo_module_0_stmt_17897 lo_module_0_stmt_17898 lo_module_0_stmt_17899 lo_module_0_stmt_17900 lo_module_0_stmt_17901 lo_module_0_stmt_17902] in V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12,V13,V14,V15,V16,V17,V18,V19,V20.
- rewrite value_binary in V1. cbn [AL.type_of_fexpr] in V1.
+ rewrite value_binary in V1. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V1.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V1.
- rewrite value_binary in V3. cbn [AL.type_of_fexpr] in V3.
+ rewrite value_binary in V3. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V3.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V3.
- rewrite value_binary in V4. cbn [AL.type_of_fexpr] in V4.
+ rewrite value_binary in V4. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V4.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V4.
- rewrite value_binary in V5. cbn [AL.type_of_fexpr] in V5.
+ rewrite value_binary in V5. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V5.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V5.
- rewrite value_binary in V6. cbn [AL.type_of_fexpr] in V6.
+ rewrite value_binary in V6. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V6.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V6.
- rewrite value_binary in V7. cbn [AL.type_of_fexpr] in V7.
+ rewrite value_binary in V7. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V7.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V7.
- rewrite value_binary in V8. cbn [AL.type_of_fexpr] in V8.
+ rewrite value_binary in V8. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V8.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V8.
- rewrite value_binary in V9. cbn [AL.type_of_fexpr] in V9.
+ rewrite value_binary in V9. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V9.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V9.
- rewrite value_binary in V10. cbn [AL.type_of_fexpr] in V10.
+ rewrite value_binary in V10. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V10.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V10.
- rewrite value_binary in V11. cbn [AL.type_of_fexpr] in V11.
+ rewrite value_binary in V11. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V11.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V11.
- rewrite value_binary in V12. cbn [AL.type_of_fexpr] in V12.
+ rewrite value_binary in V12. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V12.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V12.
- rewrite value_binary in V13. cbn [AL.type_of_fexpr] in V13.
+ rewrite value_binary in V13. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V13.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V13.
- rewrite value_binary in V14. cbn [AL.type_of_fexpr] in V14.
+ rewrite value_binary in V14. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V14.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V14.
- rewrite value_binary in V15. cbn [AL.type_of_fexpr] in V15.
+ rewrite value_binary in V15. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V15.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V15.
- rewrite value_binary in V16. cbn [AL.type_of_fexpr] in V16.
+ rewrite value_binary in V16. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V16.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V16.
- rewrite value_binary in V17. cbn [AL.type_of_fexpr] in V17.
+ rewrite value_binary in V17. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V17.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V17.
- rewrite value_binary in V18. cbn [AL.type_of_fexpr] in V18.
+ rewrite value_binary in V18. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V18.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V18.
- rewrite value_binary in V19. cbn [AL.type_of_fexpr] in V19.
+ rewrite value_binary in V19. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V19.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V19.
- rewrite value_binary in V20. cbn [AL.type_of_fexpr] in V20.
+ rewrite value_binary in V20. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V20.
  rewrite ?ValidType ?T0 ?T1 ?T2 ?T3 ?T4 ?T5 ?T6 ?T7 ?T8 ?T9 ?T10 ?T11 ?T12 ?T13 ?T14 ?T15 ?T16 ?T17 ?T18 ?T19 ?T20 ?lsu_generic_value_ref ?lsu_generic_value_literal in V20.
- cbn [AL.type_of_fexpr] in V0,V2.
+ cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V0,V2.
  rewrite !lsu_fit_one in V0,V2,V3,V6,V10,V12.
  cbn [size] in V3,V6,V10,V12.
  rewrite !subnn !zext0 in V3,V6,V10,V12.
  rewrite <- V0 in V2. rewrite <- V3 in V10. rewrite <- V6 in V12.
  rewrite V20 V18 V16 V15 V14 V19 V17 V11 V13 V9 V8 V7 V5 V4 V1 V2 V10 V12.
  rewrite !V0 !V3 !V6.
- cbn [AL.type_of_fexpr].
+ cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr].
  rewrite !lsu_and_one.
  destruct (lsb (Store.acc (41573%num) s));
  match type of V0 with _ = [::?a] => destruct a end;
@@ -214,12 +214,12 @@ Proof.
  - apply TE.vtyp_add_neq. by rewrite Same.
 Qed.
 Lemma lsu_checker_pass_type te :
- TE.vtyp (44908%num) (AV.node_types lsu_checker_stmts te) = Fuint 1.
+ TE.vtyp (44908%num) (firrtl.LoVerification.LoVerification.node_types lsu_checker_stmts te) = Fuint 1.
 Proof.
- unfold AV.node_types, lsu_checker_stmts.
+ unfold firrtl.LoVerification.LoVerification.node_types, lsu_checker_stmts.
  cbn [List.fold_left lo_module_0_stmt_17896 lo_module_0_stmt_17897
   lo_module_0_stmt_17898 lo_module_0_stmt_17899 lo_module_0_stmt_17900
-  lo_module_0_stmt_17901 lo_module_0_stmt_17902 AL.type_of_fexpr].
+  lo_module_0_stmt_17901 lo_module_0_stmt_17902 firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr].
  rewrite !lsu_type_lookup_add. vm_compute. reflexivity.
 Qed.
 

@@ -12,8 +12,8 @@ From NutProof Require Import LoExpressionFacts.
 Module ParameterizedRFTransitionCone.
 Module C := LoCircuit.LoCircuit.
 Module F := LoFormalExpr.LoFormalExpr.
-Module N := LoFormalNodeEquations.LoFormalNodeEquations.
-Module L := LoFirrtl.
+
+
 Record lane_parameters := {
  rf_register : VarOrder.T;
  rf_extract : VarOrder.T;
@@ -41,7 +41,7 @@ Definition cone p : seq C.stmt := [::
  @Snode VarOrder.T (rf_gate p) (@Emux VarOrder.T (@Eref VarOrder.T (rf_write_enable p)) (@Eref VarOrder.T (rf_select p)) (@Eref VarOrder.T (rf_register p)));
  @Snode VarOrder.T (rf_zero p) (@Econst VarOrder.T (Fuint 64) (from_nat 64 0))].
 Definition node_equation choices phase path te store st := match st with
- | Snode sink body => N.final_node_equation choices phase path te store sink body
+ | Snode sink body => firrtl.LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase path te store sink body
  | _ => False end.
 
 Lemma fit_at_width width word : size word = width -> C.fit (Fuint width) word = word.
@@ -68,7 +68,7 @@ Lemma value_literal width word store te :
 Proof. reflexivity. Qed.
 Lemma value_mux condition left right store te :
  C.value (@Emux VarOrder.T condition left right) store te =
- match L.type_of_fexpr left te,L.type_of_fexpr right te with
+ match firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr left te,firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr right te with
  | Fuint a,Fuint b => if ~~is_zero(C.value condition store te)
    then zext (Nat.max a b-a) (C.value left store te)
    else zext (Nat.max a b-b) (C.value right store te)
@@ -81,10 +81,10 @@ Proof.
  destruct (expression_without_memory_preserves_register_store condition Store.empty store te) as [cv EC].
  destruct (expression_without_memory_preserves_register_store left Store.empty store te) as [lv EL].
  destruct (expression_without_memory_preserves_register_store right Store.empty store te) as [rv ER].
- rewrite EC EL ER. destruct (L.type_of_fexpr left te); destruct (L.type_of_fexpr right te); reflexivity.
+ rewrite EC EL ER. destruct (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr left te); destruct (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr right te); reflexivity.
 Qed.
 Lemma value_mux64 condition left right store te :
- L.type_of_fexpr left te = Fuint 64 -> L.type_of_fexpr right te = Fuint 64 ->
+ firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr left te = Fuint 64 -> firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr right te = Fuint 64 ->
  C.value (@Emux VarOrder.T condition left right) store te =
  if is_zero(C.value condition store te) then C.value right store te else C.value left store te.
 Proof.
@@ -95,10 +95,10 @@ Proof.
  rewrite !zext0. by case: (is_zero _).
 Qed.
 Lemma node_legacy choices phase path te store sink body :
- N.final_node_equation choices phase path te store sink body ->
+ firrtl.LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase path te store sink body ->
  F.invalid_free body = true ->
- TE.vtyp sink te = L.type_of_fexpr body te /\
- Store.acc sink store = C.fit (L.type_of_fexpr body te) (C.value body store te).
+ TE.vtyp sink te = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body te /\
+ Store.acc sink store = C.fit (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body te) (C.value body store te).
 Proof.
  move=> [Typ [word [Value Sink]]] Free. split; first exact Typ.
  rewrite (F.invalid_free_value _ choices phase path (F.NodeBody sink) store te Free) in Value.
@@ -117,9 +117,9 @@ Lemma comparison_normalized p te store :
  [:: Store.acc (rf_destination p) store == from_nat 5 (rf_index p)].
 Proof.
  move=> DestType DestWidth LiteralWidth Bound Encoding.
- rewrite /comparison value_binary. cbn [L.type_of_fexpr].
+ rewrite /comparison value_binary. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr].
  rewrite DestType value_ref value_literal LiteralWidth subnn zext0.
- cbn [L.ebinop_op L.binop_bcmp].
+ cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op firrtl.Firrtl_with_implicit_widths.LoFirrtl.binop_bcmp].
  rewrite LiteralWidth DestWidth (maxn_idPr Bound) subnn zext0 Encoding eq_sym.
  reflexivity.
 Qed.
@@ -154,7 +154,7 @@ Proof.
  have [T2 V2] := node_legacy choices phase path te store _ _ E2 Logic.eq_refl.
  have [T3 V3] := node_legacy choices phase path te store _ _ E3 Logic.eq_refl.
  have [T4 V4] := node_legacy choices phase path te store _ _ E4 Logic.eq_refl.
- cbn [L.type_of_fexpr] in T0,T1,T2,T3,T4,V0,V1,V2,V3,V4.
+ cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T0,T1,T2,T3,T4,V0,V1,V2,V3,V4.
  rewrite T0 in T1,V1. rewrite T1 RegisterType in T2,V2.
  rewrite T2 RegisterType in T3,V3.
  change (Store.acc (rf_extract p) store = C.fit (Fuint 64)

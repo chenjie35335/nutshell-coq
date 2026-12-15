@@ -7,8 +7,8 @@ From NutProof Require DUTBitwiseFunctionSelection DUTQueueFUDecoderRoute DUTDeco
 From NutProof Require Import LoExpressionFacts.
 Module CaptureJumpFunctionBit.
 Import DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module F:=DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.
+
+
 Definition base_function(direct:bool):nat:=if direct then 88 else 90.
 Section Actual.
 Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
@@ -32,14 +32,14 @@ Proof.
  have [_ [FUSize FUExpr]]:=DUTFUPriorityLane0.DUTFUPriorityLane0.field_49909 view.
  rewrite (low_from_size _ _ FUSize) /DUTFUPriorityLane0.DUTFUPriorityLane0.value_49909 -UV CopyFU in FUExpr.
  rewrite(DUTQueueFUDecoderRoute.DUTQueueFUDecoderRoute.queue_input_function view false)(DUTDecoderLSUNonAtomic.DUTDecoderLSUNonAtomic.fu_port_source view false)!ALUWritebackPipelineContracts.ALUWritebackPipelineContracts.uint_fit_idempotent in InputFU.
- rewrite(P.fit_at_width 3 _ FUSize)FUExpr in InputFU.
+ rewrite(NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 3 _ FUSize)FUExpr in InputFU.
  have Clear:is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=true.
  { case E:(is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))in InputFU;first exact E. discriminate InputFU. }
  split;first exact Clear.
  rewrite(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.fitted_input_function view false).
- have[_[FinalSize Final]]:=F.field_49908 view.
+ have[_[FinalSize Final]]:=NutProof.DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.field_49908 view.
  rewrite(low_from_size _ _ FinalSize)in Final.
- rewrite Final /F.value_49908 /F.value_49990 /F.value_49993 /F.value_49995 /F.value_49992 -BaseExpr Base Clear.
+ rewrite Final /NutProof.DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49908 /NutProof.DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49990 /NutProof.DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49993 /NutProof.DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49995 /NutProof.DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49992 -BaseExpr Base Clear.
  destruct(is_zero(Store.acc 49991%num(ActualRegisterLane.ActualRegisterLane.lane_store view))),
  (is_zero(Store.acc 49994%num(ActualRegisterLane.ActualRegisterLane.lane_store view))),
  (is_zero(Store.acc 49996%num(ActualRegisterLane.ActualRegisterLane.lane_store view))),

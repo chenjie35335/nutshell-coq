@@ -5,7 +5,7 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require ADDCaptureWritebackFields.
 Module PlainCaptureZeroDestination.
-Module D:=ADDInstructionClassDecode.ADDInstructionClassDecode.
+
 Theorem actual_zero_destination {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
  extract 1 0(DUTRawRegisterSource.DUTRawRegisterSource.instruction_word false(ActualRegisterLane.ActualRegisterLane.lane_store view))=[::true;true] ->

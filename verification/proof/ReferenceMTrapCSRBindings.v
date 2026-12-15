@@ -6,7 +6,7 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import FastLoSegments NutCoreSegmentCertificates NutCoreModel NutCoreStatic OriginalX0Assertion LoRFRegisterFacts TLBRegisterProjection.
 From NutProof Require DUTFrontendOpcodeBindings DUTMTrapCSRBindings MscratchHistoryFrames.
 Module ReferenceMTrapCSRBindings.
-Module C:=LoCircuit.LoCircuit.
+
 Module K:=DUTMTrapCSRBindings.DUTMTrapCSRBindings.
 Definition reg(k:K.kind):VarOrder.T:=match k with K.MEPC=>9669%num|K.MCause=>9667%num end.
 Definition root(k:K.kind):VarOrder.T:=match k with K.MEPC=>20889%num|K.MCause=>14881%num end.
@@ -15,7 +15,7 @@ Definition seed(k:K.kind):VarOrder.T:=match k with K.MEPC=>9821%num|K.MCause=>98
 Definition alias(k:K.kind):VarOrder.T:=match k with K.MEPC=>9820%num|K.MCause=>9818%num end.
 Definition output(k:K.kind):VarOrder.T:=match k with K.MEPC=>8987%num|K.MCause=>8984%num end.
 Definition positions:seq nat:=[::44162;44271;45513;45518;45523;45527;45532;45537;45543;45544;45545;46506;47425;48344;49271;50190;51109;51562;51563;51564;54074;54075;54274;54275;54276;54277;54501;54502;54657;54658].
-Definition statements:seq C.stmt:=[::lo_module_0_stmt_44162;lo_module_0_stmt_44271;lo_module_0_stmt_45513;lo_module_0_stmt_45518;lo_module_0_stmt_45523;lo_module_0_stmt_45527;lo_module_0_stmt_45532;lo_module_0_stmt_45537;lo_module_0_stmt_45543;lo_module_0_stmt_45544;lo_module_0_stmt_45545;lo_module_0_stmt_46506;lo_module_0_stmt_47425;lo_module_0_stmt_48344;lo_module_0_stmt_49271;lo_module_0_stmt_50190;lo_module_0_stmt_51109;lo_module_0_stmt_51562;lo_module_0_stmt_51563;lo_module_0_stmt_51564;lo_module_0_stmt_54074;lo_module_0_stmt_54075;lo_module_0_stmt_54274;lo_module_0_stmt_54275;lo_module_0_stmt_54276;lo_module_0_stmt_54277;lo_module_0_stmt_54501;lo_module_0_stmt_54502;lo_module_0_stmt_54657;lo_module_0_stmt_54658].
+Definition statements:seq firrtl.LoCircuit.LoCircuit.stmt:=[::lo_module_0_stmt_44162;lo_module_0_stmt_44271;lo_module_0_stmt_45513;lo_module_0_stmt_45518;lo_module_0_stmt_45523;lo_module_0_stmt_45527;lo_module_0_stmt_45532;lo_module_0_stmt_45537;lo_module_0_stmt_45543;lo_module_0_stmt_45544;lo_module_0_stmt_45545;lo_module_0_stmt_46506;lo_module_0_stmt_47425;lo_module_0_stmt_48344;lo_module_0_stmt_49271;lo_module_0_stmt_50190;lo_module_0_stmt_51109;lo_module_0_stmt_51562;lo_module_0_stmt_51563;lo_module_0_stmt_51564;lo_module_0_stmt_54074;lo_module_0_stmt_54075;lo_module_0_stmt_54274;lo_module_0_stmt_54275;lo_module_0_stmt_54276;lo_module_0_stmt_54277;lo_module_0_stmt_54501;lo_module_0_stmt_54502;lo_module_0_stmt_54657;lo_module_0_stmt_54658].
 Lemma selected_slice:map(nth(@Sskip VarOrder.T)lo_module_0_stmts)positions=statements.
 Proof. vm_compute;reflexivity. Qed.
 Lemma selected_bounds:all(fun n=>n<size lo_module_0_stmts)positions=true.
@@ -37,7 +37,7 @@ Lemma decl_bound k:decl_index k<size lo_module_0_stmts.
 Proof. destruct k;vm_compute;reflexivity. Qed.
 Lemma drive_bound k:drive_index k<size lo_module_0_stmts.
 Proof. destruct k;vm_compute;reflexivity. Qed.
-Lemma is_reg k:reg k \in C.reg_ids lo_module_0_stmts.
+Lemma is_reg k:reg k \in firrtl.LoCircuit.LoCircuit.reg_ids lo_module_0_stmts.
 Proof. destruct k;vm_compute;reflexivity. Qed.
 Lemma initial_known k:reg k \in nut_initial_known.
 Proof. destruct k;vm_compute;reflexivity. Qed.
@@ -47,24 +47,24 @@ Lemma decl_after k:all(LoRFRegisterFacts.LoRFRegisterFacts.reg_outside(reg k))(d
 Proof. destruct k;vm_compute;reflexivity. Qed.
 Lemma drive_after k:all(register_outside(reg k))(drive_suffix k)=true.
 Proof. destruct k;vm_compute;reflexivity. Qed.
-Lemma initial_output k:TE.vtyp(output k)(C.type_env lo_module_0_ports nut_segment_declarations)=Fuint 64.
+Lemma initial_output k:TE.vtyp(output k)(firrtl.LoCircuit.LoCircuit.type_env lo_module_0_ports nut_segment_declarations)=Fuint 64.
 Proof. destruct k;vm_compute;reflexivity. Qed.
 Lemma frame_output k:all(X0ConnectionEquations.X0ConnectionEquations.type_node_outside(output k))lo_module_0_stmts=true.
 Proof. destruct k;vm_compute;reflexivity. Qed.
-Lemma delegation_wire_initial:TE.vtyp 9678%num(C.type_env lo_module_0_ports nut_segment_declarations)=Fuint 64.
+Lemma delegation_wire_initial:TE.vtyp 9678%num(firrtl.LoCircuit.LoCircuit.type_env lo_module_0_ports nut_segment_declarations)=Fuint 64.
 Proof. vm_compute;reflexivity. Qed.
 Lemma delegation_wire_frame:all(X0ConnectionEquations.X0ConnectionEquations.type_node_outside 9678%num)lo_module_0_stmts=true.
 Proof. vm_compute;reflexivity. Qed.
-Local Opaque lo_module_0_stmts C.reg_ids C.type_env nut_initial_known.
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.reg_ids firrtl.LoCircuit.LoCircuit.type_env nut_initial_known.
 Lemma decl_split k:lo_module_0_stmts=decl_prefix k++(@Sreg VarOrder.T(LoRFRegisterFacts.LoRFRegisterFacts.inactive_self_register(reg k)64 8903%num))::decl_suffix k.
 Proof. rewrite(LoRFRegisterFacts.LoRFRegisterFacts.nth_split _(@Sskip VarOrder.T)_ _(decl_bound k))(decl_nth k). reflexivity. Qed.
 Lemma drive_split k:lo_module_0_stmts=drive_prefix k++(@Sfcnct VarOrder.T(reg k)(driver k))::drive_suffix k.
 Proof. rewrite(LoRFRegisterFacts.LoRFRegisterFacts.nth_split _(@Sskip VarOrder.T)_ _(drive_bound k))(drive_nth k). reflexivity. Qed.
 Lemma pending_frame k:all(LoFormalExecutionFacts.LoFormalExecutionFacts.outside_targets(reg k))nut_pending.
 Proof. exact(MscratchHistoryFrames.MscratchHistoryFrames.initial_known_pending_frame _(initial_known k)). Qed.
-Lemma pending st:List.In st statements ->List.In st(C.pending lo_module_0_stmts).
+Lemma pending st:List.In st statements ->List.In st(firrtl.LoCircuit.LoCircuit.pending lo_module_0_stmts).
 Proof.
- move=>Member. unfold C.pending;apply List.filter_In;split.
+ move=>Member. unfold firrtl.LoCircuit.LoCircuit.pending;apply List.filter_In;split.
  - rewrite -selected_slice in Member.
    apply(DUTFrontendOpcodeBindings.DUTFrontendOpcodeBindings.selected_nth_member(@Sskip VarOrder.T)lo_module_0_stmts positions).
    + move=>n In. exact(LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ selected_bounds In).

@@ -7,7 +7,7 @@ From NutProof Require Import NutCoreModel ReferenceAddPathTypeMembers LoExpressi
 From NutProof Require ReferenceMemoryLBGuardExclusion ReferenceBitwiseImmediatePaths ReferenceBitwiseImmediateI ReferenceImmediateMuxSemantics.
 From NutProof Require MemoryOrdinaryLoadInstruction ReferenceMemoryValidBoolean ReferenceMemoryForwardValidMask DUTImmediatePayloadFormats.
 Module ReferenceMemoryLBImmediate.
-Module N:=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.
+
 Section Actual.
 Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
 Lemma excluded_zero id:
@@ -201,7 +201,7 @@ Qed.
 Theorem actual_lb_immediate:
  is_zero(Store.acc 32400%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
  is_zero(Store.acc 9772%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
- Store.acc 23896%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=N.normal_i(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
+ Store.acc 23896%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_i(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=>Active Valid.
  have Payload:=selected12 Active. have Raw:=selected64 Active.
@@ -221,7 +221,7 @@ Proof. vm_compute;reflexivity. Qed.
 Theorem actual_pattern_lb_immediate:
  MemoryOrdinaryLoadInstruction.MemoryOrdinaryLoadInstruction.pattern 0(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
  is_zero(Store.acc 8781%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
- Store.acc 23896%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=N.normal_i(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
+ Store.acc 23896%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_i(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=>Pattern Valid.
  have Character:=ReferenceMemoryValidBoolean.ReferenceMemoryValidBoolean.load_valid_characterization view. rewrite Valid in Character.

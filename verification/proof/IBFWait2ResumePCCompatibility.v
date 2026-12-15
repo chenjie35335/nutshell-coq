@@ -5,12 +5,12 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require IBFWaitingPCRHold IBFExtraWaitingPCSources.
 Module IBFWait2ResumePCCompatibility.
-Module C:=LoCircuit.LoCircuit.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module P:=EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.
-Module X:=IBFExtraWaitingPCSources.IBFExtraWaitingPCSources.
-Module W:=IBFWaitingPCRHold.IBFWaitingPCRHold.
-Module Fit:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
+
+
+
+
+
+
 Lemma upper_increment upper:
  (full_adder_zip true(extzip0 upper[::])).2=succB upper.
 Proof.
@@ -47,30 +47,30 @@ Qed.
    Holding an old packet or redirecting to another packet is not assumed
    compatible with the sequential successor. *)
 Theorem actual_resume_iff choices initial whole cursor first waiting resume:
- P.link MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial whole cursor first ->
- Store.acc 51294%num(A.lane_store(P.actual choices cursor))=from_nat 2 1 ->
- Store.acc 51292%num(A.lane_store(P.actual choices cursor))=from_nat 3 6 ->
- Store.acc 51324%num(A.lane_store(P.actual choices cursor))=[::false] ->
- Store.acc 46570%num(A.lane_store(P.actual choices cursor))=[::true] ->
- Store.acc 46488%num(A.lane_store(P.actual choices cursor))=[::false] ->
- is_zero(Store.acc 46571%num(A.lane_store(P.actual choices cursor)))=true ->
- W.span choices initial whole first waiting ->W.waiting(A.lane_store(P.actual choices waiting)) ->
- Store.acc 46488%num(A.lane_store(P.actual choices waiting))=[::false] ->
- Store.acc 51294%num(A.lane_store(P.actual choices resume))=from_nat 2 1 ->
- Store.acc 51292%num(A.lane_store(P.actual choices resume))=from_nat 3 2 ->
- Store.acc 46488%num(A.lane_store(P.actual choices resume))=[::false] ->
- (Store.acc 51299%num(A.lane_store(P.actual choices resume))=
- low 39(LoFirrtl.addB_ext(Store.acc 51299%num(A.lane_store(P.actual choices waiting)))(from_nat 3 4)) <->
- extract 38 3(Store.acc 46566%num(A.lane_store(P.actual choices resume)))=
- succB(extract 38 3(Store.acc 46566%num(A.lane_store(P.actual choices cursor))))).
+ EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.link MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial whole cursor first ->
+ Store.acc 51294%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices cursor))=from_nat 2 1 ->
+ Store.acc 51292%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices cursor))=from_nat 3 6 ->
+ Store.acc 51324%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices cursor))=[::false] ->
+ Store.acc 46570%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices cursor))=[::true] ->
+ Store.acc 46488%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices cursor))=[::false] ->
+ is_zero(Store.acc 46571%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices cursor)))=true ->
+ IBFWaitingPCRHold.IBFWaitingPCRHold.span choices initial whole first waiting ->IBFWaitingPCRHold.IBFWaitingPCRHold.waiting(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices waiting)) ->
+ Store.acc 46488%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices waiting))=[::false] ->
+ Store.acc 51294%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices resume))=from_nat 2 1 ->
+ Store.acc 51292%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices resume))=from_nat 3 2 ->
+ Store.acc 46488%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices resume))=[::false] ->
+ (Store.acc 51299%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices resume))=
+ low 39(LoFirrtl.addB_ext(Store.acc 51299%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices waiting)))(from_nat 3 4)) <->
+ extract 38 3(Store.acc 46566%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices resume)))=
+ succB(extract 38 3(Store.acc 46566%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices cursor))))).
 Proof.
  move=>Link State Offset Ordinary Input Mask Reset Path Waiting WaitingMask ResumeState ResumeOffset ResumeMask.
- have Emission:=W.from_extra_cursor choices initial whole cursor first waiting Link State Offset Ordinary Input Mask Reset Path Waiting WaitingMask.
- have CursorPC:=X.extra_pc(P.actual choices cursor)State Mask.
- have ResumePC:=X.extra_pc(P.actual choices resume)ResumeState ResumeMask.
+ have Emission:=IBFWaitingPCRHold.IBFWaitingPCRHold.from_extra_cursor choices initial whole cursor first waiting Link State Offset Ordinary Input Mask Reset Path Waiting WaitingMask.
+ have CursorPC:=IBFExtraWaitingPCSources.IBFExtraWaitingPCSources.extra_pc(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices cursor)State Mask.
+ have ResumePC:=IBFExtraWaitingPCSources.IBFExtraWaitingPCSources.extra_pc(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices resume)ResumeState ResumeMask.
  rewrite Emission CursorPC ResumePC Offset ResumeOffset.
- have Width:size(cat(from_nat 3 6)(extract 38 3(Store.acc 46566%num(A.lane_store(P.actual choices cursor)))))= 39 by rewrite size_cat size_from_nat size_extract.
- have Fitted:=Fit.fit_at_width 39(cat(from_nat 3 6)(extract 38 3(Store.acc 46566%num(A.lane_store(P.actual choices cursor)))))Width.
+ have Width:size(cat(from_nat 3 6)(extract 38 3(Store.acc 46566%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices cursor)))))= 39 by rewrite size_cat size_from_nat size_extract.
+ have Fitted:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 39(cat(from_nat 3 6)(extract 38 3(Store.acc 46566%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices cursor)))))Width.
  rewrite Fitted. apply raw_compatible_iff. exact(size_extract 38 3 _).
 Qed.
 Print Assumptions actual_resume_iff.

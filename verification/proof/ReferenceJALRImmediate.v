@@ -6,8 +6,8 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel ReferenceAddPathTypeMembers LoExpressionFacts.
 From NutProof Require ReferenceJALRGuardExclusion ReferenceJALRInstructionFields ReferenceBitwiseImmediatePaths ReferenceBitwiseImmediateI ReferenceImmediateMuxSemantics.
 Module ReferenceJALRImmediate.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
+
+
 Section Actual.
 Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
 Lemma excluded_zero id:
@@ -18,8 +18,8 @@ Proof.
  move=>Active Member Different.
  rewrite(ReferenceJALRGuardExclusion.ReferenceJALRGuardExclusion.family_excludes tt view Logic.eq_refl Active id(ReferenceRFSharedTypeCertificates.ReferenceRFSharedTypeCertificates.typed_mem_to_list_in _ _ _ Member)Different). reflexivity.
 Qed.
-Lemma selected64:is_zero(Store.acc 32893%num(A.lane_store view))=false ->
- Store.acc 39352%num(A.lane_store view)=C.fit(Fuint 64)(Store.acc 39466%num(A.lane_store view)).
+Lemma selected64:is_zero(Store.acc 32893%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ Store.acc 39352%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 39466%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=>Active.
  have Z15269:=excluded_zero 15269%num Active Logic.eq_refl Logic.eq_refl.

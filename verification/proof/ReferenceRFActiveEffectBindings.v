@@ -24,7 +24,7 @@ Definition node_sink (st:fstmt VarOrder.T) : VarOrder.T := match st with Snode i
 Definition wide_targets := map row_data rows ++ flatten (flatten (map row_paths lanes)) ++ map (fun d=>ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.hold_value_node (lane_reference d)) lanes.
 Definition valid_position (position:nat*nat) := (position.2 < size(segment_source_table position.1)) && type_source_has_leaf position.1 segment_source_tree.
 Lemma lane_projection : map lane_reference lanes = ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.lanes.
-Proof. vm_compute. reflexivity. Qed.
+Proof. reflexivity. Qed.
 Lemma layout_certificate : all (fun d=>layout_valid (config d) rows (row_paths d)) lanes=true.
 Proof. vm_compute. reflexivity. Qed.
 Lemma root_certificate : all (fun d=>layout_root (ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.hold_value_node (lane_reference d)) (row_paths d) == ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.active_value_node (lane_reference d)) lanes=true.

@@ -5,28 +5,28 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths.
 From NutProof Require Import NutCoreModel DUTAdd64Cone.
 Module DAC:=LoCircuit.LoCircuit.
-Module DAL:=LoFirrtl.
-Definition dut_sub64_result65 left right:=low 65(DAL.addB_ext(DAL.addB_ext left(invB right))[::true]).
+
+Definition dut_sub64_result65 left right:=low 65(firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext(firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext left(invB right))[::true]).
 Definition dut_sub64_extended_path left right :=
- DAC.fit(Fuint 65)(DAL.eunop_op(Utail 1)(Fuint 66)
- (DAC.fit(Fuint 66)(DAL.addB_ext(DAC.fit(Fuint 65)(DAL.addB_ext left(invB right)))[::true]))).
+ DAC.fit(Fuint 65)(firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op(Utail 1)(Fuint 66)
+ (DAC.fit(Fuint 66)(firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext(DAC.fit(Fuint 65)(firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext left(invB right)))[::true]))).
 Lemma dut_sub64_extended_path_correct left right:
  size left=64%nat ->size right=64%nat ->dut_sub64_extended_path left right=dut_sub64_result65 left right.
 Proof.
  move=>Left Right.
  have Inverted:size(invB right)=64%nat by rewrite size_invB Right.
- have SumSize:size(DAL.addB_ext left(invB right))=65%nat by rewrite DAL.size_addB_ext Left Inverted.
- have WideSize:size(DAL.addB_ext(DAL.addB_ext left(invB right))[::true])=66%nat by rewrite DAL.size_addB_ext SumSize.
+ have SumSize:size(firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext left(invB right))=65%nat by rewrite firrtl.Firrtl_with_implicit_widths.LoFirrtl.size_addB_ext Left Inverted.
+ have WideSize:size(firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext(firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext left(invB right))[::true])=66%nat by rewrite firrtl.Firrtl_with_implicit_widths.LoFirrtl.size_addB_ext SumSize.
  rewrite /dut_sub64_extended_path(dut_fit_at_width _ _ SumSize)(dut_fit_at_width _ _ WideSize).
- cbn[DAL.eunop_op]. rewrite WideSize.
- change(DAC.fit(Fuint 65)(low 65(DAL.addB_ext(DAL.addB_ext left(invB right))[::true]))=dut_sub64_result65 left right).
+ cbn[firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op]. rewrite WideSize.
+ change(DAC.fit(Fuint 65)(low 65(firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext(firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext left(invB right))[::true]))=dut_sub64_result65 left right).
  rewrite dut_fit_uint_low(low_low _ (leqnn 65)). reflexivity.
 Qed.
 Lemma dut_sub64_modular_value left right:
  size right=64%nat ->to_Zpos(low 64(dut_sub64_result65 left right))=((to_Zpos left-to_Zpos right)mod 2^64)%Z.
 Proof.
  move=>Right. rewrite /dut_sub64_result65(low_low _ (Logic.eq_refl true:64<=65)).
- rewrite -to_Zpos_mod_pow2 !DAL.to_Zpos_addB_ext to_Zpos_invB.
+ rewrite -to_Zpos_mod_pow2 !firrtl.Firrtl_with_implicit_widths.LoFirrtl.to_Zpos_addB_ext to_Zpos_invB.
  change(((to_Zpos left+to_Zneg right)+1)mod 2^64=(to_Zpos left-to_Zpos right)mod 2^64)%Z.
  have Complement:=to_Zpos_add_to_Zneg right. rewrite Right in Complement.
  have Equal:((to_Zpos left+to_Zneg right)+1=(to_Zpos left-to_Zpos right)+1*(2^64))%Z by lia.
@@ -72,18 +72,18 @@ Proof.
   have [T7 V7] := dut_add64_node_legacy_value choices phase path te s _ _ H7 (Logic.eq_refl true).
   change (TE.vtyp (45868%num) te = Fuint 1) in T0.
   change (Store.acc (45868%num) s = DAC.fit (Fuint 1)
-    (DAL.eunop_op (Uextr 6 6) (TE.vtyp (41617%num) te) (Store.acc (41617%num) s))) in V0.
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Uextr 6 6) (TE.vtyp (41617%num) te) (Store.acc (41617%num) s))) in V0.
   rewrite FuncType Selected in V0.
   change (Store.acc (45868%num) s = [::false]) in V0.
   change (TE.vtyp (45863%num) te = Fuint 1) in T1.
   change (Store.acc (45863%num) s = DAC.fit (Fuint 1)
-    (DAL.ebinop_op (Bcomp Beq) (TE.vtyp (45868%num) te) (Fuint 1)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op (Bcomp Beq) (TE.vtyp (45868%num) te) (Fuint 1)
       (Store.acc (45868%num) s) [::false])) in V1.
   rewrite T0 V0 in V1.
   change (Store.acc (45863%num) s = [::true]) in V1.
   change (TE.vtyp (45867%num) te = Fuint 1) in T2.
   change (Store.acc (45867%num) s = DAC.fit (Fuint 1)
-    (DAL.eunop_op (Uextr 0 0) (TE.vtyp (45863%num) te) (Store.acc (45863%num) s))) in V2.
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Uextr 0 0) (TE.vtyp (45863%num) te) (Store.acc (45863%num) s))) in V2.
   rewrite T1 V1 in V2.
   change (Store.acc (45867%num) s = [::true]) in V2.
   change (TE.vtyp (45866%num) te = Fuint 64) in T3.
@@ -91,17 +91,17 @@ Proof.
     (if ~~ is_zero (Store.acc (45867%num) s) then ones 64 else zeros 64)) in V3.
   rewrite V2 in V3.
   change (Store.acc (45866%num) s = ones 64) in V3.
-  change (TE.vtyp (45865%num) te = DAL.type_of_fexpr
+  change (TE.vtyp (45865%num) te = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr
     (@Eprim_binop VarOrder.T Bxor (@Eref VarOrder.T (41618%num))
       (@Eref VarOrder.T (45866%num))) te) in T4.
-  cbn [DAL.type_of_fexpr] in T4. rewrite RightType T3 in T4.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T4. rewrite RightType T3 in T4.
   change (TE.vtyp (45865%num) te = Fuint 64) in T4.
   change (Store.acc (45865%num) s = DAC.fit
-    (DAL.type_of_fexpr (@Eprim_binop VarOrder.T Bxor
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr (@Eprim_binop VarOrder.T Bxor
       (@Eref VarOrder.T (41618%num)) (@Eref VarOrder.T (45866%num))) te)
-    (DAL.ebinop_op Bxor (TE.vtyp (41618%num) te) (TE.vtyp (45866%num) te)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Bxor (TE.vtyp (41618%num) te) (TE.vtyp (45866%num) te)
       (Store.acc (41618%num) s) (Store.acc (45866%num) s))) in V4.
-  cbn [DAL.type_of_fexpr] in V4. rewrite RightType T3 RightValue V3 in V4.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V4. rewrite RightType T3 RightValue V3 in V4.
   change (Store.acc (45865%num) s = DAC.fit (Fuint 64)
     (xorB (zext 0 right) (zext 0 (ones 64)))) in V4.
   rewrite !zext0 in V4.
@@ -109,31 +109,31 @@ Proof.
   { by rewrite -RightSize xorBC xor1B. }
   have InvertedSize:size(invB right)=64%nat by rewrite size_invB RightSize.
   rewrite XorOne (dut_fit_at_width _ _ InvertedSize) in V4.
-  cbn [DAL.type_of_fexpr] in T5. rewrite LeftType T4 in T5.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T5. rewrite LeftType T4 in T5.
   change (TE.vtyp (45864%num) te = Fuint 65) in T5.
   change (Store.acc (45864%num) s = DAC.fit
-    (DAL.type_of_fexpr (@Eprim_binop VarOrder.T Badd
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr (@Eprim_binop VarOrder.T Badd
       (@Eref VarOrder.T (41619%num)) (@Eref VarOrder.T (45865%num))) te)
-    (DAL.ebinop_op Badd (TE.vtyp (41619%num) te) (TE.vtyp (45865%num) te)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Badd (TE.vtyp (41619%num) te) (TE.vtyp (45865%num) te)
       (Store.acc (41619%num) s) (Store.acc (45865%num) s))) in V5.
-  cbn [DAL.type_of_fexpr] in V5. rewrite LeftType T4 LeftValue V4 in V5.
-  change (Store.acc (45864%num) s = DAC.fit (Fuint 65) (DAL.addB_ext left (invB right))) in V5.
-  cbn [DAL.type_of_fexpr] in T6. rewrite T5 T1 in T6.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V5. rewrite LeftType T4 LeftValue V4 in V5.
+  change (Store.acc (45864%num) s = DAC.fit (Fuint 65) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext left (invB right))) in V5.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T6. rewrite T5 T1 in T6.
   change (TE.vtyp (45862%num) te = Fuint 66) in T6.
   change (Store.acc (45862%num) s = DAC.fit
-    (DAL.type_of_fexpr (@Eprim_binop VarOrder.T Badd
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr (@Eprim_binop VarOrder.T Badd
       (@Eref VarOrder.T (45864%num)) (@Eref VarOrder.T (45863%num))) te)
-    (DAL.ebinop_op Badd (TE.vtyp (45864%num) te) (TE.vtyp (45863%num) te)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Badd (TE.vtyp (45864%num) te) (TE.vtyp (45863%num) te)
       (Store.acc (45864%num) s) (Store.acc (45863%num) s))) in V6.
-  cbn [DAL.type_of_fexpr] in V6. rewrite T5 T1 V5 V1 in V6.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V6. rewrite T5 T1 V5 V1 in V6.
   change (Store.acc (45862%num) s = DAC.fit (Fuint 66)
-    (DAL.addB_ext (DAC.fit (Fuint 65) (DAL.addB_ext left (invB right))) [::true])) in V6.
-  cbn [DAL.type_of_fexpr] in T7. rewrite T6 in T7.
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext (DAC.fit (Fuint 65) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext left (invB right))) [::true])) in V6.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T7. rewrite T6 in T7.
   change (TE.vtyp (45791%num) te = Fuint 65) in T7.
   change (Store.acc (45791%num) s = DAC.fit
-    (DAL.type_of_fexpr (@Eprim_unop VarOrder.T (Utail 1) (@Eref VarOrder.T (45862%num))) te)
-    (DAL.eunop_op (Utail 1) (TE.vtyp (45862%num) te) (Store.acc (45862%num) s))) in V7.
-  cbn [DAL.type_of_fexpr] in V7. rewrite T6 V6 in V7.
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr (@Eprim_unop VarOrder.T (Utail 1) (@Eref VarOrder.T (45862%num))) te)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Utail 1) (TE.vtyp (45862%num) te) (Store.acc (45862%num) s))) in V7.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V7. rewrite T6 V6 in V7.
   change (Store.acc (45791%num) s = dut_sub64_extended_path left right) in V7.
   rewrite (dut_sub64_extended_path_correct _ _ LeftSize RightSize) in V7.
   split; [exact V1|]. split; [exact V7|].

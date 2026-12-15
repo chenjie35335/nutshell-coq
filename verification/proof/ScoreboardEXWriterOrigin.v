@@ -8,15 +8,15 @@ From NutProof Require Import ActualFlatEdgeView ActualRegisterLane
  DUTIssueControlContract DUTIssueControlHold ScoreboardSetMask
  ParameterizedRFTransitionCone.
 Module ScoreboardEXWriterOrigin.
-Module V := ActualFlatEdgeView.ActualFlatEdgeView.
-Module L := ActualRegisterLane.ActualRegisterLane.
-Module C := LoCircuit.LoCircuit.
+
+
+
 Import ScoreboardCoverageBase.ScoreboardCoverageBase.
 Import DUTIssueControlContract.DUTIssueControlContract.
 Lemma ex_valid_observed {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) :
- Store.acc (8009%num) (L.lane_store view) =
- C.fit (Fuint 1) (Store.acc (7680%num) (L.lane_store view)).
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
+ Store.acc (8009%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view) =
+ firrtl.LoCircuit.LoCircuit.fit (Fuint 1) (Store.acc (7680%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  apply EXValidFields.EXValidFields.control_reference.
  - cbn [EXValidBindings.EXValidBindings.control_equation_statements List.In]; tauto.
@@ -26,15 +26,15 @@ Qed.
    destination is therefore set in the scoreboard), or was already resident.
    This does not assume the scoreboard coverage invariant itself. *)
 Theorem ex_writer_origin choices p0 p1 older i0 s0 i1 s1
- (v0:V.edge_view choices p0 older i0 s0)
- (v1:V.edge_view choices p1 s0 i1 s1) index :
- is_zero (Store.acc (1297%num) (L.lane_store v0)) = true ->
- is_zero (Store.acc (8381%num) (L.lane_store v0)) = true ->
- resident_writer (L.lane_store v1) (7680%num) (7588%num) (7586%num) index ->
- (is_zero (Store.acc (8324%num) (L.lane_store v0)) = false /\
-  Store.acc (8332%num) (L.lane_store v0) = from_nat 5 index) \/
- (is_zero (Store.acc (8324%num) (L.lane_store v0)) = true /\
-  resident_writer (L.lane_store v0) (7680%num) (7588%num) (7586%num) index).
+ (v0:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 s0)
+ (v1:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 s0 i1 s1) index :
+ is_zero (Store.acc (1297%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0)) = true ->
+ is_zero (Store.acc (8381%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0)) = true ->
+ resident_writer (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v1) (7680%num) (7588%num) (7586%num) index ->
+ (is_zero (Store.acc (8324%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0)) = false /\
+  Store.acc (8332%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0) = from_nat 5 index) \/
+ (is_zero (Store.acc (8324%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0)) = true /\
+  resident_writer (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0) (7680%num) (7588%num) (7586%num) index).
 Proof.
  move=> Reset Flush [Live [Wen Dest]].
  rewrite -(ex_valid_observed v1) in Live.
@@ -46,11 +46,11 @@ Proof.
  have [_ [_ [DestTransition WenTransition]]] :=
    DUTIssueControlHold.DUTIssueControlHold.issue_controls_transition_two_views
      choices p0 p1 older i0 s0 i1 s1 v0 v1.
- case Capture: (is_zero (Store.acc (8324%num) (L.lane_store v0))).
+ case Capture: (is_zero (Store.acc (8324%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0))).
  - right. split; first reflexivity.
    rewrite Capture in ValidTransition DestTransition WenTransition.
-   have OldLive : is_zero (C.fit (Fuint 1) (Store.acc (7680%num) (L.lane_store v0))) = false.
-   { case Consume: (is_zero (Store.acc (8384%num) (L.lane_store v0))) in ValidTransition.
+   have OldLive : is_zero (firrtl.LoCircuit.LoCircuit.fit (Fuint 1) (Store.acc (7680%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0))) = false.
+   { case Consume: (is_zero (Store.acc (8384%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0))) in ValidTransition.
      - by rewrite -ValidTransition.
      - rewrite ValidTransition in Live. discriminate Live. }
    unfold resident_writer. split; first exact OldLive. split.
@@ -59,9 +59,9 @@ Proof.
  - left. split; first reflexivity.
    rewrite Capture in DestTransition.
    have [Width RD] := ScoreboardSetMask.ScoreboardSetMask.issue_rd_views v0.
-   have IssueWidth : size (Store.acc (8332%num) (L.lane_store v0)) = 5 by rewrite RD.
+   have IssueWidth : size (Store.acc (8332%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0)) = 5 by rewrite RD.
    have FitRD := ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width
-     5 (Store.acc (8332%num) (L.lane_store v0)) IssueWidth.
+     5 (Store.acc (8332%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store v0)) IssueWidth.
    by rewrite -FitRD -DestTransition.
 Qed.
 Print Assumptions ex_writer_origin.

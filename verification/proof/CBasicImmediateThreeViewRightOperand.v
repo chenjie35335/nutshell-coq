@@ -8,30 +8,30 @@ From NutProof Require LUIThreeViewOperands CBasicImmediateRecordedRightOperand C
 From NutProof Require EXRecordedALUOperands ReferenceLUIThreeViewFields ReferenceLUIInstructionFields EXFunctionHistoryRaw EXWBCheckerOrderedHistory CSRResetBubbles MscratchPhaseControl PipelineResetCoherence MscratchWDataBindings MscratchDataTypes.
 Module CBasicImmediateThreeViewRightOperand.
 Import LUIThreeViewOperands.LUIThreeViewOperands.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
+
+
 Theorem actual_three_view_operands choices cycle states tokens stores previous inputs middle_inputs middle_states reference_inputs reference_states
- (dut:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)previous inputs states)
- (middle:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)states middle_inputs middle_states)
- (reference:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+2)middle_states reference_inputs reference_states)owner op:
+ (dut:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)previous inputs states)
+ (middle:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)states middle_inputs middle_states)
+ (reference:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+2)middle_states reference_inputs reference_states)owner op:
  EXFunctionHistory.EXFunctionHistory.origin_history choices cycle states tokens stores ->
  LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)1[::lo_module_0]0%num[::]states middle_inputs false=Some middle_states ->
  LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+2)1[::lo_module_0]0%num[::]middle_states reference_inputs false=Some reference_states ->
  EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token tokens=Some owner ->
- Store.acc 41617%num(A.lane_store dut)=from_nat 7 64 ->
- is_zero(Store.acc(CBasicImmediateReferenceSelection.CBasicImmediateReferenceSelection.guard op)(A.lane_store reference))=false ->
- Store.acc 41618%num(A.lane_store dut)=Store.acc(CBasicImmediateReferenceValues.CBasicImmediateReferenceValues.immediate_node op)(A.lane_store reference).
+ Store.acc 41617%num(ActualRegisterLane.ActualRegisterLane.lane_store dut)=from_nat 7 64 ->
+ is_zero(Store.acc(CBasicImmediateReferenceSelection.CBasicImmediateReferenceSelection.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store reference))=false ->
+ Store.acc 41618%num(ActualRegisterLane.ActualRegisterLane.lane_store dut)=Store.acc(CBasicImmediateReferenceValues.CBasicImmediateReferenceValues.immediate_node op)(ActualRegisterLane.ActualRegisterLane.lane_store reference).
 Proof.
  move=>History EvalMiddle EvalReference Owner Function Active.
  have[Valid _]:=CBasicImmediateReferenceSelection.CBasicImmediateReferenceSelection.active_instruction reference op Active.
  have[issue[ex1[wb1[ex2[wb2[At[Flags[Left Right]]]]]]]]:=EXRecordedALUOperands.EXRecordedALUOperands.same_owner_operands choices cycle states tokens stores History previous inputs dut owner Owner.
- have RecordedFunction:=EXFunctionHistoryRaw.EXFunctionHistoryRaw.history_function_correspondence choices cycle states tokens stores History _(V.view_root dut)owner Owner.
+ have RecordedFunction:=EXFunctionHistoryRaw.EXFunctionHistoryRaw.history_function_correspondence choices cycle states tokens stores History _(ActualFlatEdgeView.ActualFlatEdgeView.view_root dut)owner Owner.
  rewrite At in RecordedFunction. cbn[EXFunctionHistory.EXFunctionHistory.field_value]in RecordedFunction.
  have IssueFunction:LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc 8336%num issue)=from_nat 7 64 by rewrite -RecordedFunction Function.
- pose middle_tokens:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens cycle(A.lane_store dut)tokens.
- pose middle_stores:=EXFunctionHistory.EXFunctionHistory.record_issue cycle(A.lane_store dut)stores.
- pose reference_tokens:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens cycle.+1(A.lane_store middle)middle_tokens.
- pose reference_stores:=EXFunctionHistory.EXFunctionHistory.record_issue cycle.+1(A.lane_store middle)middle_stores.
+ pose middle_tokens:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens cycle(ActualRegisterLane.ActualRegisterLane.lane_store dut)tokens.
+ pose middle_stores:=EXFunctionHistory.EXFunctionHistory.record_issue cycle(ActualRegisterLane.ActualRegisterLane.lane_store dut)stores.
+ pose reference_tokens:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens cycle.+1(ActualRegisterLane.ActualRegisterLane.lane_store middle)middle_tokens.
+ pose reference_stores:=EXFunctionHistory.EXFunctionHistory.record_issue cycle.+1(ActualRegisterLane.ActualRegisterLane.lane_store middle)middle_stores.
  have MiddleHistory:EXFunctionHistory.EXFunctionHistory.origin_history choices cycle.+1 middle_states middle_tokens middle_stores:=EXFunctionHistory.EXFunctionHistory.origin_next choices cycle previous inputs states middle_inputs middle_states tokens stores dut middle History EvalMiddle.
  have ReferenceHistory:EXFunctionHistory.EXFunctionHistory.origin_history choices cycle.+2 reference_states reference_tokens reference_stores:=EXFunctionHistory.EXFunctionHistory.origin_next choices cycle.+1 states middle_inputs middle_states reference_inputs reference_states middle_tokens middle_stores middle reference MiddleHistory EvalReference.
  have Checker:EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token reference_tokens=Some owner:=checker_owner_from_valid choices cycle previous inputs states middle_inputs middle_states reference_inputs reference_states dut middle reference tokens owner Owner Valid.

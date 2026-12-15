@@ -1,0 +1,43 @@
+From NutProof Require IMCNoExceptionExecutionDomain.
+From Coq Require Import List ZArith Lia.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
+From NutProof Require Import NutCoreModel.
+From NutProof Require AUIPCJointFrontierRFStep IMCNoExceptionSelectedPCWB JumpPCRFJointFrontier IMStrictLinkedCheckerWindow IMStrictLinkedCheckerWindow.
+Module IMCAUIPCJointActualRFStep.
+Import ReferenceRFActiveEffect.ReferenceRFActiveEffect.
+(* Same actual LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.link, with RF plus owner-PC correspondence as the internal
+   mutual induction hypothesis. No result/PC equality is an environment cut. *)
+Theorem actual_joint_rf_step choices inputs initial before after records events owner:
+ LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::](head(LoCircuit.LoCircuit.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial ->
+ IMCNoExceptionExecutionDomain.IMCNoExceptionExecutionDomain.domain choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs) ->
+ LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.execution choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)before records ->
+ EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.link MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)before after ->
+ LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices after))1[::lo_module_0]0%num[::](EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices after)false=Some(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices after) ->
+ ledger_history choices(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices before)events ->
+ JumpPCRFJointFrontier.JumpPCRFJointFrontier.joint(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices before) ->
+ EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices after)=Some owner ->
+ is_zero(Store.acc(IMPCArithmeticCapture.IMPCArithmeticCapture.guard IMPCArithmeticCapture.IMPCArithmeticCapture.OpAUIPC)(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)))=false ->
+ is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(ActualFlatEdgeView.ActualFlatEdgeView.view_state(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)).
+Proof.
+ move=>Initialize Domain Past Link Evaluate Ledger Joint Slot Selected Reset.
+ have[ex[ex_records[EXExecution[First EXSlot]]]]:=IMStrictLinkedCheckerWindow.IMStrictLinkedCheckerWindow.previous_ex choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)before after records owner Past Link Slot.
+ have[middle[reference[MiddleStore ReferenceStore]]]:=IMStrictLinkedCheckerWindow.IMStrictLinkedCheckerWindow.two_views choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)ex before after First Link.
+ have SelectedThree:is_zero(Store.acc(IMPCArithmeticCapture.IMPCArithmeticCapture.guard IMPCArithmeticCapture.IMPCArithmeticCapture.OpAUIPC)(ActualRegisterLane.ActualRegisterLane.lane_store reference))=false by rewrite ReferenceStore.
+ have Unit:=@IMCNoExceptionSelectedPCWB.IMCNoExceptionSelectedPCWB.selected_wb_fu choices inputs initial ex ex_records EXExecution Initialize Domain(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices after)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices after)middle reference owner IMPCArithmeticCapture.IMPCArithmeticCapture.OpAUIPC EXSlot SelectedThree.
+ rewrite MiddleStore in Unit.
+ have[checker[CheckerStore CheckerState]]:=IMStrictLinkedCheckerWindow.IMStrictLinkedCheckerWindow.next_view choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)before after Link.
+ have Cycle:=EXMemoryReportExecutionAncestorFacts.EXMemoryReportExecutionAncestorFacts.link_cycle MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)before after Link.
+ have Eval:=Evaluate. rewrite Cycle in Eval.
+ have Active:is_zero(Store.acc(IMPCArithmeticCapture.IMPCArithmeticCapture.guard IMPCArithmeticCapture.IMPCArithmeticCapture.OpAUIPC)(ActualRegisterLane.ActualRegisterLane.lane_store checker))=false by rewrite CheckerStore.
+ pose next_records:=LoadDataReceiptHistory.LoadDataReceiptHistory.advance(MemoryQueueHistory.MemoryQueueHistory.event_of MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue(ActualFlatEdgeView.ActualFlatEdgeView.view_state(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)))(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.entry choices after)(LoadDataQueueContents.LoadDataQueueContents.payload(ActualFlatEdgeView.ActualFlatEdgeView.view_state(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)))records.
+ have Current:LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.execution choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)after next_records:=LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.next choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)before after records Past Link Evaluate.
+ have CheckReset:is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store checker))=true by rewrite CheckerStore.
+ have TokenSlot:EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token(EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices before)(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices before))(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices before))=Some owner.
+ { destruct Link. exact Slot. }
+ have Result:=AUIPCJointFrontierRFStep.AUIPCJointFrontierRFStep.normal_rf_step choices(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.previous choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices after)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices after)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices before)events owner(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices before)checker Ledger Eval TokenSlot Active CheckReset Unit Joint.
+ by rewrite CheckerState in Result.
+Qed.
+End IMCAUIPCJointActualRFStep.

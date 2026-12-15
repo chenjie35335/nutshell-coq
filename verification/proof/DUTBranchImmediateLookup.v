@@ -6,11 +6,11 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require DUTBitwiseSourceKinds DUTRawDecodedImmediate DUTImmediatePayloadFormats DecoderMaskProjection.
 From NutProof Require DUTBranchSelectedOperands BranchInstruction.
 Module DUTBranchImmediateLookup.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module R:=DUTRawRegisterSource.DUTRawRegisterSource.
-Module S:=DUTBranchSelectedOperands.DUTBranchSelectedOperands.
+
+
+
+
+
 Lemma normal_b_lookup second store :
  DUTClassBitPatternTags.DUTClassBitPatternTags.effective_class second store= 1 ->
  DUTRawRegisterSource.DUTRawRegisterSource.is_compressed second store=false ->
@@ -35,17 +35,17 @@ Proof.
  rewrite Size in Keep. rewrite Keep /word DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_b_value. reflexivity.
 Qed.
 Theorem actual_immediate {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states)n:
- n<6 ->BranchInstruction.BranchInstruction.branch_pattern n(Store.acc 48390%num(A.lane_store view)) ->
- C.fit(Fuint 3)(Store.acc 3347%num(A.lane_store view))=from_nat 3 0 ->
- Store.acc 3333%num(A.lane_store view)=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_b(R.instruction_word false(A.lane_store view)).
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)n:
+ n<6 ->BranchInstruction.BranchInstruction.branch_pattern n(Store.acc 48390%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ firrtl.LoCircuit.LoCircuit.fit(Fuint 3)(Store.acc 3347%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 3 0 ->
+ Store.acc 3333%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_b(NutProof.DUTRawRegisterSource.DUTRawRegisterSource.instruction_word false(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=>Bound Pattern Unit.
- have Class:=S.actual_class view n Bound Pattern Unit.
- have RawPattern:BranchInstruction.BranchInstruction.branch_pattern n(Store.acc 3388%num(A.lane_store view)).
- { rewrite(DUTRawRegisterIndex.DUTRawRegisterIndex.raw_instruction_0 view). exact(proj2(S.pattern_fit n _)Pattern). }
- have Plain:R.is_compressed false(A.lane_store view)=false.
- { rewrite /R.is_compressed /R.instruction_word CSRRegisterSourceKindWord.CSRRegisterSourceKindWord.checker_low2(S.pattern_low2 n _ Bound RawPattern). reflexivity. }
+ have Class:=NutProof.DUTBranchSelectedOperands.DUTBranchSelectedOperands.actual_class view n Bound Pattern Unit.
+ have RawPattern:BranchInstruction.BranchInstruction.branch_pattern n(Store.acc 3388%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
+ { rewrite(DUTRawRegisterIndex.DUTRawRegisterIndex.raw_instruction_0 view). exact(proj2(NutProof.DUTBranchSelectedOperands.DUTBranchSelectedOperands.pattern_fit n _)Pattern). }
+ have Plain:NutProof.DUTRawRegisterSource.DUTRawRegisterSource.is_compressed false(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=false.
+ { rewrite /NutProof.DUTRawRegisterSource.DUTRawRegisterSource.is_compressed /NutProof.DUTRawRegisterSource.DUTRawRegisterSource.instruction_word CSRRegisterSourceKindWord.CSRRegisterSourceKindWord.checker_low2(NutProof.DUTBranchSelectedOperands.DUTBranchSelectedOperands.pattern_low2 n _ Bound RawPattern). reflexivity. }
  rewrite(DUTRawDecodedImmediate.DUTRawDecodedImmediate.actual_immediate view false).
  exact(normal_b_lookup false _ Class Plain).
 Qed.

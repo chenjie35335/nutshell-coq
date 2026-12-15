@@ -7,17 +7,17 @@ From NutProof Require Import NutCoreModel CSRIdBindings CSRIdInitial CSRIdEdge C
  CSRIdSemantics ActualFlatEdgeView ActualRegisterLane IBFHistory.
 From NutProof Require Import CSRIdMHartIdHistory CSRIdMImpIdHistory CSRIdMArchIdHistory CSRIdMVendorIdHistory.
 Module CSRIdHistory.
-Module C := LoCircuit.LoCircuit.
-Module R := LoFormalCircuit.LoFormalCircuit.
-Module F := LoFormalExpr.LoFormalExpr.
-Module A := ActualFlatEdgeView.ActualFlatEdgeView.
-Module L := ActualRegisterLane.ActualRegisterLane.
-Module B := CSRIdBindings.CSRIdBindings.
-Module I := CSRIdInitial.CSRIdInitial.
-Module E := CSRIdEdge.CSRIdEdge.
-Module O := CSRIdObservation.CSRIdObservation.
-Module Z := CSRIdSemantics.CSRIdSemantics.
-Local Opaque lo_module_0_stmts C.pending C.reg_ids C.type_env.
+
+
+
+
+
+
+
+
+
+
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.reg_ids firrtl.LoCircuit.LoCircuit.type_env.
 Definition mhartid_invariant := CSRIdMHartIdHistory.CSRIdMHartIdHistory.mhartid_invariant.
 Definition mhartid_initialize := CSRIdMHartIdHistory.CSRIdMHartIdHistory.mhartid_initialize.
 Definition mhartid_step := CSRIdMHartIdHistory.CSRIdMHartIdHistory.mhartid_step.

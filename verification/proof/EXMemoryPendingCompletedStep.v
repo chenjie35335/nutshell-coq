@@ -4,7 +4,7 @@ From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require Import NutCoreModel.
-From NutProof Require EXMemoryRetainedOrigin EXMemoryRetainedOwnerStable PipelineIncompleteNoFlush DUTLSExecIncomplete DUTLSUResponseRoute DUTLSUOuterCompletionRun DUTLSUCompletionRoute DUTLSUCompletionTokenHold DUTLSExecPartialCompletion DUTLSExecPartialResponse DUTLSUResetEquality DUTLSUCompleteConsume.
+From NutProof Require EXMemoryRetainedOrigin EXMemoryRetainedOwnerStable PipelineIncompleteNoFlush DUTLSUCompleteConsume.
 Module EXMemoryPendingCompletedStep.
 Theorem completed_owner_step q choices inputs initial sample samples future k states tokens stores entry labels cache query output before_phase older before_inputs previous phase edge_inputs
  (before:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices before_phase older before_inputs previous)

@@ -6,7 +6,7 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths.
 From NutProof Require Import NutCoreModel DUTAdd64Cone DUTAdd64Mux.
 From NutProof Require DUTComparisonMuxHelpers DUTAdd64SelectionTypes.
 Module DUTComparisonSelection.
-Module H:=DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.
+
 Definition statements:seq DAC.stmt:=[::lo_module_0_stmt_17028;lo_module_0_stmt_17031;lo_module_0_stmt_17032;lo_module_0_stmt_17041;lo_module_0_stmt_17042;lo_module_0_stmt_17043;lo_module_0_stmt_17044;lo_module_0_stmt_17045;lo_module_0_stmt_17046;lo_module_0_stmt_17047;lo_module_0_stmt_17048;lo_module_0_stmt_17049;lo_module_0_stmt_17050;lo_module_0_stmt_17051;lo_module_0_stmt_17052;lo_module_0_stmt_17053;lo_module_0_stmt_17054;lo_module_0_stmt_17055;lo_module_0_stmt_17061;lo_module_0_stmt_17066;lo_module_0_stmt_17139].
 Definition positions:seq nat:=[::17028;17031;17032;17041;17042;17043;17044;17045;17046;17047;17048;17049;17050;17051;17052;17053;17054;17055;17061;17066;17139].
 Lemma actual_ast_slice:map(fun n=>nth(@Sskip VarOrder.T)lo_module_0_stmts n)positions=statements.
@@ -66,25 +66,25 @@ Proof.
  { apply(proj1(List.Forall_forall _ _)Equations). unfold statements. repeat(first[left;reflexivity|right]). }
  have E17139:dut_add64_node_equation choices phase path te store lo_module_0_stmt_17139.
  { apply(proj1(List.Forall_forall _ _)Equations). unfold statements. repeat(first[left;reflexivity|right]). }
- have SignedData:=H.cat_bit choices phase path te store 45837%num 45803%num signed E17031 SignedType Signed.
- have UnsignedData:=H.cat_bit choices phase path te store 45834%num 45801%num unsigned E17032 UnsignedType Unsigned.
+ have SignedData:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.cat_bit choices phase path te store 45837%num 45803%num signed E17031 SignedType Signed.
+ have UnsignedData:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.cat_bit choices phase path te store 45834%num 45801%num unsigned E17032 UnsignedType Unsigned.
  have SignedSize:size(zext 63[::signed])=64 by rewrite size_zext.
  have UnsignedSize:size(zext 63[::unsigned])=64 by rewrite size_zext.
  have SignedWide:size(zext 1(zext 63[::signed]))=65 by rewrite size_zext SignedSize.
  have UnsignedWide:size(zext 1(zext 63[::unsigned]))=65 by rewrite size_zext UnsignedSize.
  destruct Class as[Is2|[Is3|Impossible]].
  - subst opcode. change(Store.acc 45568%num store=zext 1(zext 63[::signed])).
-   have Opcode:=H.function_slice choices phase path te store 45821%num 41617%num 3 0 2(from_nat 4 2)E17028 FuncType Function ltac:(vm_compute;reflexivity).
-   have Word:=H.function_slice choices phase path te store 45813%num 41617%num 5 5 2[::false]E17055 FuncType Function ltac:(vm_compute;reflexivity).
-   have Branch:=H.function_slice choices phase path te store 45637%num 41617%num 4 4 2[::false]E17066 FuncType Function ltac:(vm_compute;reflexivity).
-   have C2:=H.literal_eq choices phase path te store 45838%num 45821%num 2(from_nat 2 2)2 true E17041 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C3:=H.literal_eq choices phase path te store 45835%num 45821%num 2(from_nat 2 3)2 false E17043 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C4:=H.literal_eq choices phase path te store 45832%num 45821%num 3(from_nat 3 4)2 false E17045 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C5:=H.literal_eq choices phase path te store 45830%num 45821%num 3(from_nat 3 5)2 false E17047 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C6:=H.literal_eq choices phase path te store 45827%num 45821%num 3(from_nat 3 6)2 false E17049 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C7:=H.literal_eq choices phase path te store 45824%num 45821%num 3(from_nat 3 7)2 false E17051 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C13:=H.literal_eq choices phase path te store 45820%num 45821%num 4(from_nat 4 13)2 false E17053 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have Start:=H.mux_true_64_65 choices phase path te store 45833%num 45838%num 45837%num 45836%num E17042 L1 R1 C2 ltac:(rewrite SignedData;exact SignedSize).
+   have Opcode:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.function_slice choices phase path te store 45821%num 41617%num 3 0 2(from_nat 4 2)E17028 FuncType Function ltac:(vm_compute;reflexivity).
+   have Word:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.function_slice choices phase path te store 45813%num 41617%num 5 5 2[::false]E17055 FuncType Function ltac:(vm_compute;reflexivity).
+   have Branch:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.function_slice choices phase path te store 45637%num 41617%num 4 4 2[::false]E17066 FuncType Function ltac:(vm_compute;reflexivity).
+   have C2:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45838%num 45821%num 2(from_nat 2 2)2 true E17041 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C3:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45835%num 45821%num 2(from_nat 2 3)2 false E17043 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C4:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45832%num 45821%num 3(from_nat 3 4)2 false E17045 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C5:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45830%num 45821%num 3(from_nat 3 5)2 false E17047 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C6:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45827%num 45821%num 3(from_nat 3 6)2 false E17049 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C7:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45824%num 45821%num 3(from_nat 3 7)2 false E17051 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C13:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45820%num 45821%num 4(from_nat 4 13)2 false E17053 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have Start:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.mux_true_64_65 choices phase path te store 45833%num 45838%num 45837%num 45836%num E17042 L1 R1 C2 ltac:(rewrite SignedData;exact SignedSize).
    rewrite SignedData in Start.
    have Step0:=add64_mux_false_64_65 choices phase path te store 45831%num 45835%num 45834%num 45833%num E17044 L2 R2 C3 ltac:(rewrite Start;exact SignedWide).
    rewrite Start in Step0.
@@ -104,17 +104,17 @@ Proof.
    rewrite Step6 in Step7.
    exact Step7.
  - subst opcode. change(Store.acc 45568%num store=zext 1(zext 63[::unsigned])).
-   have Opcode:=H.function_slice choices phase path te store 45821%num 41617%num 3 0 3(from_nat 4 3)E17028 FuncType Function ltac:(vm_compute;reflexivity).
-   have Word:=H.function_slice choices phase path te store 45813%num 41617%num 5 5 3[::false]E17055 FuncType Function ltac:(vm_compute;reflexivity).
-   have Branch:=H.function_slice choices phase path te store 45637%num 41617%num 4 4 3[::false]E17066 FuncType Function ltac:(vm_compute;reflexivity).
-   have C2:=H.literal_eq choices phase path te store 45838%num 45821%num 2(from_nat 2 2)3 false E17041 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C3:=H.literal_eq choices phase path te store 45835%num 45821%num 2(from_nat 2 3)3 true E17043 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C4:=H.literal_eq choices phase path te store 45832%num 45821%num 3(from_nat 3 4)3 false E17045 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C5:=H.literal_eq choices phase path te store 45830%num 45821%num 3(from_nat 3 5)3 false E17047 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C6:=H.literal_eq choices phase path te store 45827%num 45821%num 3(from_nat 3 6)3 false E17049 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C7:=H.literal_eq choices phase path te store 45824%num 45821%num 3(from_nat 3 7)3 false E17051 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have C13:=H.literal_eq choices phase path te store 45820%num 45821%num 4(from_nat 4 13)3 false E17053 OpcodeType Opcode ltac:(vm_compute;reflexivity).
-   have Start:=H.mux_true_64_65 choices phase path te store 45831%num 45835%num 45834%num 45833%num E17044 L2 R2 C3 ltac:(rewrite UnsignedData;exact UnsignedSize).
+   have Opcode:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.function_slice choices phase path te store 45821%num 41617%num 3 0 3(from_nat 4 3)E17028 FuncType Function ltac:(vm_compute;reflexivity).
+   have Word:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.function_slice choices phase path te store 45813%num 41617%num 5 5 3[::false]E17055 FuncType Function ltac:(vm_compute;reflexivity).
+   have Branch:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.function_slice choices phase path te store 45637%num 41617%num 4 4 3[::false]E17066 FuncType Function ltac:(vm_compute;reflexivity).
+   have C2:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45838%num 45821%num 2(from_nat 2 2)3 false E17041 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C3:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45835%num 45821%num 2(from_nat 2 3)3 true E17043 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C4:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45832%num 45821%num 3(from_nat 3 4)3 false E17045 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C5:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45830%num 45821%num 3(from_nat 3 5)3 false E17047 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C6:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45827%num 45821%num 3(from_nat 3 6)3 false E17049 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C7:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45824%num 45821%num 3(from_nat 3 7)3 false E17051 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have C13:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.literal_eq choices phase path te store 45820%num 45821%num 4(from_nat 4 13)3 false E17053 OpcodeType Opcode ltac:(vm_compute;reflexivity).
+   have Start:=NutProof.DUTComparisonMuxHelpers.DUTComparisonMuxHelpers.mux_true_64_65 choices phase path te store 45831%num 45835%num 45834%num 45833%num E17044 L2 R2 C3 ltac:(rewrite UnsignedData;exact UnsignedSize).
    rewrite UnsignedData in Start.
    have Step0:=add64_mux_false_64_65 choices phase path te store 45828%num 45832%num 45810%num 45831%num E17046 L3 R3 C4 ltac:(rewrite Start;exact UnsignedWide).
    rewrite Start in Step0.

@@ -5,7 +5,7 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Import NutCoreModel.
 Module MisaInitialConstants.
-Module C := LoCircuit.LoCircuit.
+
 (* This closed node-cone calculation is not a full-run invariant. *)
 Definition dut_cone : seq (fstmt VarOrder.T) := [:: lo_module_0_stmt_18941; lo_module_0_stmt_18942; lo_module_0_stmt_18943; lo_module_0_stmt_18944; lo_module_0_stmt_18945; lo_module_0_stmt_18946; lo_module_0_stmt_18947; lo_module_0_stmt_18948; lo_module_0_stmt_18949; lo_module_0_stmt_18950; lo_module_0_stmt_18951; lo_module_0_stmt_18952; lo_module_0_stmt_18953; lo_module_0_stmt_18954 ].
 Definition reference_cone : seq (fstmt VarOrder.T) := [:: lo_module_0_stmt_54102; lo_module_0_stmt_54103; lo_module_0_stmt_54104; lo_module_0_stmt_54105; lo_module_0_stmt_54106; lo_module_0_stmt_54107; lo_module_0_stmt_54108; lo_module_0_stmt_54109; lo_module_0_stmt_54110; lo_module_0_stmt_54111; lo_module_0_stmt_54112; lo_module_0_stmt_54113; lo_module_0_stmt_54114; lo_module_0_stmt_54115 ].
@@ -19,7 +19,7 @@ Definition node_step (acc : Store.t * TE.t fgtyp) (st : fstmt VarOrder.T) :=
  match st with
  | Snode id body =>
    let typ := LoFirrtl.type_of_fexpr body acc.2 in
-   (Store.upd id (C.fit typ (C.value body acc.1 acc.2)) acc.1, TE.add id typ acc.2)
+   (Store.upd id (firrtl.LoCircuit.LoCircuit.fit typ (firrtl.LoCircuit.LoCircuit.value body acc.1 acc.2)) acc.1, TE.add id typ acc.2)
  | _ => acc
  end.
 Definition cone_result ss := List.fold_left node_step ss (Store.empty, TE.empty fgtyp).
@@ -33,7 +33,7 @@ Proof. vm_compute. split; reflexivity. Qed.
 Fixpoint closed_nodes (known : seq VarOrder.T) (ss : seq (fstmt VarOrder.T)) : bool :=
  match ss with
  | [::] => true
- | Snode id body :: rest => C.ready body known && closed_nodes (id :: known) rest
+ | Snode id body :: rest => firrtl.LoCircuit.LoCircuit.ready body known && closed_nodes (id :: known) rest
  | _ => false
  end.
 Lemma dut_cone_closed : closed_nodes [::] dut_cone = true.

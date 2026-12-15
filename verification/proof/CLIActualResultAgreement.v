@@ -5,17 +5,17 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require LUIActualResultAgreement ReferenceCLIResultAlias.
 Module CLIActualResultAgreement.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
+
+
+
 Theorem actual_result choices k states tokens stores
  (History:EXFunctionHistory.EXFunctionHistory.origin_history choices k states tokens stores)
- previous inputs(view:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)previous inputs states)
- refphase refprevious refinputs refstates(refview:V.edge_view choices refphase refprevious refinputs refstates):
- Store.acc 41617%num(L.lane_store view)=from_nat 7 64 ->
- Store.acc 41619%num(L.lane_store view)=zeros 64 ->
- Store.acc 41618%num(L.lane_store view)=Store.acc 23896%num(L.lane_store refview) ->
- C.fit(Fuint 64)(Store.acc 41695%num(L.lane_store view))=C.fit(Fuint 64)(Store.acc 26675%num(L.lane_store refview)).
+ previous inputs(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)previous inputs states)
+ refphase refprevious refinputs refstates(refview:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices refphase refprevious refinputs refstates):
+ Store.acc 41617%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7 64 ->
+ Store.acc 41619%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=zeros 64 ->
+ Store.acc 41618%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=Store.acc 23896%num(ActualRegisterLane.ActualRegisterLane.lane_store refview) ->
+ LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 41695%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 26675%num(ActualRegisterLane.ActualRegisterLane.lane_store refview)).
 Proof.
  move=>Function Left Right.
  have Agree:=LUIActualResultAgreement.LUIActualResultAgreement.actual_result choices k states tokens stores History previous inputs view _ _ _ _ refview Function Left Right.

@@ -3,7 +3,7 @@ From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
-From NutProof Require ReferenceDUTRVCBitwiseFunction DUTRVCBitwiseReadIndices CheckerBitwiseOperandSources ReferenceDUTBitwiseFunction DUTBitwiseSourceKinds EXIssueOperandSelection DUTBitwiseImmediateI DUTDecodedInstructionSources.
+From NutProof Require ReferenceDUTRVCBitwiseFunction DUTRVCBitwiseReadIndices CheckerBitwiseOperandSources ReferenceDUTBitwiseFunction EXIssueOperandSelection.
 Module CheckerRVCBitwiseRegisterIndices.
 Theorem same_owner_register_indices choices k states tokens stores
  (History:EXFunctionHistory.EXFunctionHistory.origin_history choices k states tokens stores)

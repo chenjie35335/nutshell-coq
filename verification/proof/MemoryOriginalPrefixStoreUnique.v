@@ -5,7 +5,7 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require DUTMemoryReportWidthOwnerExecution.
 Module MemoryOriginalPrefixStoreUnique.
-Module M:=DUTMemoryReportWidthOwnerExecution.DUTMemoryReportWidthOwnerExecution.
+
 Lemma equal_sized_prefix (A:Type)(left right suffix_left suffix_right:seq A):
  size left=size right ->left++suffix_left=right++suffix_right ->left=right.
 Proof.
@@ -16,7 +16,7 @@ Qed.
 (* The complete original input prefix, not equality of final states, fixes
    each reached store. Both runs use the same choices and initial state. *)
 Theorem reached_store choices initial whole id left right:
- M.reached choices initial whole id left ->M.reached choices initial whole id right ->left=right.
+ NutProof.DUTMemoryReportWidthOwnerExecution.DUTMemoryReportWidthOwnerExecution.reached choices initial whole id left ->NutProof.DUTMemoryReportWidthOwnerExecution.DUTMemoryReportWidthOwnerExecution.reached choices initial whole id right ->left=right.
 Proof.
  move=>[pl[fl[sl[vl[WholeL[LengthL[RunL[RootL StoreL]]]]]]]]
  [pr[fr[sr[vr[WholeR[LengthR[RunR[RootR StoreR]]]]]]]].

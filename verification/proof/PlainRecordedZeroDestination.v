@@ -5,8 +5,8 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require ADDRecordedWritebackFields PlainCaptureZeroDestination.
 Module PlainRecordedZeroDestination.
-Module D:=ADDInstructionClassDecode.ADDInstructionClassDecode.
-Module B:=ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.
+
+
 Theorem recorded_zero_destination choices k states tokens stores
  (History:EXFunctionHistory.EXFunctionHistory.origin_history choices k states tokens stores)
  {phase previous inputs}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)owner issue_store:

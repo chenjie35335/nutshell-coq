@@ -6,20 +6,20 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import DUTAdd64Cone.
 From NutProof Require EXFunctionHistory DUTSLL64Output ReferenceSLLIActualArithmetic.
 Module SLLIActualResultAgreement.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
+
+
+
 (* This is an arithmetic composition lemma. The same-owner operand premises
    must subsequently be obtained from the strict earlier-phase RF induction. *)
 Theorem actual_result choices k states tokens stores
  (History:EXFunctionHistory.EXFunctionHistory.origin_history choices k states tokens stores)
- previous inputs(view:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)previous inputs states)
- refphase refprevious refinputs refstates(refview:V.edge_view choices refphase refprevious refinputs refstates):
- Store.acc 41617%num(L.lane_store view)=from_nat 7 1 ->
- Store.acc 41619%num(L.lane_store view)=Store.acc 20102%num(L.lane_store refview) ->
- Store.acc 41618%num(L.lane_store view)=Store.acc 23896%num(L.lane_store refview) ->
- C.fit(Fuint 64)(Store.acc 41695%num(L.lane_store view))=
- C.fit(Fuint 64)(Store.acc 30181%num(L.lane_store refview)).
+ previous inputs(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)previous inputs states)
+ refphase refprevious refinputs refstates(refview:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices refphase refprevious refinputs refstates):
+ Store.acc 41617%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7 1 ->
+ Store.acc 41619%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=Store.acc 20102%num(ActualRegisterLane.ActualRegisterLane.lane_store refview) ->
+ Store.acc 41618%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=Store.acc 23896%num(ActualRegisterLane.ActualRegisterLane.lane_store refview) ->
+ LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 41695%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=
+ LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 30181%num(ActualRegisterLane.ActualRegisterLane.lane_store refview)).
 Proof.
  move=>Function Left Right.
  have DUT:=DUTSLL64Output.DUTSLL64Output.selected_output view Function.

@@ -6,15 +6,15 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import DUTAdd64Cone.
 From NutProof Require DUTAdd64HistoryOutput.
 Module DUTAdd64ZeroActualResult.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
+
+
+
 Theorem actual_result choices k states tokens stores
  (History:EXFunctionHistory.EXFunctionHistory.origin_history choices k states tokens stores)
- previous inputs(view:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)previous inputs states):
- Store.acc 41617%num(L.lane_store view)=from_nat 7 64 ->
- Store.acc 41619%num(L.lane_store view)=zeros 64 ->
- C.fit(Fuint 64)(Store.acc 41695%num(L.lane_store view))=C.fit(Fuint 64)(Store.acc 41618%num(L.lane_store view)).
+ previous inputs(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)previous inputs states):
+ Store.acc 41617%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7 64 ->
+ Store.acc 41619%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=zeros 64 ->
+ firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 41695%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 41618%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=>Function Left.
  have DUT:=DUTAdd64HistoryOutput.DUTAdd64HistoryOutput.actual_output choices k states tokens stores History previous inputs view Function.

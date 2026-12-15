@@ -14,7 +14,7 @@ Proof.
  cbn [dut_add64_node_equation lo_module_0_stmt_17028] in Equation.
  have [_ Value] := dut_add64_node_legacy_value choices phase path te store _ _ Equation (Logic.eq_refl true).
  change (Store.acc (45821%num) store = DAC.fit (Fuint 4)
- (DAL.eunop_op (Uextr 3 0) (TE.vtyp (41617%num) te) (Store.acc (41617%num) store))) in Value.
+ (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Uextr 3 0) (TE.vtyp (41617%num) te) (Store.acc (41617%num) store))) in Value.
  rewrite Typ Selected in Value. exact Value.
 Qed.
 Print Assumptions add64_select_opcode.
@@ -28,7 +28,7 @@ Proof.
  cbn [dut_add64_node_equation lo_module_0_stmt_17055] in Equation.
  have [_ Value] := dut_add64_node_legacy_value choices phase path te store _ _ Equation (Logic.eq_refl true).
  change (Store.acc (45813%num) store = DAC.fit (Fuint 1)
- (DAL.eunop_op (Uextr 5 5) (TE.vtyp (41617%num) te) (Store.acc (41617%num) store))) in Value.
+ (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Uextr 5 5) (TE.vtyp (41617%num) te) (Store.acc (41617%num) store))) in Value.
  rewrite Typ Selected in Value. exact Value.
 Qed.
 Print Assumptions add64_select_word.
@@ -42,7 +42,7 @@ Proof.
  cbn [dut_add64_node_equation lo_module_0_stmt_17066] in Equation.
  have [_ Value] := dut_add64_node_legacy_value choices phase path te store _ _ Equation (Logic.eq_refl true).
  change (Store.acc (45637%num) store = DAC.fit (Fuint 1)
- (DAL.eunop_op (Uextr 4 4) (TE.vtyp (41617%num) te) (Store.acc (41617%num) store))) in Value.
+ (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Uextr 4 4) (TE.vtyp (41617%num) te) (Store.acc (41617%num) store))) in Value.
  rewrite Typ Selected in Value. exact Value.
 Qed.
 Print Assumptions add64_select_branch.

@@ -4,7 +4,7 @@ From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require Import NutCoreModel LoExpressionFacts.
-From NutProof Require DUTMemoryOutputQueryClearBindings DUTLSUPFRoute DUTLSExecMisaligned EXMemoryPendingBusyPipelineStep.
+From NutProof Require DUTMemoryOutputQueryClearBindings DUTLSUPFRoute DUTLSExecMisaligned EXMemoryPendingBusyPipelineStep EXMemoryRequestPipelineTrace.
 Module DUTMemoryPendingQueryFaultClear.
 Local Opaque lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env TE.vtyp.
 Section Actual.

@@ -50,20 +50,20 @@ Proof.
 Qed.
 Print Assumptions field_type.
 Print Assumptions statement_pending.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module M:=MemoryQueueWriterBindings.MemoryQueueWriterBindings.
+
+
+
+
+
 Ltac member := apply statement_pending;cbn [statements List.In];tauto.
 Ltac typed := apply field_type;cbn [typed_fields List.In];tauto.
 Lemma reference {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) sink source width :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) sink source width :
  List.In (@Sfcnct VarOrder.T sink (@Eref VarOrder.T source)) statements ->
  List.In (sink,Fuint width) typed_fields ->
- Store.acc sink (L.lane_store view)=C.fit (Fuint width)(Store.acc source (L.lane_store view)).
+ Store.acc sink (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit (Fuint width)(Store.acc source (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
- move=> Member Typ. exact (L.lane_reference_connection view sink source width (statement_pending _ Member) (field_type view _ _ Typ)).
+ move=> Member Typ. exact (NutProof.ActualRegisterLane.ActualRegisterLane.lane_reference_connection view sink source width (statement_pending _ Member) (field_type view _ _ Typ)).
 Qed.
 Lemma indicator choices phase path te store sink source :
  LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase path te store sink
@@ -71,63 +71,63 @@ Lemma indicator choices phase path te store sink source :
  Store.acc sink store=[::~~is_zero(Store.acc source store)].
 Proof.
  move=> Equation.
- have [_ Value]:=P.node_legacy choices phase path te store sink _ Equation erefl.
- rewrite P.value_mux in Value.
- change (Store.acc sink store=C.fit (Fuint 1)(if ~~is_zero(Store.acc source store) then [::true] else [::false])) in Value.
+ have [_ Value]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase path te store sink _ Equation erefl.
+ rewrite NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux in Value.
+ change (Store.acc sink store=firrtl.LoCircuit.LoCircuit.fit (Fuint 1)(if ~~is_zero(Store.acc source store) then [::true] else [::false])) in Value.
  destruct (is_zero(Store.acc source store)) in Value |- *; exact Value.
 Qed.
 Theorem load_reported_payload {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) :
- is_zero(Store.acc (9294%num)(L.lane_store view))=false ->
- MemoryQueueAcceptedWrite.MemoryQueueAcceptedWrite.payload M.LoadWidth (L.lane_store view)=C.fit (Fuint 7)(Store.acc (8448%num)(L.lane_store view)).
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
+ is_zero(Store.acc (9294%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ MemoryQueueAcceptedWrite.MemoryQueueAcceptedWrite.payload NutProof.MemoryQueueWriterBindings.MemoryQueueWriterBindings.LoadWidth (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit (Fuint 7)(Store.acc (8448%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=> Enabled.
- have EIndicator:=V.view_nodes view (8837%num)
+ have EIndicator:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (8837%num)
  (@Emux VarOrder.T (@Eref VarOrder.T (8452%num)) (@Econst VarOrder.T (Fuint 1) [::true]) (@Econst VarOrder.T (Fuint 1) [::false])) ltac:(member).
  have Indicator:=indicator choices phase [::] _ _ (8837%num) (8452%num) EIndicator.
  have V1:=reference view (8838%num) (8837%num) 1 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
  have V2:=reference view (9294%num) (8838%num) 1 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
- have Active:is_zero(Store.acc (8452%num)(L.lane_store view))=false.
- { case Zero:(is_zero(Store.acc (8452%num)(L.lane_store view))); last reflexivity.
+ have Active:is_zero(Store.acc (8452%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false.
+ { case Zero:(is_zero(Store.acc (8452%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))); last reflexivity.
    rewrite V2 V1 Indicator Zero in Enabled. discriminate Enabled. }
- have Left:TE.vtyp (8448%num)(V.view_types view)=Fuint 7 by typed.
- have EZero:=V.view_nodes view (9141%num) (@Econst VarOrder.T (Fuint 7) [::false;false;false;false;false;false;false]) ltac:(member).
- have [Right _]:=P.node_legacy choices phase [::] _ _ (9141%num) _ EZero erefl.
- change (TE.vtyp (9141%num)(V.view_types view)=Fuint 7) in Right.
- have EMux:=V.view_nodes view (8831%num) (@Emux VarOrder.T (@Eref VarOrder.T (8452%num)) (@Eref VarOrder.T (8448%num)) (@Eref VarOrder.T (9141%num))) ltac:(member).
+ have Left:TE.vtyp (8448%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7 by typed.
+ have EZero:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (9141%num) (@Econst VarOrder.T (Fuint 7) [::false;false;false;false;false;false;false]) ltac:(member).
+ have [Right _]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (9141%num) _ EZero erefl.
+ change (TE.vtyp (9141%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7) in Right.
+ have EMux:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (8831%num) (@Emux VarOrder.T (@Eref VarOrder.T (8452%num)) (@Eref VarOrder.T (8448%num)) (@Eref VarOrder.T (9141%num))) ltac:(member).
  have [_ Value]:=QueuePacketWriteSemantics.QueuePacketWriteSemantics.mux_node choices phase [::] _ _ (8831%num) (@Eref VarOrder.T (8452%num)) (8448%num) (9141%num) 7 Left Right erefl EMux.
- rewrite P.value_ref Active in Value.
+ rewrite NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref Active in Value.
  have D1:=reference view (8832%num) (8831%num) 7 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
  have D2:=reference view (9291%num) (8832%num) 7 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
- change (C.fit (Fuint 7)(Store.acc (9291%num)(L.lane_store view))=C.fit (Fuint 7)(Store.acc (8448%num)(L.lane_store view))).
- rewrite D2 D1 Value !P.fit_idempotent. reflexivity.
+ change (firrtl.LoCircuit.LoCircuit.fit (Fuint 7)(Store.acc (9291%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=firrtl.LoCircuit.LoCircuit.fit (Fuint 7)(Store.acc (8448%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))).
+ rewrite D2 D1 Value !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent. reflexivity.
 Qed.
 Print Assumptions load_reported_payload.
 Theorem store_reported_payload {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) :
- is_zero(Store.acc (9211%num)(L.lane_store view))=false ->
- MemoryQueueAcceptedWrite.MemoryQueueAcceptedWrite.payload M.StoreWidth (L.lane_store view)=C.fit (Fuint 7)(Store.acc (8440%num)(L.lane_store view)).
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
+ is_zero(Store.acc (9211%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ MemoryQueueAcceptedWrite.MemoryQueueAcceptedWrite.payload NutProof.MemoryQueueWriterBindings.MemoryQueueWriterBindings.StoreWidth (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit (Fuint 7)(Store.acc (8440%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=> Enabled.
- have EIndicator:=V.view_nodes view (8825%num)
+ have EIndicator:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (8825%num)
  (@Emux VarOrder.T (@Eref VarOrder.T (8444%num)) (@Econst VarOrder.T (Fuint 1) [::true]) (@Econst VarOrder.T (Fuint 1) [::false])) ltac:(member).
  have Indicator:=indicator choices phase [::] _ _ (8825%num) (8444%num) EIndicator.
  have V1:=reference view (8826%num) (8825%num) 1 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
  have V2:=reference view (9211%num) (8826%num) 1 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
- have Active:is_zero(Store.acc (8444%num)(L.lane_store view))=false.
- { case Zero:(is_zero(Store.acc (8444%num)(L.lane_store view))); last reflexivity.
+ have Active:is_zero(Store.acc (8444%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false.
+ { case Zero:(is_zero(Store.acc (8444%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))); last reflexivity.
    rewrite V2 V1 Indicator Zero in Enabled. discriminate Enabled. }
- have Left:TE.vtyp (8440%num)(V.view_types view)=Fuint 7 by typed.
- have EZero:=V.view_nodes view (9129%num) (@Econst VarOrder.T (Fuint 7) [::false;false;false;false;false;false;false]) ltac:(member).
- have [Right _]:=P.node_legacy choices phase [::] _ _ (9129%num) _ EZero erefl.
- change (TE.vtyp (9129%num)(V.view_types view)=Fuint 7) in Right.
- have EMux:=V.view_nodes view (8819%num) (@Emux VarOrder.T (@Eref VarOrder.T (8444%num)) (@Eref VarOrder.T (8440%num)) (@Eref VarOrder.T (9129%num))) ltac:(member).
+ have Left:TE.vtyp (8440%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7 by typed.
+ have EZero:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (9129%num) (@Econst VarOrder.T (Fuint 7) [::false;false;false;false;false;false;false]) ltac:(member).
+ have [Right _]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (9129%num) _ EZero erefl.
+ change (TE.vtyp (9129%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7) in Right.
+ have EMux:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (8819%num) (@Emux VarOrder.T (@Eref VarOrder.T (8444%num)) (@Eref VarOrder.T (8440%num)) (@Eref VarOrder.T (9129%num))) ltac:(member).
  have [_ Value]:=QueuePacketWriteSemantics.QueuePacketWriteSemantics.mux_node choices phase [::] _ _ (8819%num) (@Eref VarOrder.T (8444%num)) (8440%num) (9129%num) 7 Left Right erefl EMux.
- rewrite P.value_ref Active in Value.
+ rewrite NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref Active in Value.
  have D1:=reference view (8820%num) (8819%num) 7 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
  have D2:=reference view (9208%num) (8820%num) 7 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
- change (C.fit (Fuint 7)(Store.acc (9208%num)(L.lane_store view))=C.fit (Fuint 7)(Store.acc (8440%num)(L.lane_store view))).
- rewrite D2 D1 Value !P.fit_idempotent. reflexivity.
+ change (firrtl.LoCircuit.LoCircuit.fit (Fuint 7)(Store.acc (9208%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=firrtl.LoCircuit.LoCircuit.fit (Fuint 7)(Store.acc (8440%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))).
+ rewrite D2 D1 Value !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent. reflexivity.
 Qed.
 Print Assumptions store_reported_payload.
 End DUTMemoryQueueReportedWidth.

@@ -5,8 +5,22 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require Import NutCoreModel.
 From NutProof Require MemoryWidthRequestFormatData EXIssuePayloadHistory EXFunctionFUHistory EXFunctionIssueWitness DUTQueueFUInput ALUWritebackPipelineContracts.
-From NutProof Require EXMemoryCapturedInstructionKind DUTMemoryZeroStoreOperand DUTMemoryReportDataZeroSelected DUTMemoryReportDataOwnerStep EXMemoryRetainedOrigin DUTMemoryReportRequestOwner DUTLSURequestProperties DUTLSUInputFUClass.
+From NutProof Require DUTLSUInputFUClass DUTLSULegalInputRun DUTLSURequestProperties DUTMemoryReachedView DUTMemoryReportDataOwnerStep DUTMemoryReportDataZeroSelected DUTMemoryReportRequestOwner EXMemoryReportJointWitness.
 Module EXMemoryCapturedFormatData.
+Local Lemma reached_outer_idle choices inputs initial id source :
+ LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]
+ (head(LoCircuit.LoCircuit.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial ->
+ lo_assumptions_along choices inputs ->
+ DUTMemoryReportWidthOwnerExecution.DUTMemoryReportWidthOwnerExecution.reached choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)id source ->
+ Store.acc 44938%num source=[::false;false;false].
+Proof.
+ intros Initialize Along Reached.
+ destruct(DUTMemoryReachedView.DUTMemoryReachedView.reached_actual_view choices initial _ id source Reached)
+ as[sample[rest[suffix[final[phase[previous[edge_inputs[view[Parts[Run Same]]]]]]]]]].
+ have[state[Root Idle]]:=DUTLSULegalInputRun.DUTLSULegalInputRun.execute_idle choices inputs initial sample rest suffix final Parts Initialize Along Run.
+ have Actual:=ActualFlatEdgeView.ActualFlatEdgeView.view_root view. rewrite Root in Actual. inversion Actual;subst state.
+ rewrite Same. exact Idle.
+Qed.
 Theorem witnessed_format_data choices inputs initial stores e owner issue a b:
  LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]
  (head(LoCircuit.LoCircuit.zero_sample lo_module_0_ports)(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs))true=Some initial ->
@@ -19,7 +33,7 @@ Theorem witnessed_format_data choices inputs initial stores e owner issue a b:
 Proof.
  move=> Initialize Along Witness Reached Slot Recorded Width.
  have Bound:=EXMemoryReportJointWitness.EXMemoryReportJointWitness.witnessed_token_bound choices stores e owner Witness Slot.
- have IdleSource:=EXMemoryCapturedInstructionKind.EXMemoryCapturedInstructionKind.reached_outer_idle choices inputs initial _ _ Initialize Along Reached.
+ have IdleSource:=reached_outer_idle choices inputs initial _ _ Initialize Along Reached.
  destruct Witness as[older[edge_inputs[past[ptokens[origin[view[Origin[Same[Token[Maps Gate]]]]]]]]]].
  have Idle:Store.acc 44938%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=zeros 3 by rewrite -Same;exact IdleSource.
  have EX:EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token ptokens=Some owner by rewrite -Token;exact Slot.

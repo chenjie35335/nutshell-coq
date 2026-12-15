@@ -10,12 +10,12 @@ Definition selected_edge_types te e : Prop := match e with
 | MuxNode _ _ lhs rhs _ => TE.vtyp lhs te = Fuint 64 /\ TE.vtyp rhs te = Fuint 64 end.
 Definition selected_edge_equation choices phase path te store e : Prop :=
  match edge_statement e with
- | Snode sink body => DAN.final_node_equation choices phase path te store sink body
+ | Snode sink body => firrtl.LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase path te store sink body
  | Sfcnct sink body => OX_X.final_connection_equation choices phase path te store sink body
  | _ => False end.
 Definition selected_edge_condition choices phase path te store e : Prop := match e with
 | MuxNode sink cond _ _ selected =>
- DAF.formal_value_at choices phase path (DAF.NodeBody sink) [::0%nat] cond store te = Some [::selected]
+ firrtl.LoFormalExpr.LoFormalExpr.formal_value_at choices phase path (firrtl.LoFormalExpr.LoFormalExpr.NodeBody sink) [::0%nat] cond store te = Some [::selected]
 | _ => True end.
 Lemma selected_edge_ready_from_facts choices phase path te store e :
  selected_edge_types te e -> selected_edge_equation choices phase path te store e ->

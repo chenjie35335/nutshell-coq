@@ -7,12 +7,12 @@ From NutProof Require Import TypeFlowCertificates.
 From NutProof Require ReferenceMInstructionFields ReferenceMInstructionGuardExclusion ReferenceBitwiseGuardExclusion ReferenceRFEffectSemantics ReferenceRFBitwiseBindings ReferenceRFActiveEffectBindings.
 Module ReferenceMInstructionRowEffect.
 Import ReferenceRFEffectSemantics.ReferenceRFEffectSemantics.
-Module F:=ReferenceMInstructionFields.ReferenceMInstructionFields.
+
 Section Operation.
 Variable op:MInstructionFamilyDecode.MInstructionFamilyDecode.operation.
 Definition selected_index:=68-MInstructionFamilyDecode.MInstructionFamilyDecode.row op.
-Definition selected_row:=WriteRow[::F.guard op](Some 15936%num)0(F.data op).
-Definition selected_data:=F.data op.
+Definition selected_row:=WriteRow[::NutProof.ReferenceMInstructionFields.ReferenceMInstructionFields.guard op](Some 15936%num)0(NutProof.ReferenceMInstructionFields.ReferenceMInstructionFields.data op).
+Definition selected_data:=NutProof.ReferenceMInstructionFields.ReferenceMInstructionFields.data op.
 Definition before:=take selected_index ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.rows.
 Definition after:=drop selected_index.+1 ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.rows.
 Lemma rows_split:
@@ -20,7 +20,7 @@ Lemma rows_split:
 Proof. unfold before,after,selected_index,selected_row. destruct op;vm_compute;reflexivity. Qed.
 Definition excluded_row r:= (0<size(row_flags r)) &&
  (head 0%num(row_flags r) \in ReferenceMInstructionGuardExclusion.ReferenceMInstructionGuardExclusion.targets) &&
- (head 0%num(row_flags r) != (F.guard op)).
+ (head 0%num(row_flags r) != (NutProof.ReferenceMInstructionFields.ReferenceMInstructionFields.guard op)).
 Lemma excluded_rows:all excluded_row(before++after)=true.
 Proof. unfold excluded_row,before,after,selected_index. destruct op;vm_compute;reflexivity. Qed.
 Lemma bool_member (T:eqType)(x:T)xs : x \in xs -> List.In x xs.
@@ -30,7 +30,7 @@ Proof.
 Qed.
 Lemma row_inactive config r {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
- is_zero(Store.acc (F.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc (NutProof.ReferenceMInstructionFields.ReferenceMInstructionFields.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
  excluded_row r=true ->row_active config(ActualRegisterLane.ActualRegisterLane.lane_store view)r=false.
 Proof.
  move=>Active. unfold excluded_row. move/andP=>[/andP[Nonempty Member]Different].
@@ -46,11 +46,11 @@ Proof.
  cbn[cat apply_rows]. rewrite Zero. exact IH.
 Qed.
 Lemma selected_active config store:
- row_active config store selected_row= (~~is_zero(Store.acc (F.guard op) store)) &&(lane_index config==to_nat(Store.acc 15936%num store)).
+ row_active config store selected_row= (~~is_zero(Store.acc (NutProof.ReferenceMInstructionFields.ReferenceMInstructionFields.guard op) store)) &&(lane_index config==to_nat(Store.acc 15936%num store)).
 Proof. by rewrite /row_active /selected_row /= andbT. Qed.
 Theorem actual_row_effect config old {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
- is_zero(Store.acc (F.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc (NutProof.ReferenceMInstructionFields.ReferenceMInstructionFields.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
  apply_rows config(ActualRegisterLane.ActualRegisterLane.lane_store view)old ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.rows=
  if (lane_index config==to_nat(Store.acc 15936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))
  then low 64(Store.acc(selected_data)(ActualRegisterLane.ActualRegisterLane.lane_store view))else low 64 old.

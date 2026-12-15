@@ -6,10 +6,10 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel.
 From NutProof Require EXMemoryAcceptedEpochContext EXMemoryPendingOwnerEpochTrap EXMemoryAcceptedCausalContext EXMemoryCacheOwnerCompletion PipelineResetCoherence EXMemoryAcceptedOwnerTiming EXMemorySuccessfulReportResetOrigin EXMemoryPendingPartialControlStep EXMemoryRetainedPartialFlag EXMemoryReportCheckerTiming.
 Module LoadAcceptedPartialEpochClockControls.
-Module CC:=EXMemoryAcceptedEpochContext.EXMemoryAcceptedEpochContext.
-Module Backend:=EXMemoryAcceptedCausalContext.EXMemoryAcceptedCausalContext.
-Module CH:=EXMemoryPendingOwnerEpochTrap.EXMemoryPendingOwnerEpochTrap.
-Module P:=EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.
+
+
+
+
 Lemma execution_prefix q choices initial whole k older edge_inputs states view tokens stores entry labels cache query output:
  EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.execution q choices initial whole k older edge_inputs states view tokens stores entry labels cache query output ->
  EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.prefix_execution choices initial whole states.
@@ -42,15 +42,15 @@ Theorem accepted_partial_epoch_clock_controls q choices inputs initial k states 
   Store.acc 45304%num(ActualRegisterLane.ActualRegisterLane.lane_store next)=[::true] /\
   Store.acc 8256%num(ActualRegisterLane.ActualRegisterLane.lane_store next)=[::true] /\
   EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token(EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k.+1(ActualRegisterLane.ActualRegisterLane.lane_store next)nt)=Some id /\
-  EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token(EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k.+2(ActualRegisterLane.ActualRegisterLane.lane_store last)(EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k.+1(ActualRegisterLane.ActualRegisterLane.lane_store next)nt))=Some id)) \/CH.current_epoch_trap q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)(P.point_of view tokens stores entry labels cache query output)).
+  EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token(EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k.+2(ActualRegisterLane.ActualRegisterLane.lane_store last)(EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k.+1(ActualRegisterLane.ActualRegisterLane.lane_store next)nt))=Some id)) \/EXMemoryPendingOwnerEpochTrap.EXMemoryPendingOwnerEpochTrap.current_epoch_trap q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point_of view tokens stores entry labels cache query output)).
 Proof.
  move=>Initialize Along E NextE Accepted Normal Partial.
  have[credit[e[id[issue[Cache[Entry[Token[Recorded[Origin Context]]]]]]]]]:=
- CC.accepted_receipt_owned_context_or_epoch_trap q choices inputs initial k older edge_inputs states view tokens stores entry labels cache query output Initialize Along E Accepted Normal.
+ EXMemoryAcceptedEpochContext.EXMemoryAcceptedEpochContext.accepted_receipt_owned_context_or_epoch_trap q choices inputs initial k older edge_inputs states view tokens stores entry labels cache query output Initialize Along E Accepted Normal.
  exists e,id,issue. split;first exact Entry. split;first exact Token. split;first exact Recorded.
  destruct Context as[Owned|Trap];last by right.
  left. destruct Owned as[Slot[WB[State[TrapOff[CurrentReset CurrentRawReset]]]]].
- have Response:=Backend.execution_enqueue_is_backend q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)k older edge_inputs states view tokens stores entry labels cache query output E Accepted.
+ have Response:=EXMemoryAcceptedCausalContext.EXMemoryAcceptedCausalContext.execution_enqueue_is_backend q choices initial(LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)k older edge_inputs states view tokens stores entry labels cache query output E Accepted.
  case Reset:(is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store view)));last by left;reflexivity.
  case NextReset:(is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store next)));last by left;reflexivity.
  case LastReset:(is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store last)));last by left;reflexivity.

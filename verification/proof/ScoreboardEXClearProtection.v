@@ -6,22 +6,22 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import ActualFlatEdgeView ActualRegisterLane
  ScoreboardClearMask ScoreboardIndexBits.
 Module ScoreboardEXClearProtection.
-Module V := ActualFlatEdgeView.ActualFlatEdgeView.
-Module L := ActualRegisterLane.ActualRegisterLane.
+
+
 Theorem live_ex_destination_not_cleared {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) index :
- Store.acc (8009%num) (L.lane_store view) = [::true] ->
- Store.acc (7963%num) (L.lane_store view) = [::true] ->
- Store.acc (7962%num) (L.lane_store view) = from_nat 5 index ->
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) index :
+ Store.acc (8009%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view) = [::true] ->
+ Store.acc (7963%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view) = [::true] ->
+ Store.acc (7962%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view) = from_nat 5 index ->
  0 < index -> index < 32 ->
- nth false (Store.acc (46032%num) (L.lane_store view)) index = false.
+ nth false (Store.acc (46032%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)) index = false.
 Proof.
  move=> Live Raw Dest Positive Bound.
- case Same: (Store.acc (8027%num) (L.lane_store view) == from_nat 5 index).
+ case Same: (Store.acc (8027%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view) == from_nat 5 index).
  - have Equal := eqP Same.
-   have Matching : Store.acc (8027%num) (L.lane_store view) =
-     Store.acc (7962%num) (L.lane_store view) by rewrite Equal Dest.
-   have Nonzero : Store.acc (8027%num) (L.lane_store view) <> nseq 5 false.
+   have Matching : Store.acc (8027%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view) =
+     Store.acc (7962%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view) by rewrite Equal Dest.
+   have Nonzero : Store.acc (8027%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view) <> nseq 5 false.
    { rewrite Equal. exact (ScoreboardIndexBits.ScoreboardIndexBits.nonzero_encoding index Positive Bound). }
    rewrite (ScoreboardClearMask.ScoreboardClearMask.live_ex_same_destination_protects_clear
      view Live Raw Matching Nonzero).

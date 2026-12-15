@@ -11,7 +11,7 @@ Lemma add64_output_low choices phase path types store :
  Store.acc (41695%num) store = low 64 (Store.acc (45568%num) store).
 Proof.
  move=> [word [Value Sink]] Typ.
- rewrite (DAF.invalid_free_value (@Eprim_unop VarOrder.T (Uextr 63 0) (@Eref VarOrder.T (45568%num))) choices phase path (DAF.ConnectionBody (41695%num)) store types (Logic.eq_refl true)) in Value.
+ rewrite (firrtl.LoFormalExpr.LoFormalExpr.invalid_free_value (@Eprim_unop VarOrder.T (Uextr 63 0) (@Eref VarOrder.T (45568%num))) choices phase path (firrtl.LoFormalExpr.LoFormalExpr.ConnectionBody (41695%num)) store types (Logic.eq_refl true)) in Value.
  have Equal := Some_inj Value. subst word.
  change (Store.acc (41695%num) store = DAC.fit (TE.vtyp (41695%num) types)
  (extract 63 0 (Store.acc (45568%num) store))) in Sink.

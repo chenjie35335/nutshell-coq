@@ -5,20 +5,20 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require SUBSelectedSourceFields SUBInstructionClassDecode SUBFunctionFaultClear CSRProofSupportMscratchCapturedIssue RecordedIssueRightFields CSRRegisterSourceKindRoute MscratchInstructionFields.
 Module SUBRecordedIssueFields.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module D:=SUBInstructionClassDecode.SUBInstructionClassDecode.
-Module R:=DUTRawSourceKinds.DUTRawSourceKinds.
+
+
+
+
 Local Opaque NutCoreModel.lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env.
 Theorem same_owner_left_fields choices cycle states tokens stores previous inputs
- (dut:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)previous inputs states)owner:
+ (dut:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)previous inputs states)owner:
  EXFunctionHistory.EXFunctionHistory.origin_history choices cycle states tokens stores ->
  EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token tokens=Some owner ->
- Store.acc 41539%num(A.lane_store dut)=from_nat 7 8 ->
- D.pattern(Store.acc 7678%num(A.lane_store dut)) ->
+ Store.acc 41539%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store dut)=from_nat 7 8 ->
+ NutProof.SUBInstructionClassDecode.SUBInstructionClassDecode.pattern(Store.acc 7678%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store dut)) ->
  exists issue,stores owner=Some issue /\
  Store.acc 8103%num issue=[::false] /\
- Store.acc 8099%num issue=extract 19 15(Store.acc 7678%num(A.lane_store dut)).
+ Store.acc 8099%num issue=extract 19 15(Store.acc 7678%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store dut)).
 Proof.
  move=>History Owner Operation Pattern.
  have[issue[enqueue[second[source[At[Issue[Earlier[Capture[Word[Function[Kind Index]]]]]]]]]]]:=
@@ -26,13 +26,13 @@ Proof.
  rewrite Word in Pattern. apply(proj1(SUBSelectedSourceFields.SUBSelectedSourceFields.pattern_fit _))in Pattern.
  rewrite Operation in Function.
  destruct Capture as[older[samples[past[prior[capture[Prefix[Same[position[Position Event]]]]]]]]]. subst source.
- have FunctionSource:LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.input_id second)(A.lane_store capture))=from_nat 7 8 by symmetry;exact Function.
+ have FunctionSource:LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.input_id second)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store capture))=from_nat 7 8 by symmetry;exact Function.
  rewrite(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.fitted_input_function capture second)in FunctionSource.
- have PatternSource:D.pattern(Store.acc(DUTRawRegisterSource.DUTRawRegisterSource.instruction second)(A.lane_store capture))by exact Pattern.
+ have PatternSource:NutProof.SUBInstructionClassDecode.SUBInstructionClassDecode.pattern(Store.acc(DUTRawRegisterSource.DUTRawRegisterSource.instruction second)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store capture))by exact Pattern.
  have Clear:=SUBFunctionFaultClear.SUBFunctionFaultClear.selected_sub_fault_clear capture second FunctionSource.
- have Class:=D.actual_class capture second PatternSource Clear.
- have ActualKind:R.kind1 second(A.lane_store capture)=false.
- { rewrite /R.kind1 Class /SourceKindTableSemantics.SourceKindTableSemantics.pc_source. by rewrite andbF. }
+ have Class:=NutProof.SUBInstructionClassDecode.SUBInstructionClassDecode.actual_class capture second PatternSource Clear.
+ have ActualKind:NutProof.DUTRawSourceKinds.DUTRawSourceKinds.kind1 second(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store capture)=false.
+ { rewrite /NutProof.DUTRawSourceKinds.DUTRawSourceKinds.kind1 Class /SourceKindTableSemantics.SourceKindTableSemantics.pc_source. by rewrite andbF. }
  have [ActualIndex _]:=SUBSelectedSourceFields.SUBSelectedSourceFields.actual_source_fields capture second PatternSource FunctionSource.
  rewrite ActualKind in Kind. rewrite ActualIndex in Index.
  exists issue. split;first exact At. split;first exact Kind.
@@ -42,14 +42,14 @@ Proof.
 Qed.
 Print Assumptions same_owner_left_fields.
 Theorem same_owner_right_fields choices cycle states tokens stores previous inputs
- (dut:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)previous inputs states)owner:
+ (dut:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)previous inputs states)owner:
  EXFunctionHistory.EXFunctionHistory.origin_history choices cycle states tokens stores ->
  EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token tokens=Some owner ->
- Store.acc 41539%num(A.lane_store dut)=from_nat 7 8 ->
- D.pattern(Store.acc 7678%num(A.lane_store dut)) ->
+ Store.acc 41539%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store dut)=from_nat 7 8 ->
+ NutProof.SUBInstructionClassDecode.SUBInstructionClassDecode.pattern(Store.acc 7678%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store dut)) ->
  exists issue,stores owner=Some issue /\
  Store.acc 8102%num issue=[::false] /\
- Store.acc 8098%num issue=extract 24 20(Store.acc 7678%num(A.lane_store dut)).
+ Store.acc 8098%num issue=extract 24 20(Store.acc 7678%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store dut)).
 Proof.
  move=>History Owner Operation Pattern.
  have[issue[enqueue[second[source[At[Issue[Earlier[Capture[Word[Function[Kind Index]]]]]]]]]]]:=
@@ -57,13 +57,13 @@ Proof.
  rewrite Word in Pattern. apply(proj1(SUBSelectedSourceFields.SUBSelectedSourceFields.pattern_fit _))in Pattern.
  rewrite Operation in Function.
  destruct Capture as[older[samples[past[prior[capture[Prefix[Same[position[Position Event]]]]]]]]]. subst source.
- have FunctionSource:LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.input_id second)(A.lane_store capture))=from_nat 7 8 by symmetry;exact Function.
+ have FunctionSource:LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.input_id second)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store capture))=from_nat 7 8 by symmetry;exact Function.
  rewrite(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.fitted_input_function capture second)in FunctionSource.
- have PatternSource:D.pattern(Store.acc(DUTRawRegisterSource.DUTRawRegisterSource.instruction second)(A.lane_store capture))by exact Pattern.
+ have PatternSource:NutProof.SUBInstructionClassDecode.SUBInstructionClassDecode.pattern(Store.acc(DUTRawRegisterSource.DUTRawRegisterSource.instruction second)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store capture))by exact Pattern.
  have Clear:=SUBFunctionFaultClear.SUBFunctionFaultClear.selected_sub_fault_clear capture second FunctionSource.
- have Class:=D.actual_class capture second PatternSource Clear.
- have ActualKind:R.kind2 second(A.lane_store capture)=false.
- { by rewrite /R.kind2 Class /SourceKindTableSemantics.SourceKindTableSemantics.immediate_source. }
+ have Class:=NutProof.SUBInstructionClassDecode.SUBInstructionClassDecode.actual_class capture second PatternSource Clear.
+ have ActualKind:NutProof.DUTRawSourceKinds.DUTRawSourceKinds.kind2 second(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store capture)=false.
+ { by rewrite /NutProof.DUTRawSourceKinds.DUTRawSourceKinds.kind2 Class /SourceKindTableSemantics.SourceKindTableSemantics.immediate_source. }
  have [_ ActualIndex]:=SUBSelectedSourceFields.SUBSelectedSourceFields.actual_source_fields capture second PatternSource FunctionSource.
  rewrite ActualKind in Kind. rewrite ActualIndex in Index.
  exists issue. split;first exact At. split;first exact Kind.

@@ -6,15 +6,15 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import ActualFlatEdgeView DUTMemoryReportFlagsEdge DUTMemoryReportQueueView
  MemoryQueueControlEdge MemoryQueueOccupancy MemoryQueueStateCarry MemoryQueueControlBindings.
 Module DUTMemoryReportQueueEvent.
-Module C := LoCircuit.LoCircuit.
-Module V := ActualFlatEdgeView.ActualFlatEdgeView.
+
+
 Definition reported q response r w := match q with
  | MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue=>response && r
  | MemoryQueueControlEdge.MemoryQueueControlEdge.StoreQueue=>response && negb r && w end.
 Theorem actual_accepted_report q choices p0 p1 older i0 s0 i1 s1
- (before:V.edge_view choices p0 older i0 s0) (after:V.edge_view choices p1 s0 i1 s1) :
+ (before:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 s0) (after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 s0 i1 s1) :
  exists e d f r w,
- let s:=C.current_values (V.view_state after) in
+ let s:=firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after) in
  let response:=negb (is_zero (Store.acc (1808%num) s)) in
  Store.acc (13%num) s=[::r] /\ Store.acc (11%num) s=[::w] /\
  Store.acc (MemoryQueueControlEdge.MemoryQueueControlEdge.enq_reg q) s=[::e] /\
@@ -27,8 +27,8 @@ Proof.
  have [r [w Flags]] := DUTMemoryReportFlagsEdge.DUTMemoryReportFlagsEdge.successful_flag_edge choices p0 p1 older i0 s0 i1 s1 before after.
  cbn zeta in Flags. destruct Flags as [Vr [Vw [Nr [Nw [ReportR ReportW]]]]].
  have [Load Store] := DUTMemoryReportQueueView.DUTMemoryReportQueueView.actual_report_to_queue choices p1 s0 i1 s1 after _ _ ReportR ReportW.
- have Input : Store.acc (MemoryQueueControlEdge.MemoryQueueControlEdge.input_valid q) (C.current_values (V.view_state after))=
- [::reported q (negb (is_zero (Store.acc (1808%num) (C.current_values (V.view_state after))))) r w].
+ have Input : Store.acc (MemoryQueueControlEdge.MemoryQueueControlEdge.input_valid q) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))=
+ [::reported q (negb (is_zero (Store.acc (1808%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))))) r w].
  { destruct q; assumption. }
  have [e [d [f [iv [ready Control]]]]] := MemoryQueueControlEdge.MemoryQueueControlEdge.successful_control_edge q choices p0 p1 older i0 s0 i1 s1 before after.
  cbn zeta in Control. destruct Control as [Ve [Vd [Vf [FE [FD Rest]]]]].

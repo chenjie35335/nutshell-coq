@@ -5,12 +5,12 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require DUTBitwiseImmediateI JALInstructionClasses JALCaptureFunctionFields JALPatternBits DUTDecodedInstructionSources DUTRawDecodedImmediate.
 Module JALSelectedImmediate.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module D:=JALInstructionClasses.JALInstructionClasses.
-Module R:=DUTRawRegisterSource.DUTRawRegisterSource.
-Module S:=DUTDecodedInstructionSources.DUTDecodedInstructionSources.
+
+
+
+
+
+
 Lemma normal_j_lookup second store :
  DUTClassBitPatternTags.DUTClassBitPatternTags.effective_class second store=7 ->
  DUTRawRegisterSource.DUTRawRegisterSource.is_compressed second store=false ->
@@ -34,14 +34,14 @@ Proof.
  have Keep:=low_size word. have Size:size word=64:=DUTImmediatePayloadExpressions.DUTImmediatePayloadExpressions.size_word_50201 _.
  rewrite Size in Keep. rewrite Keep /word DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_j_value. reflexivity.
 Qed.
-Theorem actual_immediate {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states):
- D.pattern(Store.acc 3388%num(A.lane_store view)) ->
- C.fit(Fuint 3)(Store.acc 3347%num(A.lane_store view))=from_nat 3 0 ->
- Store.acc 3333%num(A.lane_store view)=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_j(R.instruction_word false(A.lane_store view)).
+Theorem actual_immediate {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
+ NutProof.JALInstructionClasses.JALInstructionClasses.pattern(Store.acc 3388%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ firrtl.LoCircuit.LoCircuit.fit(Fuint 3)(Store.acc 3347%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 3 0 ->
+ Store.acc 3333%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_j(NutProof.DUTRawRegisterSource.DUTRawRegisterSource.instruction_word false(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=>Pattern Unit.
  have[Clear _]:=JALCaptureFunctionFields.JALCaptureFunctionFields.fitted_input_fu_zero_branch_bit view Pattern Unit.
- have Class:=D.actual_class view false Pattern Clear.
+ have Class:=NutProof.JALInstructionClasses.JALInstructionClasses.actual_class view false Pattern Clear.
  have Plain:=JALPatternBits.JALPatternBits.noncompressed false _ Pattern.
  rewrite(DUTRawDecodedImmediate.DUTRawDecodedImmediate.actual_immediate view false).
  apply normal_j_lookup;[exact Class|exact Plain].

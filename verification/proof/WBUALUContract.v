@@ -51,11 +51,11 @@ Proof.
  have E5 : dut_add64_node_equation choices phase [::] types (OX_C.current_values state) lo_module_0_stmt_55756.
  { apply (proj1 (List.Forall_forall _ _) Nodes).
    unfold wbu_alu_selection_statements; repeat (first [left; reflexivity | right]). }
- have T0 := proj1 E0. cbn [DAL.type_of_fexpr] in T0. rewrite T7863 in T0.
- have T1 := proj1 E1. cbn [DAL.type_of_fexpr] in T1. rewrite T7862 T0 in T1.
- have T2 := proj1 E2. cbn [DAL.type_of_fexpr] in T2. rewrite T7861 T1 in T2.
- have T3 := proj1 E3. cbn [DAL.type_of_fexpr] in T3. rewrite T7860 T2 in T3.
- have T4 := proj1 E4. cbn [DAL.type_of_fexpr] in T4. rewrite T7859 T3 in T4.
+ have T0 := proj1 E0. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T0. rewrite T7863 in T0.
+ have T1 := proj1 E1. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T1. rewrite T7862 T0 in T1.
+ have T2 := proj1 E2. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T2. rewrite T7861 T1 in T2.
+ have T3 := proj1 E3. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T3. rewrite T7860 T2 in T3.
+ have T4 := proj1 E4. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T4. rewrite T7859 T3 in T4.
  have SelectedLane := wbu_alu_selected_lane choices phase [::] types (OX_C.current_values state) T7879 T7863 T7862 T7861 T7860 T7859 E0 E1 E2 E3 E4 Selected.
  have OutputNode := wbu_uint64_node_ref choices phase [::] types (OX_C.current_values state) (8610%num) (8612%num) E5 T4.
  have C8024 : OX_X.final_connection_equation choices phase [::] types (OX_C.current_values state) (8024%num) (@Eref VarOrder.T (8610%num)).

@@ -8,7 +8,7 @@ From NutProof Require Import NutCoreModel NutCoreStatic DUTRFSharedMetadata
 From NutProof Require Import DUTRFSharedPositionCertificates.
 Module DUTRFSharedFrameCertificates.
 Include DUTRFSharedPositionCertificates.DUTRFSharedPositionCertificates.
-Local Opaque lo_module_0_stmts C.pending C.reg_ids C.type_env nut_initial_known nut_pending M.lanes.
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.reg_ids firrtl.LoCircuit.LoCircuit.type_env nut_initial_known nut_pending NutProof.DUTRFSharedMetadata.DUTRFSharedMetadata.lanes.
 Lemma position_scan_nth offset ss index :
  position_scan offset ss = true -> Nat.lt index (size ss) ->
  position_check (offset + index) (nth (@Sskip VarOrder.T) ss index) = true.
@@ -30,46 +30,46 @@ Proof.
  by rewrite add0n in Check.
 Qed.
 Lemma declaration_position_unique p position reg :
- List.In p M.lanes -> position_check position (@Sreg VarOrder.T reg) = true ->
- rid reg = P.rf_register p -> position = declaration_position p.
+ List.In p NutProof.DUTRFSharedMetadata.DUTRFSharedMetadata.lanes -> position_check position (@Sreg VarOrder.T reg) = true ->
+ rid reg = NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p -> position = declaration_position p.
 Proof.
  move=> Member Checked Same.
- have One := N.all_list_member _ _ _ _ Checked Member.
+ have One := firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ Checked Member.
  rewrite Same eqxx /= in One. exact (eqP One).
 Qed.
 Lemma connection_position_unique p position sink body :
- List.In p M.lanes -> position_check position (@Sfcnct VarOrder.T sink body) = true ->
- sink = P.rf_register p -> position = drive_position p.
+ List.In p NutProof.DUTRFSharedMetadata.DUTRFSharedMetadata.lanes -> position_check position (@Sfcnct VarOrder.T sink body) = true ->
+ sink = NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p -> position = drive_position p.
 Proof.
  move=> Member Checked Same.
- have One := N.all_list_member _ _ _ _ Checked Member.
+ have One := firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ Checked Member.
  rewrite Same eqxx /= in One. exact (eqP One).
 Qed.
 Lemma invalid_position_unique p position sink :
- List.In p M.lanes -> position_check position (@Sinvalid VarOrder.T sink) = true ->
- sink = P.rf_register p -> position = drive_position p.
+ List.In p NutProof.DUTRFSharedMetadata.DUTRFSharedMetadata.lanes -> position_check position (@Sinvalid VarOrder.T sink) = true ->
+ sink = NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p -> position = drive_position p.
 Proof.
  move=> Member Checked Same.
- have One := N.all_list_member _ _ _ _ Checked Member.
+ have One := firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ Checked Member.
  rewrite Same eqxx /= in One. exact (eqP One).
 Qed.
 
-Theorem lane_declaration_frames p : List.In p M.lanes ->
- all (R.reg_outside (P.rf_register p)) (take (declaration_position p) lo_module_0_stmts) = true /\
- all (R.reg_outside (P.rf_register p)) (drop (declaration_position p).+1 lo_module_0_stmts) = true.
+Theorem lane_declaration_frames p : List.In p NutProof.DUTRFSharedMetadata.DUTRFSharedMetadata.lanes ->
+ all (NutProof.LoRFRegisterFacts.LoRFRegisterFacts.reg_outside (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p)) (take (declaration_position p) lo_module_0_stmts) = true /\
+ all (NutProof.LoRFRegisterFacts.LoRFRegisterFacts.reg_outside (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p)) (drop (declaration_position p).+1 lo_module_0_stmts) = true.
 Proof.
- move=> Member. apply (I.outside_except_index_frames C.stmt (@Sskip VarOrder.T)).
+ move=> Member. apply (NutProof.IndexedRegisterFrames.IndexedRegisterFrames.outside_except_index_frames firrtl.LoCircuit.LoCircuit.stmt (@Sskip VarOrder.T)).
  intros index Bound Different.
  have Check := actual_position_check index Bound.
  destruct (nth (@Sskip VarOrder.T) lo_module_0_stmts index) eqn:At;
-   rewrite ?At; cbn [R.reg_outside]; try reflexivity.
+   rewrite ?At; cbn [NutProof.LoRFRegisterFacts.LoRFRegisterFacts.reg_outside]; try reflexivity.
  apply/negP => /eqP Same. apply Different.
  apply (declaration_position_unique p index _ Member Check). symmetry. exact Same.
 Qed.
-Theorem lane_drive_tail_frame p : List.In p M.lanes ->
- all (register_outside (P.rf_register p)) (drop (drive_position p).+1 lo_module_0_stmts) = true.
+Theorem lane_drive_tail_frame p : List.In p NutProof.DUTRFSharedMetadata.DUTRFSharedMetadata.lanes ->
+ all (register_outside (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p)) (drop (drive_position p).+1 lo_module_0_stmts) = true.
 Proof.
- move=> Member. apply (I.outside_after_index_frame C.stmt (@Sskip VarOrder.T)).
+ move=> Member. apply (NutProof.IndexedRegisterFrames.IndexedRegisterFrames.outside_after_index_frame firrtl.LoCircuit.LoCircuit.stmt (@Sskip VarOrder.T)).
  intros index Bound Later.
  have Check := actual_position_check index Bound.
  destruct (nth (@Sskip VarOrder.T) lo_module_0_stmts index) eqn:At;
@@ -81,16 +81,16 @@ Proof.
    have Equal := invalid_position_unique p index _ Member Check (esym Same).
    lia.
 Qed.
-Lemma lane_initial_known p : List.In p M.lanes -> P.rf_register p \in nut_initial_known.
+Lemma lane_initial_known p : List.In p NutProof.DUTRFSharedMetadata.DUTRFSharedMetadata.lanes -> NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p \in nut_initial_known.
 Proof.
- move=> Member. exact (N.all_list_member _ _ _ _ all_lanes_initial_known_certificate Member).
+ move=> Member. exact (firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ all_lanes_initial_known_certificate Member).
 Qed.
-Theorem lane_pending_frame p : List.In p M.lanes ->
- all (E.outside_targets (P.rf_register p)) nut_pending = true.
+Theorem lane_pending_frame p : List.In p NutProof.DUTRFSharedMetadata.DUTRFSharedMetadata.lanes ->
+ all (firrtl.LoFormalExecutionFacts.LoFormalExecutionFacts.outside_targets (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p)) nut_pending = true.
 Proof.
- move=> Member. apply N.outside_targets_from_absent. move=> Target.
- exact (nut_pending_targets_disjoint_initial_known (P.rf_register p) Target
-   (N.mem_to_list_in _ _ (lane_initial_known p Member))).
+ move=> Member. apply firrtl.LoFormalNodeEquations.LoFormalNodeEquations.outside_targets_from_absent. move=> Target.
+ exact (nut_pending_targets_disjoint_initial_known (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register p) Target
+   (firrtl.LoFormalNodeEquations.LoFormalNodeEquations.mem_to_list_in _ _ (lane_initial_known p Member))).
 Qed.
 Print Assumptions all_lane_positions_certificate.
 Print Assumptions lane_declaration_frames.

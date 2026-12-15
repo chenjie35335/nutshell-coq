@@ -5,10 +5,10 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require ADDCaptureWritebackFields.
 Module ADDCaptureZeroDestination.
-Module D:=ADDInstructionClassDecode.ADDInstructionClassDecode.
+
 Theorem actual_zero_destination {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
- D.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ NutProof.ADDInstructionClassDecode.ADDInstructionClassDecode.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
  extract 11 7(Store.acc 48390%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=zeros 5 ->
  Store.acc 3342%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=zeros 5.
 Proof.

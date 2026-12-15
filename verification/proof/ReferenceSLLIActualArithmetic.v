@@ -6,24 +6,24 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel DUTAdd64Cone OriginalX0Assertion LoExpressionFacts.
 From NutProof Require ReferenceSLLIActualBindings ReferenceRFIndexedRead ReferenceBitwiseImmediatePaths ReferenceSLLActualArithmetic.
 Module ReferenceSLLIActualArithmetic.
-Module B:=ReferenceSLLIActualBindings.ReferenceSLLIActualBindings.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
+
+
+
 Local Opaque lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env TE.vtyp.
-Lemma equation {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states) n st:
- n<size B.statements ->nth (@Sskip VarOrder.T) B.statements n=st ->
- dut_add64_node_equation choices phase [::](V.view_types view)(L.lane_store view) st.
+Lemma equation {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) n st:
+ n<size NutProof.ReferenceSLLIActualBindings.ReferenceSLLIActualBindings.statements ->nth (@Sskip VarOrder.T) NutProof.ReferenceSLLIActualBindings.ReferenceSLLIActualBindings.statements n=st ->
+ dut_add64_node_equation choices phase [::](NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view) st.
 Proof.
  move=>Bound Select. have Member:List.In st(LoCircuit.LoCircuit.pending lo_module_0_stmts).
- { apply B.pending. rewrite -Select. exact(nth_list_member _ (@Sskip VarOrder.T) B.statements n Bound). }
+ { apply NutProof.ReferenceSLLIActualBindings.ReferenceSLLIActualBindings.pending. rewrite -Select. exact(nth_list_member _ (@Sskip VarOrder.T) NutProof.ReferenceSLLIActualBindings.ReferenceSLLIActualBindings.statements n Bound). }
  have Tag:ActualSelectedNodeEquations.ActualSelectedNodeEquations.is_node st=true.
- { rewrite -Select. apply (LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ B.source_nodes). exact(nth_list_member _ (@Sskip VarOrder.T)B.statements n Bound). }
+ { rewrite -Select. apply (LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ NutProof.ReferenceSLLIActualBindings.ReferenceSLLIActualBindings.source_nodes). exact(nth_list_member _ (@Sskip VarOrder.T)NutProof.ReferenceSLLIActualBindings.ReferenceSLLIActualBindings.statements n Bound). }
  destruct st;try discriminate Tag.
- exact(V.view_nodes view _ _ Member).
+ exact(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view _ _ Member).
 Qed.
 Definition calculate:=ReferenceSLLActualArithmetic.ReferenceSLLActualArithmetic.calculate.
-Theorem actual_value {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states):
- Store.acc 30181%num(L.lane_store view)=calculate(Store.acc 20102%num(L.lane_store view))(Store.acc 23896%num(L.lane_store view)).
+Theorem actual_value {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
+ Store.acc 30181%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=calculate(Store.acc 20102%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))(Store.acc 23896%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  have E0:=equation view 0 lo_module_0_stmt_35501 Logic.eq_refl Logic.eq_refl.
  have E1:=equation view 1 lo_module_0_stmt_35502 Logic.eq_refl Logic.eq_refl.
@@ -36,14 +36,14 @@ Proof.
  have[T2 V2]:=dut_add64_node_legacy_value _ _ _ _ _ _ _ E2 Logic.eq_refl.
  have[T3 V3]:=dut_add64_node_legacy_value _ _ _ _ _ _ _ E3 Logic.eq_refl.
  cbn[LoFirrtl.type_of_fexpr]in T0,V0. rewrite ?RT in T0,V0.
- change(Store.acc 30183%num(L.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 6)(extract 5 0(Store.acc 23896%num(L.lane_store view))))in V0.
+ change(Store.acc 30183%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 6)(extract 5 0(Store.acc 23896%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))))in V0.
  have Extract:forall n word,extract n 0 word=low n.+1 word by move=>n word;rewrite -(@low_as_extract n.+1 word Logic.eq_refl).
  rewrite Extract dut_fit_uint_low low_low in V0;last reflexivity.
  cbn[LoFirrtl.type_of_fexpr]in T1,V1. rewrite LT ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref in V1. rewrite LT in T1.
  rewrite LoExpressionFacts.value_binary in V2. cbn[LoFirrtl.type_of_fexpr]in T2,V2. rewrite T1 T0 in T2,V2.
  rewrite !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref V1 V0 dut_fit_uint_low in V2.
  cbn[LoFirrtl.type_of_fexpr]in V3.
- change(Store.acc 30181%num(L.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 64)(extract 63 0(Store.acc 30182%num(L.lane_store view))))in V3.
+ change(Store.acc 30181%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 64)(extract 63 0(Store.acc 30182%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))))in V3.
  rewrite V3 Extract V2 !dut_fit_uint_low !low_low;try reflexivity.
  all:repeat constructor.
 Qed.

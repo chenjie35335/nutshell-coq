@@ -5,8 +5,8 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require RFPhaseCorrespondence ActualReferenceReset CheckerCRegisterAddReferenceEffect CRegisterAddReferenceReads.
 Module RFPhaseCRegisterAddWritebackLocalStep.
-Module F:=CRegisterAddReferenceFactors.CRegisterAddReferenceFactors.
-Module Row:=ReferenceCRegisterAddRowEffect.ReferenceCRegisterAddRowEffect.
+
+
 Import ReferenceRFActiveEffect.ReferenceRFActiveEffect.
 Local Opaque NutCoreModel.lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env TE.vtyp.
 Lemma lane_bound p : List.In p DUTRFSharedMetadata.DUTRFSharedMetadata.lanes -> ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_index p < 32.
@@ -26,12 +26,12 @@ Theorem add_step choices k older i0 s0 i1 s1 tokens stores events
  ledger_history choices k s0 tokens stores events ->
  LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle k.+1)1[::NutCoreModel.lo_module_0]0%num[::]s0 i1 false=Some s1 ->
  EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token(EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k(ActualRegisterLane.ActualRegisterLane.lane_store before)tokens)=Some owner ->
- is_zero(Store.acc(F.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store after))=false ->
+ is_zero(Store.acc(NutProof.CRegisterAddReferenceFactors.CRegisterAddReferenceFactors.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store after))=false ->
  is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store after))=true ->
  (is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store before))=true -> RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(ActualFlatEdgeView.ActualFlatEdgeView.view_state before)) ->
  Store.acc 8029%num(ActualRegisterLane.ActualRegisterLane.lane_store before)=[::true] ->
  Store.acc 8027%num(ActualRegisterLane.ActualRegisterLane.lane_store before)=Store.acc 15936%num(ActualRegisterLane.ActualRegisterLane.lane_store after) ->
- Store.acc 8025%num(ActualRegisterLane.ActualRegisterLane.lane_store before)=LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc(Row.data op)(ActualRegisterLane.ActualRegisterLane.lane_store after)) ->
+ Store.acc 8025%num(ActualRegisterLane.ActualRegisterLane.lane_store before)=LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc(NutProof.ReferenceCRegisterAddRowEffect.ReferenceCRegisterAddRowEffect.data op)(ActualRegisterLane.ActualRegisterLane.lane_store after)) ->
  RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(ActualFlatEdgeView.ActualFlatEdgeView.view_state after).
 Proof.
  move=>History Evaluate Slot Active Reset IH Write Destination Data.

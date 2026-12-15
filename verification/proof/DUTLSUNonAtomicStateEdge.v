@@ -5,38 +5,38 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalNodeEquations LoFormalExecutionFacts.
 From NutProof Require Import NutCoreModel NutCoreStatic ActualFlatEdgeView ActualRegisterLane DUTLSUOwnerStateBindings DUTLSUNonAtomicIdle DUTLSUNonAtomicInput.
 Module DUTLSUNonAtomicStateEdge.
-Module V := ActualFlatEdgeView.ActualFlatEdgeView.
-Module C := LoCircuit.LoCircuit.
+
+
 Lemma initial_known l : DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.reg l \in nut_initial_known.
 Proof. destruct l; vm_compute; reflexivity. Qed.
 Lemma pending_frame l : all (LoFormalExecutionFacts.LoFormalExecutionFacts.outside_targets
- (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.reg l)) (C.pending lo_module_0_stmts).
+ (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.reg l)) (firrtl.LoCircuit.LoCircuit.pending lo_module_0_stmts).
 Proof.
  apply LoFormalNodeEquations.LoFormalNodeEquations.outside_targets_from_absent. move=> Member.
  exact (nut_pending_targets_disjoint_initial_known _ Member
  (LoFormalNodeEquations.LoFormalNodeEquations.mem_to_list_in _ _ (initial_known l))).
 Qed.
-Local Opaque lo_module_0_stmts C.reg_ids C.pending C.type_env TE.vtyp.
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.reg_ids firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.type_env TE.vtyp.
 Lemma current_carry choices p0 p1 older i0 s0 i1 s1
- (before:V.edge_view choices p0 older i0 s0) (after:V.edge_view choices p1 s0 i1 s1) l :
- Store.acc (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.reg l) (C.current_values (V.view_state after)) =
- Store.acc (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.reg l) (C.next_registers (V.view_state before)).
+ (before:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 s0) (after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 s0 i1 s1) l :
+ Store.acc (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.reg l) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after)) =
+ Store.acc (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.reg l) (firrtl.LoCircuit.LoCircuit.next_registers (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state before)).
 Proof.
  have Carry := ActualRegisterLane.ActualRegisterLane.lane_current_carry after
  (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.reg l) (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.width l)
  (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.clock l)
  (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.decl_prefix l)
  (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.decl_suffix l)
- (V.view_state before) (V.view_root before)
+ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state before) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_root before)
  (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.decl_split l)
  (DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.decl_after l) (pending_frame l).
  exact Carry.
 Qed.
 Theorem idle_next {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) b0 b1 b2 b3 b4 b6 :
- Store.acc (44938%num) (C.current_values (V.view_state view))=[::false;false;false] ->
- Store.acc (41569%num) (C.current_values (V.view_state view))=[::b0;b1;b2;b3;b4;false;b6] ->
- Store.acc (44938%num) (C.next_registers (V.view_state view))=[::false;false;false].
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) b0 b1 b2 b3 b4 b6 :
+ Store.acc (44938%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::false;false;false] ->
+ Store.acc (41569%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::b0;b1;b2;b3;b4;false;b6] ->
+ Store.acc (44938%num) (firrtl.LoCircuit.LoCircuit.next_registers (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::false;false;false].
 Proof.
  move=> Idle Func.
  have [A [LR SC]] := DUTLSUNonAtomicInput.DUTLSUNonAtomicInput.non_atomic_requests choices phase previous inputs states view b0 b1 b2 b3 b4 b6 Func.
@@ -62,10 +62,10 @@ Proof.
  inversion Value; subst word; exact Next.
 Qed.
 Theorem idle_preserved choices p0 p1 older i0 s0 i1 s1
- (before:V.edge_view choices p0 older i0 s0) (after:V.edge_view choices p1 s0 i1 s1) b0 b1 b2 b3 b4 b6 :
- Store.acc (44938%num) (C.current_values (V.view_state before))=[::false;false;false] ->
- Store.acc (41569%num) (C.current_values (V.view_state before))=[::b0;b1;b2;b3;b4;false;b6] ->
- Store.acc (44938%num) (C.current_values (V.view_state after))=[::false;false;false].
+ (before:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 s0) (after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 s0 i1 s1) b0 b1 b2 b3 b4 b6 :
+ Store.acc (44938%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state before))=[::false;false;false] ->
+ Store.acc (41569%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state before))=[::b0;b1;b2;b3;b4;false;b6] ->
+ Store.acc (44938%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state after))=[::false;false;false].
 Proof.
  move=> Idle Func.
  rewrite (current_carry _ _ _ _ _ _ _ _ before after DUTLSUOwnerStateBindings.DUTLSUOwnerStateBindings.OwnerState).

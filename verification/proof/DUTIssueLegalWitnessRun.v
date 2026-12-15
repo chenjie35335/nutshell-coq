@@ -5,11 +5,11 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require Import NutCoreModel OriginalX0Assertion DUTQueueLegalWitnessRun DUTQueuePacketOriginIssue DUTQueueFunctionOriginIssue DUTQueueIssueOrigin DUTQueueOriginView DUTQueueNoSecondCapture.
 Module DUTIssueLegalWitnessRun.
-Module S:=LoRunPrefixSamples.LoRunPrefixSamples.
-Module H:=DUTQueuePacketOriginHistory.DUTQueuePacketOriginHistory.
+
+
 Theorem execute_issue_legal_source choices inputs initial sample samples future final :
- S.samples inputs=(sample::samples)++future ->
- OX_R.eval_module choices OX_F.Initial 1 [::lo_module_0] (0%num) [::] [::] (head (OX_C.zero_sample lo_module_0_ports) (S.samples inputs)) true=Some initial ->
+ NutProof.LoRunPrefixSamples.LoRunPrefixSamples.samples inputs=(sample::samples)++future ->
+ OX_R.eval_module choices OX_F.Initial 1 [::lo_module_0] (0%num) [::] [::] (head (OX_C.zero_sample lo_module_0_ports) (NutProof.LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)) true=Some initial ->
  lo_assumptions_along choices inputs ->
  OX_R.execute_samples choices 0 [::lo_module_0] (0%num) (sample::samples) initial=Some final ->
  exists state,OX_C.state_at [::] final=Some state /\

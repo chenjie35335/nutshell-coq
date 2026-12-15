@@ -15,7 +15,7 @@ Theorem adder_contract choices phase path te s left right :
   Store.acc (41619%num) s = left -> Store.acc (41618%num) s = right ->
   size left = 64%nat -> size right = 64%nat ->
   Store.acc (45863%num) s = [::false] /\
-  Store.acc (45791%num) s = DAL.addB_ext left right /\
+  Store.acc (45791%num) s = firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext left right /\
   to_Zpos (low 64 (Store.acc (45791%num) s)) =
     ((to_Zpos left + to_Zpos right) mod 2 ^ 64)%Z.
 Proof.
@@ -46,18 +46,18 @@ Proof.
   have [T7 V7] := dut_add64_node_legacy_value choices phase path te s _ _ H7 (Logic.eq_refl true).
   change (TE.vtyp (45868%num) te = Fuint 1) in T0.
   change (Store.acc (45868%num) s = DAC.fit (Fuint 1)
-    (DAL.eunop_op (Uextr 6 6) (TE.vtyp (41617%num) te) (Store.acc (41617%num) s))) in V0.
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Uextr 6 6) (TE.vtyp (41617%num) te) (Store.acc (41617%num) s))) in V0.
   rewrite FuncType Selected in V0.
   change (Store.acc (45868%num) s = [::true]) in V0.
   change (TE.vtyp (45863%num) te = Fuint 1) in T1.
   change (Store.acc (45863%num) s = DAC.fit (Fuint 1)
-    (DAL.ebinop_op (Bcomp Beq) (TE.vtyp (45868%num) te) (Fuint 1)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op (Bcomp Beq) (TE.vtyp (45868%num) te) (Fuint 1)
       (Store.acc (45868%num) s) [::false])) in V1.
   rewrite T0 V0 in V1.
   change (Store.acc (45863%num) s = [::false]) in V1.
   change (TE.vtyp (45867%num) te = Fuint 1) in T2.
   change (Store.acc (45867%num) s = DAC.fit (Fuint 1)
-    (DAL.eunop_op (Uextr 0 0) (TE.vtyp (45863%num) te) (Store.acc (45863%num) s))) in V2.
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Uextr 0 0) (TE.vtyp (45863%num) te) (Store.acc (45863%num) s))) in V2.
   rewrite T1 V1 in V2.
   change (Store.acc (45867%num) s = [::false]) in V2.
   change (TE.vtyp (45866%num) te = Fuint 64) in T3.
@@ -65,48 +65,48 @@ Proof.
     (if ~~ is_zero (Store.acc (45867%num) s) then ones 64 else zeros 64)) in V3.
   rewrite V2 in V3.
   change (Store.acc (45866%num) s = zeros 64) in V3.
-  change (TE.vtyp (45865%num) te = DAL.type_of_fexpr
+  change (TE.vtyp (45865%num) te = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr
     (@Eprim_binop VarOrder.T Bxor (@Eref VarOrder.T (41618%num))
       (@Eref VarOrder.T (45866%num))) te) in T4.
-  cbn [DAL.type_of_fexpr] in T4. rewrite RightType T3 in T4.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T4. rewrite RightType T3 in T4.
   change (TE.vtyp (45865%num) te = Fuint 64) in T4.
   change (Store.acc (45865%num) s = DAC.fit
-    (DAL.type_of_fexpr (@Eprim_binop VarOrder.T Bxor
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr (@Eprim_binop VarOrder.T Bxor
       (@Eref VarOrder.T (41618%num)) (@Eref VarOrder.T (45866%num))) te)
-    (DAL.ebinop_op Bxor (TE.vtyp (41618%num) te) (TE.vtyp (45866%num) te)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Bxor (TE.vtyp (41618%num) te) (TE.vtyp (45866%num) te)
       (Store.acc (41618%num) s) (Store.acc (45866%num) s))) in V4.
-  cbn [DAL.type_of_fexpr] in V4. rewrite RightType T3 RightValue V3 in V4.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V4. rewrite RightType T3 RightValue V3 in V4.
   change (Store.acc (45865%num) s = DAC.fit (Fuint 64)
     (xorB (zext 0 right) (zext 0 (zeros 64)))) in V4.
   rewrite !zext0 in V4.
   have XorZero : xorB right (zeros 64) = right.
   { by rewrite -RightSize xorBC xor0B. }
   rewrite XorZero (dut_fit_at_width _ _ RightSize) in V4.
-  cbn [DAL.type_of_fexpr] in T5. rewrite LeftType T4 in T5.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T5. rewrite LeftType T4 in T5.
   change (TE.vtyp (45864%num) te = Fuint 65) in T5.
   change (Store.acc (45864%num) s = DAC.fit
-    (DAL.type_of_fexpr (@Eprim_binop VarOrder.T Badd
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr (@Eprim_binop VarOrder.T Badd
       (@Eref VarOrder.T (41619%num)) (@Eref VarOrder.T (45865%num))) te)
-    (DAL.ebinop_op Badd (TE.vtyp (41619%num) te) (TE.vtyp (45865%num) te)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Badd (TE.vtyp (41619%num) te) (TE.vtyp (45865%num) te)
       (Store.acc (41619%num) s) (Store.acc (45865%num) s))) in V5.
-  cbn [DAL.type_of_fexpr] in V5. rewrite LeftType T4 LeftValue V4 in V5.
-  change (Store.acc (45864%num) s = DAC.fit (Fuint 65) (DAL.addB_ext left right)) in V5.
-  cbn [DAL.type_of_fexpr] in T6. rewrite T5 T1 in T6.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V5. rewrite LeftType T4 LeftValue V4 in V5.
+  change (Store.acc (45864%num) s = DAC.fit (Fuint 65) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext left right)) in V5.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T6. rewrite T5 T1 in T6.
   change (TE.vtyp (45862%num) te = Fuint 66) in T6.
   change (Store.acc (45862%num) s = DAC.fit
-    (DAL.type_of_fexpr (@Eprim_binop VarOrder.T Badd
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr (@Eprim_binop VarOrder.T Badd
       (@Eref VarOrder.T (45864%num)) (@Eref VarOrder.T (45863%num))) te)
-    (DAL.ebinop_op Badd (TE.vtyp (45864%num) te) (TE.vtyp (45863%num) te)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Badd (TE.vtyp (45864%num) te) (TE.vtyp (45863%num) te)
       (Store.acc (45864%num) s) (Store.acc (45863%num) s))) in V6.
-  cbn [DAL.type_of_fexpr] in V6. rewrite T5 T1 V5 V1 in V6.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V6. rewrite T5 T1 V5 V1 in V6.
   change (Store.acc (45862%num) s = DAC.fit (Fuint 66)
-    (DAL.addB_ext (DAC.fit (Fuint 65) (DAL.addB_ext left right)) [::false])) in V6.
-  cbn [DAL.type_of_fexpr] in T7. rewrite T6 in T7.
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext (DAC.fit (Fuint 65) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.addB_ext left right)) [::false])) in V6.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T7. rewrite T6 in T7.
   change (TE.vtyp (45791%num) te = Fuint 65) in T7.
   change (Store.acc (45791%num) s = DAC.fit
-    (DAL.type_of_fexpr (@Eprim_unop VarOrder.T (Utail 1) (@Eref VarOrder.T (45862%num))) te)
-    (DAL.eunop_op (Utail 1) (TE.vtyp (45862%num) te) (Store.acc (45862%num) s))) in V7.
-  cbn [DAL.type_of_fexpr] in V7. rewrite T6 V6 in V7.
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr (@Eprim_unop VarOrder.T (Utail 1) (@Eref VarOrder.T (45862%num))) te)
+    (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Utail 1) (TE.vtyp (45862%num) te) (Store.acc (45862%num) s))) in V7.
+  cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in V7. rewrite T6 V6 in V7.
   change (Store.acc (45791%num) s = dut_add64_extended_path left right) in V7.
   rewrite (dut_add64_extended_path_correct _ _ LeftSize RightSize) in V7.
   split; [exact V1|]. split; [exact V7|].

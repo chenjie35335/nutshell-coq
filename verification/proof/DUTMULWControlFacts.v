@@ -7,11 +7,11 @@ From NutProof Require Import NutCoreModel DUTMULResultBindings ActualFlatEdgeVie
 From NutProof Require Import DUTMULResultTypes.
 From NutProof Require DUTMULResultFacts.
 Module DUTMULWControlFacts.
-Module F:=DUTMULResultFacts.DUTMULResultFacts.
+
 Definition frontier:=[::(41547%num,(Fuint 7,from_nat 7 8))].
 Definition fields:seq(VarOrder.T*bool):=[::(44382%num,false);(44427%num,true);(44440%num,true)].
 Lemma certificate:all(fun field=>ValueFlowTypedTargets.ValueFlowTypedTargets.check_typed_value_target field.1(Fuint 1)[::field.2]
- (ValueFlowCertificates.ValueFlowCertificates.run_value_flow frontier F.control_nodes))fields=true.
+ (ValueFlowCertificates.ValueFlowCertificates.run_value_flow frontier NutProof.DUTMULResultFacts.DUTMULResultFacts.control_nodes))fields=true.
 Proof. vm_compute. reflexivity. Qed.
 Local Opaque NutCoreModel.lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env TE.vtyp LoCircuit.LoCircuit.fit.
 Theorem control_value {choices phase previous inputs states}
@@ -22,8 +22,8 @@ Proof.
  move=>Function Member.
  have Frontiers:ValueFlowCertificates.ValueFlowCertificates.frontier_facts(ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)frontier.
  { constructor;last constructor. split;last exact Function.
-   apply(F.type7 view). cbn[DUTMULResultBindings.DUTMULResultBindings.targets7 List.In];tauto. }
- have Equations:=F.actual_nodes view F.control_nodes F.control_tags F.control_included.
+   apply(NutProof.DUTMULResultFacts.DUTMULResultFacts.type7 view). cbn[DUTMULResultBindings.DUTMULResultBindings.targets7 List.In];tauto. }
+ have Equations:=NutProof.DUTMULResultFacts.DUTMULResultFacts.actual_nodes view NutProof.DUTMULResultFacts.DUTMULResultFacts.control_nodes NutProof.DUTMULResultFacts.DUTMULResultFacts.control_tags NutProof.DUTMULResultFacts.DUTMULResultFacts.control_included.
  have Check:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ certificate Member.
  exact(proj2(ValueFlowTypedTargets.ValueFlowTypedTargets.checked_typed_value_target_sound _ _ _ _ _ choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)Frontiers Equations Check)).
 Qed.

@@ -3,7 +3,7 @@ From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
-From NutProof Require ReferenceCAndiImmediate ReferenceBitwiseImmediatePaths.
+From NutProof Require ReferenceBitwiseImmediatePaths.
 From NutProof Require ReferenceBitwiseImmediateI ImmediatePayloadNodeSemantics ImmediateExtensionSemantics DUTImmediatePayloadFormats.
 Module ReferenceCLUIImmediatePayload.
 Section Actual.

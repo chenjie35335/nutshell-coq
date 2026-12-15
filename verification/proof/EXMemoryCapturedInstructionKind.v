@@ -4,8 +4,7 @@ From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require Import NutCoreModel.
-From NutProof Require EXMemoryCapturedInstructionKindMask EXMemoryRetainedOrigin DUTMemoryFunctionSelectedKindRequest
- EXFunctionFUInputOrigin EXFunctionJointHistory DUTQueueNoSecondCapture DUTRawRegisterIndex DUTLSUInputFUClass DUTLSURequestProperties.
+From NutProof Require EXMemoryCapturedInstructionKindMask EXMemoryRetainedOrigin DUTMemoryFunctionSelectedKindRequest EXFunctionFUInputOrigin EXFunctionJointHistory DUTQueueNoSecondCapture DUTRawRegisterIndex DUTLSUInputFUClass DUTLSURequestProperties DUTLSULegalInputRun DUTMemoryReachedView.
 Module EXMemoryCapturedInstructionKind.
 Lemma reached_outer_idle choices inputs initial id source :
  LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]

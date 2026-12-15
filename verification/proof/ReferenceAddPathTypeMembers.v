@@ -3,8 +3,8 @@ From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From simplssrlib Require Import Var Store.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Import NutCoreModel FastLoEvaluation NutCoreSegmentCertificates TypeFlowCertificates ReferenceAddPathTypes ActualFlatEdgeView.
-Module RMC := LoCircuit.LoCircuit.
-Module RMV := ActualFlatEdgeView.ActualFlatEdgeView.
+
+
 
 Fixpoint type_source_has_leaf index tree : bool := match tree with
  | SCLeaf n => index == n
@@ -39,9 +39,9 @@ Definition reference_type_is_node (statement:fstmt VarOrder.T) := match statemen
 Lemma reference_add_type_nodes_tag_certificate : all reference_type_is_node reference_add_type_nodes = true.
 Proof. vm_compute. reflexivity. Qed.
 Lemma type_source_snode_pending statements sink body :
- List.In (@Snode VarOrder.T sink body) statements -> List.In (@Snode VarOrder.T sink body) (RMC.pending statements).
-Proof. move=> Member. unfold RMC.pending. apply List.filter_In. split; [exact Member|reflexivity]. Qed.
-Local Opaque lo_module_0_stmts RMC.pending reference_add_type_nodes reference_add_type_positions.
+ List.In (@Snode VarOrder.T sink body) statements -> List.In (@Snode VarOrder.T sink body) (firrtl.LoCircuit.LoCircuit.pending statements).
+Proof. move=> Member. unfold firrtl.LoCircuit.LoCircuit.pending. apply List.filter_In. split; [exact Member|reflexivity]. Qed.
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending reference_add_type_nodes reference_add_type_positions.
 Theorem reference_add_type_node_member statement :
  List.In statement reference_add_type_nodes -> List.In statement lo_module_0_stmts.
 Proof.
@@ -54,15 +54,15 @@ Proof.
  exact (type_source_nth_member (@Sskip VarOrder.T) _ _ Bound).
 Qed.
 Theorem reference_add_type_equations_in_view choices phase previous inputs states
- (view:RMV.edge_view choices phase previous inputs states) :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
  List.Forall (fun statement => match statement with
- | Snode sink body => TFN.final_node_equation choices phase [::] (RMV.view_types view)
-   (RMC.current_values (RMV.view_state view)) sink body | _ => False end) reference_add_type_nodes.
+ | Snode sink body => TFN.final_node_equation choices phase [::] (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)
+   (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)) sink body | _ => False end) reference_add_type_nodes.
 Proof.
  apply List.Forall_forall. move=> statement Member.
  have Flag := TFN.all_list_member _ _ _ statement reference_add_type_nodes_tag_certificate Member.
  destruct statement; try discriminate.
- apply (RMV.view_nodes view). apply type_source_snode_pending.
+ apply (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view). apply type_source_snode_pending.
  exact (reference_add_type_node_member _ Member).
 Qed.
 Print Assumptions reference_add_type_node_member.

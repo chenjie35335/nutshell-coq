@@ -5,10 +5,10 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require ReferenceMemoryForwardValidCore ReferenceMemoryForwardValidAlignment.
 Module ReferenceMemoryForwardValidAddress.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module C:=ReferenceMemoryForwardValidCore.ReferenceMemoryForwardValidCore.
-Module A:=ReferenceMemoryForwardValidAlignment.ReferenceMemoryForwardValidAlignment.
+
+
+
+
 Definition address_alignment (flag:VarOrder.T) store : Prop :=
  flag = 32486%num \/
  (flag = 32143%num /\ extract 0 0(Store.acc 38405%num store)=zeros 1) \/
@@ -21,29 +21,29 @@ Definition address_alignment (flag:VarOrder.T) store : Prop :=
  (flag = 28138%num /\ extract 2 0(Store.acc 37272%num store)=zeros 3).
 Definition required_alignment required store := match required with None=>True |Some flag=>address_alignment flag store end.
 Section Edge.
-Context {choices phase previous inputs states} (view:V.edge_view choices phase previous inputs states).
-Let store:=L.lane_store view.
+Context {choices phase previous inputs states} (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
+Let store:=NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view.
 Lemma aligned_flag flag : address_alignment flag store -> is_zero(Store.acc flag store)=false.
 Proof.
  unfold address_alignment. move=> Cases.
  destruct Cases as [Equal|[Case|[Case|[Case|[Case|[Case|[Case|[Case|Case]]]]]]]].
- - subst flag. rewrite (A.aligned_32486 view). reflexivity.
- - destruct Case as [Equal Aligned]. subst flag. rewrite (A.aligned_32143 view Aligned). reflexivity.
- - destruct Case as [Equal Aligned]. subst flag. rewrite (A.aligned_31784 view Aligned). reflexivity.
- - destruct Case as [Equal Aligned]. subst flag. rewrite (A.aligned_31123 view Aligned). reflexivity.
- - destruct Case as [Equal Aligned]. subst flag. rewrite (A.aligned_28806 view Aligned). reflexivity.
- - destruct Case as [Equal Aligned]. subst flag. rewrite (A.aligned_28449 view Aligned). reflexivity.
- - destruct Case as [Equal Aligned]. subst flag. rewrite (A.aligned_30587 view Aligned). reflexivity.
- - destruct Case as [Equal Aligned]. subst flag. rewrite (A.aligned_30338 view Aligned). reflexivity.
- - destruct Case as [Equal Aligned]. subst flag. rewrite (A.aligned_28138 view Aligned). reflexivity.
+ - subst flag. rewrite (NutProof.ReferenceMemoryForwardValidAlignment.ReferenceMemoryForwardValidAlignment.aligned_32486 view). reflexivity.
+ - destruct Case as [Equal Aligned]. subst flag. rewrite (NutProof.ReferenceMemoryForwardValidAlignment.ReferenceMemoryForwardValidAlignment.aligned_32143 view Aligned). reflexivity.
+ - destruct Case as [Equal Aligned]. subst flag. rewrite (NutProof.ReferenceMemoryForwardValidAlignment.ReferenceMemoryForwardValidAlignment.aligned_31784 view Aligned). reflexivity.
+ - destruct Case as [Equal Aligned]. subst flag. rewrite (NutProof.ReferenceMemoryForwardValidAlignment.ReferenceMemoryForwardValidAlignment.aligned_31123 view Aligned). reflexivity.
+ - destruct Case as [Equal Aligned]. subst flag. rewrite (NutProof.ReferenceMemoryForwardValidAlignment.ReferenceMemoryForwardValidAlignment.aligned_28806 view Aligned). reflexivity.
+ - destruct Case as [Equal Aligned]. subst flag. rewrite (NutProof.ReferenceMemoryForwardValidAlignment.ReferenceMemoryForwardValidAlignment.aligned_28449 view Aligned). reflexivity.
+ - destruct Case as [Equal Aligned]. subst flag. rewrite (NutProof.ReferenceMemoryForwardValidAlignment.ReferenceMemoryForwardValidAlignment.aligned_30587 view Aligned). reflexivity.
+ - destruct Case as [Equal Aligned]. subst flag. rewrite (NutProof.ReferenceMemoryForwardValidAlignment.ReferenceMemoryForwardValidAlignment.aligned_30338 view Aligned). reflexivity.
+ - destruct Case as [Equal Aligned]. subst flag. rewrite (NutProof.ReferenceMemoryForwardValidAlignment.ReferenceMemoryForwardValidAlignment.aligned_28138 view Aligned). reflexivity.
 Qed.
 Theorem actual_valid_from_class write guard required :
- List.In (guard,required) (C.rows write) ->
+ List.In (guard,required) (NutProof.ReferenceMemoryForwardValidCore.ReferenceMemoryForwardValidCore.rows write) ->
  is_zero(Store.acc 9772%num store)=false -> is_zero(Store.acc guard store)=false ->
- required_alignment required store -> is_zero(Store.acc(C.valid_id write) store)=false.
+ required_alignment required store -> is_zero(Store.acc(NutProof.ReferenceMemoryForwardValidCore.ReferenceMemoryForwardValidCore.valid_id write) store)=false.
 Proof.
  move=> Row Checker Guard Aligned.
- apply (C.actual_valid_from_class view write guard required Row Checker Guard).
+ apply (NutProof.ReferenceMemoryForwardValidCore.ReferenceMemoryForwardValidCore.actual_valid_from_class view write guard required Row Checker Guard).
  destruct required as [flag|]; last exact I.
  exact (aligned_flag flag Aligned).
 Qed.

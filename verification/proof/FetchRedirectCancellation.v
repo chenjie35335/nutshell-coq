@@ -6,11 +6,11 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel OriginalX0Assertion.
 From NutProof Require FetchQueueFields DUTFrontendPipelineFields DUTIBFControlFields ReferenceImmediateMuxSemantics ReferenceRFStandardSourceLeaves ParameterizedRFTransitionCone ActualFlatEdgeView ActualRegisterLane DUTFrontendPipelineHistory DUTFrontendPipelineWitness FetchQueueFIFOOrder FetchQueueOriginState FetchQueueRingAlgebra.
 Module FetchRedirectCancellation.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module M:=ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.
+
+
+
+
+
 Definition control_equation_positions := [::9593;15767;15637].
 Definition control_equation_statements : seq LoCircuit.LoCircuit.stmt := [::lo_module_0_stmt_9593;lo_module_0_stmt_15767;lo_module_0_stmt_15637].
 Lemma control_equation_slice : map (nth (@Sskip VarOrder.T) lo_module_0_stmts) control_equation_positions = control_equation_statements.
@@ -34,32 +34,32 @@ Proof.
  exact (LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ control_equation_filter Member).
 Qed.
 
-Local Opaque C.pending C.reg_ids TE.vtyp.
+Local Opaque firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.reg_ids TE.vtyp.
 Ltac pending:=apply control_equation_pending;cbn[control_equation_statements List.In];tauto.
-Theorem actual_flushes {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states):
- Store.acc 46316%num(A.lane_store view)=[::~~is_zero(Store.acc 46584%num(A.lane_store view))] /\
- Store.acc 47254%num(A.lane_store view)=[::~~is_zero(Store.acc 46584%num(A.lane_store view))] /\
- Store.acc 46488%num(A.lane_store view)=[::~~is_zero(Store.acc 46584%num(A.lane_store view))].
+Theorem actual_flushes {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
+ Store.acc 46316%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=[::~~is_zero(Store.acc 46584%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))] /\
+ Store.acc 47254%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=[::~~is_zero(Store.acc 46584%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))] /\
+ Store.acc 46488%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=[::~~is_zero(Store.acc 46584%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))].
 Proof.
- have[_ Payload]:=P.node_legacy choices phase[::] _ _ 51585%num _
- (M.equation view(74,31)51585%num(@Emux VarOrder.T(@Eref VarOrder.T 46584%num)(@Econst VarOrder.T(Fuint 4)[::true;true;true;true])(@Econst VarOrder.T(Fuint 1)[::false]))(erefl _)(erefl true))(erefl true).
- rewrite P.value_mux !P.value_ref !P.value_literal in Payload.
+ have[_ Payload]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::] _ _ 51585%num _
+ (NutProof.ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(74,31)51585%num(@Emux VarOrder.T(@Eref VarOrder.T 46584%num)(@Econst VarOrder.T(Fuint 4)[::true;true;true;true])(@Econst VarOrder.T(Fuint 1)[::false]))(erefl _)(erefl true))(erefl true).
+ rewrite NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in Payload.
  cbn[LoFirrtl.type_of_fexpr]in Payload.
- have Source:=A.lane_reference_connection view 46599%num 51585%num 4 ltac:(pending)
+ have Source:=NutProof.ActualRegisterLane.ActualRegisterLane.lane_reference_connection view 46599%num 51585%num 4 ltac:(pending)
  ltac:(apply DUTFrontendPipelineFields.DUTFrontendPipelineFields.field_type;cbn[DUTFrontendPipelineFields.DUTFrontendPipelineFields.typed_fields List.In];tauto).
- have Q:=A.lane_reference_connection view 46316%num 46315%num 1 ltac:(pending)
+ have Q:=NutProof.ActualRegisterLane.ActualRegisterLane.lane_reference_connection view 46316%num 46315%num 1 ltac:(pending)
  ltac:(apply FetchQueueFields.FetchQueueFields.field_type;cbn[FetchQueueFields.FetchQueueFields.typed_fields List.In];tauto).
- have I:=A.lane_reference_connection view 46488%num 46487%num 1 ltac:(pending)
+ have I:=NutProof.ActualRegisterLane.ActualRegisterLane.lane_reference_connection view 46488%num 46487%num 1 ltac:(pending)
  ltac:(apply DUTIBFControlFields.DUTIBFControlFields.field_type;cbn[DUTIBFControlFields.DUTIBFControlFields.typed_fields List.In];tauto).
  have E0:=ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 46315%num 46599%num 0 0(116,9)(erefl _)(erefl true).
  have E1:=ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 47254%num 46599%num 1 1(116,11)(erefl _)(erefl true).
  have E2:=ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 46487%num 46599%num 1 1(116,96)(erefl _)(erefl true).
  rewrite Q I E0 E1 E2 Source Payload.
- case Gate:(is_zero(Store.acc 46584%num(A.lane_store view)));split;first reflexivity;split;reflexivity.
+ case Gate:(is_zero(Store.acc 46584%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)));split;first reflexivity;split;reflexivity.
 Qed.
-Theorem redirect_cancels_frontend {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states)k entry:
- is_zero(Store.acc 46584%num(A.lane_store view))=false ->
- DUTFrontendPipelineHistory.DUTFrontendPipelineHistory.advance k(A.lane_store view)entry=None.
+Theorem redirect_cancels_frontend {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)k entry:
+ is_zero(Store.acc 46584%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ DUTFrontendPipelineHistory.DUTFrontendPipelineHistory.advance k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)entry=None.
 Proof.
  move=>Redirect. have Flush:=proj1(proj2(actual_flushes view)).
  unfold DUTFrontendPipelineHistory.DUTFrontendPipelineHistory.advance.
@@ -72,15 +72,15 @@ Proof.
  move=>[previous[inputs[states[entry[view[History[Same[Reset[Flush Capture]]]]]]]]].
  subst store. have Actual:=proj1(proj2(actual_flushes view)).
  rewrite Actual in Flush.
- case Gate:(is_zero(Store.acc 46584%num(A.lane_store view)));first reflexivity.
+ case Gate:(is_zero(Store.acc 46584%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)));first reflexivity.
  rewrite ?Gate in Flush. discriminate Flush.
 Qed.
-Theorem redirect_empties_ring {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states)Predicate source:
+Theorem redirect_empties_ring {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)Predicate source:
  FetchQueueOriginState.FetchQueueOriginState.good Predicate previous source ->
- is_zero(Store.acc 46584%num(A.lane_store view))=false ->
- Store.acc 47263%num(C.next_registers(V.view_state view))=from_nat 2 0 /\
- Store.acc 47261%num(C.next_registers(V.view_state view))=from_nat 2 0 /\
- Store.acc 47259%num(C.next_registers(V.view_state view))=[::false].
+ is_zero(Store.acc 46584%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ Store.acc 47263%num(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=from_nat 2 0 /\
+ Store.acc 47261%num(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=from_nat 2 0 /\
+ Store.acc 47259%num(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=[::false].
 Proof.
  move=>Good Redirect.
  have[head[tail[maybe[valid[ready[reset[flush Facts]]]]]]]:=FetchQueueFIFOOrder.FetchQueueFIFOOrder.actual_step_order view Predicate source Good.

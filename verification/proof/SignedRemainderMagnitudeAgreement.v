@@ -3,11 +3,11 @@ From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From nbits Require Import NBits.
 From NutProof Require REMU64UnsignedValue.
 Module SignedRemainderMagnitudeAgreement.
-Module R:=ReferenceREMUActualArithmetic.ReferenceREMUActualArithmetic.
+
 Lemma unsigned_remainder left right:
- R.calculate left right=uremB(low 64 left)(low 64 right).
+ NutProof.ReferenceREMUActualArithmetic.ReferenceREMUActualArithmetic.calculate left right=uremB(low 64 left)(low 64 right).
 Proof.
- unfold R.calculate. case Zero:(low 64 right==zeros 64).
+ unfold NutProof.ReferenceREMUActualArithmetic.ReferenceREMUActualArithmetic.calculate. case Zero:(low 64 right==zeros 64).
  - have Word:low 64 right=zeros 64 by apply/eqP;exact Zero.
    by rewrite Word /uremB udivB0.
  - have Width:size(uremB(low 64 left)(low 64 right))=64 by rewrite size_uremB size_low.

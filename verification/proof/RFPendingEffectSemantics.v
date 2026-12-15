@@ -37,7 +37,7 @@ Proof.
  have [T2 V2] := node_legacy choices phase path te store _ _ E2 Logic.eq_refl.
  have [T3 V3] := node_legacy choices phase path te store _ _ E3 Logic.eq_refl.
  have [T4 V4] := node_legacy choices phase path te store _ _ E4 Logic.eq_refl.
- cbn [L.type_of_fexpr] in T0,T1,T2,T3,T4,V0,V1,V2,V3,V4.
+ cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in T0,T1,T2,T3,T4,V0,V1,V2,V3,V4.
  rewrite T0 in T1,V1. rewrite T1 RegisterType in T2,V2.
  rewrite T2 RegisterType in T3,V3.
  change (Store.acc (rf_extract p) store = C.fit (Fuint 64)

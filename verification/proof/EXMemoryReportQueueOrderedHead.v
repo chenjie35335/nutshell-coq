@@ -4,7 +4,7 @@ From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require Import NutCoreModel.
-From NutProof Require EXMemoryReportQueuedLegal MemoryQueueReaderHead MemoryQueueCheckerHead.
+From NutProof Require EXMemoryReportQueueHistory MemoryQueueReaderHead MemoryQueueCheckerHead.
 Module EXMemoryReportQueueOrderedHead.
 Theorem nonempty_ordered_same_history_head q choices k p0 p1 older i0 previous i1 states tokens stores entry labels enq deq full
  (before:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 previous)(after:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 previous i1 states) :

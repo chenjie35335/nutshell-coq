@@ -5,19 +5,19 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require CSRRFTrackedTraceInductionV2 CSRRFTrackedPrefixContextInduction.
 Module CSRRFTrackedLedgerSnapshot.
-Module T:=CSRRFTrackedTraceInductionV2.CSRRFTrackedTraceInductionV2.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
+
+
+
 Theorem previous_ledger_snapshot choices Policy k states tokens stores events
  (History:ReferenceRFActiveEffect.ReferenceRFActiveEffect.ledger_history choices k states tokens stores events)previous tracking:
- T.supported Policy History(Some previous)tracking ->
+ CSRRFTrackedTraceInductionV2.CSRRFTrackedTraceInductionV2.supported Policy History(Some previous)tracking ->
  exists cycle older i0 s0 i1 oldtokens oldstores oldevents
- (dut:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)older i0 s0)
- (middle:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)s0 i1 states)
+ (dut:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)older i0 s0)
+ (middle:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)s0 i1 states)
  (Past:ReferenceRFActiveEffect.ReferenceRFActiveEffect.ledger_history choices cycle s0 oldtokens oldstores oldevents),
  k=cycle.+1 /\
- tokens=EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens cycle(A.lane_store dut)oldtokens /\
- previous=A.lane_store dut /\
+ tokens=EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens cycle(ActualRegisterLane.ActualRegisterLane.lane_store dut)oldtokens /\
+ previous=ActualRegisterLane.ActualRegisterLane.lane_store dut /\
  LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)1[::NutCoreModel.lo_module_0]0%num[::]s0 i1 false=Some states /\
  CSRRFTrackedPrefixContextInduction.CSRRFTrackedPrefixContextInduction.ledger_prefix Past History.
 Proof.

@@ -5,7 +5,7 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require RFPhaseCorrespondence ActualReferenceReset CheckerCAddiReferenceEffect ReferenceCBasicImmediateSourceFields.
 Module RFPhaseCAddiWritebackLocalStep.
-Module Row:=ReferenceCAddiRowEffect.ReferenceCAddiRowEffect.
+
 Import ReferenceRFActiveEffect.ReferenceRFActiveEffect.
 Local Opaque NutCoreModel.lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env TE.vtyp.
 Lemma lane_bound p : List.In p DUTRFSharedMetadata.DUTRFSharedMetadata.lanes -> ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_index p < 32.

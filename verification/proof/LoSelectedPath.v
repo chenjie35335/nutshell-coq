@@ -18,13 +18,13 @@ Definition edge_statement e : DAC.stmt := match e with
 | MuxNode sink cond lhs rhs _ => Snode sink (Emux cond (Eref lhs) (Eref rhs)) end.
 Definition edge_ready choices phase path te store e : Prop := match e with
 | RefNode sink source =>
- TE.vtyp source te = Fuint 64 /\ DAN.final_node_equation choices phase path te store sink (Eref source)
+ TE.vtyp source te = Fuint 64 /\ firrtl.LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase path te store sink (Eref source)
 | RefConnection sink source =>
  TE.vtyp sink te = Fuint 64 /\ OX_X.final_connection_equation choices phase path te store sink (Eref source)
 | MuxNode sink cond lhs rhs selected =>
  TE.vtyp lhs te = Fuint 64 /\ TE.vtyp rhs te = Fuint 64 /\
- DAN.final_node_equation choices phase path te store sink (Emux cond (Eref lhs) (Eref rhs)) /\
- DAF.formal_value_at choices phase path (DAF.NodeBody sink) [::0%nat] cond store te = Some [::selected]
+ firrtl.LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase path te store sink (Emux cond (Eref lhs) (Eref rhs)) /\
+ firrtl.LoFormalExpr.LoFormalExpr.formal_value_at choices phase path (firrtl.LoFormalExpr.LoFormalExpr.NodeBody sink) [::0%nat] cond store te = Some [::selected]
 end.
 Lemma selected_edge_value choices phase path te store e :
  edge_ready choices phase path te store e ->

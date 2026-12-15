@@ -5,8 +5,8 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require ADDRecordedWritebackFields SRAIRecordedWritebackFields SRAICaptureFunctionFields.
 Module SRAIRecordedFunctionFromFU.
-Module D:=SRAIInstructionClassDecode.SRAIInstructionClassDecode.
-Module B:=ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.
+
+
 Theorem recorded_function_from_fu choices k states tokens stores
  (History:EXFunctionHistory.EXFunctionHistory.origin_history choices k states tokens stores)
  {phase previous inputs}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)owner issue_store:
@@ -25,11 +25,11 @@ Proof.
  destruct Capture as[o[i[s[origins[source_view[Prefix[Same Captured]]]]]]]. subst source.
  change(Store.acc 9773%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=DUTRawRegisterSource.DUTRawRegisterSource.instruction_word false(ActualRegisterLane.ActualRegisterLane.lane_store source_view))in Instruction.
  have[Checker[Accept Decode]]:=ReferenceSRAISourceIndices.ReferenceSRAISourceIndices.active_instruction view Active.
- have Match:=ReferenceSRAIGuardExclusion.ReferenceSRAIGuardExclusion.selected_pattern B.row_29962 view ReferenceSRAIGuardExclusion.ReferenceSRAIGuardExclusion.selected_member Active.
- change(andB(low 32(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(low 32 D.mask)=ReferenceSRAIGuardExclusion.ReferenceSRAIGuardExclusion.literal32 B.row_29962)in Match.
+ have Match:=ReferenceSRAIGuardExclusion.ReferenceSRAIGuardExclusion.selected_pattern ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_29962 view ReferenceSRAIGuardExclusion.ReferenceSRAIGuardExclusion.selected_member Active.
+ change(andB(low 32(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(low 32 SRAIInstructionClassDecode.SRAIInstructionClassDecode.mask)=ReferenceSRAIGuardExclusion.ReferenceSRAIGuardExclusion.literal32 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_29962)in Match.
  rewrite Decode Instruction(DUTBitwiseImmediateI.DUTBitwiseImmediateI.source_word_low source_view)(low_low _ (leqnn 32))in Match.
  have RawPattern:=SRAIRecordedWritebackFields.SRAIRecordedWritebackFields.from_low32 _ Match.
- have Pattern:D.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store source_view)).
+ have Pattern:SRAIInstructionClassDecode.SRAIInstructionClassDecode.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store source_view)).
  { rewrite(DUTRawRegisterIndex.DUTRawRegisterIndex.raw_instruction_0 source_view). exact(proj2(SRAISelectedSourceFields.SRAISelectedSourceFields.pattern_fit _)RawPattern). }
  rewrite FU !ALUWritebackPipelineContracts.ALUWritebackPipelineContracts.uint_fit_idempotent in InputFU.
  have[Clear ActualFunction]:=SRAICaptureFunctionFields.SRAICaptureFunctionFields.fitted_input_fu_zero_function source_view Pattern InputFU.

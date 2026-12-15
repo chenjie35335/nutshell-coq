@@ -2,9 +2,9 @@ From Coq Require Import List.
 From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From NutProof Require FetchQueueRingAlgebra.
 Module FetchQueueTaggedFIFO.
-Module R:=FetchQueueRingAlgebra.FetchQueueRingAlgebra.
+
 Definition positions head tail maybe:=
- map(fun offset=>Nat.modulo(tail+offset)4)(iota 0(R.count head tail maybe)).
+ map(fun offset=>Nat.modulo(tail+offset)4)(iota 0(NutProof.FetchQueueRingAlgebra.FetchQueueRingAlgebra.count head tail maybe)).
 Definition ordered {A:Type} head tail maybe(source:nat->option A):=
  map source(positions head tail maybe).
 (* Reset clears physical tags. Flush empties the active FIFO through the
@@ -17,10 +17,10 @@ Definition update {A:Type}(source:nat->option A)reset head enq(capture:A):nat->o
 Theorem fifo_step {A:Type} head tail maybe valid ready reset flush
  (source:nat->option A)(capture:A):
  head<4 ->tail<4 ->
- let enq:=R.enqueue head tail maybe valid in
- let deq:=R.dequeue head tail maybe ready in
- ordered(R.pointer_next reset flush head enq)(R.pointer_next reset flush tail deq)
- (R.full_next reset flush maybe enq deq)(update source reset head enq capture)=
+ let enq:=NutProof.FetchQueueRingAlgebra.FetchQueueRingAlgebra.enqueue head tail maybe valid in
+ let deq:=NutProof.FetchQueueRingAlgebra.FetchQueueRingAlgebra.dequeue head tail maybe ready in
+ ordered(NutProof.FetchQueueRingAlgebra.FetchQueueRingAlgebra.pointer_next reset flush head enq)(NutProof.FetchQueueRingAlgebra.FetchQueueRingAlgebra.pointer_next reset flush tail deq)
+ (NutProof.FetchQueueRingAlgebra.FetchQueueRingAlgebra.full_next reset flush maybe enq deq)(update source reset head enq capture)=
  if reset||flush then[::]else
  (if deq then behead(ordered head tail maybe source)else ordered head tail maybe source)++
  (if enq then[::Some capture]else[::]).

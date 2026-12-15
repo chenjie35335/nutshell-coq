@@ -6,84 +6,84 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import LoExpressionFacts.
 From NutProof Require DUTBitwiseFunctionSelection CSRRegisterSourceKindRoute DUTIMNonBRUFunctionTables DUTIMNormalFU3Tables DUTIMNormalFU3Matches DUTIMCSRMaskExclusion FrontendIMInstructionDomain DUTRawRegisterIndex DecoderMaskDisjoint DecoderMaskProjection ParameterizedRFTransitionCone.
 Module DUTIMNonBRUFunctionActual.
-Module Q:=DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.
-Module Old:=DUTIMNormalFU3Tables.DUTIMNormalFU3Tables.
-Module PC:=IMPCExpectedCursorLedger.IMPCExpectedCursorLedger.
-Module E:=DUTIMCSRMaskExclusion.DUTIMCSRMaskExclusion.
-Module B:=DUTClassMaskConditions.DUTClassMaskConditions.
-Module T:=DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.
-Module R:=ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.
-Module G:=ReferenceIMCSRGuardExclusion.ReferenceIMCSRGuardExclusion.
-Module RB:=ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.
-Module D:=FrontendIMInstructionDomain.FrontendIMInstructionDomain.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Local Opaque NutCoreModel.lo_module_0_stmts C.pending C.type_env TE.vtyp Store.acc.
-Local Opaque B.entries0 B.entries1 T.table G.im_rows RB.all_rows.
-Lemma non_system_original r:List.In r Q.rows ->List.In r G.im_rows.
-Proof. exact(@E.filtered_member RB.mask_row (fun r=>~~PC.is_bru(R.literal32 r))G.im_rows r). Qed.
-Lemma fu3_entry_original e:List.In e Q.entries ->List.In e(B.entries false).
-Proof. exact(@E.filtered_member B.entry(fun e=>B.condition_node e\in Q.guards)(B.entries false)e). Qed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Local Opaque NutCoreModel.lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env TE.vtyp Store.acc.
+Local Opaque DUTClassMaskConditions.DUTClassMaskConditions.entries0 DUTClassMaskConditions.DUTClassMaskConditions.entries1 NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.table ReferenceIMCSRGuardExclusion.ReferenceIMCSRGuardExclusion.im_rows ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.all_rows.
+Lemma non_system_original r:List.In r DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.rows ->List.In r ReferenceIMCSRGuardExclusion.ReferenceIMCSRGuardExclusion.im_rows.
+Proof. exact(@DUTIMCSRMaskExclusion.DUTIMCSRMaskExclusion.filtered_member ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.mask_row (fun r=>~~IMPCExpectedCursorLedger.IMPCExpectedCursorLedger.is_bru(ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.literal32 r))ReferenceIMCSRGuardExclusion.ReferenceIMCSRGuardExclusion.im_rows r). Qed.
+Lemma fu3_entry_original e:List.In e DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.entries ->List.In e(DUTClassMaskConditions.DUTClassMaskConditions.entries false).
+Proof. exact(@DUTIMCSRMaskExclusion.DUTIMCSRMaskExclusion.filtered_member DUTClassMaskConditions.DUTClassMaskConditions.entry(fun e=>DUTClassMaskConditions.DUTClassMaskConditions.condition_node e\in DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.guards)(DUTClassMaskConditions.DUTClassMaskConditions.entries false)e). Qed.
 Lemma disjoint_match r e word:
- List.In r Q.rows ->List.In e Q.entries ->
- R.literal32 r=andB(low 32 word)(R.mask32 r) ->B.matches e word=false.
+ List.In r DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.rows ->List.In e DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.entries ->
+ ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.literal32 r=andB(low 32 word)(ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.mask32 r) ->DUTClassMaskConditions.DUTClassMaskConditions.matches e word=false.
 Proof.
  move=>Member Entry Pattern.
- have Row:=proj1(List.Forall_forall _ _)G.members r(non_system_original r Member).
- have[Width _]:=proj1(List.Forall_forall _ _)R.padded r Row.
- have Table:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ Q.disjoint Member.
+ have Row:=proj1(List.Forall_forall _ _)ReferenceIMCSRGuardExclusion.ReferenceIMCSRGuardExclusion.members r(non_system_original r Member).
+ have[Width _]:=proj1(List.Forall_forall _ _)ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.padded r Row.
+ have Table:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.disjoint Member.
  have Different:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ Table Entry.
- case Selected:(B.matches e word);last reflexivity.
+ case Selected:(DUTClassMaskConditions.DUTClassMaskConditions.matches e word);last reflexivity.
  move/eqP:Selected=>Selected.
- change(Old.literal64 e=C.fit(Fuint 64)(andB word(Old.mask64 e)))in Selected.
+ change(DUTIMNormalFU3Tables.DUTIMNormalFU3Tables.literal64 e=LoCircuit.LoCircuit.fit(Fuint 64)(andB word(DUTIMNormalFU3Tables.DUTIMNormalFU3Tables.mask64 e)))in Selected.
  have Other:=f_equal(low 32)Selected.
- rewrite P.fit_uint_low(low_low _ (Logic.eq_refl true:32<=64))DecoderMaskProjection.DecoderMaskProjection.low_andB in Other.
- have Cross:=DecoderMaskDisjoint.DecoderMaskDisjoint.andB_cross 32(low 32 word)(R.mask32 r)(low 32(Old.mask64 e))(size_low _ _)Width(size_low _ _).
+ rewrite ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low(low_low _ (Logic.eq_refl true:32<=64))DecoderMaskProjection.DecoderMaskProjection.low_andB in Other.
+ have Cross:=DecoderMaskDisjoint.DecoderMaskDisjoint.andB_cross 32(low 32 word)(ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.mask32 r)(low 32(DUTIMNormalFU3Tables.DUTIMNormalFU3Tables.mask64 e))(size_low _ _)Width(size_low _ _).
  rewrite -Pattern -Other in Cross. by rewrite Cross eqxx in Different.
 Qed.
-Lemma matches_fit64 e word:B.matches e(C.fit(Fuint 64)word)=B.matches e word.
+Lemma matches_fit64 e word:DUTClassMaskConditions.DUTClassMaskConditions.matches e(LoCircuit.LoCircuit.fit(Fuint 64)word)=DUTClassMaskConditions.DUTClassMaskConditions.matches e word.
 Proof.
- unfold B.matches. rewrite !P.fit_uint_low !DecoderMaskProjection.DecoderMaskProjection.low_andB.
+ unfold DUTClassMaskConditions.DUTClassMaskConditions.matches. rewrite !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low !DecoderMaskProjection.DecoderMaskProjection.low_andB.
  by rewrite(low_low _ (Logic.eq_refl true:64<=64)).
 Qed.
-Theorem actual_normal{choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states):
- D.im_word(Store.acc 3388%num(A.lane_store view)) ->
- PC.is_bru(Store.acc 3388%num(A.lane_store view))=false ->
- nth false(DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49952(A.lane_store view))4=false.
+Theorem actual_normal{choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
+ FrontendIMInstructionDomain.FrontendIMInstructionDomain.im_word(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ IMPCExpectedCursorLedger.IMPCExpectedCursorLedger.is_bru(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ nth false(DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49952(ActualRegisterLane.ActualRegisterLane.lane_store view))4=false.
 Proof.
  move=>[r[IM Pattern0]]NonBRU. have Pattern:=esym Pattern0.
- have Mask:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ Q.opcode_masks IM.
+ have Mask:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.opcode_masks IM.
  move/eqP:Mask=>Mask.
- have Low:=DecoderMaskProjection.DecoderMaskProjection.masked_match_low 7(low 32(Store.acc 3388%num(A.lane_store view)))(R.mask32 r)(R.literal32 r)Mask Pattern0.
+ have Low:=DecoderMaskProjection.DecoderMaskProjection.masked_match_low 7(low 32(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.mask32 r)(ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.literal32 r)Mask Pattern0.
  rewrite(low_low _(erefl true:7<=32))in Low.
- have NonRow:PC.is_bru(R.literal32 r)=false.
- { unfold PC.is_bru,PC.is_branch,PC.is_jal,PC.is_jalr,PC.opcode in NonBRU|-*. by rewrite -Low. }
- have Member:List.In r Q.rows.
+ have NonRow:IMPCExpectedCursorLedger.IMPCExpectedCursorLedger.is_bru(ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.literal32 r)=false.
+ { unfold IMPCExpectedCursorLedger.IMPCExpectedCursorLedger.is_bru,IMPCExpectedCursorLedger.IMPCExpectedCursorLedger.is_branch,IMPCExpectedCursorLedger.IMPCExpectedCursorLedger.is_jal,IMPCExpectedCursorLedger.IMPCExpectedCursorLedger.is_jalr,IMPCExpectedCursorLedger.IMPCExpectedCursorLedger.opcode in NonBRU|-*. by rewrite -Low. }
+ have Member:List.In r DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.rows.
  { apply List.filter_In. split;first exact IM. by rewrite NonRow. }
- apply Q.value_49952_clear. move=>guard InGuard.
- have Cover:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ Q.coverage InGuard.
- have[e[Entry Same]]:=@E.has_list_exists B.entry(fun e=>B.condition_node e==guard)Q.entries Cover.
+ apply DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.value_49952_clear. move=>guard InGuard.
+ have Cover:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.coverage InGuard.
+ have[e[Entry Same]]:=@DUTIMCSRMaskExclusion.DUTIMCSRMaskExclusion.has_list_exists DUTClassMaskConditions.DUTClassMaskConditions.entry(fun e=>DUTClassMaskConditions.DUTClassMaskConditions.condition_node e==guard)DUTIMNonBRUFunctionTables.DUTIMNonBRUFunctionTables.entries Cover.
  move/eqP:Same=>Same.
  have Raw:=DUTRawRegisterIndex.DUTRawRegisterIndex.raw_instruction_0 view.
- have RawPattern:R.literal32 r=andB(low 32(C.fit(Fuint 64)(Store.acc 48390%num(A.lane_store view))))(R.mask32 r)by rewrite -Raw.
+ have RawPattern:ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.literal32 r=andB(low 32(LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 48390%num(ActualRegisterLane.ActualRegisterLane.lane_store view))))(ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.mask32 r)by rewrite -Raw.
  have Zero:=disjoint_match r e _ Member Entry RawPattern.
- have Actual:=B.actual_condition view false e(fu3_entry_original e Entry).
- change(Store.acc(B.condition_node e)(A.lane_store view)=[::B.matches e(Store.acc 48390%num(A.lane_store view))])in Actual.
+ have Actual:=DUTClassMaskConditions.DUTClassMaskConditions.actual_condition view false e(fu3_entry_original e Entry).
+ change(Store.acc(DUTClassMaskConditions.DUTClassMaskConditions.condition_node e)(ActualRegisterLane.ActualRegisterLane.lane_store view)=[::DUTClassMaskConditions.DUTClassMaskConditions.matches e(Store.acc 48390%num(ActualRegisterLane.ActualRegisterLane.lane_store view))])in Actual.
  rewrite -matches_fit64 Zero Same in Actual. by rewrite Actual.
 Qed.
-Theorem actual_input{choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states):
- D.im_word(Store.acc 3388%num(A.lane_store view)) ->
- PC.is_bru(Store.acc 3388%num(A.lane_store view))=false ->
- nth false(C.fit(Fuint 7)(Store.acc 3346%num(A.lane_store view)))4=false.
+Theorem actual_input{choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
+ FrontendIMInstructionDomain.FrontendIMInstructionDomain.im_word(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ IMPCExpectedCursorLedger.IMPCExpectedCursorLedger.is_bru(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ nth false(LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc 3346%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))4=false.
 Proof.
  move=>IM NonBRU. have BaseBit:=actual_normal view IM NonBRU.
  have[BaseType[BaseSize BaseExpr]]:=DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.field_49952 view.
  rewrite(DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.low_from_size _ _ BaseSize)in BaseExpr.
- have Not88:(Store.acc 49952%num(A.lane_store view)==from_nat 7 88)=false.
+ have Not88:(Store.acc 49952%num(ActualRegisterLane.ActualRegisterLane.lane_store view)==from_nat 7 88)=false.
  { apply/eqP=>Same. rewrite -BaseExpr Same in BaseBit. discriminate BaseBit. }
- have Not90:(Store.acc 49952%num(A.lane_store view)==from_nat 7 90)=false.
+ have Not90:(Store.acc 49952%num(ActualRegisterLane.ActualRegisterLane.lane_store view)==from_nat 7 90)=false.
  { apply/eqP=>Same. rewrite -BaseExpr Same in BaseBit. discriminate BaseBit. }
  have E50008:=DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.extra_equation view 6 (50008%num) ((@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (49999%num)) (@Econst VarOrder.T (Fuint 1) [:: true]))) Logic.eq_refl Logic.eq_refl.
  have E50007:=DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.extra_equation view 7 (50007%num) ((@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (49999%num)) (@Econst VarOrder.T (Fuint 3) [:: true; false; true]))) Logic.eq_refl Logic.eq_refl.
@@ -114,7 +114,7 @@ Proof.
  have Same:Store.acc(49908%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)=Store.acc(49952%num)(ActualRegisterLane.ActualRegisterLane.lane_store view).
  { destruct(is_zero(Store.acc(49991%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)));exact Final. }
  rewrite(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.fitted_input_function view false).
- change(nth false(Store.acc 49908%num(A.lane_store view))4=false).
+ change(nth false(Store.acc 49908%num(ActualRegisterLane.ActualRegisterLane.lane_store view))4=false).
  by rewrite Same BaseExpr.
 Qed.
 End DUTIMNonBRUFunctionActual.

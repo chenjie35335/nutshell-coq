@@ -5,9 +5,9 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require DUTRVCBitwiseReadIndices RVCInstructionPatterns DUTDecodedInstructionSources ReferenceRFStandardSourceLeaves.
 Module CRegisterAddSourceTags.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module S:=DUTDecodedInstructionSources.DUTDecodedInstructionSources.
+
+
+
 Inductive operation:=CMV|CADD.
 Definition row op:=match op with CMV=>27|CADD=>30 end.
 Definition left_tag op:=match op with CMV=>5|CADD=>2 end.
@@ -15,11 +15,11 @@ Definition right_tag op:=match op with CMV=>0|CADD=>5 end.
 Definition pattern op word:=RVCInstructionPatterns.RVCInstructionPatterns.class_guard(row op)word.
 Lemma bound op:row op<33.
 Proof. destruct op;reflexivity. Qed.
-Theorem actual_tags {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states)op:
- pattern op(Store.acc 3388%num(L.lane_store view)) ->
- S.rvc_tag false false(L.lane_store view)=left_tag op /\S.rvc_tag false true(L.lane_store view)=right_tag op.
+Theorem actual_tags {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)op:
+ pattern op(Store.acc 3388%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ NutProof.DUTDecodedInstructionSources.DUTDecodedInstructionSources.rvc_tag false false(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=left_tag op /\NutProof.DUTDecodedInstructionSources.DUTDecodedInstructionSources.rvc_tag false true(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=right_tag op.
 Proof.
- move=>Guard. unfold S.rvc_tag,DUTInstructionReadIndices.DUTInstructionReadIndices.rvc_tag,DUTRawRegisterSource.DUTRawRegisterSource.instruction.
+ move=>Guard. unfold NutProof.DUTDecodedInstructionSources.DUTDecodedInstructionSources.rvc_tag,DUTInstructionReadIndices.DUTInstructionReadIndices.rvc_tag,DUTRawRegisterSource.DUTRawRegisterSource.instruction.
  rewrite(RVCInstructionPatterns.RVCInstructionPatterns.class_selects_tag _ _ false(bound op)Guard)(RVCInstructionPatterns.RVCInstructionPatterns.class_selects_tag _ _ true(bound op)Guard).
  destruct op;split;reflexivity.
 Qed.

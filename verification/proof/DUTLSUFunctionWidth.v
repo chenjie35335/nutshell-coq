@@ -5,8 +5,8 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Import ActualFlatEdgeView ActualRegisterLane DUTLSUFunctionWidthTypes DUTLSUOwnerIdle RFWriteCone LoExpressionFacts ALUWritebackPipelineContracts.
 Module DUTLSUFunctionWidth.
-Module C := LoCircuit.LoCircuit.
-Local Opaque NutCoreModel.lo_module_0_stmts C.pending C.reg_ids C.type_env TE.vtyp.
+
+Local Opaque NutCoreModel.lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.reg_ids firrtl.LoCircuit.LoCircuit.type_env TE.vtyp.
 Ltac member := apply DUTLSUFunctionWidthBindings.DUTLSUFunctionWidthBindings.member_pending;
  cbn [DUTLSUFunctionWidthBindings.DUTLSUFunctionWidthBindings.statements List.In]; tauto.
 Ltac wire_type := apply DUTLSUFunctionWidthBindings.DUTLSUFunctionWidthBindings.wire_type;
@@ -15,7 +15,7 @@ Theorem idle_function_is_ex_function {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
  Store.acc (44938%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)=[::false;false;false] ->
  Store.acc (44954%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)=
- C.fit(Fuint 7)(Store.acc (7966%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)).
+ firrtl.LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc (7966%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  intro Idle.
  have OwnerType:TE.vtyp (44938%num)(ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 3 by wire_type.
@@ -37,7 +37,7 @@ Proof.
  rewrite InputType OtherType !RFWriteCone.RFWriteCone.value_ref IdleValue in Value.
  rewrite ?maxnn ?Nat.max_id ?subnn ?zext0 in Value.
  change (Store.acc (44953%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)=
- C.fit(Fuint 7)(Store.acc (41569%num)(ActualRegisterLane.ActualRegisterLane.lane_store view))) in Value.
+ firrtl.LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc (41569%num)(ActualRegisterLane.ActualRegisterLane.lane_store view))) in Value.
  have Output:=ActualRegisterLane.ActualRegisterLane.lane_reference_connection view (44954%num) (44953%num) 7 ltac:(member) ltac:(wire_type).
  have Input:=ActualRegisterLane.ActualRegisterLane.lane_reference_connection view (41569%num) (7966%num) 7 ltac:(member) ltac:(wire_type).
  rewrite Output Value Input !ALUWritebackPipelineContracts.ALUWritebackPipelineContracts.uint_fit_idempotent.

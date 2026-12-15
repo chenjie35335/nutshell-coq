@@ -6,8 +6,8 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require ReferenceCLIGuardExclusion CBasicImmediateReferenceSelection ReferenceCAndiImmediate ReferenceBitwiseImmediatePaths.
 From NutProof Require ReferenceBitwiseImmediateI ImmediatePayloadNodeSemantics ImmediateExtensionSemantics DUTImmediatePayloadFormats.
 Module ReferenceCLIImmediate.
-Module O:=CBasicImmediateSelection.CBasicImmediateSelection.
-Module F:=CBasicImmediateReferenceSelection.CBasicImmediateReferenceSelection.
+
+
 Section Actual.
 Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
 Lemma type64 id : id \in ReferenceBitwiseImmediateBindings.ReferenceBitwiseImmediateBindings.targets64=true ->TE.vtyp id(ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64.
@@ -111,7 +111,7 @@ Qed.
 Theorem actual_immediate : is_zero(Store.acc 26604%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
  Store.acc 23896%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.rvc_li(Store.acc 9773%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof. intro Active.
- have [Valid Instruction]:=F.active_instruction view O.CLI Active.
+ have [Valid Instruction]:=CBasicImmediateReferenceSelection.CBasicImmediateReferenceSelection.active_instruction view CBasicImmediateSelection.CBasicImmediateSelection.CLI Active.
  rewrite(ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.reference_value view (197,35)23896%num 39351%num 64(erefl _)(erefl true)(type64 39351%num(erefl true))) (ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.enabled_value view (197,34)39351%num 39352%num 64(erefl _)(erefl true)(type64 39352%num(erefl true))Valid) (selected64 Active) leaf_value !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent.
  have Width:size(cat(extract 6 2(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(extract 12 12(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view))))= 6 by rewrite size_cat !size_extract.
  rewrite(ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 64 (sext 58(cat(extract 6 2(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(extract 12 12(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view))))) ltac:(by rewrite size_sext Width)).

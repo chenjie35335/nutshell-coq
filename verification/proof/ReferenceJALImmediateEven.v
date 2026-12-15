@@ -6,41 +6,41 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel TypeFlowCertificates ReferenceAddPathTypeMembers LoExpressionFacts.
 From NutProof Require ReferenceBitwiseImmediateBindings ReferenceBitwiseImmediatePaths ReferenceImmediateMuxSemantics ReferenceBitwiseImmediateI ReferenceJALGuardExclusion ReferenceJALInstructionFields ReferenceRFStandardSourceLeaves.
 Module ReferenceJALImmediateEven.
-Module B:=ReferenceBitwiseImmediateBindings.ReferenceBitwiseImmediateBindings.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
+
+
+
+
+
 Definition extra_fields:seq(VarOrder.T*fgtyp):=[::(39540%num,Fuint 10);(39538%num,Fuint 11);(39539%num,Fuint 10);(39534%num,Fuint 21);(39535%num,Fuint 43)].
-Lemma types_certificate:all(fun item=>check_type_targets[::item.1]item.2(propagate_node_types B.nodes(frontier_type_table[::])))extra_fields=true.
+Lemma types_certificate:all(fun item=>check_type_targets[::item.1]item.2(propagate_node_types ReferenceBitwiseImmediateBindings.ReferenceBitwiseImmediateBindings.nodes(frontier_type_table[::])))extra_fields=true.
 Proof. vm_compute;reflexivity. Qed.
-Local Opaque lo_module_0_stmts C.pending C.type_env TE.vtyp.
+Local Opaque lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env TE.vtyp.
 Section Actual.
-Context {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states).
-Lemma extra_type id typ:List.In(id,typ)extra_fields ->TE.vtyp id(V.view_types view)=typ.
+Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
+Lemma extra_type id typ:List.In(id,typ)extra_fields ->TE.vtyp id(ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=typ.
 Proof.
- move=>Member. apply(checked_type_targets_sound[::] B.nodes[::id]typ(V.view_types view)).
+ move=>Member. apply(checked_type_targets_sound[::] ReferenceBitwiseImmediateBindings.ReferenceBitwiseImmediateBindings.nodes[::id]typ(ActualFlatEdgeView.ActualFlatEdgeView.view_types view)).
  - constructor.
- - apply(formal_node_equations_give_type_equations choices phase[::](V.view_types view)(A.lane_store view)B.nodes).
+ - apply(formal_node_equations_give_type_equations choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)ReferenceBitwiseImmediateBindings.ReferenceBitwiseImmediateBindings.nodes).
    apply List.Forall_forall. move=>st InNodes.
-   have Tag:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ B.tags InNodes.
-   have Position:=InNodes. unfold B.nodes in Position. apply List.in_map_iff in Position as[position[Same InPositions]].
-   have Valid:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ B.positions_valid InPositions.
+   have Tag:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ ReferenceBitwiseImmediateBindings.ReferenceBitwiseImmediateBindings.tags InNodes.
+   have Position:=InNodes. unfold ReferenceBitwiseImmediateBindings.ReferenceBitwiseImmediateBindings.nodes in Position. apply List.in_map_iff in Position as[position[Same InPositions]].
+   have Valid:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ ReferenceBitwiseImmediateBindings.ReferenceBitwiseImmediateBindings.positions_valid InPositions.
    have Actual:=ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.position_member position Valid. rewrite Same in Actual.
-   destruct st;try discriminate Tag. apply V.view_nodes. apply type_source_snode_pending. exact Actual.
+   destruct st;try discriminate Tag. apply ActualFlatEdgeView.ActualFlatEdgeView.view_nodes. apply type_source_snode_pending. exact Actual.
  - exact(LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ types_certificate Member).
  - left;reflexivity.
 Qed.
 Lemma excluded_zero id:
- is_zero(Store.acc 33018%num(A.lane_store view))=false ->
+ is_zero(Store.acc 33018%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
  id \in ReferenceBitwiseGuardExclusion.ReferenceBitwiseGuardExclusion.targets=true ->id!=33018%num ->
- is_zero(Store.acc id(A.lane_store view))=true.
+ is_zero(Store.acc id(ActualRegisterLane.ActualRegisterLane.lane_store view))=true.
 Proof.
  move=>Active Member Different.
  rewrite(ReferenceJALGuardExclusion.ReferenceJALGuardExclusion.family_excludes tt view Logic.eq_refl Active id(ReferenceRFSharedTypeCertificates.ReferenceRFSharedTypeCertificates.typed_mem_to_list_in _ _ _ Member)Different). reflexivity.
 Qed.
-Lemma selected64:is_zero(Store.acc 33018%num(A.lane_store view))=false ->
- Store.acc 39352%num(A.lane_store view)=C.fit(Fuint 64)(Store.acc 39468%num(A.lane_store view)).
+Lemma selected64:is_zero(Store.acc 33018%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ Store.acc 39352%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 39468%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=>Active.
  have Z15269:=excluded_zero 15269%num Active Logic.eq_refl Logic.eq_refl.
@@ -158,11 +158,11 @@ Proof.
  have Z32893:=excluded_zero 32893%num Active Logic.eq_refl Logic.eq_refl.
  rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.inactive_mux view(196,105)39463%num 32893%num 39466%num 39465%num 64 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39466%num Logic.eq_refl)(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39465%num Logic.eq_refl)Logic.eq_refl Logic.eq_refl Z32893).
  rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.active_mux view(196,104)39465%num 33018%num 39468%num 39467%num 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39468%num Logic.eq_refl)(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39467%num Logic.eq_refl)Active).
- by rewrite !P.fit_idempotent.
+ by rewrite !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent.
 Qed.
 Lemma concat_lowbit prefix suffix:0<size prefix ->extract 0 0(prefix++suffix)=extract 0 0 prefix.
 Proof. move=>Nonempty. destruct prefix as[|bit rest];first discriminate Nonempty. by rewrite !extract_lsb. Qed.
-Lemma selected_leaf_bit_zero:extract 0 0(Store.acc 39468%num(A.lane_store view))=[::false].
+Lemma selected_leaf_bit_zero:extract 0 0(Store.acc 39468%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=[::false].
 Proof.
  have T10:=extra_type 39540%num(Fuint 10)ltac:(cbn[extra_fields List.In];tauto).
  have T11:=extra_type 39538%num(Fuint 11)ltac:(cbn[extra_fields List.In];tauto).
@@ -170,33 +170,33 @@ Proof.
  have T21:=extra_type 39534%num(Fuint 21)ltac:(cbn[extra_fields List.In];tauto).
  have T43:=extra_type 39535%num(Fuint 43)ltac:(cbn[extra_fields List.In];tauto).
  have N0:=ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(196,31)39538%num _ Logic.eq_refl Logic.eq_refl.
- have[_ V0]:=P.node_legacy choices phase[::]_ _ _ _ N0 Logic.eq_refl.
- rewrite value_binary in V0. cbn[LoFirrtl.type_of_fexpr]in V0. rewrite T10 P.value_ref P.value_literal in V0.
- change(Store.acc 39538%num(A.lane_store view)=C.fit(Fuint 11)([::false]++Store.acc 39540%num(A.lane_store view)))in V0.
- have W0:size(Store.acc 39538%num(A.lane_store view))= 11 by rewrite V0 P.fit_uint_low size_low.
- have L0:extract 0 0(Store.acc 39538%num(A.lane_store view))=[::false].
- { rewrite V0 P.fit_uint_low(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 0 0 11 _ Logic.eq_refl)extract_lsb. reflexivity. }
+ have[_ V0]:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::]_ _ _ _ N0 Logic.eq_refl.
+ rewrite value_binary in V0. cbn[LoFirrtl.type_of_fexpr]in V0. rewrite T10 ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in V0.
+ change(Store.acc 39538%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 11)([::false]++Store.acc 39540%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))in V0.
+ have W0:size(Store.acc 39538%num(ActualRegisterLane.ActualRegisterLane.lane_store view))= 11 by rewrite V0 ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low size_low.
+ have L0:extract 0 0(Store.acc 39538%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=[::false].
+ { rewrite V0 ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 0 0 11 _ Logic.eq_refl)extract_lsb. reflexivity. }
  have N1:=ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(196,32)39534%num _ Logic.eq_refl Logic.eq_refl.
- have[_ V1]:=P.node_legacy choices phase[::]_ _ _ _ N1 Logic.eq_refl.
- rewrite value_binary in V1. cbn[LoFirrtl.type_of_fexpr]in V1. rewrite TH10 T11 !P.value_ref in V1.
- change(Store.acc 39534%num(A.lane_store view)=C.fit(Fuint 21)(Store.acc 39538%num(A.lane_store view)++Store.acc 39539%num(A.lane_store view)))in V1.
- have W1:size(Store.acc 39534%num(A.lane_store view))= 21 by rewrite V1 P.fit_uint_low size_low.
- have L1:extract 0 0(Store.acc 39534%num(A.lane_store view))=[::false].
- { rewrite V1 P.fit_uint_low(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 0 0 21 _ Logic.eq_refl)(concat_lowbit (Store.acc 39538%num(A.lane_store view)) (Store.acc 39539%num(A.lane_store view)) ltac:(by rewrite W0)). exact L0. }
+ have[_ V1]:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::]_ _ _ _ N1 Logic.eq_refl.
+ rewrite value_binary in V1. cbn[LoFirrtl.type_of_fexpr]in V1. rewrite TH10 T11 !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref in V1.
+ change(Store.acc 39534%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 21)(Store.acc 39538%num(ActualRegisterLane.ActualRegisterLane.lane_store view)++Store.acc 39539%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))in V1.
+ have W1:size(Store.acc 39534%num(ActualRegisterLane.ActualRegisterLane.lane_store view))= 21 by rewrite V1 ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low size_low.
+ have L1:extract 0 0(Store.acc 39534%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=[::false].
+ { rewrite V1 ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 0 0 21 _ Logic.eq_refl)(concat_lowbit (Store.acc 39538%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) (Store.acc 39539%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ltac:(by rewrite W0)). exact L0. }
  have N2:=ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(196,36)39468%num _ Logic.eq_refl Logic.eq_refl.
- have[_ V2]:=P.node_legacy choices phase[::]_ _ _ _ N2 Logic.eq_refl.
- rewrite value_binary in V2. cbn[LoFirrtl.type_of_fexpr]in V2. rewrite T43 T21 !P.value_ref in V2.
- change(Store.acc 39468%num(A.lane_store view)=C.fit(Fuint 64)(Store.acc 39534%num(A.lane_store view)++Store.acc 39535%num(A.lane_store view)))in V2.
- rewrite V2 P.fit_uint_low(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 0 0 64 _ Logic.eq_refl)(concat_lowbit (Store.acc 39534%num(A.lane_store view)) (Store.acc 39535%num(A.lane_store view)) ltac:(by rewrite W1)). exact L1.
+ have[_ V2]:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::]_ _ _ _ N2 Logic.eq_refl.
+ rewrite value_binary in V2. cbn[LoFirrtl.type_of_fexpr]in V2. rewrite T43 T21 !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref in V2.
+ change(Store.acc 39468%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 39534%num(ActualRegisterLane.ActualRegisterLane.lane_store view)++Store.acc 39535%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))in V2.
+ rewrite V2 ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 0 0 64 _ Logic.eq_refl)(concat_lowbit (Store.acc 39534%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) (Store.acc 39535%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ltac:(by rewrite W1)). exact L1.
 Qed.
 Theorem actual_immediate_bit_zero:
- is_zero(Store.acc 33018%num(A.lane_store view))=false ->extract 0 0(Store.acc 23896%num(A.lane_store view))=[::false].
+ is_zero(Store.acc 33018%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->extract 0 0(Store.acc 23896%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=[::false].
 Proof.
  move=>Active. have Valid:=ReferenceJALInstructionFields.ReferenceJALInstructionFields.valid_instruction view Active.
- have Immediate:Store.acc 23896%num(A.lane_store view)=C.fit(Fuint 64)(Store.acc 39468%num(A.lane_store view)).
+ have Immediate:Store.acc 23896%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 39468%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
  { rewrite(ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.reference_value view(197,35)23896%num 39351%num 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39351%num Logic.eq_refl))
- (ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.enabled_value view(197,34)39351%num 39352%num 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39352%num Logic.eq_refl)Valid)(selected64 Active)!P.fit_idempotent. reflexivity. }
- rewrite Immediate P.fit_uint_low(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 0 0 64 _ Logic.eq_refl). exact selected_leaf_bit_zero.
+ (ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.enabled_value view(197,34)39351%num 39352%num 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39352%num Logic.eq_refl)Valid)(selected64 Active)!ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent. reflexivity. }
+ rewrite Immediate ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 0 0 64 _ Logic.eq_refl). exact selected_leaf_bit_zero.
 Qed.
 End Actual.
 Print Assumptions actual_immediate_bit_zero.

@@ -6,15 +6,15 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths.
 From NutProof Require Import NutCoreModel DUTAdd64Cone DUTSub64Cone.
 From NutProof Require DUTSubtractAdder ALUComparisonMath ALUExtendedSubtractionMath ALUXorSignMath.
 Module DUTComparisonCore.
-Module C:=LoCircuit.LoCircuit.
-Module F:=LoFirrtl.
-Module M:=ALUExtendedSubtractionMath.ALUExtendedSubtractionMath.
-Definition statements:seq C.stmt:=[::lo_module_0_stmt_17007;lo_module_0_stmt_17008;lo_module_0_stmt_17009;lo_module_0_stmt_17010;lo_module_0_stmt_17011].
+
+
+
+Definition statements:seq firrtl.LoCircuit.LoCircuit.stmt:=[::lo_module_0_stmt_17007;lo_module_0_stmt_17008;lo_module_0_stmt_17009;lo_module_0_stmt_17010;lo_module_0_stmt_17011].
 Definition positions:seq nat:=[::17007;17008;17009;17010;17011].
 Lemma actual_ast_slice:map(fun n=>nth(@Sskip VarOrder.T)lo_module_0_stmts n)positions=statements.
 Proof. vm_compute. reflexivity. Qed.
 Definition equations choices phase path te store:=List.Forall(dut_add64_node_equation choices phase path te store)statements.
-Local Opaque lo_module_0_stmts C.pending C.type_env Store.acc.
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.type_env Store.acc.
 Theorem comparison_core choices phase path te s left right function:
  dut_add64_driver_equations choices phase path te s ->equations choices phase path te s ->
  TE.vtyp 41617%num te=Fuint 7 ->TE.vtyp 41619%num te=Fuint 64 ->TE.vtyp 41618%num te=Fuint 64 ->TE.vtyp 45791%num te=Fuint 65 ->
@@ -26,9 +26,9 @@ Proof.
  move=>Driver Core FuncType LeftType RightType AdderType Function BitClear LeftValue RightValue LeftSize RightSize.
  have[Flip[Adder Mod]]:=DUTSubtractAdder.DUTSubtractAdder.actual_subtract_adder_contract choices phase path te s left right function Driver FuncType LeftType RightType Function BitClear LeftValue RightValue LeftSize RightSize.
  have Equal:size left=size right by rewrite LeftSize RightSize.
- have Raw:Store.acc 45791%num s=M.carry_result left right.
- { have E:=M.extended_subtract_is_carry_result left right Equal.
-   rewrite /M.extended_subtract LeftSize in E. by rewrite Adder /dut_sub64_result65 E. }
+ have Raw:Store.acc 45791%num s=NutProof.ALUExtendedSubtractionMath.ALUExtendedSubtractionMath.carry_result left right.
+ { have E:=NutProof.ALUExtendedSubtractionMath.ALUExtendedSubtractionMath.extended_subtract_is_carry_result left right Equal.
+   rewrite /NutProof.ALUExtendedSubtractionMath.ALUExtendedSubtractionMath.extended_subtract LeftSize in E. by rewrite Adder /dut_sub64_result65 E. }
  unfold equations,statements in Core.
  inversion Core as[|a0 b0 H0 Tail0];subst a0 b0.
  inversion Tail0 as[|a1 b1 H1 Tail1];subst a1 b1.
@@ -46,43 +46,43 @@ Proof.
  have[T3 V3]:=dut_add64_node_legacy_value choices phase path te s _ _ H3(Logic.eq_refl true).
  have[T4 V4]:=dut_add64_node_legacy_value choices phase path te s _ _ H4(Logic.eq_refl true).
  rewrite -T0 in V0. rewrite -T1 in V1. rewrite -T2 in V2. rewrite -T3 in V3. rewrite -T4 in V4.
- cbn[F.type_of_fexpr]in T0. rewrite LeftType RightType in T0.
+ cbn[firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr]in T0. rewrite LeftType RightType in T0.
  change(TE.vtyp 45810%num te=Fuint 64)in T0.
  rewrite T0 in V0.
- change(Store.acc 45810%num s=C.fit(Fuint 64)(F.ebinop_op Bxor(TE.vtyp 41619%num te)(TE.vtyp 41618%num te)(Store.acc 41619%num s)(Store.acc 41618%num s)))in V0.
+ change(Store.acc 45810%num s=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Bxor(TE.vtyp 41619%num te)(TE.vtyp 41618%num te)(Store.acc 41619%num s)(Store.acc 41618%num s)))in V0.
  rewrite LeftType RightType LeftValue RightValue in V0.
- cbn[F.ebinop_op]in V0. rewrite !zext0 in V0.
- change(Store.acc 45810%num s=C.fit(Fuint 64)(xorB left right))in V0.
+ cbn[firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op]in V0. rewrite !zext0 in V0.
+ change(Store.acc 45810%num s=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(xorB left right))in V0.
  have XorSize:size(xorB left right)=64 by rewrite size_xorB LeftSize RightSize maxnn.
  rewrite(dut_fit_at_width _ _ XorSize)in V0.
- cbn[F.type_of_fexpr]in T1.
+ cbn[firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr]in T1.
  change(TE.vtyp 45861%num te=Fuint 1)in T1.
  rewrite T1 in V1.
- change(Store.acc 45861%num s=C.fit(Fuint 1)(F.eunop_op(Uextr 64 64)(TE.vtyp 45791%num te)(Store.acc 45791%num s)))in V1.
+ change(Store.acc 45861%num s=firrtl.LoCircuit.LoCircuit.fit(Fuint 1)(firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op(Uextr 64 64)(TE.vtyp 45791%num te)(Store.acc 45791%num s)))in V1.
  rewrite AdderType Raw in V1.
- change(Store.acc 45861%num s=C.fit(Fuint 1)(extract 64 64(M.carry_result left right)))in V1.
- have CarrySize:size(M.carry_result left right)=65 by rewrite /M.carry_result size_rcons size_adcB size_invB LeftSize RightSize.
- have CarryExtract:=extract_msb(M.carry_result left right). rewrite CarrySize /= in CarryExtract.
- rewrite CarryExtract /M.carry_result msb_rcons in V1.
+ change(Store.acc 45861%num s=firrtl.LoCircuit.LoCircuit.fit(Fuint 1)(extract 64 64(NutProof.ALUExtendedSubtractionMath.ALUExtendedSubtractionMath.carry_result left right)))in V1.
+ have CarrySize:size(NutProof.ALUExtendedSubtractionMath.ALUExtendedSubtractionMath.carry_result left right)=65 by rewrite /NutProof.ALUExtendedSubtractionMath.ALUExtendedSubtractionMath.carry_result size_rcons size_adcB size_invB LeftSize RightSize.
+ have CarryExtract:=extract_msb(NutProof.ALUExtendedSubtractionMath.ALUExtendedSubtractionMath.carry_result left right). rewrite CarrySize /= in CarryExtract.
+ rewrite CarryExtract /NutProof.ALUExtendedSubtractionMath.ALUExtendedSubtractionMath.carry_result msb_rcons in V1.
  change(Store.acc 45861%num s=[::(adcB true left(invB right)).1])in V1.
- cbn[F.type_of_fexpr]in T2.
+ cbn[firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr]in T2.
  change(TE.vtyp 45801%num te=Fuint 1)in T2.
  rewrite T2 in V2.
- change(Store.acc 45801%num s=C.fit(Fuint 1)(F.ebinop_op(Bcomp Beq)(TE.vtyp 45861%num te)(Fuint 1)(Store.acc 45861%num s)[::false]))in V2.
+ change(Store.acc 45801%num s=firrtl.LoCircuit.LoCircuit.fit(Fuint 1)(firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op(Bcomp Beq)(TE.vtyp 45861%num te)(Fuint 1)(Store.acc 45861%num s)[::false]))in V2.
  rewrite T1 V1 in V2.
  have Unsigned:Store.acc 45801%num s=[:: ~~(adcB true left(invB right)).1].
  { rewrite V2. by case:(adcB true left(invB right)).1. }
- cbn[F.type_of_fexpr]in T3.
+ cbn[firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr]in T3.
  change(TE.vtyp 45860%num te=Fuint 1)in T3.
  rewrite T3 in V3.
- change(Store.acc 45860%num s=C.fit(Fuint 1)(F.eunop_op(Uextr 63 63)(TE.vtyp 45810%num te)(Store.acc 45810%num s)))in V3.
+ change(Store.acc 45860%num s=firrtl.LoCircuit.LoCircuit.fit(Fuint 1)(firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op(Uextr 63 63)(TE.vtyp 45810%num te)(Store.acc 45810%num s)))in V3.
  rewrite T0 V0 in V3.
- change(Store.acc 45860%num s=C.fit(Fuint 1)(extract 63 63(xorB left right)))in V3.
+ change(Store.acc 45860%num s=firrtl.LoCircuit.LoCircuit.fit(Fuint 1)(extract 63 63(xorB left right)))in V3.
  rewrite(ALUXorSignMath.ALUXorSignMath.sign_extract64 left right LeftSize RightSize)in V3.
  change(Store.acc 45860%num s=[::xorb(msb left)(msb right)])in V3.
- cbn[F.type_of_fexpr]in T4. rewrite T3 T2 in T4.
+ cbn[firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr]in T4. rewrite T3 T2 in T4.
  change(TE.vtyp 45803%num te=Fuint 1)in T4. rewrite T4 in V4.
- change(Store.acc 45803%num s=C.fit(Fuint 1)(F.ebinop_op Bxor(TE.vtyp 45860%num te)(TE.vtyp 45801%num te)(Store.acc 45860%num s)(Store.acc 45801%num s)))in V4.
+ change(Store.acc 45803%num s=firrtl.LoCircuit.LoCircuit.fit(Fuint 1)(firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Bxor(TE.vtyp 45860%num te)(TE.vtyp 45801%num te)(Store.acc 45860%num s)(Store.acc 45801%num s)))in V4.
  rewrite T3 T2 V3 Unsigned in V4.
  have Signed:Store.acc 45803%num s=[::xorb(xorb(msb left)(msb right))(~~(adcB true left(invB right)).1)].
  { rewrite V4. by case:(msb left);case:(msb right);case:(adcB true left(invB right)).1. }

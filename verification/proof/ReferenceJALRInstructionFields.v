@@ -8,23 +8,23 @@ From NutProof Require Import ReferenceRFStandardSources.
 From NutProof Require ReferenceLUIGuardExclusion.
 Module ReferenceJALRInstructionFields.
 Import ReferenceRFStandardSources.ReferenceRFStandardSources.
-Module G:=ReferenceLUIGuardExclusion.ReferenceLUIGuardExclusion.
-Module B:=ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.
-Lemma selected_member:List.In B.row_32893 B.all_rows.
-Proof. unfold B.all_rows;do 97 right;left;reflexivity. Qed.
+
+
+Lemma selected_member:List.In NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893 NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.all_rows.
+Proof. unfold NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.all_rows;do 97 right;left;reflexivity. Qed.
 Lemma low_bits {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
  is_zero(Store.acc 32893%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
  low 2(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=[::true;true].
 Proof.
  move=>Active.
- have [MB[MS[LB LS]]]:=proj1(List.Forall_forall _ _)B.facts B.row_32893 selected_member.
- have Mask:low 2(zext(32-B.mask_width B.row_32893)(B.mask_bits B.row_32893))=ones 2 by vm_compute.
- have Literal:low 2(zext(32-B.literal_width B.row_32893)(B.literal_bits B.row_32893))=[::true;true] by vm_compute.
- have Low:=DecoderMaskSelectedLow.DecoderMaskSelectedLow.selected_mask_low choices phase [::] _ _ (B.mask_id B.row_32893)(B.guard_id B.row_32893)14936%num 32 2 (B.mask_width B.row_32893)(B.mask_bits B.row_32893)(B.literal_width B.row_32893)(B.literal_bits B.row_32893)Logic.eq_refl MB MS LB LS
+ have [MB[MS[LB LS]]]:=proj1(List.Forall_forall _ _)NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.facts NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893 selected_member.
+ have Mask:low 2(zext(32-NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.mask_width NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893)(NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.mask_bits NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893))=ones 2 by vm_compute.
+ have Literal:low 2(zext(32-NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.literal_width NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893)(NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.literal_bits NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893))=[::true;true] by vm_compute.
+ have Low:=DecoderMaskSelectedLow.DecoderMaskSelectedLow.selected_mask_low choices phase [::] _ _ (NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.mask_id NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893)(NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.guard_id NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893)14936%num 32 2 (NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.mask_width NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893)(NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.mask_bits NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893)(NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.literal_width NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893)(NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.literal_bits NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893)Logic.eq_refl MB MS LB LS
  (ReferenceMemoryInstructionView.ReferenceMemoryInstructionView.instruction_type view)
- (B.node_equation view B.row_32893 _ _ selected_member(or_introl Logic.eq_refl))
- (B.node_equation view B.row_32893 _ _ selected_member(or_intror(or_introl Logic.eq_refl)))Active.
+ (NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.node_equation view NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893 _ _ selected_member(or_introl Logic.eq_refl))
+ (NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.node_equation view NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893 _ _ selected_member(or_intror(or_introl Logic.eq_refl)))Active.
  rewrite -DecoderMaskProjection.DecoderMaskProjection.low_andB (DecoderMaskProjection.DecoderMaskProjection.low_mask_ones _ _ _ Mask)Literal in Low. exact Low.
 Qed.
 Theorem active_instruction {choices phase previous inputs states}
@@ -34,7 +34,7 @@ Theorem active_instruction {choices phase previous inputs states}
  is_zero(Store.acc 41233%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false /\
  Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=low 32(Store.acc 9773%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
- move=>Active. have Match:=G.selected_pattern B.row_32893 view selected_member Active.
+ move=>Active. have Match:=NutProof.ReferenceLUIGuardExclusion.ReferenceLUIGuardExclusion.selected_pattern NutProof.ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_32893 view selected_member Active.
  have Shape:=ReferenceMemoryInstructionView.ReferenceMemoryInstructionView.instruction_shape view.
  case Valid:(is_zero(Store.acc 9772%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))in Shape.
  - rewrite Shape in Match. vm_compute in Match. discriminate Match.

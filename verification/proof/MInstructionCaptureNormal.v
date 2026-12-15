@@ -7,19 +7,19 @@ From NutProof Require DUTBitwiseFunctionSelection DUTQueueFUDecoderRoute DUTDeco
 From NutProof Require Import LoExpressionFacts.
 From NutProof Require MInstructionFamilyDecode MInstructionFunctionFields.
 Module MInstructionCaptureNormal.
-Module D:=MInstructionFamilyDecode.MInstructionFamilyDecode.
+
 Import DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.
 Section Actual.
 Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
-Variable op:D.operation.
+Variable op:NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.operation.
 Lemma reserved_codes clear reserved:List.In reserved[::88;90] ->
- ((if clear then from_nat 7(D.function op) else from_nat 7 0)==from_nat 7 reserved)=false.
+ ((if clear then from_nat 7(NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.function op) else from_nat 7 0)==from_nat 7 reserved)=false.
 Proof. destruct op,clear;move=>[Same|[Same|Absent]];try contradiction;subst reserved;reflexivity. Qed.
 Theorem complete_fields:
- (Store.acc 50652%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7(D.function op) /\
+ (Store.acc 50652%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7(NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.function op) /\
  Store.acc 50655%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 3 2) ->
  Store.acc 49908%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=
- (if is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view))then from_nat 7(D.function op) else from_nat 7 0) /\
+ (if is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view))then from_nat 7(NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.function op) else from_nat 7 0) /\
  Store.acc 49909%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=
  (if is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view))then from_nat 3 2 else from_nat 3 3).
 Proof.
@@ -31,7 +31,7 @@ Proof.
  have [BaseType [BaseSize BaseExpr]]:=DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.field_49952 view.
  rewrite (low_from_size _ _ BaseSize) in BaseExpr.
  have Base:Store.acc(49952%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)=
- (if is_zero(Store.acc(50659%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)) then from_nat 7(D.function op) else from_nat 7 0).
+ (if is_zero(Store.acc(50659%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)) then from_nat 7(NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.function op) else from_nat 7 0).
  { rewrite BaseExpr /DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49952 -FV CopyFunction. reflexivity. }
  have [_ [FUSize FUExpr]]:=DUTFUPriorityLane0.DUTFUPriorityLane0.field_49909 view.
  rewrite (low_from_size _ _ FUSize) /DUTFUPriorityLane0.DUTFUPriorityLane0.value_49909 -UV CopyFU in FUExpr.
@@ -67,11 +67,11 @@ Proof.
  split;last exact FUExpr. by rewrite Same Base.
 Qed.
 Theorem fitted_input_fu_two_function:
- (Store.acc 50652%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7(D.function op) /\
+ (Store.acc 50652%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7(NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.function op) /\
  Store.acc 50655%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 3 2) ->
  LoCircuit.LoCircuit.fit(Fuint 3)(Store.acc 3347%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 3 2 ->
  is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=true /\
- LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc 3346%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 7(D.function op).
+ LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc 3346%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 7(NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.function op).
 Proof.
  move=>Base InputFU.
  have[Function FU]:=complete_fields Base.
@@ -85,10 +85,10 @@ Proof.
  by rewrite Function Clear.
 Qed.
 Theorem from_actual_fu2:
- D.pattern op(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.pattern op(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
  LoCircuit.LoCircuit.fit(Fuint 3)(Store.acc 3347%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 3 2 ->
  is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=true /\
- LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc 3346%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 7(D.function op).
+ LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc 3346%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 7(NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.function op).
 Proof.
  move=>Pattern.
  exact(fitted_input_fu_two_function(MInstructionFunctionFields.MInstructionFunctionFields.base_fields view op Pattern)).

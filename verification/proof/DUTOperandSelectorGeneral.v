@@ -5,7 +5,7 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Import NutCoreModel ValueFlowCertificates ValueFlowTypedTargets ActualFlatEdgeView DUTISUOperandNodes DUTISUOperandView.
 Module DUTOperandSelectorGeneral.
-Module V := ActualFlatEdgeView.ActualFlatEdgeView.
+
 (* No decoded register index or source-type restriction. Each port uses only
    its actual source-kind and EX/WB availability bits. *)
 Definition left_nodes : seq LoCircuit.LoCircuit.stmt := [::lo_module_0_stmt_16298;lo_module_0_stmt_16303;lo_module_0_stmt_16304;lo_module_0_stmt_16305;lo_module_0_stmt_16306;lo_module_0_stmt_16307;lo_module_0_stmt_16308;lo_module_0_stmt_16309].
@@ -63,9 +63,9 @@ Proof.
  constructor.
 Qed.
 Theorem left_equations_in_view choices phase previous inputs states
- (view:V.edge_view choices phase previous inputs states) :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
  List.Forall (ValueFlowCertificates.ValueFlowCertificates.actual_node_equation choices phase [::]
- (V.view_types view) (V.C.current_values (V.view_state view))) left_nodes.
+ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.C.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))) left_nodes.
 Proof.
  have Equations := dut_isu_operand_view_equations choices phase previous inputs states view.
  apply List.Forall_forall. move=> st Member.
@@ -128,9 +128,9 @@ Proof.
  constructor.
 Qed.
 Theorem right_equations_in_view choices phase previous inputs states
- (view:V.edge_view choices phase previous inputs states) :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
  List.Forall (ValueFlowCertificates.ValueFlowCertificates.actual_node_equation choices phase [::]
- (V.view_types view) (V.C.current_values (V.view_state view))) right_nodes.
+ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.C.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))) right_nodes.
 Proof.
  have Equations := dut_isu_operand_view_equations choices phase previous inputs states view.
  apply List.Forall_forall. move=> st Member.

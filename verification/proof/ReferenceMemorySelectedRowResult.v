@@ -3,8 +3,11 @@ From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
-From NutProof Require ReferenceMemorySelectedRow ReferenceMemorySelectedRowMapping MemoryProofSupportLayers.
+From NutProof Require ReferenceMemorySelectedRow ReferenceMemorySelectedRowMapping.
 Module ReferenceMemorySelectedRowResult.
+Local Definition ordinary_memory_word (word:bits):Prop:=
+ exists d,List.In d DUTMemoryInstructionRowsBindings.DUTMemoryInstructionRowsBindings.selectors /\
+ andB(low 32 word)(ReferenceMemoryWidthFromMask.ReferenceMemoryWidthFromMask.dut_mask d)=ReferenceMemoryWidthFromMask.ReferenceMemoryWidthFromMask.dut_literal d.
 Section Actual.
 Context {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
@@ -25,7 +28,7 @@ Qed.
 Theorem memory_valid_raw_ordinary :
  (is_zero(Store.acc 8774%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false \/
  is_zero(Store.acc 8781%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false) ->
- MemoryProofSupportLayers.MemoryProofSupportLayers.ordinary_memory_word
+ ordinary_memory_word
  (Store.acc 9773%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  intros Active.

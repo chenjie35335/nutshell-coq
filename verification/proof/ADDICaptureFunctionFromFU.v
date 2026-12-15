@@ -8,48 +8,48 @@ From NutProof Require Import LoExpressionFacts.
 Module ADDICaptureFunctionFromFU.
 Import ADDICaptureWritebackFields.ADDICaptureWritebackFields.
 Import DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.
-Module A:=ADDICaptureWritebackFields.ADDICaptureWritebackFields.
-Module D:=ADDIInstructionClassDecode.ADDIInstructionClassDecode.
-Module S:=DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.
-Module B:=DUTBitwiseFunctionBindings.DUTBitwiseFunctionBindings.
-Module M:=DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.
+
+
+
+
+
 Section Actual.
 Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
 Theorem base_fields:
- D.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ NutProof.ADDIInstructionClassDecode.ADDIInstructionClassDecode.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
  Store.acc 50652%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7 64 /\
  Store.acc 50655%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 3 0.
 Proof.
  move=>Pattern. have Match:=ADDICaptureWritebackFields.ADDICaptureWritebackFields.pattern_selected view Pattern.
- have Selected:=S.pattern_selected view A.selected A.selected_member Match.
- have Earlier:List.Forall(fun r=>is_zero(Store.acc(B.guard r)(ActualRegisterLane.ActualRegisterLane.lane_store view))=true)(take 0 B.rows).
+ have Selected:=NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.pattern_selected view NutProof.ADDICaptureWritebackFields.ADDICaptureWritebackFields.selected NutProof.ADDICaptureWritebackFields.ADDICaptureWritebackFields.selected_member Match.
+ have Earlier:List.Forall(fun r=>is_zero(Store.acc(NutProof.DUTBitwiseFunctionBindings.DUTBitwiseFunctionBindings.guard r)(ActualRegisterLane.ActualRegisterLane.lane_store view))=true)(take 0 NutProof.DUTBitwiseFunctionBindings.DUTBitwiseFunctionBindings.rows).
  { apply List.Forall_forall. move=>r Member.
-   have RM:=S.in_take _ _ _ _ Member.
-   have[SM _]:=proj1(List.Forall_forall _ _)S.padded_rows A.selected A.selected_member.
-   have[TM _]:=proj1(List.Forall_forall _ _)S.padded_rows r RM.
-   have Different:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ A.prefix_disjoint Member.
-   case Active:(is_zero(Store.acc(B.guard r)(ActualRegisterLane.ActualRegisterLane.lane_store view)));first reflexivity.
-   have Other:=S.selected_pattern view r RM Active.
-   have Cross:=DecoderMaskDisjoint.DecoderMaskDisjoint.andB_cross 32(low 32(Store.acc 48390%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(B.mask32 A.selected)(B.mask32 r)(size_low _ _)SM TM.
+   have RM:=NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.in_take _ _ _ _ Member.
+   have[SM _]:=proj1(List.Forall_forall _ _)NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.padded_rows NutProof.ADDICaptureWritebackFields.ADDICaptureWritebackFields.selected NutProof.ADDICaptureWritebackFields.ADDICaptureWritebackFields.selected_member.
+   have[TM _]:=proj1(List.Forall_forall _ _)NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.padded_rows r RM.
+   have Different:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ NutProof.ADDICaptureWritebackFields.ADDICaptureWritebackFields.prefix_disjoint Member.
+   case Active:(is_zero(Store.acc(NutProof.DUTBitwiseFunctionBindings.DUTBitwiseFunctionBindings.guard r)(ActualRegisterLane.ActualRegisterLane.lane_store view)));first reflexivity.
+   have Other:=NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.selected_pattern view r RM Active.
+   have Cross:=DecoderMaskDisjoint.DecoderMaskDisjoint.andB_cross 32(low 32(Store.acc 48390%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(NutProof.DUTBitwiseFunctionBindings.DUTBitwiseFunctionBindings.mask32 NutProof.ADDICaptureWritebackFields.ADDICaptureWritebackFields.selected)(NutProof.DUTBitwiseFunctionBindings.DUTBitwiseFunctionBindings.mask32 r)(size_low _ _)SM TM.
    rewrite Match Other in Cross. by rewrite Cross eqxx in Different. }
- have Prefix:List.Forall(fun r=>is_zero(Store.acc(M.guard r)(ActualRegisterLane.ActualRegisterLane.lane_store view))=true)(take 0 M.table).
- { apply List.Forall_forall. move=>r Member. have InMap:=List.in_map M.guard _ _ Member.
-   change(List.In(M.guard r)(map M.guard(take 0 M.table)))in InMap. rewrite A.prefix_guards in InMap.
+ have Prefix:List.Forall(fun r=>is_zero(Store.acc(NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.guard r)(ActualRegisterLane.ActualRegisterLane.lane_store view))=true)(take 0 NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.table).
+ { apply List.Forall_forall. move=>r Member. have InMap:=List.in_map NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.guard _ _ Member.
+   change(List.In(NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.guard r)(map NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.guard(take 0 NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.table)))in InMap. rewrite NutProof.ADDICaptureWritebackFields.ADDICaptureWritebackFields.prefix_guards in InMap.
    apply List.in_map_iff in InMap as[b[Same BM]]. have Zero:=proj1(List.Forall_forall _ _)Earlier b BM. by rewrite Same in Zero. }
- have Active:is_zero(Store.acc(M.guard(M.Row(B.guard A.selected)64 M.FU0))(ActualRegisterLane.ActualRegisterLane.lane_store view))=false by rewrite /= Selected.
- have[Function FU]:=S.first_hit _ (M.Row(B.guard A.selected)64 M.FU0)(drop 1 M.table) _ Prefix Active.
- rewrite -A.table_split in Function,FU.
+ have Active:is_zero(Store.acc(NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.guard(NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.Row(NutProof.DUTBitwiseFunctionBindings.DUTBitwiseFunctionBindings.guard NutProof.ADDICaptureWritebackFields.ADDICaptureWritebackFields.selected)64 NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.FU0))(ActualRegisterLane.ActualRegisterLane.lane_store view))=false by rewrite /= Selected.
+ have[Function FU]:=NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.first_hit _ (NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.Row(NutProof.DUTBitwiseFunctionBindings.DUTBitwiseFunctionBindings.guard NutProof.ADDICaptureWritebackFields.ADDICaptureWritebackFields.selected)64 NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.FU0)(drop 1 NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.table) _ Prefix Active.
+ rewrite -NutProof.ADDICaptureWritebackFields.ADDICaptureWritebackFields.table_split in Function,FU.
  have[_[FSize FValue]]:=DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.field_50652 view.
  have[_[USize UValue]]:=DUTFUPriorityLane0.DUTFUPriorityLane0.field_50655 view.
- rewrite(S.low_from_size _ _ FSize)M.function_table_fold Function in FValue.
- rewrite(S.low_from_size _ _ USize)M.fu_table_fold FU in UValue.
+ rewrite(NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.low_from_size _ _ FSize)NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.function_table_fold Function in FValue.
+ rewrite(NutProof.DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.low_from_size _ _ USize)NutProof.DUTMemoryFunctionSelection.DUTMemoryFunctionSelection.fu_table_fold FU in UValue.
  exact(conj FValue UValue).
 Qed.
 Lemma reserved_codes clear reserved:List.In reserved[::88;90] ->
  ((if clear then from_nat 7 64 else from_nat 7 0)==from_nat 7 reserved)=false.
 Proof. destruct clear;move=>[Same|[Same|Absent]];try contradiction;subst reserved;reflexivity. Qed.
 Theorem complete_fields:
- D.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ NutProof.ADDIInstructionClassDecode.ADDIInstructionClassDecode.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
  Store.acc 49908%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=
  (if is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view))then from_nat 7 64 else from_nat 7 0) /\
  Store.acc 49909%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=
@@ -99,7 +99,7 @@ Proof.
  split;last exact FUExpr. by rewrite Same Base.
 Qed.
 Theorem fitted_input_fu_zero_function:
- D.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ NutProof.ADDIInstructionClassDecode.ADDIInstructionClassDecode.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
  LoCircuit.LoCircuit.fit(Fuint 3)(Store.acc 3347%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 3 0 ->
  is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=true /\
  LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc 3346%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 7 64.

@@ -7,7 +7,7 @@ From NutProof Require Import TypeFlowCertificates.
 From NutProof Require ReferenceMemoryLDGuardExclusion ReferenceRFEffectSemantics ReferenceRFBitwiseBindings ReferenceRFActiveEffectBindings.
 From NutProof Require Import ActualRegisterLane.
 Module ReferenceLDRowEffect.
-Module G:=ReferenceMemoryLDGuardExclusion.ReferenceMemoryLDGuardExclusion.
+
 Import ReferenceRFEffectSemantics.ReferenceRFEffectSemantics.
 Definition selected_index:=43.
 Definition selected_row:=WriteRow[::28347%num;28449%num](Some 15936%num)0 28499%num.
@@ -18,7 +18,7 @@ Lemma rows_split:
  ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.rows=before++selected_row::after.
 Proof. unfold before,after,selected_index,selected_row. vm_compute;reflexivity. Qed.
 Definition excluded_row r:= (0<size(row_flags r)) &&
- (head 0%num(row_flags r) \in G.targets) &&
+ (head 0%num(row_flags r) \in NutProof.ReferenceMemoryLDGuardExclusion.ReferenceMemoryLDGuardExclusion.targets) &&
  (head 0%num(row_flags r) != 28347%num).
 Lemma excluded_rows:all excluded_row(before++after)=true.
 Proof. unfold before,after,selected_index,excluded_row. vm_compute;reflexivity. Qed.
@@ -33,7 +33,7 @@ Lemma row_inactive config r {choices phase previous inputs states}
  excluded_row r=true ->row_active config(ActualRegisterLane.ActualRegisterLane.lane_store view)r=false.
 Proof.
  move=>Active. unfold excluded_row. move/andP=>[/andP[Nonempty Member]Different].
- have Off:=G.family_excludes view Active _ (bool_member _ _ _ Member)Different.
+ have Off:=NutProof.ReferenceMemoryLDGuardExclusion.ReferenceMemoryLDGuardExclusion.family_excludes view Active _ (bool_member _ _ _ Member)Different.
  unfold row_active. destruct(row_flags r)as[|g rest]eqn:Flags;first discriminate Nonempty.
  cbn[head]in Off. cbn[all]. rewrite Off. reflexivity.
 Qed.

@@ -3,12 +3,12 @@ From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From nbits Require Import NBits.
 From NutProof Require RFIndexedView DecoderMaskLift32.
 Module PC39ObservationViews.
-Module View:=RFIndexedView.RFIndexedView.
+
 (* This is a property of the requested observation, not of execution PCs. *)
 Definition within39 kind:Prop:=match kind with
- |View.Full64=>False
- |View.Low32|View.Low5|View.Low6=>True
- |View.Mask mask=>high 25(low 64 mask)=zeros 25 end.
+ |NutProof.RFIndexedView.RFIndexedView.Full64=>False
+ |NutProof.RFIndexedView.RFIndexedView.Low32|NutProof.RFIndexedView.RFIndexedView.Low5|NutProof.RFIndexedView.RFIndexedView.Low6=>True
+ |NutProof.RFIndexedView.RFIndexedView.Mask mask=>high 25(low 64 mask)=zeros 25 end.
 Lemma low39_entails n left right:
  n<=39 ->low 39 left=low 39 right ->low n left=low n right.
 Proof.
@@ -33,9 +33,9 @@ Proof.
  by rewrite Zero.
 Qed.
 Theorem low39_project kind left right:
- within39 kind ->low 39 left=low 39 right ->View.project kind left=View.project kind right.
+ within39 kind ->low 39 left=low 39 right ->NutProof.RFIndexedView.RFIndexedView.project kind left=NutProof.RFIndexedView.RFIndexedView.project kind right.
 Proof.
- destruct kind;cbn[within39 View.project].
+ destruct kind;cbn[within39 NutProof.RFIndexedView.RFIndexedView.project].
  - contradiction.
  - move=>_ Same. exact(low39_entails 32 _ _ (erefl true:32<=39)Same).
  - move=>_ Same. exact(low39_entails 5 _ _ (erefl true:5<=39)Same).

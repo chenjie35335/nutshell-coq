@@ -8,12 +8,12 @@ From NutProof Require Import FastLoEvaluation.
 
 (* Pausing does not reorder statements, select new choices, or alter failures. *)
 Record segment_state := SegmentState {
-  seg_todo : seq FC.stmt;
+  seg_todo : seq firrtl.LoCircuit.LoCircuit.stmt;
   seg_known : seq VarOrder.T;
   seg_cache : VS.t;
   seg_store : Store.t;
   seg_types : TE.env;
-  seg_children : FC.circuit_state
+  seg_children : firrtl.LoCircuit.LoCircuit.circuit_state
 }.
 Definition segment_finish choices phase path modules memories reads child fuel q :=
  fast_settle choices phase path modules memories reads child fuel
@@ -24,7 +24,7 @@ Definition segment_step choices phase path modules memories reads child q : opti
  | _ => match fast_choose_action (seg_todo q) (seg_cache q) with
    | None => None
    | Some (chosen,rest) =>
-     match FR.settle_action choices phase path modules memories reads child chosen
+     match firrtl.LoFormalCircuit.LoFormalCircuit.settle_action choices phase path modules memories reads child chosen
        (seg_store q) (seg_types q) (seg_children q) with
      | None => None
      | Some (store,types,produced,children) => Some
@@ -48,7 +48,7 @@ Proof.
  destruct todo as [|head tail]; first (destruct fuel; reflexivity).
  cbn [segment_finish segment_step seg_todo seg_known seg_cache seg_store seg_types seg_children fast_settle].
  case: (fast_choose_action (head::tail) cache) => [[chosen rest]|]; last reflexivity.
- case: (FR.settle_action _ _ _ _ _ _ _ _ _ _ _) => [[[[s t]ks]cs]|]; reflexivity.
+ case: (firrtl.LoFormalCircuit.LoFormalCircuit.settle_action _ _ _ _ _ _ _ _ _ _ _) => [[[[s t]ks]cs]|]; reflexivity.
 Qed.
 
 Theorem segment_finish_advance choices phase path modules memories reads child count :
@@ -75,7 +75,7 @@ Proof.
  - inversion Step; subst. exact Agree.
  - cbn [segment_step seg_todo seg_known seg_cache seg_store seg_types seg_children] in Step.
    destruct (fast_choose_action (head::tail) cache) as [[chosen rest]|]; try discriminate.
-   destruct (FR.settle_action _ _ _ _ _ _ _ _ _ _ _) as [[[[s t]ks]cs]|]; try discriminate.
+   destruct (firrtl.LoFormalCircuit.LoFormalCircuit.settle_action _ _ _ _ _ _ _ _ _ _ _) as [[[[s t]ks]cs]|]; try discriminate.
    inversion Step; subst. exact (extend_known_cache_correct ks known cache Agree).
 Qed.
 
@@ -95,7 +95,7 @@ Theorem segment_success_transports choices phase path modules memories reads chi
  known_cache_agrees (seg_known q) (seg_cache q) ->
  segment_advance choices phase path modules memories reads child count q = Some next ->
  segment_finish choices phase path modules memories reads child fuel next = Some result ->
- FR.settle choices phase path modules memories reads child (count+fuel)
+ firrtl.LoFormalCircuit.LoFormalCircuit.settle choices phase path modules memories reads child (count+fuel)
    (seg_todo q) (seg_known q) (seg_store q) (seg_types q) (seg_children q) = Some result.
 Proof.
  intros Agree Advanced Finished.
@@ -107,14 +107,14 @@ Print Assumptions segment_finish_advance.
 Print Assumptions segment_success_transports.
 
 (* Code is an external argument, never copied into a normalized checkpoint. *)
-Definition segment_code := VarOrder.T -> FC.stmt.
+Definition segment_code := VarOrder.T -> firrtl.LoCircuit.LoCircuit.stmt.
 Record indexed_segment := IndexedSegment {
   idx_todo : seq VarOrder.T;
   idx_known : seq VarOrder.T;
   idx_cache : VS.t;
   idx_store : Store.t;
   idx_types : TE.env;
-  idx_children : FC.circuit_state
+  idx_children : firrtl.LoCircuit.LoCircuit.circuit_state
 }.
 Definition decode_segment (code : segment_code) q :=
  SegmentState (map code (idx_todo q)) (idx_known q) (idx_cache q)
@@ -142,7 +142,7 @@ Definition indexed_step choices phase path modules memories reads child code q :
  | _ => match indexed_choose code (idx_todo q) (idx_cache q) with
    | None => None
    | Some (chosen,rest) =>
-     match FR.settle_action choices phase path modules memories reads child (code chosen)
+     match firrtl.LoFormalCircuit.LoFormalCircuit.settle_action choices phase path modules memories reads child (code chosen)
        (idx_store q) (idx_types q) (idx_children q) with
      | None => None
      | Some(store,types,produced,children) => Some
@@ -168,7 +168,7 @@ Proof.
  have Choose := indexed_choose_decode code (id::rest) cache.
  cbn [map] in Choose. rewrite Choose.
  case: (indexed_choose code (id::rest) cache) => [[chosen remaining]|]; last reflexivity.
- case: (FR.settle_action _ _ _ _ _ _ _ _ _ _ _) => [[[[s t]ks]cs]|]; reflexivity.
+ case: (firrtl.LoFormalCircuit.LoFormalCircuit.settle_action _ _ _ _ _ _ _ _ _ _ _) => [[[[s t]ks]cs]|]; reflexivity.
 Qed.
 Theorem indexed_advance_decode choices phase path modules memories reads child code count :
  forall q,
@@ -186,7 +186,7 @@ Theorem indexed_success_transports choices phase path modules memories reads chi
  known_cache_agrees (idx_known q) (idx_cache q) ->
  indexed_advance choices phase path modules memories reads child code count q = Some next ->
  segment_finish choices phase path modules memories reads child fuel (decode_segment code next) = Some result ->
- FR.settle choices phase path modules memories reads child (count+fuel)
+ firrtl.LoFormalCircuit.LoFormalCircuit.settle choices phase path modules memories reads child (count+fuel)
   (map code (idx_todo q)) (idx_known q) (idx_store q) (idx_types q) (idx_children q) = Some result.
 Proof.
  intros Agree Advanced Finished.
@@ -205,31 +205,31 @@ Example indexed_first_ready_regression :
   [::0%num; 1%num] VS.empty = Some(1%num,[::0%num]).
 Proof. vm_compute. reflexivity. Qed.
 
-Definition register_statement (statement : FC.stmt) : bool :=
+Definition register_statement (statement : firrtl.LoCircuit.LoCircuit.stmt) : bool :=
  match statement with Sreg _ => true | _ => false end.
-Definition declaration_statement (statement : FC.stmt) : bool :=
+Definition declaration_statement (statement : firrtl.LoCircuit.LoCircuit.stmt) : bool :=
  match statement with Snode _ _ | Sfcnct _ _ => false | _ => true end.
 Lemma initialize_regs_filter choices phase path ss : forall initial types store registers,
- FR.initialize_regs choices phase path ss initial types store registers =
- FR.initialize_regs choices phase path (filter register_statement ss) initial types store registers.
+ firrtl.LoFormalCircuit.LoFormalCircuit.initialize_regs choices phase path ss initial types store registers =
+ firrtl.LoFormalCircuit.LoFormalCircuit.initialize_regs choices phase path (filter register_statement ss) initial types store registers.
 Proof.
  elim: ss => [|statement rest IH] initial types store registers; first reflexivity.
- destruct statement; cbn [filter register_statement FR.initialize_regs]; try apply IH.
+ destruct statement; cbn [filter register_statement firrtl.LoFormalCircuit.LoFormalCircuit.initialize_regs]; try apply IH.
  repeat match goal with |- context[match ?v with _ => _ end] => destruct v eqn:? end;
  try reflexivity; apply IH.
 Qed.
 Lemma register_ids_filter ss :
- FC.reg_ids (filter register_statement ss) = FC.reg_ids ss.
+ firrtl.LoCircuit.LoCircuit.reg_ids (filter register_statement ss) = firrtl.LoCircuit.LoCircuit.reg_ids ss.
 Proof.
  elim: ss => [|statement rest IH]; first reflexivity.
- unfold FC.reg_ids in IH |- *.
+ unfold firrtl.LoCircuit.LoCircuit.reg_ids in IH |- *.
  destruct statement; simpl; rewrite ?IH; reflexivity.
 Qed.
 Lemma type_env_filter ports ss :
- FC.type_env ports ss = FC.type_env ports (filter declaration_statement ss).
+ firrtl.LoCircuit.LoCircuit.type_env ports ss = firrtl.LoCircuit.LoCircuit.type_env ports (filter declaration_statement ss).
 Proof.
- unfold FC.type_env.
- generalize (FR.L.upd_typenv_fports ports (TE.empty _)).
+ unfold firrtl.LoCircuit.LoCircuit.type_env.
+ generalize (firrtl.LoFormalCircuit.LoFormalCircuit.L.upd_typenv_fports ports (TE.empty _)).
  elim: ss => [|statement rest IH] types; first reflexivity.
  destruct statement; cbn [filter declaration_statement List.fold_left]; apply IH.
 Qed.

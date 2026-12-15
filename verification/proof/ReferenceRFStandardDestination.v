@@ -8,7 +8,7 @@ From NutProof Require ReferencePlainZeroDestination ReferenceBitwiseDestination 
 Module ReferenceRFStandardDestination.
 Import ReferenceRFStandardSources.ReferenceRFStandardSources.
 Import ReferenceBitwiseDestination.ReferenceBitwiseDestination.
-Module P:=ReferencePlainZeroDestination.ReferencePlainZeroDestination.
+
 Lemma active_leaf {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)r:
  List.In r rows ->low 2(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=[::true;true] ->
@@ -16,9 +16,9 @@ Lemma active_leaf {choices phase previous inputs states}
  Store.acc(leaf r)(ActualRegisterLane.ActualRegisterLane.lane_store view)=extract 11 7(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=>Member Low Active.
- have /orP[Standard|Compressed]:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ P.leaf_or_compressed Member.
+ have /orP[Standard|Compressed]:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ NutProof.ReferencePlainZeroDestination.ReferencePlainZeroDestination.leaf_or_compressed Member.
  - have LM:=ReferenceRFSharedTypeCertificates.ReferenceRFSharedTypeCertificates.typed_mem_to_list_in _ _ _ Standard.
-   exact(proj1(List.Forall_forall _ _)(P.leaves_actual view)_ LM).
+   exact(proj1(List.Forall_forall _ _)(NutProof.ReferencePlainZeroDestination.ReferencePlainZeroDestination.leaves_actual view)_ LM).
  - have CM:=ReferenceRFSharedTypeCertificates.ReferenceRFSharedTypeCertificates.typed_mem_to_list_in _ _ _ Compressed.
    apply List.in_map_iff in CM as[row[Same CM]].
    have Off:=ReferenceRFStandardSourceGuards.ReferenceRFStandardSourceGuards.compressed_guard_false row view CM Low.

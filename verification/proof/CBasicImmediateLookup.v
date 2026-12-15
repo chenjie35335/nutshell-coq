@@ -5,14 +5,14 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require CBasicImmediateSelection DUTCAndiImmediate DUTImmediatePayloadFormats.
 Module CBasicImmediateLookup.
-Module O:=CBasicImmediateSelection.CBasicImmediateSelection.
-Module F:=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.
-Definition immediate op word:=match op with O.CADDI=>F.rvc_addi word|O.CLI=>F.rvc_li word|O.CLUI=>F.rvc_lui word end.
+
+
+Definition immediate op word:=match op with NutProof.CBasicImmediateSelection.CBasicImmediateSelection.CADDI=>NutProof.DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.rvc_addi word|NutProof.CBasicImmediateSelection.CBasicImmediateSelection.CLI=>NutProof.DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.rvc_li word|NutProof.CBasicImmediateSelection.CBasicImmediateSelection.CLUI=>NutProof.DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.rvc_lui word end.
 Local Opaque LoCircuit.LoCircuit.fit.
 Lemma caddi_lookup store :
  DUTRVCImmediateBitPatterns.DUTRVCImmediateBitPatterns.decode false(Store.acc 3388%num store)= 12 ->
  DUTRawRegisterSource.DUTRawRegisterSource.is_compressed false store=true ->
- DUTRawDecodedImmediate.DUTRawDecodedImmediate.decoded false store=F.rvc_addi(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store).
+ DUTRawDecodedImmediate.DUTRawDecodedImmediate.decoded false store=NutProof.DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.rvc_addi(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store).
 Proof.
  move=>Tag Compressed.
  unfold DUTRawDecodedImmediate.DUTRawDecodedImmediate.decoded,DUTImmediateLookup.DUTImmediateLookup.value_49900. rewrite Compressed.
@@ -86,17 +86,17 @@ Proof.
  DUTImmediateLookup.DUTImmediateLookup.guard_50077.
  rewrite Tag.
  set word:=DUTImmediatePayloadExpressions.DUTImmediatePayloadExpressions.word_50051(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store).
- change(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(zeros 64)(low 64 word)))(zeros 64)))(zeros 64)))(zeros 64)))))=F.rvc_addi(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store)).
+ change(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(zeros 64)(low 64 word)))(zeros 64)))(zeros 64)))(zeros 64)))))=NutProof.DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.rvc_addi(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store)).
  rewrite(OperandForwardMux.operand_or_zero_left 64 _ (size_low 64 word)).
  rewrite !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low !(low_low _ (leqnn 64)).
  repeat first [rewrite(OperandForwardMux.operand_or_zero_right 64 _ (size_low 64 word))|rewrite(low_low _ (leqnn 64))].
  have Keep:=low_size word. rewrite(DUTImmediatePayloadExpressions.DUTImmediatePayloadExpressions.size_word_50051 _)in Keep.
- rewrite Keep /word F.rvc_addi_value. reflexivity.
+ rewrite Keep /word NutProof.DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.rvc_addi_value. reflexivity.
 Qed.
 Lemma clui_lookup store :
  DUTRVCImmediateBitPatterns.DUTRVCImmediateBitPatterns.decode false(Store.acc 3388%num store)= 11 ->
  DUTRawRegisterSource.DUTRawRegisterSource.is_compressed false store=true ->
- DUTRawDecodedImmediate.DUTRawDecodedImmediate.decoded false store=F.rvc_lui(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store).
+ DUTRawDecodedImmediate.DUTRawDecodedImmediate.decoded false store=NutProof.DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.rvc_lui(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store).
 Proof.
  move=>Tag Compressed.
  unfold DUTRawDecodedImmediate.DUTRawDecodedImmediate.decoded,DUTImmediateLookup.DUTImmediateLookup.value_49900. rewrite Compressed.
@@ -170,15 +170,15 @@ Proof.
  DUTImmediateLookup.DUTImmediateLookup.guard_50077.
  rewrite Tag.
  set word:=DUTImmediatePayloadExpressions.DUTImmediatePayloadExpressions.word_50053(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store).
- change(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(zeros 64)(low 64 word)))(zeros 64)))(zeros 64)))(zeros 64)))(zeros 64)))))=F.rvc_lui(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store)).
+ change(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(LoCircuit.LoCircuit.fit(Fuint 64)(orB(zeros 64)(low 64 word)))(zeros 64)))(zeros 64)))(zeros 64)))(zeros 64)))))=NutProof.DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.rvc_lui(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store)).
  rewrite(OperandForwardMux.operand_or_zero_left 64 _ (size_low 64 word)).
  rewrite !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low !(low_low _ (leqnn 64)).
  repeat first [rewrite(OperandForwardMux.operand_or_zero_right 64 _ (size_low 64 word))|rewrite(low_low _ (leqnn 64))].
  have Keep:=low_size word. rewrite(DUTImmediatePayloadExpressions.DUTImmediatePayloadExpressions.size_word_50053 _)in Keep.
- rewrite Keep /word F.rvc_lui_value. reflexivity.
+ rewrite Keep /word NutProof.DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.rvc_lui_value. reflexivity.
 Qed.
 Theorem selected_lookup op store:
- DUTRVCImmediateBitPatterns.DUTRVCImmediateBitPatterns.decode false(Store.acc 3388%num store)=O.tag op ->
+ DUTRVCImmediateBitPatterns.DUTRVCImmediateBitPatterns.decode false(Store.acc 3388%num store)=NutProof.CBasicImmediateSelection.CBasicImmediateSelection.tag op ->
  DUTRawRegisterSource.DUTRawRegisterSource.is_compressed false store=true ->
  DUTRawDecodedImmediate.DUTRawDecodedImmediate.decoded false store=immediate op(DUTImmediatePayloadFields.DUTImmediatePayloadFields.instruction_word false store).
 Proof.
@@ -186,11 +186,11 @@ Proof.
 Qed.
 Theorem actual_immediate {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)op:
- O.pattern op(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ NutProof.CBasicImmediateSelection.CBasicImmediateSelection.pattern op(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
  Store.acc 3333%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=immediate op(DUTRawRegisterSource.DUTRawRegisterSource.instruction_word false(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=>Guard.
  rewrite(DUTRawDecodedImmediate.DUTRawDecodedImmediate.actual_immediate view false).
- exact(selected_lookup op _ (O.selected_tag op _ Guard)(O.compressed view op Guard)).
+ exact(selected_lookup op _ (NutProof.CBasicImmediateSelection.CBasicImmediateSelection.selected_tag op _ Guard)(NutProof.CBasicImmediateSelection.CBasicImmediateSelection.compressed view op Guard)).
 Qed.
 End CBasicImmediateLookup.

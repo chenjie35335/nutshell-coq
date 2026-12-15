@@ -6,10 +6,7 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require JALActualResolvedTarget DUTBitwiseFunctionSelection DUTQueueFUDecoderRoute DUTDecoderLSUNonAtomic CSRRegisterSourceKindRoute UIntForwardingFacts.
 From NutProof Require Import LoExpressionFacts.
 Module JALCaptureFunctionModes.
-Module J:=JALActualResolvedTarget.JALActualResolvedTarget.
 Import DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module F:=DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.
 Definition base_function(direct:bool):nat:=if direct then 88 else 90.
 Section Actual.
 Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
@@ -18,7 +15,7 @@ Theorem normal_modes:
  Store.acc 50655%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 3 0) ->
  LoCircuit.LoCircuit.fit(Fuint 3)(Store.acc 3347%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 3 0 ->
  is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=true /\
- exists f,LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc 3346%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 7(J.code f).
+ exists f,LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc 3346%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 7(JALActualResolvedTarget.JALActualResolvedTarget.code f).
 Proof.
  move=>[Function FU]InputFU.
  have [CopyFunction CopyFU]:=fault_copies view.
@@ -33,21 +30,20 @@ Proof.
  have [_ [FUSize FUExpr]]:=DUTFUPriorityLane0.DUTFUPriorityLane0.field_49909 view.
  rewrite (low_from_size _ _ FUSize) /DUTFUPriorityLane0.DUTFUPriorityLane0.value_49909 -UV CopyFU in FUExpr.
  rewrite(DUTQueueFUDecoderRoute.DUTQueueFUDecoderRoute.queue_input_function view false)(DUTDecoderLSUNonAtomic.DUTDecoderLSUNonAtomic.fu_port_source view false)!ALUWritebackPipelineContracts.ALUWritebackPipelineContracts.uint_fit_idempotent in InputFU.
- rewrite(P.fit_at_width 3 _ FUSize)FUExpr in InputFU.
+ rewrite(ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 3 _ FUSize)FUExpr in InputFU.
  have Clear:is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=true.
  { case E:(is_zero(Store.acc 50659%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))in InputFU;first exact E. discriminate InputFU. }
  split;first exact Clear.
  rewrite(CSRRegisterSourceKindRoute.CSRRegisterSourceKindRoute.fitted_input_function view false).
- have[_[FinalSize Final]]:=F.field_49908 view.
+ have[_[FinalSize Final]]:=DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.field_49908 view.
  rewrite(low_from_size _ _ FinalSize)in Final.
- rewrite Final /F.value_49908 /F.value_49990 /F.value_49993 /F.value_49995 /F.value_49992 -BaseExpr Base Clear.
+ rewrite Final /DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49908 /DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49990 /DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49993 /DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49995 /DUTFunctionPriorityLane0.DUTFunctionPriorityLane0.value_49992 -BaseExpr Base Clear.
  destruct(is_zero(Store.acc 49991%num(ActualRegisterLane.ActualRegisterLane.lane_store view))),
  (is_zero(Store.acc 49994%num(ActualRegisterLane.ActualRegisterLane.lane_store view))),
  (is_zero(Store.acc 49996%num(ActualRegisterLane.ActualRegisterLane.lane_store view))),
  (is_zero(Store.acc 50000%num(ActualRegisterLane.ActualRegisterLane.lane_store view))),
  (is_zero(Store.acc 50004%num(ActualRegisterLane.ActualRegisterLane.lane_store view)));
- first[exists J.Normal;reflexivity|exists J.Call;reflexivity|exists J.Return;reflexivity].
+ first[exists JALActualResolvedTarget.JALActualResolvedTarget.Normal;reflexivity|exists JALActualResolvedTarget.JALActualResolvedTarget.Call;reflexivity|exists JALActualResolvedTarget.JALActualResolvedTarget.Return;reflexivity].
 Qed.
 End Actual.
-Print Assumptions normal_modes.
 End JALCaptureFunctionModes.

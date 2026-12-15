@@ -6,15 +6,15 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel.
 From NutProof Require ActualFlatEdgeView MscratchWriteOwnerSignal MscratchWriteOwnerBindings MscratchWriteFuCode DUTIssueControlContract DUTIssueControlTypes ParameterizedRFTransitionCone LoExpressionFacts.
 Module MscratchWriteFuSignal.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module C:=LoCircuit.LoCircuit.
-Local Opaque lo_module_0_stmts C.pending C.reg_ids C.type_env TE.vtyp.
+
+
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.reg_ids firrtl.LoCircuit.LoCircuit.type_env TE.vtyp.
 Ltac member := apply MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.pending;
  cbn [MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.statements List.In]; tauto.
 Theorem write_has_csr_fu {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) :
- is_zero (Store.acc (43834%num) (C.current_values (V.view_state view)))=false ->
- Store.acc (7967%num) (C.current_values (V.view_state view))=from_nat 3 3.
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
+ is_zero (Store.acc (43834%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=false ->
+ Store.acc (7967%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=from_nat 3 3.
 Proof.
  move=> Active.
  have L43804:=MscratchWriteFuCode.MscratchWriteFuCode.nonzero_transfer _ _
@@ -35,18 +35,18 @@ Proof.
  (MscratchWriteOwnerSignal.MscratchWriteOwnerSignal.node_band_zero_left view (41788%num) (41813%num) (41812%num) ltac:(member)) L41788.
  have L41814:=MscratchWriteFuCode.MscratchWriteFuCode.nonzero_transfer _ _
  (MscratchWriteOwnerSignal.MscratchWriteOwnerSignal.node_band_zero_left view (41813%num) (41814%num) (8009%num) ltac:(member)) L41813.
- have Width:size (Store.acc (7967%num) (C.current_values (V.view_state view)))=3.
+ have Width:size (Store.acc (7967%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=3.
  { by rewrite DUTIssueControlContract.DUTIssueControlContract.observed_fu ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low size_low. }
  have Typ:=DUTIssueControlContract.DUTIssueControlContract.issue_type view (7967%num) 3
  ltac:(cbn [DUTIssueControlTypes.dut_issue_control_type_frontier List.In]; tauto).
  have [_ Saved] := ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (41814%num) _
- (V.view_nodes view (41814%num)
+ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (41814%num)
  (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (7967%num)) (@Econst VarOrder.T (Fuint 2) [::true;true])) ltac:(member)) Logic.eq_refl.
  rewrite LoExpressionFacts.value_binary ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref in Saved.
  cbn [LoFirrtl.type_of_fexpr] in Saved. rewrite Typ in Saved.
- change (Store.acc (41814%num) (C.current_values (V.view_state view))=C.fit (Fuint 1)
+ change (Store.acc (41814%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=firrtl.LoCircuit.LoCircuit.fit (Fuint 1)
  (LoFirrtl.ebinop_op (Bcomp Beq) (Fuint 3) (Fuint 2)
- (Store.acc (7967%num) (C.current_values (V.view_state view))) [::true;true])) in Saved.
+ (Store.acc (7967%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))) [::true;true])) in Saved.
  rewrite Saved in L41814.
  exact (MscratchWriteFuCode.MscratchWriteFuCode.code3_from_active_comparison _ Width L41814).
 Qed.

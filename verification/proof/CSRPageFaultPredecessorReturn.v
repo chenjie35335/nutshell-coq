@@ -3,7 +3,7 @@ From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
-From NutProof Require CSRPageFaultReturnMath CSRPendingQueryLiveSource DUTMemoryRequestPipelineReturnActual DUTMemoryRequestPipelineReturnStep DUTMemoryRequestPipelineControl DUTPageFaultSources.
+From NutProof Require CSRPageFaultReturnMath DUTMemoryRequestPipelineFaultBindings DUTMemoryRequestPipelineReturnActual DUTMemoryRequestPipelineReturnStep DUTMemoryRequestPipelineControl DUTPageFaultSources.
 Module CSRPageFaultPredecessorReturn.
 Definition late_response(store:Store.t):bool:=
  (Store.acc 4298%num store==from_nat 3 2) &&

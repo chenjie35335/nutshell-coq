@@ -5,27 +5,27 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require CheckerCAndiReadEnable CheckerCAndiJointWritebackViews RFPhaseDirectReadBridge CheckerCAndiReadAgreement CheckerCAndiRegisterIndices CheckerCAndiImmediateOperand ReferenceCAndiImmediate ReferenceCAndiInstruction.
 Module CheckerCAndiEnabledPrefixReads.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module T:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.
-Module C:=LoCircuit.LoCircuit.
+
+
+
+
 Import ReferenceRFActiveEffect.ReferenceRFActiveEffect.
-Local Opaque NutCoreModel.lo_module_0_stmts C.pending C.type_env TE.vtyp.
+Local Opaque NutCoreModel.lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.type_env TE.vtyp.
 (* Only the same-ledger preceding RF relation is required. No universal
    relation over all earlier histories or operand equality is assumed. *)
 Theorem enabled_reads choices k older i0 s0 i1 s1 tokens stores events
  (Ledger:ledger_history choices k s0 tokens stores events)
- (before:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)older i0 s0)
- (after:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k.+1)s0 i1 s1)owner f:
+ (before:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)older i0 s0)
+ (after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k.+1)s0 i1 s1)owner f:
  LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle k.+1)1[::NutCoreModel.lo_module_0]0%num[::]s0 i1 false=Some s1 ->
- T.checker_token(T.advance_tokens k(L.lane_store before)tokens)=Some owner ->
+ NutProof.EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token(NutProof.EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)tokens)=Some owner ->
  DUTCAndiControl.DUTCAndiControl.supported f=true ->
- is_zero(Store.acc 25830%num(L.lane_store after))=false ->
- (is_zero(Store.acc 1297%num(L.lane_store before))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(V.view_state before)) ->
+ is_zero(Store.acc 25830%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after))=false ->
+ (is_zero(Store.acc 1297%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state before)) ->
  exists issue enqueue source,
- EXFunctionHistory.EXFunctionHistory.record_issue k(L.lane_store before)stores owner=Some issue /\
+ EXFunctionHistory.EXFunctionHistory.record_issue k(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)stores owner=Some issue /\
  enqueue<owner /\DUTQueuePacketOriginWitness.DUTQueuePacketOriginWitness.capture_event choices enqueue false source /\
- (Store.acc 8333%num issue=[::true] ->CheckerCAndiJointWritebackViews.CheckerCAndiJointWritebackViews.operands_match f issue(L.lane_store after)).
+ (Store.acc 8333%num issue=[::true] ->CheckerCAndiJointWritebackViews.CheckerCAndiJointWritebackViews.operands_match f issue(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after)).
 Proof.
  move=>Evaluate Slot Ordinary Active IH.
  have Later:=ledger_next choices k older i0 s0 i1 s1 tokens stores events before after Ledger Evaluate.
@@ -44,7 +44,7 @@ Proof.
  rewrite At in At3. injection At3 as Same3. subst third.
  have RRef:=ReferenceCAndiImmediate.ReferenceCAndiImmediate.actual_immediate after Active.
  have LRead:=Reads false K1.
- change(Store.acc 8326%num issue=Store.acc(ReferenceRFIndexedReadBindings.ReferenceRFIndexedReadBindings.bank_identifier(to_nat(Store.acc 8099%num issue)))(L.lane_store after))in LRead.
+ change(Store.acc 8326%num issue=Store.acc(ReferenceRFIndexedReadBindings.ReferenceRFIndexedReadBindings.bank_identifier(to_nat(Store.acc 8099%num issue)))(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after))in LRead.
  rewrite Index1 in LRead. split.
  - rewrite LRead LRef ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent. reflexivity.
  - rewrite Imm RRef. apply ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width.

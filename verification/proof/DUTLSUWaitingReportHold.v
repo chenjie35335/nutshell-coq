@@ -4,7 +4,7 @@ From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require Import NutCoreModel.
-From NutProof Require DUTLSURequestIdleState DUTMemoryReportRequestOwner EXMemoryRequestPipelineTrace EXMemoryReportJointExecution EXMemoryRequestPipelineExecution DUTMemoryReachedView DUTLSULegalInputRun DUTLSURequestOwner DUTMemoryLegalRequestOrigin EXTokenHistoryValidity EXFunctionPacketOrigin EXFunctionHistoryRaw EXMemoryReportJointWitness.
+From NutProof Require DUTLSURequestIdleState DUTMemoryReportRequestOwner EXMemoryReportJointHistory.
 Module DUTLSUWaitingReportHold.
 Theorem waiting_no_request {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
  is_zero(Store.acc 45243%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->is_zero(Store.acc 105%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=true.

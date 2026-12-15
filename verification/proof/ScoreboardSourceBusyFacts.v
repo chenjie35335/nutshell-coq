@@ -4,8 +4,8 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Import ParameterizedRFTransitionCone.
 Module ScoreboardSourceBusyFacts.
-Module C := LoCircuit.LoCircuit.
-Module P := ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
+
+
 Lemma nth_rcons_false (word:bits) index :
  nth false (rcons word false) index = nth false word index.
 Proof.
@@ -36,11 +36,11 @@ Proof. by case: word. Qed.
 (* Truncating or zero-extending a shifted word to 32 bits preserves bit 0.
    Hence this equation needs no width premise on the original busy storage. *)
 Lemma busy_read_value (busy source:bits) :
- C.fit (Fuint 1) (extract 0 0 (C.fit (Fuint 32) (shrB (to_nat source) busy))) =
+ firrtl.LoCircuit.LoCircuit.fit (Fuint 1) (extract 0 0 (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (shrB (to_nat source) busy))) =
  [::nth false busy (to_nat source)].
 Proof.
- rewrite (P.fit_at_width 1 _ (size_extract 0 0 _)).
- rewrite extract_lsb P.fit_uint_low lsb_low; last reflexivity.
+ rewrite (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 1 _ (size_extract 0 0 _)).
+ rewrite extract_lsb NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low lsb_low; last reflexivity.
  by rewrite lsb_as_nth nth_shrB addn0.
 Qed.
 Print Assumptions busy_read_value.

@@ -4,7 +4,7 @@ From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalVerification.
 From NutProof Require Import NutCoreModel.
-From NutProof Require ReferenceMemorySelectedRowResult MemoryWidthEnabledCheckerOrigin.
+From NutProof Require ReferenceMemorySelectedRowResult MemoryWidthEnabledCheckerOrigin MemoryProofSupportLayers.
 Module MemoryWidthEnabledOrdinaryIssue.
 Lemma ordinary_low32 word:
  MemoryProofSupportLayers.MemoryProofSupportLayers.ordinary_memory_word(low 32 word) ->

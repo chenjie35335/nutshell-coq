@@ -9,38 +9,38 @@ From NutProof Require ReferenceMSequentialPC ReferenceAUIPCException ReferenceAU
 From NutProof Require ReferenceJALNormalException ReferenceJALRNormalException ReferenceJumpSetPCControl ReferenceJumpExplicitPC ReferenceJALInstructionFields ReferenceJALRInstructionFields.
 From NutProof Require ReferenceImmediateMuxSemantics.
 Module ReferenceJumpNormalPC.
-Module B:=ReferenceMSequentialPCBindings.ReferenceMSequentialPCBindings.
-Module RB:=ReferenceMRecognitionBindings.ReferenceMRecognitionBindings.
-Module Rec:=ReferenceMRecognition.ReferenceMRecognition.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module Outer:=ReferenceMSequentialPC.ReferenceMSequentialPC.
-Local Opaque lo_module_0_stmts C.pending TE.vtyp Store.acc.
-Ltac member:=cbn[B.statements List.In];tauto.
-Ltac recmember:=cbn[RB.statements List.In];tauto.
+
+
+
+
+
+
+
+
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending TE.vtyp Store.acc.
+Ltac member:=cbn[NutProof.ReferenceMSequentialPCBindings.ReferenceMSequentialPCBindings.statements List.In];tauto.
+Ltac recmember:=cbn[NutProof.ReferenceMRecognitionBindings.ReferenceMRecognitionBindings.statements List.In];tauto.
 Section Actual.
-Context {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states).
+Context {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
 Lemma actual_recognition_clear sink guard next
- (Node:LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase[::](V.view_types view)(L.lane_store view)sink(@Emux VarOrder.T(@Eref VarOrder.T guard)(@Econst VarOrder.T(Fuint 1)[::false])(@Eref VarOrder.T next))):
- (is_zero(Store.acc guard(L.lane_store view))=false \/is_zero(Store.acc next(L.lane_store view))=true) ->
- is_zero(Store.acc sink(L.lane_store view))=true.
+ (Node:LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase[::](NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)sink(@Emux VarOrder.T(@Eref VarOrder.T guard)(@Econst VarOrder.T(Fuint 1)[::false])(@Eref VarOrder.T next))):
+ (is_zero(Store.acc guard(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false \/is_zero(Store.acc next(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=true) ->
+ is_zero(Store.acc sink(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=true.
 Proof.
  move=>Cause.
- have[_ Value]:=P.node_legacy choices phase[::]_ _ _ _ Node Logic.eq_refl.
- rewrite P.value_mux in Value. cbn[LoFirrtl.type_of_fexpr]in Value.
- rewrite !P.value_ref P.value_literal in Value.
+ have[_ Value]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::]_ _ _ _ Node Logic.eq_refl.
+ rewrite NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux in Value. cbn[LoFirrtl.type_of_fexpr]in Value.
+ rewrite !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in Value.
  rewrite Value. apply MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_fit.
- destruct(TE.vtyp next(V.view_types view));try reflexivity.
- case E:(is_zero(Store.acc guard(L.lane_store view))).
+ destruct(TE.vtyp next(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view));try reflexivity.
+ case E:(is_zero(Store.acc guard(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))).
  - destruct Cause as[Active|Zero].
    + rewrite E in Active. discriminate Active.
    + exact(MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_zext _ _ Zero).
  - apply MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_zext. reflexivity.
 Qed.
 Theorem jal_recognized:
- is_zero(Store.acc 33018%num(L.lane_store view))=false ->is_zero(Store.acc 22229%num(L.lane_store view))=true.
+ is_zero(Store.acc 33018%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->is_zero(Store.acc 22229%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=true.
 Proof.
  move=>Active.
  have Clear36041:=actual_recognition_clear 36041%num 33018%num 36042%num (ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(226,36)36041%num _ Logic.eq_refl Logic.eq_refl)(or_introl Active).
@@ -137,33 +137,33 @@ Proof.
  have Clear35950:=actual_recognition_clear 35950%num 16207%num 35951%num (ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(226,127)35950%num _ Logic.eq_refl Logic.eq_refl)(or_intror Clear35951).
  have Clear35949:=actual_recognition_clear 35949%num 15276%num 35950%num (ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(227,0)35949%num _ Logic.eq_refl Logic.eq_refl)(or_intror Clear35950).
  have Clear35948:=actual_recognition_clear 35948%num 15269%num 35949%num (ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(227,1)35948%num _ Logic.eq_refl Logic.eq_refl)(or_intror Clear35949).
- have Gated:=Rec.gated_clear view 35947%num 9772%num 35948%num ltac:(recmember)Clear35948.
- exact(Rec.alias_clear view 22229%num 35947%num ltac:(recmember)Gated).
+ have Gated:=NutProof.ReferenceMRecognition.ReferenceMRecognition.gated_clear view 35947%num 9772%num 35948%num ltac:(recmember)Clear35948.
+ exact(NutProof.ReferenceMRecognition.ReferenceMRecognition.alias_clear view 22229%num 35947%num ltac:(recmember)Gated).
 Qed.
 Theorem jal_normal_control:
- is_zero(Store.acc 33018%num(L.lane_store view))=false ->
- is_zero(Store.acc 33088%num(L.lane_store view))=false ->
- is_zero(Store.acc 14810%num(L.lane_store view))=true /\Store.acc 15241%num(L.lane_store view)=[::false].
+ is_zero(Store.acc 33018%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc 33088%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc 14810%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=true /\Store.acc 15241%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=[::false].
 Proof.
  move=>Active Success.
  have Recognized:=jal_recognized Active.
  have Exception:=ReferenceJALNormalException.ReferenceJALNormalException.selected_exception_clear view Active Success.
- have Clear22227:=Outer.skip view 22227%num 22229%num (@Econst VarOrder.T(Fuint 1)[::true])(@Eref VarOrder.T 22228%num)Logic.eq_refl ltac:(member)Recognized ltac:(rewrite P.value_ref;exact Exception).
- have Clear22226:=Outer.gated_clear view 22226%num 9772%num 22227%num ltac:(member)Clear22227.
- have Clear:=Outer.alias_clear view 14810%num 22226%num ltac:(member)Clear22226.
+ have Clear22227:=NutProof.ReferenceMSequentialPC.ReferenceMSequentialPC.skip view 22227%num 22229%num (@Econst VarOrder.T(Fuint 1)[::true])(@Eref VarOrder.T 22228%num)Logic.eq_refl ltac:(member)Recognized ltac:(rewrite NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref;exact Exception).
+ have Clear22226:=NutProof.ReferenceMSequentialPC.ReferenceMSequentialPC.gated_clear view 22226%num 9772%num 22227%num ltac:(member)Clear22227.
+ have Clear:=NutProof.ReferenceMSequentialPC.ReferenceMSequentialPC.alias_clear view 14810%num 22226%num ltac:(member)Clear22226.
  have[Valid _]:=ReferenceJALInstructionFields.ReferenceJALInstructionFields.active_instruction view Active.
  have SetPC:=ReferenceJumpSetPCControl.ReferenceJumpSetPCControl.jal_setpc_success view Active Success Clear Valid.
  have TFlag:=ReferenceMSetPCFlagType.ReferenceMSetPCFlagType.actual_type view.
- have[_ Flag]:=P.node_legacy choices phase[::]_ _ _ _ (B.actual_node view 15241%num _ ltac:(member))Logic.eq_refl.
- rewrite LoExpressionFacts.value_binary !P.value_ref P.value_literal in Flag.
+ have[_ Flag]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::]_ _ _ _ (NutProof.ReferenceMSequentialPCBindings.ReferenceMSequentialPCBindings.actual_node view 15241%num _ ltac:(member))Logic.eq_refl.
+ rewrite LoExpressionFacts.value_binary !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in Flag.
  cbn[LoFirrtl.type_of_fexpr]in Flag. rewrite TFlag SetPC in Flag.
  split;[exact Clear|exact Flag].
 Qed.
 Theorem jal_next_success:
- is_zero(Store.acc 33018%num(L.lane_store view))=false ->
- is_zero(Store.acc 33088%num(L.lane_store view))=false ->
- Store.acc 9699%num(C.next_registers(V.view_state view))=
- if is_zero(Store.acc 8902%num(L.lane_store view))then low 64(Store.acc 33122%num(L.lane_store view))else ReferenceArchitecturalPCStep.ReferenceArchitecturalPCStep.reset_pc.
+ is_zero(Store.acc 33018%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc 33088%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ Store.acc 9699%num(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=
+ if is_zero(Store.acc 8902%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))then low 64(Store.acc 33122%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))else ReferenceArchitecturalPCStep.ReferenceArchitecturalPCStep.reset_pc.
 Proof.
  move=>Active Success.
  have[Clear Flag]:=jal_normal_control Active Success.
@@ -172,7 +172,7 @@ Proof.
  reflexivity.
 Qed.
 Theorem jalr_recognized:
- is_zero(Store.acc 32893%num(L.lane_store view))=false ->is_zero(Store.acc 22229%num(L.lane_store view))=true.
+ is_zero(Store.acc 32893%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->is_zero(Store.acc 22229%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=true.
 Proof.
  move=>Active.
  have Clear36040:=actual_recognition_clear 36040%num 32893%num 36041%num (ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(226,37)36040%num _ Logic.eq_refl Logic.eq_refl)(or_introl Active).
@@ -268,33 +268,33 @@ Proof.
  have Clear35950:=actual_recognition_clear 35950%num 16207%num 35951%num (ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(226,127)35950%num _ Logic.eq_refl Logic.eq_refl)(or_intror Clear35951).
  have Clear35949:=actual_recognition_clear 35949%num 15276%num 35950%num (ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(227,0)35949%num _ Logic.eq_refl Logic.eq_refl)(or_intror Clear35950).
  have Clear35948:=actual_recognition_clear 35948%num 15269%num 35949%num (ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(227,1)35948%num _ Logic.eq_refl Logic.eq_refl)(or_intror Clear35949).
- have Gated:=Rec.gated_clear view 35947%num 9772%num 35948%num ltac:(recmember)Clear35948.
- exact(Rec.alias_clear view 22229%num 35947%num ltac:(recmember)Gated).
+ have Gated:=NutProof.ReferenceMRecognition.ReferenceMRecognition.gated_clear view 35947%num 9772%num 35948%num ltac:(recmember)Clear35948.
+ exact(NutProof.ReferenceMRecognition.ReferenceMRecognition.alias_clear view 22229%num 35947%num ltac:(recmember)Gated).
 Qed.
 Theorem jalr_normal_control:
- is_zero(Store.acc 32893%num(L.lane_store view))=false ->
- is_zero(Store.acc 32968%num(L.lane_store view))=false ->
- is_zero(Store.acc 14810%num(L.lane_store view))=true /\Store.acc 15241%num(L.lane_store view)=[::false].
+ is_zero(Store.acc 32893%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc 32968%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc 14810%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=true /\Store.acc 15241%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=[::false].
 Proof.
  move=>Active Success.
  have Recognized:=jalr_recognized Active.
  have Exception:=ReferenceJALRNormalException.ReferenceJALRNormalException.selected_exception_clear view Active Success.
- have Clear22227:=Outer.skip view 22227%num 22229%num (@Econst VarOrder.T(Fuint 1)[::true])(@Eref VarOrder.T 22228%num)Logic.eq_refl ltac:(member)Recognized ltac:(rewrite P.value_ref;exact Exception).
- have Clear22226:=Outer.gated_clear view 22226%num 9772%num 22227%num ltac:(member)Clear22227.
- have Clear:=Outer.alias_clear view 14810%num 22226%num ltac:(member)Clear22226.
+ have Clear22227:=NutProof.ReferenceMSequentialPC.ReferenceMSequentialPC.skip view 22227%num 22229%num (@Econst VarOrder.T(Fuint 1)[::true])(@Eref VarOrder.T 22228%num)Logic.eq_refl ltac:(member)Recognized ltac:(rewrite NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref;exact Exception).
+ have Clear22226:=NutProof.ReferenceMSequentialPC.ReferenceMSequentialPC.gated_clear view 22226%num 9772%num 22227%num ltac:(member)Clear22227.
+ have Clear:=NutProof.ReferenceMSequentialPC.ReferenceMSequentialPC.alias_clear view 14810%num 22226%num ltac:(member)Clear22226.
  have[Valid _]:=ReferenceJALRInstructionFields.ReferenceJALRInstructionFields.active_instruction view Active.
  have SetPC:=ReferenceJumpSetPCControl.ReferenceJumpSetPCControl.jalr_setpc_success view Active Success Clear Valid.
  have TFlag:=ReferenceMSetPCFlagType.ReferenceMSetPCFlagType.actual_type view.
- have[_ Flag]:=P.node_legacy choices phase[::]_ _ _ _ (B.actual_node view 15241%num _ ltac:(member))Logic.eq_refl.
- rewrite LoExpressionFacts.value_binary !P.value_ref P.value_literal in Flag.
+ have[_ Flag]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::]_ _ _ _ (NutProof.ReferenceMSequentialPCBindings.ReferenceMSequentialPCBindings.actual_node view 15241%num _ ltac:(member))Logic.eq_refl.
+ rewrite LoExpressionFacts.value_binary !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in Flag.
  cbn[LoFirrtl.type_of_fexpr]in Flag. rewrite TFlag SetPC in Flag.
  split;[exact Clear|exact Flag].
 Qed.
 Theorem jalr_next_success:
- is_zero(Store.acc 32893%num(L.lane_store view))=false ->
- is_zero(Store.acc 32968%num(L.lane_store view))=false ->
- Store.acc 9699%num(C.next_registers(V.view_state view))=
- if is_zero(Store.acc 8902%num(L.lane_store view))then low 64(Store.acc 33002%num(L.lane_store view))else ReferenceArchitecturalPCStep.ReferenceArchitecturalPCStep.reset_pc.
+ is_zero(Store.acc 32893%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc 32968%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ Store.acc 9699%num(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=
+ if is_zero(Store.acc 8902%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))then low 64(Store.acc 33002%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))else ReferenceArchitecturalPCStep.ReferenceArchitecturalPCStep.reset_pc.
 Proof.
  move=>Active Success.
  have[Clear Flag]:=jalr_normal_control Active Success.

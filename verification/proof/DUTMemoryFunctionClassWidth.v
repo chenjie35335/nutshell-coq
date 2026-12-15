@@ -4,20 +4,20 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalNodeEquations.
 From NutProof Require DUTMemoryInstructionRowsBindings ReferenceMemoryInstructionRowsBindings DUTMemoryReportWidthMap.
 Module DUTMemoryFunctionClassWidth.
-Module D:=DUTMemoryInstructionRowsBindings.DUTMemoryInstructionRowsBindings.
-Module R:=ReferenceMemoryInstructionRowsBindings.ReferenceMemoryInstructionRowsBindings.
-Module C:=LoCircuit.LoCircuit.
-Module W:=DUTMemoryReportWidthMap.DUTMemoryReportWidthMap.
+
+
+
+
 Definition agrees d a b :=
- if C.fit(Fuint 2)(extract 1 0(C.fit(Fuint 7)(from_nat 7(D.function_tag d)))) == [::a;b]
- then W.bits_width a b == R.selected_width d else true.
-Lemma table : all(fun d=>all(fun a=>all(fun b=>agrees d a b) [::false;true]) [::false;true]) D.selectors=true.
+ if firrtl.LoCircuit.LoCircuit.fit(Fuint 2)(extract 1 0(firrtl.LoCircuit.LoCircuit.fit(Fuint 7)(from_nat 7(NutProof.DUTMemoryInstructionRowsBindings.DUTMemoryInstructionRowsBindings.function_tag d)))) == [::a;b]
+ then NutProof.DUTMemoryReportWidthMap.DUTMemoryReportWidthMap.bits_width a b == NutProof.ReferenceMemoryInstructionRowsBindings.ReferenceMemoryInstructionRowsBindings.selected_width d else true.
+Lemma table : all(fun d=>all(fun a=>all(fun b=>agrees d a b) [::false;true]) [::false;true]) NutProof.DUTMemoryInstructionRowsBindings.DUTMemoryInstructionRowsBindings.selectors=true.
 Proof. vm_compute. reflexivity. Qed.
 Lemma bool_member (a:bool):List.In a [::false;true].
 Proof. destruct a;cbn;tauto. Qed.
-Lemma selected_function_width d a b : List.In d D.selectors ->
- C.fit(Fuint 2)(extract 1 0(C.fit(Fuint 7)(from_nat 7(D.function_tag d))))=[::a;b] ->
- W.bits_width a b=R.selected_width d.
+Lemma selected_function_width d a b : List.In d NutProof.DUTMemoryInstructionRowsBindings.DUTMemoryInstructionRowsBindings.selectors ->
+ firrtl.LoCircuit.LoCircuit.fit(Fuint 2)(extract 1 0(firrtl.LoCircuit.LoCircuit.fit(Fuint 7)(from_nat 7(NutProof.DUTMemoryInstructionRowsBindings.DUTMemoryInstructionRowsBindings.function_tag d))))=[::a;b] ->
+ NutProof.DUTMemoryReportWidthMap.DUTMemoryReportWidthMap.bits_width a b=NutProof.ReferenceMemoryInstructionRowsBindings.ReferenceMemoryInstructionRowsBindings.selected_width d.
 Proof.
  intros Member Packed.
  have Row:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ table Member.

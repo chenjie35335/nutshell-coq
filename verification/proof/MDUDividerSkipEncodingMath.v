@@ -4,7 +4,7 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths.
 From NutProof Require MDUDividerSkipMath.
 Module MDUDividerSkipEncodingMath.
-Module S:=MDUDividerSkipMath.MDUDividerSkipMath.
+
 Definition add64 log:=orB(from_nat 7 64)(zext 1 log).
 Definition difference left right:=low 7(LoFirrtl.subB_ext left right).
 Definition clamp word:=if geB word(zext 1(ones 6))then zext 1(ones 6)else word.
@@ -51,7 +51,7 @@ Theorem encoded_width dividend_log divisor_log:
 Proof. move=>Width. apply clamp_width. exact(size_low 7 _). Qed.
 Theorem encoded_value dividend_log divisor_log:
  size divisor_log= 6 ->(0<=to_Zpos dividend_log<=64)%Z ->
- to_Zpos(encoded dividend_log divisor_log)=S.skip(to_Zpos dividend_log)(to_Zpos divisor_log).
+ to_Zpos(encoded dividend_log divisor_log)=NutProof.MDUDividerSkipMath.MDUDividerSkipMath.skip(to_Zpos dividend_log)(to_Zpos divisor_log).
 Proof.
  move=>Width Dividend.
  have BRange:=to_Zpos_bounded divisor_log. rewrite Width in BRange.
@@ -63,13 +63,13 @@ Proof.
 Qed.
 Theorem encoded_low6_value dividend_log divisor_log:
  size divisor_log= 6 ->(0<=to_Zpos dividend_log<=64)%Z ->
- to_Zpos(low 6(encoded dividend_log divisor_log))=S.skip(to_Zpos dividend_log)(to_Zpos divisor_log).
+ to_Zpos(low 6(encoded dividend_log divisor_log))=NutProof.MDUDividerSkipMath.MDUDividerSkipMath.skip(to_Zpos dividend_log)(to_Zpos divisor_log).
 Proof.
  move=>Width Dividend.
  have Nonnegative:=@to_Zpos_ge0 divisor_log.
- have[Bounds _]:=S.skip_bounds _ _ Dividend Nonnegative.
+ have[Bounds _]:=NutProof.MDUDividerSkipMath.MDUDividerSkipMath.skip_bounds _ _ Dividend Nonnegative.
  rewrite -to_Zpos_mod_pow2(encoded_value _ _ Width Dividend).
- apply Z.mod_small. change(0<=S.skip(to_Zpos dividend_log)(to_Zpos divisor_log)<64)%Z. lia.
+ apply Z.mod_small. change(0<=NutProof.MDUDividerSkipMath.MDUDividerSkipMath.skip(to_Zpos dividend_log)(to_Zpos divisor_log)<64)%Z. lia.
 Qed.
 Print Assumptions add64_word.
 Print Assumptions encoded_value.

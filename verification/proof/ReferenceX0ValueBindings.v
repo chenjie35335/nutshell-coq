@@ -50,19 +50,19 @@ Proof.
 Qed.
 Print Assumptions field_type.
 Print Assumptions statement_pending.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module M:=MemoryQueueWriterBindings.MemoryQueueWriterBindings.
+
+
+
+
+
 Ltac member := apply statement_pending;cbn [statements List.In];tauto.
 Ltac typed := apply field_type;cbn [typed_fields List.In];tauto.
 Lemma reference {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) sink source width :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) sink source width :
  List.In (@Sfcnct VarOrder.T sink (@Eref VarOrder.T source)) statements ->
  List.In (sink,Fuint width) typed_fields ->
- Store.acc sink (L.lane_store view)=C.fit (Fuint width)(Store.acc source (L.lane_store view)).
+ Store.acc sink (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit (Fuint width)(Store.acc source (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
- move=> Member Typ. exact (L.lane_reference_connection view sink source width (statement_pending _ Member) (field_type view _ _ Typ)).
+ move=> Member Typ. exact (NutProof.ActualRegisterLane.ActualRegisterLane.lane_reference_connection view sink source width (statement_pending _ Member) (field_type view _ _ Typ)).
 Qed.
 End ReferenceX0ValueBindings.

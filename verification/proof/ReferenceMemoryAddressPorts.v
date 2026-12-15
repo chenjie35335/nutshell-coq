@@ -51,42 +51,42 @@ Proof.
 Qed.
 Print Assumptions field_type.
 Print Assumptions statement_pending.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module M:=MemoryQueueWriterBindings.MemoryQueueWriterBindings.
+
+
+
+
+
 Ltac member := apply statement_pending;cbn [statements List.In];tauto.
 Ltac typed := apply field_type;cbn [typed_fields List.In];tauto.
 Lemma reference {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) sink source width :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) sink source width :
  List.In (@Sfcnct VarOrder.T sink (@Eref VarOrder.T source)) statements ->
  List.In (sink,Fuint width) typed_fields ->
- Store.acc sink (L.lane_store view)=C.fit (Fuint width)(Store.acc source (L.lane_store view)).
+ Store.acc sink (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit (Fuint width)(Store.acc source (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
- move=> Member Typ. exact (L.lane_reference_connection view sink source width (statement_pending _ Member) (field_type view _ _ Typ)).
+ move=> Member Typ. exact (NutProof.ActualRegisterLane.ActualRegisterLane.lane_reference_connection view sink source width (statement_pending _ Member) (field_type view _ _ Typ)).
 Qed.
-Module A:=ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.
-Module F:=ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.
-Theorem store_port {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states):
- Store.acc 9127%num(L.lane_store view)=C.fit(Fuint 64)(Store.acc 15116%num(L.lane_store view)).
+
+
+Theorem store_port {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
+ Store.acc 9127%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 15116%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
- have T:=A.node64 view 15116%num ltac:(cbn[A.targets64 List.In];tauto).
- have Node:=V.view_nodes view 10271%num (@Eref VarOrder.T 15116%num) ltac:(member).
- have Value:=F.reference choices phase[::](V.view_types view)(L.lane_store view)10271%num 15116%num T Node.
+ have T:=NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 15116%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto).
+ have Node:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view 10271%num (@Eref VarOrder.T 15116%num) ltac:(member).
+ have Value:=NutProof.ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.reference choices phase[::](NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)10271%num 15116%num T Node.
  have Wire:=reference view 10053%num 10271%num 64 ltac:(cbn[statements List.In];tauto)ltac:(cbn[typed_fields List.In];tauto).
  have Port:=reference view 9127%num 10053%num 64 ltac:(cbn[statements List.In];tauto)ltac:(cbn[typed_fields List.In];tauto).
- by rewrite Port Wire Value !P.fit_idempotent.
+ by rewrite Port Wire Value !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent.
 Qed.
-Theorem load_port {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states):
- Store.acc 9139%num(L.lane_store view)=C.fit(Fuint 64)(Store.acc 15120%num(L.lane_store view)).
+Theorem load_port {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
+ Store.acc 9139%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 15120%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
- have T:=A.node64 view 15120%num ltac:(cbn[A.targets64 List.In];tauto).
- have Node:=V.view_nodes view 10274%num (@Eref VarOrder.T 15120%num) ltac:(member).
- have Value:=F.reference choices phase[::](V.view_types view)(L.lane_store view)10274%num 15120%num T Node.
+ have T:=NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 15120%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto).
+ have Node:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view 10274%num (@Eref VarOrder.T 15120%num) ltac:(member).
+ have Value:=NutProof.ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.reference choices phase[::](NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)10274%num 15120%num T Node.
  have Wire:=reference view 10056%num 10274%num 64 ltac:(cbn[statements List.In];tauto)ltac:(cbn[typed_fields List.In];tauto).
  have Port:=reference view 9139%num 10056%num 64 ltac:(cbn[statements List.In];tauto)ltac:(cbn[typed_fields List.In];tauto).
- by rewrite Port Wire Value !P.fit_idempotent.
+ by rewrite Port Wire Value !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent.
 Qed.
 Print Assumptions store_port.
 Print Assumptions load_port.

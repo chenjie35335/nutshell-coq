@@ -3,7 +3,7 @@ From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From simplssrlib Require Import Var Store.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoFormalNodeEquations.
 Module TFN := LoFormalNodeEquations.LoFormalNodeEquations.
-Module TFL := LoFirrtl.
+
 
 (* These dependencies follow type_of_fexpr, not value evaluation. In
    particular comparison, extract/head, and reductions do not inspect payload
@@ -31,25 +31,25 @@ Lemma type_agreement_right left right first second :
 Proof. move=> Agree identifier Member. apply Agree. apply List.in_or_app. right. exact Member. Qed.
 Theorem type_dependencies_local expression first second :
  type_dependency_agreement (type_dependencies expression) first second ->
- TFL.type_of_fexpr expression first = TFL.type_of_fexpr expression second.
+ firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr expression first = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr expression second.
 Proof.
  induction expression as [typ word|cast operand IH|operation operand IH|
  operation left LeftIH right RightIH|condition CondIH left LeftIH right RightIH|
  condition CondIH payload PayloadIH|identifier].
  - reflexivity.
- - destruct cast; cbn [type_dependencies TFL.type_of_fexpr]; move=> Agree;
+ - destruct cast; cbn [type_dependencies firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr]; move=> Agree;
    try reflexivity; rewrite (IH Agree); reflexivity.
- - destruct operation; cbn [type_dependencies TFL.type_of_fexpr]; move=> Agree;
+ - destruct operation; cbn [type_dependencies firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr]; move=> Agree;
    try reflexivity; rewrite (IH Agree); reflexivity.
- - destruct operation; cbn [type_dependencies TFL.type_of_fexpr]; move=> Agree;
+ - destruct operation; cbn [type_dependencies firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr]; move=> Agree;
    try reflexivity;
    first [rewrite (LeftIH Agree); reflexivity |
     rewrite (LeftIH (type_agreement_left _ _ _ _ Agree))
     (RightIH (type_agreement_right _ _ _ _ Agree)); reflexivity].
- - cbn [type_dependencies TFL.type_of_fexpr]. move=> Agree.
+ - cbn [type_dependencies firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr]. move=> Agree.
    rewrite (LeftIH (type_agreement_left _ _ _ _ Agree))
    (RightIH (type_agreement_right _ _ _ _ Agree)). reflexivity.
- - cbn [type_dependencies TFL.type_of_fexpr]. exact PayloadIH.
+ - cbn [type_dependencies firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr]. exact PayloadIH.
  - move=> Agree. exact (Agree identifier (or_introl Logic.eq_refl)).
 Qed.
 
@@ -75,7 +75,7 @@ Proof.
 Qed.
 Lemma type_ready_local_value expression table actual :
  type_table_agrees table actual -> type_dependencies_ready expression table = true ->
- TFL.type_of_fexpr expression table = TFL.type_of_fexpr expression actual.
+ firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr expression table = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr expression actual.
 Proof.
  move=> Agree Ready. apply type_dependencies_local. move=> identifier Member.
  have Known := TFN.all_list_member VarOrder.T _ _ identifier Ready Member.
@@ -83,12 +83,12 @@ Proof.
  rewrite (type_lookup_value _ _ _ Found). symmetry. exact (Agree identifier typ Found).
 Qed.
 Definition type_node_equation actual (statement : fstmt VarOrder.T) :=
- match statement with Snode sink body => TE.vtyp sink actual = TFL.type_of_fexpr body actual | _ => False end.
+ match statement with Snode sink body => TE.vtyp sink actual = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body actual | _ => False end.
 Fixpoint propagate_node_types (statements : seq (fstmt VarOrder.T)) table : option TE.env :=
  match statements with
  | [::] => Some table
  | Snode sink body :: rest => if type_dependencies_ready body table then
-   propagate_node_types rest (TE.add sink (TFL.type_of_fexpr body table) table) else None
+   propagate_node_types rest (TE.add sink (firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr body table) table) else None
  | _ => None end.
 Theorem propagated_types_agree statements actual :
  List.Forall (type_node_equation actual) statements ->
@@ -104,7 +104,7 @@ Proof.
    case Ready: (type_dependencies_ready f table) in Run; last discriminate.
    eapply (IH Tail); [|exact Run].
    apply type_table_add_agrees; [exact Agree|].
-   change (TE.vtyp s actual = TFL.type_of_fexpr f actual) in Head.
+   change (TE.vtyp s actual = firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr f actual) in Head.
    rewrite <- (type_ready_local_value f table actual Agree Ready) in Head. exact Head.
 Qed.
 Definition frontier_type_facts actual fields :=

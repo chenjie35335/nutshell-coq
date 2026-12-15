@@ -6,63 +6,63 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel.
 From NutProof Require ActualFlatEdgeView ActualRegisterLane ParameterizedRFTransitionCone LoExpressionFacts EXValidFields EXValidBindings MscratchWriteOwnerBindings MscratchWriteOwnerZero.
 Module MscratchWriteOwnerSignal.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module C:=LoCircuit.LoCircuit.
-Local Opaque lo_module_0_stmts C.pending C.reg_ids C.type_env TE.vtyp.
+
+
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.reg_ids firrtl.LoCircuit.LoCircuit.type_env TE.vtyp.
 Ltac member := apply MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.pending;
  cbn [MscratchWriteOwnerBindings.MscratchWriteOwnerBindings.statements List.In]; tauto.
 Lemma node_band_zero_left {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) sink left right :
- List.In (@Snode VarOrder.T sink (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T left) (@Eref VarOrder.T right))) (C.pending lo_module_0_stmts) ->
- is_zero (Store.acc left (C.current_values (V.view_state view)))=true ->
- is_zero (Store.acc sink (C.current_values (V.view_state view)))=true.
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) sink left right :
+ List.In (@Snode VarOrder.T sink (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T left) (@Eref VarOrder.T right))) (firrtl.LoCircuit.LoCircuit.pending lo_module_0_stmts) ->
+ is_zero (Store.acc left (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=true ->
+ is_zero (Store.acc sink (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=true.
 Proof.
  move=> Member Zero.
  have [_ Saved] := ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ sink _
- (V.view_nodes view sink _ Member) Logic.eq_refl.
+ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view sink _ Member) Logic.eq_refl.
  rewrite LoExpressionFacts.value_binary !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref in Saved.
  rewrite Saved. apply MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_fit.
  exact (MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_band_left _ _ _ _ Zero).
 Qed.
 Lemma node_ref_zero {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) sink source :
- List.In (@Snode VarOrder.T sink (@Eref VarOrder.T source)) (C.pending lo_module_0_stmts) ->
- is_zero (Store.acc source (C.current_values (V.view_state view)))=true ->
- is_zero (Store.acc sink (C.current_values (V.view_state view)))=true.
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) sink source :
+ List.In (@Snode VarOrder.T sink (@Eref VarOrder.T source)) (firrtl.LoCircuit.LoCircuit.pending lo_module_0_stmts) ->
+ is_zero (Store.acc source (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=true ->
+ is_zero (Store.acc sink (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=true.
 Proof.
  move=> Member Zero.
  have [_ Saved] := ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ sink _
- (V.view_nodes view sink _ Member) Logic.eq_refl.
+ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view sink _ Member) Logic.eq_refl.
  rewrite ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref in Saved.
  rewrite Saved. exact (MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_fit _ _ Zero).
 Qed.
 Lemma connection_ref_zero {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) sink source :
- List.In (@Sfcnct VarOrder.T sink (@Eref VarOrder.T source)) (C.pending lo_module_0_stmts) ->
- is_zero (Store.acc source (C.current_values (V.view_state view)))=true ->
- is_zero (Store.acc sink (C.current_values (V.view_state view)))=true.
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) sink source :
+ List.In (@Sfcnct VarOrder.T sink (@Eref VarOrder.T source)) (firrtl.LoCircuit.LoCircuit.pending lo_module_0_stmts) ->
+ is_zero (Store.acc source (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=true ->
+ is_zero (Store.acc sink (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=true.
 Proof.
- move=> Member Zero. have [word [Value Saved]]:=V.view_connections view sink (@Eref VarOrder.T source) Member.
- change (Some (Store.acc source (C.current_values (V.view_state view)))=Some word) in Value.
+ move=> Member Zero. have [word [Value Saved]]:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_connections view sink (@Eref VarOrder.T source) Member.
+ change (Some (Store.acc source (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=Some word) in Value.
  have Equal:=Some_inj Value. rewrite -Equal in Saved.
  rewrite Saved. exact (MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_fit _ _ Zero).
 Qed.
 Lemma invalid_ex_disables_write {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) :
- is_zero (Store.acc (8009%num) (C.current_values (V.view_state view)))=true ->
- is_zero (Store.acc (43834%num) (C.current_values (V.view_state view)))=true.
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
+ is_zero (Store.acc (8009%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=true ->
+ is_zero (Store.acc (43834%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=true.
 Proof.
  move=> Invalid.
- have [T41814 _] := V.view_nodes view (41814%num)
+ have [T41814 _] := NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (41814%num)
  (@Eprim_binop VarOrder.T (Bcomp Beq) (@Eref VarOrder.T (7967%num)) (@Econst VarOrder.T (Fuint 2) [::true;true])) ltac:(member).
- change (TE.vtyp (41814%num) (V.view_types view)=Fuint 1) in T41814.
+ change (TE.vtyp (41814%num) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 1) in T41814.
  have T8009:=EXValidFields.EXValidFields.control_type view (8009%num) 1
  ltac:(cbn [EXValidBindings.EXValidBindings.control_frontier List.In]; tauto).
  have [_ Saved] := ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (41813%num) _
- (V.view_nodes view (41813%num) (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (41814%num)) (@Eref VarOrder.T (8009%num))) ltac:(member)) Logic.eq_refl.
+ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (41813%num) (@Eprim_binop VarOrder.T Band (@Eref VarOrder.T (41814%num)) (@Eref VarOrder.T (8009%num))) ltac:(member)) Logic.eq_refl.
  rewrite LoExpressionFacts.value_binary !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref in Saved.
  cbn [LoFirrtl.type_of_fexpr] in Saved. rewrite T41814 T8009 in Saved.
- have Z41813:is_zero (Store.acc (41813%num) (C.current_values (V.view_state view)))=true.
+ have Z41813:is_zero (Store.acc (41813%num) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)))=true.
  { rewrite Saved. apply MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_fit.
    exact (MscratchWriteOwnerZero.MscratchWriteOwnerZero.zero_band_uint_right _ _ _ _ Invalid). }
  have Z41788:=node_band_zero_left view (41788%num) (41813%num) (41812%num) ltac:(member) Z41813.

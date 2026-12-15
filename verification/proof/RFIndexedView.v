@@ -9,14 +9,14 @@ Inductive view:=Full64|Low32|Low5|Low6|Mask(bits_mask:bits).
 Definition project kind word:=match kind with
  |Full64=>low 64 word|Low32=>low 32 word|Low5=>low 5 word|Low6=>low 6 word
  |Mask mask=>andB(low 64 word)(low 64 mask)end.
-Module I:=RFPhaseIndexedReadBridge.RFPhaseIndexedReadBridge.
-Module U:=RFOperandIndexedReadBridge.RFOperandIndexedReadBridge.
-Module L:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module R:=ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.
-Module B:=ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.
+
+
+
+
+
 Definition relation kind index state:Prop:=0<index ->index<32 ->
- project kind(Store.acc(L.rf_register(I.dut_lane index))(LoCircuit.LoCircuit.current_values state))=
- project kind(Store.acc(R.current_register(B.lane_reference(I.reference_lane index)))(LoCircuit.LoCircuit.next_registers state)).
+ project kind(Store.acc(NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.rf_register(NutProof.RFPhaseIndexedReadBridge.RFPhaseIndexedReadBridge.dut_lane index))(LoCircuit.LoCircuit.current_values state))=
+ project kind(Store.acc(NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.current_register(NutProof.ReferenceRFActiveEffectBindings.ReferenceRFActiveEffectBindings.lane_reference(NutProof.RFPhaseIndexedReadBridge.RFPhaseIndexedReadBridge.reference_lane index)))(LoCircuit.LoCircuit.next_registers state)).
 Lemma project_fit kind word:project kind(LoCircuit.LoCircuit.fit(Fuint 64)word)=project kind word.
 Proof.
  destruct kind;cbn[project];rewrite ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low.
@@ -26,7 +26,7 @@ Proof.
  - by rewrite(low_low _ (erefl true:6<=64)).
  - by rewrite(low_low _ (erefl true:64<=64)).
 Qed.
-Lemma full_implies_view kind index state:U.indexed_relation index state ->relation kind index state.
+Lemma full_implies_view kind index state:NutProof.RFOperandIndexedReadBridge.RFOperandIndexedReadBridge.indexed_relation index state ->relation kind index state.
 Proof. move=>Related Positive Bound. by rewrite(Related Positive Bound). Qed.
 Lemma zero kind state:relation kind 0 state.
 Proof. by move=>Positive;discriminate Positive. Qed.

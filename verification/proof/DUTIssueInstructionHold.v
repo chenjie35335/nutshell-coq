@@ -8,11 +8,11 @@ From NutProof Require Import NutCoreModel ActualFlatEdgeView ActualRegisterLane
  TLBRegisterProjection.
 Module DUTIssueInstructionHold.
 Import ActualRegisterLane.ActualRegisterLane.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module B:=DUTIssueInstructionBindings.DUTIssueInstructionBindings.
-Module C:=LoCircuit.LoCircuit.
-Local Opaque lo_module_0_stmts C.pending C.reg_ids C.type_env.
+
+
+
+
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.reg_ids firrtl.LoCircuit.LoCircuit.type_env.
 Lemma lane_disabled_hold {choices phase previous inputs states} (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)
  identifier width clk node enable source decl_prefix decl_suffix drive_prefix drive_suffix :
  lo_module_0_stmts = decl_prefix ++ @Sreg VarOrder.T (LoRFRegisterFacts.LoRFRegisterFacts.inactive_self_register identifier width clk)::decl_suffix ->
@@ -37,39 +37,39 @@ Proof.
  rewrite SourceType RegisterType !RFWriteCone.RFWriteCone.value_ref Enable maxnn Nat.max_id subnn !zext0 in Sink.
  rewrite Next Sink. apply ALUWritebackPipelineContracts.ALUWritebackPipelineContracts.uint_fit_idempotent.
 Qed.
-Lemma hold_instruction {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states) :
- is_zero(Store.acc (8324%num)(L.lane_store view))=true ->
- Store.acc (7678%num)(C.next_registers(V.view_state view))=C.fit(Fuint 64)(Store.acc (7678%num)(L.lane_store view)).
+Lemma hold_instruction {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
+ is_zero(Store.acc (8324%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=true ->
+ Store.acc (7678%num)(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc (7678%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=> Enable.
- have RegType : TE.vtyp (7678%num)(V.view_types view)=Fuint 64.
+ have RegType : TE.vtyp (7678%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64.
  {apply DUTIssueInstructionContract.DUTIssueInstructionContract.instruction_type. by left. }
- have SourceType : TE.vtyp (8378%num)(V.view_types view)=Fuint 64.
+ have SourceType : TE.vtyp (8378%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64.
  {apply DUTIssueInstructionContract.DUTIssueInstructionContract.instruction_type. right. by left. }
- have Node : List.In(@Snode VarOrder.T (7677%num)(@Emux VarOrder.T (@Eref VarOrder.T (8324%num))(@Eref VarOrder.T (8378%num))(@Eref VarOrder.T (7678%num))))(C.pending lo_module_0_stmts).
- {apply B.control_equation_pending. by left. }
+ have Node : List.In(@Snode VarOrder.T (7677%num)(@Emux VarOrder.T (@Eref VarOrder.T (8324%num))(@Eref VarOrder.T (8378%num))(@Eref VarOrder.T (7678%num))))(firrtl.LoCircuit.LoCircuit.pending lo_module_0_stmts).
+ {apply NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.control_equation_pending. by left. }
  exact(lane_disabled_hold view (7678%num) 64 (1298%num) (7677%num) (8324%num) (8378%num)
- B.instr_decl_prefix B.instr_decl_suffix B.instr_drive_prefix B.instr_drive_suffix B.instr_decl_split B.instr_drive_split B.instr_reg_member B.instr_decl_before B.instr_decl_after B.instr_drive_after Node RegType SourceType Enable).
+ NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_decl_prefix NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_decl_suffix NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_drive_prefix NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_drive_suffix NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_decl_split NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_drive_split NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_reg_member NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_decl_before NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_decl_after NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_drive_after Node RegType SourceType Enable).
 Qed.
 Theorem issue_instruction_hold_two_views choices first_phase phase older first_inputs middle inputs states
- (before:V.edge_view choices first_phase older first_inputs middle)(after:V.edge_view choices phase middle inputs states) :
- is_zero(Store.acc (8324%num)(L.lane_store before))=true ->
- Store.acc (7678%num)(L.lane_store after)=C.fit(Fuint 64)(Store.acc (7678%num)(L.lane_store before)).
+ (before:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices first_phase older first_inputs middle)(after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase middle inputs states) :
+ is_zero(Store.acc (8324%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before))=true ->
+ Store.acc (7678%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after)=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc (7678%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)).
 Proof.
  move=> Enable.
- have Carry:=L.lane_current_carry after (7678%num) 64 (1298%num) B.instr_decl_prefix B.instr_decl_suffix (V.view_state before)(V.view_root before) B.instr_decl_split B.instr_decl_after B.instr_pending_frame.
+ have Carry:=NutProof.ActualRegisterLane.ActualRegisterLane.lane_current_carry after (7678%num) 64 (1298%num) NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_decl_prefix NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_decl_suffix (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state before)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_root before) NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_decl_split NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_decl_after NutProof.DUTIssueInstructionBindings.DUTIssueInstructionBindings.instr_pending_frame.
  by rewrite Carry (hold_instruction before Enable).
 Qed.
 Theorem issue_instruction_transition_two_views choices first_phase phase older first_inputs middle inputs states
- (before:V.edge_view choices first_phase older first_inputs middle)
- (after:V.edge_view choices phase middle inputs states) :
- Store.acc (7678%num) (L.lane_store after) =
- C.fit (Fuint 64)
-   (if is_zero (Store.acc (8324%num) (L.lane_store before))
-    then Store.acc (7678%num) (L.lane_store before)
-    else Store.acc (8378%num) (L.lane_store before)).
+ (before:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices first_phase older first_inputs middle)
+ (after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase middle inputs states) :
+ Store.acc (7678%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after) =
+ firrtl.LoCircuit.LoCircuit.fit (Fuint 64)
+   (if is_zero (Store.acc (8324%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before))
+    then Store.acc (7678%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)
+    else Store.acc (8378%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)).
 Proof.
- case Enable: (is_zero (Store.acc (8324%num) (L.lane_store before))).
+ case Enable: (is_zero (Store.acc (8324%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before))).
  - exact (issue_instruction_hold_two_views choices first_phase phase older first_inputs middle inputs states before after Enable).
  - exact (DUTIssueInstructionContract.DUTIssueInstructionContract.issue_instruction_two_views
      choices first_phase phase older first_inputs middle inputs states before after Enable).

@@ -6,23 +6,23 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel DUTAdd64Cone OriginalX0Assertion DUTComparisonCore DUTComparisonSelection.
 From NutProof Require DUTComparisonNodeBindings ReferenceRFIndexedRead.
 Module DUTComparisonNodeEvaluation.
-Module B:=DUTComparisonNodeBindings.DUTComparisonNodeBindings.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
+
+
+
 Local Opaque lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env TE.vtyp.
-Lemma equation {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states) n st:
- n<size B.statements ->nth (@Sskip VarOrder.T) B.statements n=st ->
- dut_add64_node_equation choices phase [::](V.view_types view)(L.lane_store view) st.
+Lemma equation {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) n st:
+ n<size NutProof.DUTComparisonNodeBindings.DUTComparisonNodeBindings.statements ->nth (@Sskip VarOrder.T) NutProof.DUTComparisonNodeBindings.DUTComparisonNodeBindings.statements n=st ->
+ dut_add64_node_equation choices phase [::](NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view) st.
 Proof.
  move=>Bound Select. have Member:List.In st(LoCircuit.LoCircuit.pending lo_module_0_stmts).
- { apply B.pending. rewrite -Select. exact(nth_list_member _ (@Sskip VarOrder.T) B.statements n Bound). }
+ { apply NutProof.DUTComparisonNodeBindings.DUTComparisonNodeBindings.pending. rewrite -Select. exact(nth_list_member _ (@Sskip VarOrder.T) NutProof.DUTComparisonNodeBindings.DUTComparisonNodeBindings.statements n Bound). }
  have Tag:ActualSelectedNodeEquations.ActualSelectedNodeEquations.is_node st=true.
- { rewrite -Select. apply (LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ B.source_nodes). exact(nth_list_member _ (@Sskip VarOrder.T)B.statements n Bound). }
+ { rewrite -Select. apply (LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ NutProof.DUTComparisonNodeBindings.DUTComparisonNodeBindings.source_nodes). exact(nth_list_member _ (@Sskip VarOrder.T)NutProof.DUTComparisonNodeBindings.DUTComparisonNodeBindings.statements n Bound). }
  destruct st;try discriminate Tag.
- exact(V.view_nodes view _ _ Member).
+ exact(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view _ _ Member).
 Qed.
-Lemma core_equations {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states):
- DUTComparisonCore.DUTComparisonCore.equations choices phase [::](V.view_types view)(L.lane_store view).
+Lemma core_equations {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
+ DUTComparisonCore.DUTComparisonCore.equations choices phase [::](NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view).
 Proof.
  constructor;first exact(equation view 0 lo_module_0_stmt_17007 Logic.eq_refl Logic.eq_refl).
  constructor;first exact(equation view 1 lo_module_0_stmt_17008 Logic.eq_refl Logic.eq_refl).
@@ -31,8 +31,8 @@ Proof.
  constructor;first exact(equation view 4 lo_module_0_stmt_17011 Logic.eq_refl Logic.eq_refl).
  constructor.
 Qed.
-Lemma selection_equations {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states):
- DUTComparisonSelection.DUTComparisonSelection.equations choices phase [::](V.view_types view)(L.lane_store view).
+Lemma selection_equations {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
+ DUTComparisonSelection.DUTComparisonSelection.equations choices phase [::](NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view).
 Proof.
  constructor;first exact(equation view 5 lo_module_0_stmt_17028 Logic.eq_refl Logic.eq_refl).
  constructor;first exact(equation view 6 lo_module_0_stmt_17031 Logic.eq_refl Logic.eq_refl).

@@ -1,0 +1,109 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
+From NutProof Require ReferenceCControlExclusion ReferenceBranchExplicitPC ReferenceCJumpArithmetic ReferenceCRegisterJumpTarget ReferenceMULGuardExclusion.
+Module ReferenceCJumpExplicitPC.
+Section Actual.
+Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
+Theorem cjalr_explicit:
+ is_zero(Store.acc 26790%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ low 64(Store.acc 15239%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=low 64(Store.acc 26792%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
+Proof.
+ move=>Selected.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26790 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_20870 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_15239 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26790 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_21070 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_20868 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26790 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26682 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_21068 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26790 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26736 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26680 view)Zero.
+ clear Zero.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26734 view)Selected. reflexivity.
+Qed.
+Theorem cjr_explicit:
+ is_zero(Store.acc 26805%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ low 64(Store.acc 15239%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=low 64(Store.acc 26804%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
+Proof.
+ move=>Selected.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26805 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_20870 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_15239 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26805 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_21070 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_20868 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26805 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26682 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_21068 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26805 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26736 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26680 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26805 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26790 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26734 view)Zero.
+ clear Zero.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26791 view)Selected. reflexivity.
+Qed.
+Theorem cj_explicit:
+ is_zero(Store.acc 26832%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ low 64(Store.acc 15239%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=low 64(Store.acc 26831%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
+Proof.
+ move=>Selected.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26832 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_20870 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_15239 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26832 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_21070 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_20868 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26832 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26682 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_21068 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26832 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26736 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26680 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26832 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26790 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26734 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26832 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26805 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26791 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceMULGuardExclusion.ReferenceMULGuardExclusion.disabled_false view.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26803 view)Zero.
+ clear Zero.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26817 view)Selected. reflexivity.
+Qed.
+Theorem cbeqz_explicit:
+ is_zero(Store.acc 26736%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ low 64(Store.acc 15239%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=low 64(Store.acc 26735%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
+Proof.
+ move=>Selected.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26736 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_20870 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_15239 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26736 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_21070 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_20868 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26736 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26682 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_21068 view)Zero.
+ clear Zero.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_26680 view)Selected. reflexivity.
+Qed.
+Theorem cbnez_explicit:
+ is_zero(Store.acc 26682%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ low 64(Store.acc 15239%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=low 64(Store.acc 26681%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
+Proof.
+ move=>Selected.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26682 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_20870 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_15239 view)Zero.
+ clear Zero.
+ have Zero:=ReferenceCControlExclusion.ReferenceCControlExclusion.excludes_control view ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_26682 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_21070 ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.selected_rows List.In];tauto)ltac:(cbn[ReferenceCControlExclusion.ReferenceCControlExclusion.control_rows ReferenceCSequentialSetPC.ReferenceCSequentialSetPC.control_rows List.In];tauto)(erefl true)Selected.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_20868 view)Zero.
+ clear Zero.
+ rewrite(ReferenceBranchExplicitPC.ReferenceBranchExplicitPC.value_21068 view)Selected. reflexivity.
+Qed.
+End Actual.
+End ReferenceCJumpExplicitPC.

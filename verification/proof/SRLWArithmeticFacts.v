@@ -4,9 +4,9 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Word32SignExtensionFacts.
 Module SRLWArithmeticFacts.
-Module W:=Word32SignExtensionFacts.Word32SignExtensionFacts.
+
 Definition unword left right:=low 64(LoFirrtl.ebinop_op Bdshr(Fuint 64)(Fuint 6)(zext 32(low 32 left))(zext 1(low 5 right))).
-Definition calculate left right:=W.calculate(LoFirrtl.ebinop_op Bdshr(Fuint 32)(Fuint 5)(low 32 left)(low 5 right)).
+Definition calculate left right:=NutProof.Word32SignExtensionFacts.Word32SignExtensionFacts.calculate(LoFirrtl.ebinop_op Bdshr(Fuint 32)(Fuint 5)(low 32 left)(low 5 right)).
 Lemma low32_zero_shift amount word:size word=32 ->low 32(shrB amount(zext 32 word))=shrB amount word.
 Proof.
  move=>Width.
@@ -16,9 +16,9 @@ Proof.
  apply Z.mod_small. split;first exact(@to_Zpos_ge0 _).
  have Bound:=to_Zpos_bounded(shrB amount word). by rewrite size_shrB Width in Bound.
 Qed.
-Theorem word_shift left right:W.calculate(unword left right)=calculate left right.
+Theorem word_shift left right:NutProof.Word32SignExtensionFacts.Word32SignExtensionFacts.calculate(unword left right)=calculate left right.
 Proof.
- unfold unword,calculate,W.calculate.
+ unfold unword,calculate,NutProof.Word32SignExtensionFacts.Word32SignExtensionFacts.calculate.
  rewrite(low_low _ (Logic.eq_refl true:32<=64)).
  cbn[LoFirrtl.ebinop_op]. rewrite !to_nat_zext.
  rewrite(low32_zero_shift _ _ (size_low 32 left)).

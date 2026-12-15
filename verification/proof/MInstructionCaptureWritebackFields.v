@@ -5,12 +5,12 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require MInstructionFamilyDecode MInstructionSourceFields MInstructionCaptureNormal DUTBitwiseFunctionSelection DUTBitwiseDestinationIndex DUTBitwiseDestinationTypes DUTBitwiseDestinationPorts DUTDestinationControlBindings DUTClassBitPatternTags DUTQueueFUDecoderRoute DUTDecoderLSUNonAtomic.
 Module MInstructionCaptureWritebackFields.
-Module D:=MInstructionFamilyDecode.MInstructionFamilyDecode.
+
 Section Actual.
 Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
-Variable op:D.operation.
+Variable op:NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.operation.
 Theorem selected_fields:
- D.pattern op(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
+ NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.pattern op(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) ->
  LoCircuit.LoCircuit.fit(Fuint 3)(Store.acc 3347%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=from_nat 3 2 ->
  Store.acc 3342%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=extract 11 7(Store.acc 48390%num(ActualRegisterLane.ActualRegisterLane.lane_store view)) /\
  Store.acc 3343%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=[::true] /\
@@ -18,7 +18,7 @@ Theorem selected_fields:
 Proof.
  move=>Pattern InputFU.
  have[Clear _]:=MInstructionCaptureNormal.MInstructionCaptureNormal.from_actual_fu2 view op Pattern InputFU.
- have Class:=D.actual_class view op false Pattern Clear.
+ have Class:=NutProof.MInstructionFamilyDecode.MInstructionFamilyDecode.actual_class view op false Pattern Clear.
  have ActualClass:=DUTClassBitPatternTags.DUTClassBitPatternTags.actual_class view false.
  change(Store.acc 49965%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 4(DUTDecodedInstructionSources.DUTDecodedInstructionSources.class_tag false(ActualRegisterLane.ActualRegisterLane.lane_store view)))in ActualClass.
  rewrite Class in ActualClass.

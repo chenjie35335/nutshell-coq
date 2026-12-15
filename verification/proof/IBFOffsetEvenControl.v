@@ -6,15 +6,15 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel ReferenceAddPathTypeMembers ValueFlowCertificates ValueFlowTypedTargets.
 From NutProof Require ReferenceImmediateMuxSemantics IBFCarryPCOwnerHistory DUTIBFStateBindings IBFCarryPCBindings.
 Module IBFOffsetEvenControl.
-Module C:=LoCircuit.LoCircuit.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module M:=ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.
-Module O:=IBFCarryPCOwnerHistory.IBFCarryPCOwnerHistory.
-Module S:=DUTIBFStateBindings.DUTIBFStateBindings.
-Module B:=IBFCarryPCBindings.IBFCarryPCBindings.
-Definition nodes:seq C.stmt:=[::lo_module_0_stmt_9755;lo_module_0_stmt_9756;lo_module_0_stmt_9757;lo_module_0_stmt_9758;lo_module_0_stmt_9759;lo_module_0_stmt_9760;lo_module_0_stmt_9761;lo_module_0_stmt_9762;lo_module_0_stmt_9763;lo_module_0_stmt_9764;lo_module_0_stmt_9765;lo_module_0_stmt_9766;lo_module_0_stmt_9767;lo_module_0_stmt_9768;lo_module_0_stmt_9769;lo_module_0_stmt_9770;lo_module_0_stmt_9771;lo_module_0_stmt_9772;lo_module_0_stmt_9842;lo_module_0_stmt_9843;lo_module_0_stmt_9844;lo_module_0_stmt_9845;lo_module_0_stmt_9847;lo_module_0_stmt_9885;lo_module_0_stmt_9886;lo_module_0_stmt_9887;lo_module_0_stmt_9888;lo_module_0_stmt_9890].
+
+
+
+
+
+
+
+
+Definition nodes:seq firrtl.LoCircuit.LoCircuit.stmt:=[::lo_module_0_stmt_9755;lo_module_0_stmt_9756;lo_module_0_stmt_9757;lo_module_0_stmt_9758;lo_module_0_stmt_9759;lo_module_0_stmt_9760;lo_module_0_stmt_9761;lo_module_0_stmt_9762;lo_module_0_stmt_9763;lo_module_0_stmt_9764;lo_module_0_stmt_9765;lo_module_0_stmt_9766;lo_module_0_stmt_9767;lo_module_0_stmt_9768;lo_module_0_stmt_9769;lo_module_0_stmt_9770;lo_module_0_stmt_9771;lo_module_0_stmt_9772;lo_module_0_stmt_9842;lo_module_0_stmt_9843;lo_module_0_stmt_9844;lo_module_0_stmt_9845;lo_module_0_stmt_9847;lo_module_0_stmt_9885;lo_module_0_stmt_9886;lo_module_0_stmt_9887;lo_module_0_stmt_9888;lo_module_0_stmt_9890].
 Definition positions:seq nat:=[::9755;9756;9757;9758;9759;9760;9761;9762;9763;9764;9765;9766;9767;9768;9769;9770;9771;9772;9842;9843;9844;9845;9847;9885;9886;9887;9888;9890].
 Definition source_at position:=reference_type_position_statement(Nat.div position 128,Nat.modulo position 128).
 Lemma rows:nodes=map source_at positions. Proof. vm_compute. reflexivity. Qed.
@@ -33,21 +33,21 @@ Definition check result:=match result with Some(_,values)=>
 Lemma certificate e0 e1 e2 r b0 b1 b2 b3 f0 f1 o1 o2:
  check(ValueFlowCertificates.ValueFlowCertificates.run_value_flow(frontier e0 e1 e2 r b0 b1 b2 b3 f0 f1 o1 o2)nodes)=true.
 Proof. destruct e0,e1,e2,r,b0,b1,f0,f1,o1,o2;vm_compute;reflexivity. Qed.
-Local Opaque lo_module_0_stmts C.pending C.reg_ids C.type_env TE.vtyp ValueFlowCertificates.ValueFlowCertificates.run_value_flow ValueFlowTypedTargets.ValueFlowTypedTargets.check_typed_value_target.
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.reg_ids firrtl.LoCircuit.LoCircuit.type_env TE.vtyp ValueFlowCertificates.ValueFlowCertificates.run_value_flow ValueFlowTypedTargets.ValueFlowTypedTargets.check_typed_value_target.
 Section Actual.
-Context{choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states).
-Lemma equations:List.Forall(ValueFlowCertificates.ValueFlowCertificates.actual_node_equation choices phase[::](V.view_types view)(A.lane_store view))nodes.
+Context{choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
+Lemma equations:List.Forall(ValueFlowCertificates.ValueFlowCertificates.actual_node_equation choices phase[::](NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))nodes.
 Proof.
  apply List.Forall_forall. move=>st Member.
  have Node:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ are_nodes Member.
  rewrite rows in Member. apply List.in_map_iff in Member as[p[Same Member]].
  have Valid:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ positions_valid Member.
  destruct st;try discriminate.
- exact(M.equation view(Nat.div p 128,Nat.modulo p 128)_ _ Same Valid).
+ exact(NutProof.ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(Nat.div p 128,Nat.modulo p 128)_ _ Same Valid).
 Qed.
 Theorem actual_even e0 e1 e2 r b0 b1 b2 b3 f0 f1 o1 o2:
- ValueFlowCertificates.ValueFlowCertificates.frontier_facts(V.view_types view)(A.lane_store view)(frontier e0 e1 e2 r b0 b1 b2 b3 f0 f1 o1 o2) ->
- lsb(Store.acc 51353%num(A.lane_store view))=false /\lsb(Store.acc 51368%num(A.lane_store view))=false.
+ ValueFlowCertificates.ValueFlowCertificates.frontier_facts(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)(frontier e0 e1 e2 r b0 b1 b2 b3 f0 f1 o1 o2) ->
+ lsb(Store.acc 51353%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false /\lsb(Store.acc 51368%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false.
 Proof.
  move=>Front. have Cert:=certificate e0 e1 e2 r b0 b1 b2 b3 f0 f1 o1 o2.
  case Run:(ValueFlowCertificates.ValueFlowCertificates.run_value_flow(frontier e0 e1 e2 r b0 b1 b2 b3 f0 f1 o1 o2)nodes)=>[[table values]|]in Cert;last discriminate Cert.

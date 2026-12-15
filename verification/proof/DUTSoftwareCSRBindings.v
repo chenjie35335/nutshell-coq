@@ -5,9 +5,9 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalExecutionFacts.
 From NutProof Require Import NutCoreModel NutCoreStatic OriginalX0Assertion LoRFRegisterFacts TLBRegisterProjection DUTAdd64Membership.
 Module DUTSoftwareCSRBindings.
-Module C:=LoCircuit.LoCircuit.
-Module E:=LoRFRegisterFacts.LoRFRegisterFacts.
-Module NF:=LoFormalNodeEquations.LoFormalNodeEquations.
+
+
+
 Inductive kind:=Satp|SScratch|MIE|STVec|SCounterEn|MIDeleg|MEDeleg|MCounterEn|MTVec|MScratch.
 Definition width(_:kind):nat:=64.
 Definition reg(k:kind):VarOrder.T:=match k with
@@ -115,7 +115,7 @@ Definition decl_prefix k delay:=take(decl_index k delay)lo_module_0_stmts.
 Definition decl_suffix k delay:=drop(decl_index k delay).+1 lo_module_0_stmts.
 Definition drive_prefix k delay:=take(drive_index k delay)lo_module_0_stmts.
 Definition drive_suffix k delay:=drop(drive_index k delay).+1 lo_module_0_stmts.
-Lemma decl_nth k delay:nth(@Sskip VarOrder.T)lo_module_0_stmts(decl_index k delay)=@Sreg VarOrder.T(E.inactive_self_register(target k delay)64 41545%num).
+Lemma decl_nth k delay:nth(@Sskip VarOrder.T)lo_module_0_stmts(decl_index k delay)=@Sreg VarOrder.T(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.inactive_self_register(target k delay)64 41545%num).
 Proof. destruct k,delay;vm_compute;reflexivity. Qed.
 Lemma drive_nth k delay:nth(@Sskip VarOrder.T)lo_module_0_stmts(drive_index k delay)=@Sfcnct VarOrder.T(target k delay)(driver k delay).
 Proof. destruct k,delay;vm_compute;reflexivity. Qed.
@@ -123,32 +123,32 @@ Lemma decl_bound k delay:decl_index k delay<size lo_module_0_stmts.
 Proof. destruct k,delay;vm_compute;reflexivity. Qed.
 Lemma drive_bound k delay:drive_index k delay<size lo_module_0_stmts.
 Proof. destruct k,delay;vm_compute;reflexivity. Qed.
-Lemma is_reg k delay:target k delay \in C.reg_ids lo_module_0_stmts.
+Lemma is_reg k delay:target k delay \in firrtl.LoCircuit.LoCircuit.reg_ids lo_module_0_stmts.
 Proof. destruct k,delay;vm_compute;reflexivity. Qed.
-Lemma decl_before k delay:all(E.reg_outside(target k delay))(decl_prefix k delay)=true.
+Lemma decl_before k delay:all(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.reg_outside(target k delay))(decl_prefix k delay)=true.
 Proof. destruct k,delay;vm_compute;reflexivity. Qed.
-Lemma decl_after k delay:all(E.reg_outside(target k delay))(decl_suffix k delay)=true.
+Lemma decl_after k delay:all(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.reg_outside(target k delay))(decl_suffix k delay)=true.
 Proof. destruct k,delay;vm_compute;reflexivity. Qed.
 Lemma drive_after k delay:all(register_outside(target k delay))(drive_suffix k delay)=true.
 Proof. destruct k,delay;vm_compute;reflexivity. Qed.
-Lemma decl_split k delay:lo_module_0_stmts=decl_prefix k delay++(@Sreg VarOrder.T(E.inactive_self_register(target k delay)64 41545%num))::decl_suffix k delay.
-Proof. rewrite(E.nth_split _ (@Sskip VarOrder.T) _ _ (decl_bound k delay))(decl_nth k delay). reflexivity. Qed.
+Lemma decl_split k delay:lo_module_0_stmts=decl_prefix k delay++(@Sreg VarOrder.T(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.inactive_self_register(target k delay)64 41545%num))::decl_suffix k delay.
+Proof. rewrite(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.nth_split _ (@Sskip VarOrder.T) _ _ (decl_bound k delay))(decl_nth k delay). reflexivity. Qed.
 Lemma drive_split k delay:lo_module_0_stmts=drive_prefix k delay++(@Sfcnct VarOrder.T(target k delay)(driver k delay))::drive_suffix k delay.
-Proof. rewrite(E.nth_split _ (@Sskip VarOrder.T) _ _ (drive_bound k delay))(drive_nth k delay). reflexivity. Qed.
+Proof. rewrite(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.nth_split _ (@Sskip VarOrder.T) _ _ (drive_bound k delay))(drive_nth k delay). reflexivity. Qed.
 Definition positions:seq nat:=[::19332;19337;19353;19358;19446;19451;19367;19372;19588;19593;19546;19551;19360;19365;19388;19393;19439;19444;19567;19572;19395;19400].
-Definition statements:seq C.stmt:=[::lo_module_0_stmt_19332;lo_module_0_stmt_19337;lo_module_0_stmt_19353;lo_module_0_stmt_19358;lo_module_0_stmt_19446;lo_module_0_stmt_19451;lo_module_0_stmt_19367;lo_module_0_stmt_19372;lo_module_0_stmt_19588;lo_module_0_stmt_19593;lo_module_0_stmt_19546;lo_module_0_stmt_19551;lo_module_0_stmt_19360;lo_module_0_stmt_19365;lo_module_0_stmt_19388;lo_module_0_stmt_19393;lo_module_0_stmt_19439;lo_module_0_stmt_19444;lo_module_0_stmt_19567;lo_module_0_stmt_19572;lo_module_0_stmt_19395;lo_module_0_stmt_19400].
+Definition statements:seq firrtl.LoCircuit.LoCircuit.stmt:=[::lo_module_0_stmt_19332;lo_module_0_stmt_19337;lo_module_0_stmt_19353;lo_module_0_stmt_19358;lo_module_0_stmt_19446;lo_module_0_stmt_19451;lo_module_0_stmt_19367;lo_module_0_stmt_19372;lo_module_0_stmt_19588;lo_module_0_stmt_19593;lo_module_0_stmt_19546;lo_module_0_stmt_19551;lo_module_0_stmt_19360;lo_module_0_stmt_19365;lo_module_0_stmt_19388;lo_module_0_stmt_19393;lo_module_0_stmt_19439;lo_module_0_stmt_19444;lo_module_0_stmt_19567;lo_module_0_stmt_19572;lo_module_0_stmt_19395;lo_module_0_stmt_19400].
 Lemma slice:map(nth(@Sskip VarOrder.T)lo_module_0_stmts)positions=statements.
 Proof. vm_compute;reflexivity. Qed.
 Lemma bounds:all(fun n=>n<size lo_module_0_stmts)positions=true.
 Proof. vm_compute;reflexivity. Qed.
 Lemma filtered:all x0_pending_filter statements=true.
 Proof. vm_compute;reflexivity. Qed.
-Local Opaque lo_module_0_stmts C.reg_ids.
-Lemma pending st:List.In st statements->List.In st(C.pending lo_module_0_stmts).
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.reg_ids.
+Lemma pending st:List.In st statements->List.In st(firrtl.LoCircuit.LoCircuit.pending lo_module_0_stmts).
 Proof.
- move=>Member. unfold C.pending. apply List.filter_In. split.
+ move=>Member. unfold firrtl.LoCircuit.LoCircuit.pending. apply List.filter_In. split.
  - rewrite -slice in Member. apply(selected_nth_member (@Sskip VarOrder.T)lo_module_0_stmts positions);last exact Member.
-   move=>n In. exact(NF.all_list_member _ _ _ _ bounds In).
- - exact(NF.all_list_member _ _ _ _ filtered Member).
+   move=>n In. exact(firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ bounds In).
+ - exact(firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ filtered Member).
 Qed.
 End DUTSoftwareCSRBindings.

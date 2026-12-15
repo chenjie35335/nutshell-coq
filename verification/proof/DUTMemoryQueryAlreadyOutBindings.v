@@ -7,8 +7,8 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths
 From NutProof Require Import NutCoreModel NutCoreStatic OriginalX0Assertion
  LoRFRegisterFacts TLBRegisterProjection.
 Module DUTMemoryQueryAlreadyOutBindings.
-Module C := LoCircuit.LoCircuit.
-Module E := LoRFRegisterFacts.LoRFRegisterFacts.
+
+
 Strategy -100 [nut_pending nut_initial_known].
 Inductive lane := AlreadyOut.
 Definition reg (l:lane) : VarOrder.T := 3542%num.
@@ -23,7 +23,7 @@ Definition drive_position (l:lane) : nat := 61597.
 Definition drive_prefix (l:lane) := take (drive_position l) lo_module_0_stmts.
 Definition drive_suffix (l:lane) := drop (drive_position l).+1 lo_module_0_stmts.
 Lemma decl_nth l : nth (@Sskip VarOrder.T) lo_module_0_stmts (decl_position l) =
- @Sreg VarOrder.T (E.inactive_self_register (reg l) (width l) (clock l)).
+ @Sreg VarOrder.T (NutProof.LoRFRegisterFacts.LoRFRegisterFacts.inactive_self_register (reg l) (width l) (clock l)).
 Proof. destruct l; vm_compute; reflexivity. Qed.
 Lemma drive_nth l : nth (@Sskip VarOrder.T) lo_module_0_stmts (drive_position l) =
  @Sfcnct VarOrder.T (reg l) (drive_body l).
@@ -33,16 +33,16 @@ Proof. destruct l; vm_compute; reflexivity. Qed.
 Lemma drive_bound l : drive_position l < size lo_module_0_stmts.
 Proof. destruct l; vm_compute; reflexivity. Qed.
 Lemma decl_split l : lo_module_0_stmts = decl_prefix l ++
- @Sreg VarOrder.T (E.inactive_self_register (reg l) (width l) (clock l)) :: decl_suffix l.
-Proof. rewrite (E.nth_split _ (@Sskip VarOrder.T) _ _ (decl_bound l)) (decl_nth l). reflexivity. Qed.
+ @Sreg VarOrder.T (NutProof.LoRFRegisterFacts.LoRFRegisterFacts.inactive_self_register (reg l) (width l) (clock l)) :: decl_suffix l.
+Proof. rewrite (NutProof.LoRFRegisterFacts.LoRFRegisterFacts.nth_split _ (@Sskip VarOrder.T) _ _ (decl_bound l)) (decl_nth l). reflexivity. Qed.
 Lemma drive_split l : lo_module_0_stmts = drive_prefix l ++
  @Sfcnct VarOrder.T (reg l) (drive_body l) :: drive_suffix l.
-Proof. rewrite (E.nth_split _ (@Sskip VarOrder.T) _ _ (drive_bound l)) (drive_nth l). reflexivity. Qed.
-Lemma reg_member l : reg l \in C.reg_ids lo_module_0_stmts.
+Proof. rewrite (NutProof.LoRFRegisterFacts.LoRFRegisterFacts.nth_split _ (@Sskip VarOrder.T) _ _ (drive_bound l)) (drive_nth l). reflexivity. Qed.
+Lemma reg_member l : reg l \in firrtl.LoCircuit.LoCircuit.reg_ids lo_module_0_stmts.
 Proof. destruct l; vm_compute; reflexivity. Qed.
-Lemma decl_before l : all (E.reg_outside (reg l)) (decl_prefix l) = true.
+Lemma decl_before l : all (NutProof.LoRFRegisterFacts.LoRFRegisterFacts.reg_outside (reg l)) (decl_prefix l) = true.
 Proof. destruct l; vm_compute; reflexivity. Qed.
-Lemma decl_after l : all (E.reg_outside (reg l)) (decl_suffix l) = true.
+Lemma decl_after l : all (NutProof.LoRFRegisterFacts.LoRFRegisterFacts.reg_outside (reg l)) (decl_suffix l) = true.
 Proof. destruct l; vm_compute; reflexivity. Qed.
 Lemma drive_after l : all (register_outside (reg l)) (drive_suffix l) = true.
 Proof. destruct l; vm_compute; reflexivity. Qed.

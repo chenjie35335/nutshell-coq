@@ -5,17 +5,17 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require DUTMemoryFunctionClassWidth DUTMemoryCapturedFunctionWidth.
 Module DUTMemoryCapturedClassWidth.
-Module D:=DUTMemoryInstructionRowsBindings.DUTMemoryInstructionRowsBindings.
-Module R:=ReferenceMemoryInstructionRowsBindings.ReferenceMemoryInstructionRowsBindings.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module O:=DUTMemoryReportWidthOwnerStep.DUTMemoryReportWidthOwnerStep.
+
+
+
+
+
 Theorem idle_captured_class_width {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) write descriptor :
- List.In descriptor D.selectors ->
- Store.acc 44938%num(L.lane_store view)=[::false;false;false] ->
- Store.acc 7966%num(L.lane_store view)=from_nat 7(D.function_tag descriptor) ->
- O.captured_width write (L.lane_store view)=from_nat 7(R.selected_width descriptor).
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) write descriptor :
+ List.In descriptor NutProof.DUTMemoryInstructionRowsBindings.DUTMemoryInstructionRowsBindings.selectors ->
+ Store.acc 44938%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=[::false;false;false] ->
+ Store.acc 7966%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7(NutProof.DUTMemoryInstructionRowsBindings.DUTMemoryInstructionRowsBindings.function_tag descriptor) ->
+ NutProof.DUTMemoryReportWidthOwnerStep.DUTMemoryReportWidthOwnerStep.captured_width write (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7(NutProof.ReferenceMemoryInstructionRowsBindings.ReferenceMemoryInstructionRowsBindings.selected_width descriptor).
 Proof.
  intros Member Idle Function.
  have [a [b [Packed Width]]]:=DUTMemoryCapturedFunctionWidth.DUTMemoryCapturedFunctionWidth.idle_capture_function_width view write Idle.

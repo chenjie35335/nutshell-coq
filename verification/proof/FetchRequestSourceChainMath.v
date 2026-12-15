@@ -5,17 +5,17 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require FetchRequestTagHistory FetchRequestUserOrigin FetchAcceptedPNPCSuccessor.
 Module FetchRequestSourceChainMath.
-Module T:=FetchRequestTagHistory.FetchRequestTagHistory.
+
 Definition request_pc(request:Store.t):bits:=FetchRequestUserOrigin.FetchRequestUserOrigin.pc(Store.acc 192%num request).
 Definition request_npc(request:Store.t):bits:=FetchAcceptedPNPCSuccessor.FetchAcceptedPNPCSuccessor.npc(Store.acc 192%num request).
-Fixpoint chain_from(start:bits)(tags:seq T.source)(finish:bits):Prop:=
+Fixpoint chain_from(start:bits)(tags:seq NutProof.FetchRequestTagHistory.FetchRequestTagHistory.source)(finish:bits):Prop:=
  match tags with
  | [::]=>start=finish
  | Some(_,request)::rest=>start=request_pc request /\chain_from(request_npc request)rest finish
  | None::_=>False
  end.
-Definition connected(tags:seq T.source)(finish:bits):Prop:=exists start,chain_from start tags finish.
-Definition pending_list(pending:T.source):seq T.source:=match pending with None=>[::]|Some tag=>[::Some tag]end.
+Definition connected(tags:seq NutProof.FetchRequestTagHistory.FetchRequestTagHistory.source)(finish:bits):Prop:=exists start,chain_from start tags finish.
+Definition pending_list(pending:NutProof.FetchRequestTagHistory.FetchRequestTagHistory.source):seq NutProof.FetchRequestTagHistory.FetchRequestTagHistory.source:=match pending with None=>[::]|Some tag=>[::Some tag]end.
 Lemma pending_none:pending_list None=[::]. Proof. reflexivity. Qed.
 Lemma pending_some id request:pending_list(Some(id,request))=[::Some(id,request)]. Proof. reflexivity. Qed.
 Theorem connected_nil finish:connected [::] finish.

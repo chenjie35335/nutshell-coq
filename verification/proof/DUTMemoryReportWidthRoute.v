@@ -50,117 +50,117 @@ Proof.
 Qed.
 Print Assumptions field_type.
 Print Assumptions statement_pending.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module M:=MemoryQueueWriterBindings.MemoryQueueWriterBindings.
+
+
+
+
+
 Ltac member := apply statement_pending;cbn [statements List.In];tauto.
 Ltac typed := apply field_type;cbn [typed_fields List.In];tauto.
 Lemma reference {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) sink source width :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) sink source width :
  List.In (@Sfcnct VarOrder.T sink (@Eref VarOrder.T source)) statements ->
  List.In (sink,Fuint width) typed_fields ->
- Store.acc sink (L.lane_store view)=C.fit (Fuint width)(Store.acc source (L.lane_store view)).
+ Store.acc sink (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit (Fuint width)(Store.acc source (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
- move=> Member Typ. exact (L.lane_reference_connection view sink source width (statement_pending _ Member) (field_type view _ _ Typ)).
+ move=> Member Typ. exact (NutProof.ActualRegisterLane.ActualRegisterLane.lane_reference_connection view sink source width (statement_pending _ Member) (field_type view _ _ Typ)).
 Qed.
 Theorem active_report_widths {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) :
- is_zero(Store.acc (1808%num)(L.lane_store view))=false ->
- (is_zero(Store.acc (13%num)(L.lane_store view))=false ->
- Store.acc (8448%num)(L.lane_store view)=C.fit(Fuint 7)(Store.acc (5%num)(L.lane_store view))) /\
- (is_zero(Store.acc (13%num)(L.lane_store view))=true ->
- is_zero(Store.acc (11%num)(L.lane_store view))=false ->
- Store.acc (8440%num)(L.lane_store view)=C.fit(Fuint 7)(Store.acc (5%num)(L.lane_store view))).
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
+ is_zero(Store.acc (1808%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ (is_zero(Store.acc (13%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ Store.acc (8448%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc (5%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))) /\
+ (is_zero(Store.acc (13%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=true ->
+ is_zero(Store.acc (11%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ Store.acc (8440%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc (5%num)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))).
 Proof.
  move=> Response.
- have T5:TE.vtyp (5%num)(V.view_types view)=Fuint 7 by typed.
- have T988:TE.vtyp (988%num)(V.view_types view)=Fuint 7 by typed.
- have T980:TE.vtyp (980%num)(V.view_types view)=Fuint 7 by typed.
- have T7686:TE.vtyp (7686%num)(V.view_types view)=Fuint 7 by typed.
- have T7682:TE.vtyp (7682%num)(V.view_types view)=Fuint 7 by typed.
- have T8448:TE.vtyp (8448%num)(V.view_types view)=Fuint 7 by typed.
- have T8440:TE.vtyp (8440%num)(V.view_types view)=Fuint 7 by typed.
- have [T1820 E1820]:=P.node_legacy choices phase [::] _ _ (1820%num) _ (V.view_nodes view (1820%num) (@Emux VarOrder.T (@Eref VarOrder.T (11%num)) (@Eref VarOrder.T (5%num)) (@Econst VarOrder.T (Fuint 1) [:: false])) ltac:(member)) erefl.
+ have T5:TE.vtyp (5%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7 by typed.
+ have T988:TE.vtyp (988%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7 by typed.
+ have T980:TE.vtyp (980%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7 by typed.
+ have T7686:TE.vtyp (7686%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7 by typed.
+ have T7682:TE.vtyp (7682%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7 by typed.
+ have T8448:TE.vtyp (8448%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7 by typed.
+ have T8440:TE.vtyp (8440%num)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7 by typed.
+ have [T1820 E1820]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (1820%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (1820%num) (@Emux VarOrder.T (@Eref VarOrder.T (11%num)) (@Eref VarOrder.T (5%num)) (@Econst VarOrder.T (Fuint 1) [:: false])) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T1820.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 in T1820.
  cbn in T1820.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E1820.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E1820.
  cbn [LoFirrtl.type_of_fexpr] in E1820.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 in E1820.
- have [T1814 E1814]:=P.node_legacy choices phase [::] _ _ (1814%num) _ (V.view_nodes view (1814%num) (@Emux VarOrder.T (@Eref VarOrder.T (13%num)) (@Eref VarOrder.T (5%num)) (@Econst VarOrder.T (Fuint 1) [:: false])) ltac:(member)) erefl.
+ have [T1814 E1814]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (1814%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (1814%num) (@Emux VarOrder.T (@Eref VarOrder.T (13%num)) (@Eref VarOrder.T (5%num)) (@Econst VarOrder.T (Fuint 1) [:: false])) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T1814.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 in T1814.
  cbn in T1814.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E1814.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E1814.
  cbn [LoFirrtl.type_of_fexpr] in E1814.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 in E1814.
- have [T1807 E1807]:=P.node_legacy choices phase [::] _ _ (1807%num) _ (V.view_nodes view (1807%num) (@Emux VarOrder.T (@Eref VarOrder.T (13%num)) (@Econst VarOrder.T (Fuint 1) [:: false]) (@Eref VarOrder.T (1820%num))) ltac:(member)) erefl.
+ have [T1807 E1807]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (1807%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (1807%num) (@Emux VarOrder.T (@Eref VarOrder.T (13%num)) (@Econst VarOrder.T (Fuint 1) [:: false]) (@Eref VarOrder.T (1820%num))) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T1807.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 in T1807.
  cbn in T1807.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E1807.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E1807.
  cbn [LoFirrtl.type_of_fexpr] in E1807.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 in E1807.
- have [T1794 E1794]:=P.node_legacy choices phase [::] _ _ (1794%num) _ (V.view_nodes view (1794%num) (@Emux VarOrder.T (@Eref VarOrder.T (1808%num)) (@Eref VarOrder.T (1814%num)) (@Econst VarOrder.T (Fuint 1) [:: false])) ltac:(member)) erefl.
+ have [T1794 E1794]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (1794%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (1794%num) (@Emux VarOrder.T (@Eref VarOrder.T (1808%num)) (@Eref VarOrder.T (1814%num)) (@Econst VarOrder.T (Fuint 1) [:: false])) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T1794.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 in T1794.
  cbn in T1794.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E1794.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E1794.
  cbn [LoFirrtl.type_of_fexpr] in E1794.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 in E1794.
- have [T1786 E1786]:=P.node_legacy choices phase [::] _ _ (1786%num) _ (V.view_nodes view (1786%num) (@Emux VarOrder.T (@Eref VarOrder.T (1808%num)) (@Eref VarOrder.T (1807%num)) (@Econst VarOrder.T (Fuint 1) [:: false])) ltac:(member)) erefl.
+ have [T1786 E1786]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (1786%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (1786%num) (@Emux VarOrder.T (@Eref VarOrder.T (1808%num)) (@Eref VarOrder.T (1807%num)) (@Econst VarOrder.T (Fuint 1) [:: false])) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T1786.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 in T1786.
  cbn in T1786.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E1786.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E1786.
  cbn [LoFirrtl.type_of_fexpr] in E1786.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 in E1786.
- have [T1793 E1793]:=P.node_legacy choices phase [::] _ _ (1793%num) _ (V.view_nodes view (1793%num) (@Eref VarOrder.T (1794%num)) ltac:(member)) erefl.
+ have [T1793 E1793]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (1793%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (1793%num) (@Eref VarOrder.T (1794%num)) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T1793.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 in T1793.
  cbn in T1793.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E1793.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E1793.
  cbn [LoFirrtl.type_of_fexpr] in E1793.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 in E1793.
- have [T987 E987]:=P.node_legacy choices phase [::] _ _ (987%num) _ (V.view_nodes view (987%num) (@Eref VarOrder.T (1793%num)) ltac:(member)) erefl.
+ have [T987 E987]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (987%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (987%num) (@Eref VarOrder.T (1793%num)) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T987.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 ?T1793 in T987.
  cbn in T987.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E987.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E987.
  cbn [LoFirrtl.type_of_fexpr] in E987.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 ?T1793 in E987.
- have [T1785 E1785]:=P.node_legacy choices phase [::] _ _ (1785%num) _ (V.view_nodes view (1785%num) (@Eref VarOrder.T (1786%num)) ltac:(member)) erefl.
+ have [T1785 E1785]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (1785%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (1785%num) (@Eref VarOrder.T (1786%num)) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T1785.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 ?T1793 ?T987 in T1785.
  cbn in T1785.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E1785.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E1785.
  cbn [LoFirrtl.type_of_fexpr] in E1785.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 ?T1793 ?T987 in E1785.
- have [T979 E979]:=P.node_legacy choices phase [::] _ _ (979%num) _ (V.view_nodes view (979%num) (@Eref VarOrder.T (1785%num)) ltac:(member)) erefl.
+ have [T979 E979]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (979%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (979%num) (@Eref VarOrder.T (1785%num)) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T979.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 ?T1793 ?T987 ?T1785 in T979.
  cbn in T979.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E979.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E979.
  cbn [LoFirrtl.type_of_fexpr] in E979.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 ?T1793 ?T987 ?T1785 in E979.
  have E988:=reference view (988%num) (987%num) 7 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
  have E980:=reference view (980%num) (979%num) 7 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
  have E7686:=reference view (7686%num) (988%num) 7 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
  have E7682:=reference view (7682%num) (980%num) 7 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
- have [T8447 E8447]:=P.node_legacy choices phase [::] _ _ (8447%num) _ (V.view_nodes view (8447%num) (@Eref VarOrder.T (7686%num)) ltac:(member)) erefl.
+ have [T8447 E8447]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (8447%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (8447%num) (@Eref VarOrder.T (7686%num)) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T8447.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 ?T1793 ?T987 ?T1785 ?T979 in T8447.
  cbn in T8447.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E8447.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E8447.
  cbn [LoFirrtl.type_of_fexpr] in E8447.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 ?T1793 ?T987 ?T1785 ?T979 in E8447.
- have [T8439 E8439]:=P.node_legacy choices phase [::] _ _ (8439%num) _ (V.view_nodes view (8439%num) (@Eref VarOrder.T (7682%num)) ltac:(member)) erefl.
+ have [T8439 E8439]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (8439%num) _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (8439%num) (@Eref VarOrder.T (7682%num)) ltac:(member)) erefl.
  cbn [LoFirrtl.type_of_fexpr] in T8439.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 ?T1793 ?T987 ?T1785 ?T979 ?T8447 in T8439.
  cbn in T8439.
- rewrite ?P.value_mux ?P.value_ref ?P.value_literal in E8439.
+ rewrite ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E8439.
  cbn [LoFirrtl.type_of_fexpr] in E8439.
  rewrite ?T5 ?T988 ?T980 ?T7686 ?T7682 ?T8448 ?T8440 ?T1820 ?T1814 ?T1807 ?T1794 ?T1786 ?T1793 ?T987 ?T1785 ?T979 ?T8447 in E8439.
  have E8448:=reference view (8448%num) (8447%num) 7 ltac:(cbn [statements List.In];tauto) ltac:(cbn [typed_fields List.In];tauto).
@@ -169,11 +169,11 @@ Proof.
  - move=> Read.
    rewrite ?E8440 ?E8448 ?E8439 ?E8447 ?E7682 ?E7686 ?E980 ?E988 ?E979 ?E1785 ?E987 ?E1793 ?E1786 ?E1794 ?E1807 ?E1814 ?E1820.
    rewrite Response Read .
-   cbn -[C.fit zext]. rewrite ?zext0 ?P.fit_idempotent. reflexivity.
+   cbn -[firrtl.LoCircuit.LoCircuit.fit zext]. rewrite ?zext0 ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent. reflexivity.
  - move=> NotRead Write.
    rewrite ?E8440 ?E8448 ?E8439 ?E8447 ?E7682 ?E7686 ?E980 ?E988 ?E979 ?E1785 ?E987 ?E1793 ?E1786 ?E1794 ?E1807 ?E1814 ?E1820.
    rewrite Response NotRead Write .
-   cbn -[C.fit zext]. rewrite ?zext0 ?P.fit_idempotent. reflexivity.
+   cbn -[firrtl.LoCircuit.LoCircuit.fit zext]. rewrite ?zext0 ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent. reflexivity.
 Qed.
 Print Assumptions active_report_widths.
 End DUTMemoryReportWidthRoute.

@@ -5,27 +5,27 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require FetchRequestTagHistory FetchRequestUserOrigin FetchRequestNextPC FetchAcceptedPNPCSuccessor FetchIFUUser ParameterizedRFTransitionCone.
 Module FetchRequestRawTagFields.
-Module C:=LoCircuit.LoCircuit.
-Module T:=FetchRequestTagHistory.FetchRequestTagHistory.
-Module U:=FetchRequestUserOrigin.FetchRequestUserOrigin.
-Module N:=FetchRequestNextPC.FetchRequestNextPC.
-Module S:=FetchAcceptedPNPCSuccessor.FetchAcceptedPNPCSuccessor.
-Module I:=FetchIFUUser.FetchIFUUser.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
+
+
+
+
+
+
+
 Lemma pc id request:
- C.fit(Fuint 39)(U.pc(T.value(Some(id,request))))=U.pc(Store.acc 192%num request).
+ firrtl.LoCircuit.LoCircuit.fit(Fuint 39)(NutProof.FetchRequestUserOrigin.FetchRequestUserOrigin.pc(NutProof.FetchRequestTagHistory.FetchRequestTagHistory.value(Some(id,request))))=NutProof.FetchRequestUserOrigin.FetchRequestUserOrigin.pc(Store.acc 192%num request).
 Proof.
- rewrite !I.pc_low /T.value !P.fit_uint_low.
+ rewrite !NutProof.FetchIFUUser.FetchIFUUser.pc_low /NutProof.FetchRequestTagHistory.FetchRequestTagHistory.value !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low.
  by rewrite (low_low _ (Logic.eq_refl true:39<=87))(low_low _ (leqnn 39)).
 Qed.
-Lemma npc_word word:N.next_pc(C.fit(Fuint 87)word)=S.npc word.
+Lemma npc_word word:NutProof.FetchRequestNextPC.FetchRequestNextPC.next_pc(firrtl.LoCircuit.LoCircuit.fit(Fuint 87)word)=NutProof.FetchAcceptedPNPCSuccessor.FetchAcceptedPNPCSuccessor.npc word.
 Proof.
- rewrite /N.next_pc /S.npc P.fit_uint_low /high !size_low.
+ rewrite /NutProof.FetchRequestNextPC.FetchRequestNextPC.next_pc /NutProof.FetchAcceptedPNPCSuccessor.FetchAcceptedPNPCSuccessor.npc NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low /high !size_low.
  do 87 (let bit:=fresh "bit" in destruct word as[|bit word];[reflexivity|]).
  reflexivity.
 Qed.
 Lemma npc id request:
- N.next_pc(T.value(Some(id,request)))=S.npc(Store.acc 192%num request).
+ NutProof.FetchRequestNextPC.FetchRequestNextPC.next_pc(NutProof.FetchRequestTagHistory.FetchRequestTagHistory.value(Some(id,request)))=NutProof.FetchAcceptedPNPCSuccessor.FetchAcceptedPNPCSuccessor.npc(Store.acc 192%num request).
 Proof. exact(npc_word _). Qed.
 Print Assumptions pc.
 Print Assumptions npc.

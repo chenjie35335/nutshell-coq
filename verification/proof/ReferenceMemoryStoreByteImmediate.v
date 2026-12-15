@@ -7,16 +7,16 @@ From NutProof Require Import NutCoreModel ReferenceAddPathTypeMembers LoExpressi
 From NutProof Require ReferenceMemoryStoresImmediateTypes ReferenceBitwiseImmediateI ReferenceImmediateMuxSemantics ReferenceRFStandardSourceLeaves ImmediatePayloadNodeSemantics ImmediateExtensionSemantics.
 From NutProof Require ReferenceMemoryStoreByteGuardExclusion ReferenceMemoryStoresImmediateNodes ReferenceBitwiseImmediatePaths DUTImmediatePayloadFormats.
 Module ReferenceMemoryStoreByteImmediate.
-Module T:=ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.
-Module I:=ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.
-Module M:=ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.
-Module S:=ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
+
+
+
+
+
+
+
 Section Actual.
-Context {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states).
-Let store:=L.lane_store view.
+Context {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
+Let store:=ActualRegisterLane.ActualRegisterLane.lane_store view.
 Lemma excluded_zero id:
  is_zero(Store.acc 30795%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
  id \in ReferenceMemoryStoreByteGuardExclusion.ReferenceMemoryStoreByteGuardExclusion.targets=true ->id!=30795%num ->
@@ -118,46 +118,46 @@ Proof.
  rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.inactive_mux view(196,119) 39435%num 30298%num 39438%num 39437%num 64 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39438%num Logic.eq_refl)(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39437%num Logic.eq_refl)Logic.eq_refl Logic.eq_refl Z30298).
  have Z30547:=excluded_zero 30547%num Active Logic.eq_refl Logic.eq_refl.
  rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.inactive_mux view(196,118) 39437%num 30547%num 39440%num 39439%num 64 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39440%num Logic.eq_refl)(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39439%num Logic.eq_refl)Logic.eq_refl Logic.eq_refl Z30547).
- rewrite(M.active_mux view(196,117)39439%num 30795%num 39442%num 39441%num 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39442%num Logic.eq_refl)(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39441%num Logic.eq_refl)Active).
- rewrite !P.fit_idempotent. reflexivity.
+ rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.active_mux view(196,117)39439%num 30795%num 39442%num 39441%num 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39442%num Logic.eq_refl)(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39441%num Logic.eq_refl)Active).
+ rewrite !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent. reflexivity.
 Qed.
 Lemma high_field:is_zero(Store.acc 30795%num store)=false ->is_zero(Store.acc 9772%num store)=false ->Store.acc 39697%num store=extract 31 25(Store.acc 14936%num store).
 Proof.
  move=>Active Valid.
- have Alias:=I.reference_value view(194,33)39697%num 39759%num 7 Logic.eq_refl Logic.eq_refl(T.node7 view 39759%num ltac:(cbn[T.targets7 List.In];tauto)).
- have Gate:=I.enabled_value view(194,32)39759%num 39760%num 7 Logic.eq_refl Logic.eq_refl(T.node7 view 39760%num ltac:(cbn[T.targets7 List.In];tauto))Valid.
+ have Alias:=ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.reference_value view(194,33)39697%num 39759%num 7 Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node7 view 39759%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets7 List.In];tauto)).
+ have Gate:=ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.enabled_value view(194,32)39759%num 39760%num 7 Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node7 view 39760%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets7 List.In];tauto))Valid.
  rewrite Alias Gate.
  have Z28098:=excluded_zero 28098%num Active Logic.eq_refl Logic.eq_refl.
- rewrite(M.inactive_mux view(194,31)39760%num 28098%num 39762%num 39761%num 7 7 Logic.eq_refl Logic.eq_refl(T.node7 view 39762%num ltac:(cbn[T.targets7 List.In];tauto))(T.node7 view 39761%num ltac:(cbn[T.targets7 List.In];tauto))Logic.eq_refl Logic.eq_refl Z28098).
+ rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.inactive_mux view(194,31)39760%num 28098%num 39762%num 39761%num 7 7 Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node7 view 39762%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets7 List.In];tauto))(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node7 view 39761%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets7 List.In];tauto))Logic.eq_refl Logic.eq_refl Z28098).
  have Z30298:=excluded_zero 30298%num Active Logic.eq_refl Logic.eq_refl.
- rewrite(M.inactive_mux view(194,30)39761%num 30298%num 39764%num 39763%num 7 7 Logic.eq_refl Logic.eq_refl(T.node7 view 39764%num ltac:(cbn[T.targets7 List.In];tauto))(T.node7 view 39763%num ltac:(cbn[T.targets7 List.In];tauto))Logic.eq_refl Logic.eq_refl Z30298).
+ rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.inactive_mux view(194,30)39761%num 30298%num 39764%num 39763%num 7 7 Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node7 view 39764%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets7 List.In];tauto))(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node7 view 39763%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets7 List.In];tauto))Logic.eq_refl Logic.eq_refl Z30298).
  have Z30547:=excluded_zero 30547%num Active Logic.eq_refl Logic.eq_refl.
- rewrite(M.inactive_mux view(194,29)39763%num 30547%num 39766%num 39765%num 7 7 Logic.eq_refl Logic.eq_refl(T.node7 view 39766%num ltac:(cbn[T.targets7 List.In];tauto))(T.node7 view 39765%num ltac:(cbn[T.targets7 List.In];tauto))Logic.eq_refl Logic.eq_refl Z30547).
- rewrite(ReferenceMemoryStoresImmediateNodes.ReferenceMemoryStoresImmediateNodes.active_constant_tail view(194,28)39765%num 30795%num 39767%num 7(zeros 7)Logic.eq_refl Logic.eq_refl(T.node7 view 39767%num ltac:(cbn[T.targets7 List.In];tauto))Active).
- rewrite !P.fit_idempotent(S.actual_extract view 39767%num 14936%num 31 25(194,27)Logic.eq_refl Logic.eq_refl).
- exact(S.fit_extract 31 25 _).
+ rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.inactive_mux view(194,29)39763%num 30547%num 39766%num 39765%num 7 7 Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node7 view 39766%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets7 List.In];tauto))(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node7 view 39765%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets7 List.In];tauto))Logic.eq_refl Logic.eq_refl Z30547).
+ rewrite(ReferenceMemoryStoresImmediateNodes.ReferenceMemoryStoresImmediateNodes.active_constant_tail view(194,28)39765%num 30795%num 39767%num 7(zeros 7)Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node7 view 39767%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets7 List.In];tauto))Active).
+ rewrite !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 39767%num 14936%num 31 25(194,27)Logic.eq_refl Logic.eq_refl).
+ exact(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.fit_extract 31 25 _).
 Qed.
 Lemma low_field:is_zero(Store.acc 30795%num store)=false ->is_zero(Store.acc 9772%num store)=false ->Store.acc 39696%num store=extract 11 7(Store.acc 14936%num store).
 Proof.
  move=>Active Valid.
- have Alias:=I.reference_value view(194,51)39696%num 39746%num 5 Logic.eq_refl Logic.eq_refl(T.node5 view 39746%num ltac:(cbn[T.targets5 List.In];tauto)).
- have Gate:=I.enabled_value view(194,50)39746%num 39747%num 5 Logic.eq_refl Logic.eq_refl(T.node5 view 39747%num ltac:(cbn[T.targets5 List.In];tauto))Valid.
+ have Alias:=ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.reference_value view(194,51)39696%num 39746%num 5 Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node5 view 39746%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets5 List.In];tauto)).
+ have Gate:=ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.enabled_value view(194,50)39746%num 39747%num 5 Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node5 view 39747%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets5 List.In];tauto))Valid.
  rewrite Alias Gate.
  have Z28098:=excluded_zero 28098%num Active Logic.eq_refl Logic.eq_refl.
- rewrite(M.inactive_mux view(194,49)39747%num 28098%num 39749%num 39748%num 5 5 Logic.eq_refl Logic.eq_refl(T.node5 view 39749%num ltac:(cbn[T.targets5 List.In];tauto))(T.node5 view 39748%num ltac:(cbn[T.targets5 List.In];tauto))Logic.eq_refl Logic.eq_refl Z28098).
+ rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.inactive_mux view(194,49)39747%num 28098%num 39749%num 39748%num 5 5 Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node5 view 39749%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets5 List.In];tauto))(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node5 view 39748%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets5 List.In];tauto))Logic.eq_refl Logic.eq_refl Z28098).
  have Z30298:=excluded_zero 30298%num Active Logic.eq_refl Logic.eq_refl.
- rewrite(M.inactive_mux view(194,48)39748%num 30298%num 39751%num 39750%num 5 5 Logic.eq_refl Logic.eq_refl(T.node5 view 39751%num ltac:(cbn[T.targets5 List.In];tauto))(T.node5 view 39750%num ltac:(cbn[T.targets5 List.In];tauto))Logic.eq_refl Logic.eq_refl Z30298).
+ rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.inactive_mux view(194,48)39748%num 30298%num 39751%num 39750%num 5 5 Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node5 view 39751%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets5 List.In];tauto))(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node5 view 39750%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets5 List.In];tauto))Logic.eq_refl Logic.eq_refl Z30298).
  have Z30547:=excluded_zero 30547%num Active Logic.eq_refl Logic.eq_refl.
- rewrite(M.inactive_mux view(194,47)39750%num 30547%num 39753%num 39752%num 5 5 Logic.eq_refl Logic.eq_refl(T.node5 view 39753%num ltac:(cbn[T.targets5 List.In];tauto))(T.node5 view 39752%num ltac:(cbn[T.targets5 List.In];tauto))Logic.eq_refl Logic.eq_refl Z30547).
- rewrite(ReferenceMemoryStoresImmediateNodes.ReferenceMemoryStoresImmediateNodes.active_constant_tail view(194,46)39752%num 30795%num 39754%num 5(zeros 5)Logic.eq_refl Logic.eq_refl(T.node5 view 39754%num ltac:(cbn[T.targets5 List.In];tauto))Active).
- rewrite !P.fit_idempotent(S.actual_extract view 39754%num 31017%num 11 7(194,45)Logic.eq_refl Logic.eq_refl)(S.actual_extract view 31017%num 31018%num 11 0(194,44)Logic.eq_refl Logic.eq_refl)(S.actual_extract view 31018%num 39755%num 14 0(194,43)Logic.eq_refl Logic.eq_refl)(S.actual_extract view 39755%num 36464%num 19 0(188,62)Logic.eq_refl Logic.eq_refl)(S.actual_extract view 36464%num 14936%num 24 0(188,61)Logic.eq_refl Logic.eq_refl).
- rewrite !S.extract_zero(S.extract_low 11 7 12 _ Logic.eq_refl)(S.extract_low 11 7 15 _ Logic.eq_refl)(S.extract_low 11 7 20 _ Logic.eq_refl)(S.extract_low 11 7 25 _ Logic.eq_refl).
- exact(S.fit_extract 11 7 _).
+ rewrite(ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.inactive_mux view(194,47)39750%num 30547%num 39753%num 39752%num 5 5 Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node5 view 39753%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets5 List.In];tauto))(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node5 view 39752%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets5 List.In];tauto))Logic.eq_refl Logic.eq_refl Z30547).
+ rewrite(ReferenceMemoryStoresImmediateNodes.ReferenceMemoryStoresImmediateNodes.active_constant_tail view(194,46)39752%num 30795%num 39754%num 5(zeros 5)Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node5 view 39754%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets5 List.In];tauto))Active).
+ rewrite !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 39754%num 31017%num 11 7(194,45)Logic.eq_refl Logic.eq_refl)(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 31017%num 31018%num 11 0(194,44)Logic.eq_refl Logic.eq_refl)(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 31018%num 39755%num 14 0(194,43)Logic.eq_refl Logic.eq_refl)(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 39755%num 36464%num 19 0(188,62)Logic.eq_refl Logic.eq_refl)(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 36464%num 14936%num 24 0(188,61)Logic.eq_refl Logic.eq_refl).
+ rewrite !ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_zero(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 11 7 12 _ Logic.eq_refl)(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 11 7 15 _ Logic.eq_refl)(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 11 7 20 _ Logic.eq_refl)(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.extract_low 11 7 25 _ Logic.eq_refl).
+ exact(ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.fit_extract 11 7 _).
 Qed.
 Lemma payload_width:size(Store.acc 39692%num store) = 12.
 Proof.
- have Eq:=M.equation view(194,115)39692%num _ Logic.eq_refl Logic.eq_refl.
- exact(typed_node_value_width choices phase[::](V.view_types view)store 39692%num _ 12 Eq(T.node12 view 39692%num ltac:(cbn[T.targets12 List.In];tauto))).
+ have Eq:=ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(194,115)39692%num _ Logic.eq_refl Logic.eq_refl.
+ exact(typed_node_value_width choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)store 39692%num _ 12 Eq(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node12 view 39692%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets12 List.In];tauto))).
 Qed.
 Lemma payload:
  is_zero(Store.acc 30795%num store)=false ->is_zero(Store.acc 9772%num store)=false ->
@@ -167,9 +167,9 @@ Proof.
  have High:=high_field Active Valid. have Low:=low_field Active Valid.
  have HW:size(Store.acc 39697%num store)=7 by rewrite High size_extract.
  have LW:size(Store.acc 39696%num store)=5 by rewrite Low size_extract.
- have Eq:=M.equation view(194,115)39692%num _ Logic.eq_refl Logic.eq_refl.
- have[_ Cat]:=ImmediatePayloadNodeSemantics.ImmediatePayloadNodeSemantics.cat_node choices phase[::](V.view_types view)store 39692%num(@Eref VarOrder.T 39697%num)(@Eref VarOrder.T 39696%num)7 5 _ _ Logic.eq_refl Logic.eq_refl(T.node7 view 39697%num ltac:(cbn[T.targets7 List.In];tauto))(T.node5 view 39696%num ltac:(cbn[T.targets5 List.In];tauto))Logic.eq_refl Logic.eq_refl HW LW Eq.
- by rewrite Cat !P.value_ref High Low.
+ have Eq:=ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view(194,115)39692%num _ Logic.eq_refl Logic.eq_refl.
+ have[_ Cat]:=ImmediatePayloadNodeSemantics.ImmediatePayloadNodeSemantics.cat_node choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)store 39692%num(@Eref VarOrder.T 39697%num)(@Eref VarOrder.T 39696%num)7 5 _ _ Logic.eq_refl Logic.eq_refl(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node7 view 39697%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets7 List.In];tauto))(NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node5 view 39696%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets5 List.In];tauto))Logic.eq_refl Logic.eq_refl HW LW Eq.
+ by rewrite Cat !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref High Low.
 Qed.
 Lemma leaf_39442 : Store.acc 39442%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=sext 52(Store.acc 39692%num(ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
@@ -177,7 +177,7 @@ Proof.
  have [PadType Padding]:=ImmediatePayloadNodeSemantics.ImmediatePayloadNodeSemantics.literal_mux_node choices phase [::] _ _ 39693%num 39694%num 52(nseq 52 true)(nseq 52 false)(size_nseq _ _)(size_nseq _ _) EqPad.
  have PadWidth:size(Store.acc 39693%num(ActualRegisterLane.ActualRegisterLane.lane_store view))= 52.
  { rewrite Padding. destruct(~~is_zero(Store.acc 39694%num(ActualRegisterLane.ActualRegisterLane.lane_store view)));apply size_nseq. }
- have PayloadType:=T.node12 view 39692%num ltac:(cbn[T.targets12 List.In];tauto).
+ have PayloadType:=NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.node12 view 39692%num ltac:(cbn[NutProof.ReferenceMemoryStoresImmediateTypes.ReferenceMemoryStoresImmediateTypes.targets12 List.In];tauto).
  have EqCat:=ReferenceImmediateMuxSemantics.ReferenceImmediateMuxSemantics.equation view (194,119) 39442%num _ (erefl _) (erefl true).
  have [_ Cat]:=ImmediatePayloadNodeSemantics.ImmediatePayloadNodeSemantics.cat_node choices phase [::] _ _ 39442%num (@Eref VarOrder.T 39693%num)(@Eref VarOrder.T 39692%num) 52 12 _ _ (erefl true)(erefl true) PadType PayloadType (erefl _)(erefl _) PadWidth (payload_width) EqCat.
  rewrite Cat !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref Padding (ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 39694%num 39695%num 0 0 (194,117) (erefl _) (erefl true)) (ReferenceRFStandardSourceLeaves.ReferenceRFStandardSourceLeaves.actual_extract view 39695%num 39692%num 11 11 (194,116) (erefl _) (erefl true)).
@@ -186,9 +186,9 @@ Qed.
 Theorem actual_immediate:is_zero(Store.acc 30795%num store)=false ->is_zero(Store.acc 9772%num store)=false ->Store.acc 23896%num store=DUTImmediatePayloadFormats.DUTImmediatePayloadFormats.normal_s(Store.acc 14936%num store).
 Proof.
  move=>Active Valid.
- have Alias:=I.reference_value view(197,35)23896%num 39351%num 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39351%num Logic.eq_refl).
- have Gate:=I.enabled_value view(197,34)39351%num 39352%num 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39352%num Logic.eq_refl)Valid.
- rewrite Alias Gate(selected64 Active)leaf_39442 !P.fit_idempotent(I.fit_extension _ payload_width)(payload Active Valid). reflexivity.
+ have Alias:=ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.reference_value view(197,35)23896%num 39351%num 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39351%num Logic.eq_refl).
+ have Gate:=ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.enabled_value view(197,34)39351%num 39352%num 64 Logic.eq_refl Logic.eq_refl(ReferenceBitwiseImmediatePaths.ReferenceBitwiseImmediatePaths.type64 view 39352%num Logic.eq_refl)Valid.
+ rewrite Alias Gate(selected64 Active)leaf_39442 !ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent(ReferenceBitwiseImmediateI.ReferenceBitwiseImmediateI.fit_extension _ payload_width)(payload Active Valid). reflexivity.
 Qed.
 End Actual.
 Print Assumptions actual_immediate.

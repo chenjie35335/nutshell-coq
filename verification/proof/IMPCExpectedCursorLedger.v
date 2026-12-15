@@ -6,12 +6,6 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel.
 From NutProof Require EXMemoryReportExecutionAncestor LoadSynchronizedReceiptExecution EXWBCheckerTokenStep ActualRegisterLane ActualFlatEdgeView.
 Module IMPCExpectedCursorLedger.
-Module P:=EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.
-Module S:=LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module T:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.
-Module C:=LoCircuit.LoCircuit.
 Definition reset_pc:bits:=zext 7(zeros 31++[::true]).
 Definition opcode(code:bits):bits:=low 7 code.
 Definition is_branch code:bool:=opcode code==from_nat 7 99.
@@ -33,22 +27,22 @@ Record receipt:=Retired {
  retired_saved_target:bits;
  retired_successor:bits
 }.
-Definition retire_owner choices(current:P.point choices):option nat:=
- if is_zero(Store.acc 7922%num(A.lane_store(P.actual choices current)))
- then T.wb_token(P.tokens choices current)else None.
-Definition actual_receipt choices(current:P.point choices)(owner:nat):option receipt:=
- match P.stores choices current owner with
+Definition retire_owner choices(current:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices):option nat:=
+ if is_zero(Store.acc 7922%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)))
+ then EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)else None.
+Definition actual_receipt choices(current:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)(owner:nat):option receipt:=
+ match EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current owner with
  |None=>None
  |Some issue=>
  let code:=Store.acc 8378%num issue in
- let pc:=Store.acc 7919%num(A.lane_store(P.actual choices current))in
- let target:=Store.acc 46586%num(A.lane_store(P.actual choices current))in
- Some(Retired owner(P.cycle choices current)code pc target(normalized_successor pc target code))
+ let pc:=Store.acc 7919%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current))in
+ let target:=Store.acc 46586%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current))in
+ Some(Retired owner(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)code pc target(normalized_successor pc target code))
  end.
 Definition initial_shadow(store:Store.t):bits*option receipt:=
  (if is_zero(Store.acc 1297%num store)then zeros 39 else reset_pc,None).
-Definition advance choices(before after:P.point choices)(expected:bits)(last:option receipt):bits*option receipt:=
- if is_zero(Store.acc 1297%num(A.lane_store(P.actual choices after)))then
+Definition advance choices(before after:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)(expected:bits)(last:option receipt):bits*option receipt:=
+ if is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)))then
  match retire_owner choices before with
  |None=>(expected,last)
  |Some owner=>match actual_receipt choices before owner with
@@ -56,73 +50,71 @@ Definition advance choices(before after:P.point choices)(expected:bits)(last:opt
    |Some r=>(retired_successor r,Some r)
    end
  end else(reset_pc,None).
-Definition reference_match choices(current:P.point choices)(expected:bits):Prop:=
- low 39 expected=low 39(Store.acc 9699%num(C.next_registers(V.view_state(P.actual choices current)))).
+Definition reference_match choices(current:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)(expected:bits):Prop:=
+ low 39 expected=low 39(Store.acc 9699%num(LoCircuit.LoCircuit.next_registers(ActualFlatEdgeView.ActualFlatEdgeView.view_state(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)))).
 (* The actual replay includes a persistent expected cursor even when the WB
    slot is empty. It neither reads reference outputs nor assumes a reset. *)
-Inductive replay choices initial whole:P.point choices->bits->option receipt->Prop:=
+Inductive replay choices initial whole:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices->bits->option receipt->Prop:=
 | first:forall reset_inputs inputs states
- (view:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle 0)initial inputs states),
+ (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle 0)initial inputs states),
  LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]reset_inputs true=Some initial ->
  LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle 0)1[::lo_module_0]0%num[::]initial inputs false=Some states ->
- S.execution choices initial whole(P.point_of view EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.empty_tokens(fun _=>None)None[::]None None None)[::] ->
- replay choices initial whole(P.point_of view EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.empty_tokens(fun _=>None)None[::]None None None)
- (initial_shadow(A.lane_store view)).1(initial_shadow(A.lane_store view)).2
+ LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.execution choices initial whole(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point_of view EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.empty_tokens(fun _=>None)None[::]None None None)[::] ->
+ replay choices initial whole(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point_of view EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.empty_tokens(fun _=>None)None[::]None None None)
+ (initial_shadow(ActualRegisterLane.ActualRegisterLane.lane_store view)).1(initial_shadow(ActualRegisterLane.ActualRegisterLane.lane_store view)).2
 | next:forall before after expected last records,
- replay choices initial whole before expected last ->S.execution choices initial whole before records ->
- P.link MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial whole before after ->
- LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle(P.cycle choices after))1[::lo_module_0]0%num[::](P.states choices before)(P.inputs choices after)false=Some(P.states choices after) ->
+ replay choices initial whole before expected last ->LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.execution choices initial whole before records ->
+ EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.link MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial whole before after ->
+ LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices after))1[::lo_module_0]0%num[::](EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices before)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices after)false=Some(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices after) ->
  replay choices initial whole after(advance choices before after expected last).1(advance choices before after expected last).2.
 Theorem actual_prefix choices initial whole current records:
- S.execution choices initial whole current records ->exists expected last,replay choices initial whole current expected last.
+ LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.execution choices initial whole current records ->exists expected last,replay choices initial whole current expected last.
 Proof.
  move=>Execution. induction Execution as[reset_inputs inputs states view Init Eval Prefix Trace0|before after records Past IH Link Eval].
  - eexists;eexists. apply(first choices initial whole reset_inputs inputs states view Init Eval).
-   exact(S.first choices initial whole reset_inputs inputs states view Init Eval Prefix Trace0).
+   exact(LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.first choices initial whole reset_inputs inputs states view Init Eval Prefix Trace0).
  - have[expected[last Replay]]:=IH. eexists;eexists.
    exact(next choices initial whole before after expected last records Replay Past Link Eval).
 Qed.
-Lemma reset_override choices(before after:P.point choices)expected last:
- is_zero(Store.acc 1297%num(A.lane_store(P.actual choices after)))=false ->advance choices before after expected last=(reset_pc,None).
+Lemma reset_override choices(before after:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)expected last:
+ is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)))=false ->advance choices before after expected last=(reset_pc,None).
 Proof. move=>Reset. by rewrite/advance Reset. Qed.
-Lemma bubble_hold choices(before after:P.point choices)expected last:
- is_zero(Store.acc 1297%num(A.lane_store(P.actual choices after)))=true ->retire_owner choices before=None ->
+Lemma bubble_hold choices(before after:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)expected last:
+ is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)))=true ->retire_owner choices before=None ->
  advance choices before after expected last=(expected,last).
 Proof. move=>Reset Bubble. by rewrite/advance Reset Bubble. Qed.
-Lemma receipt_from_owner choices(current:P.point choices)owner r:
+Lemma receipt_from_owner choices(current:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)owner r:
  actual_receipt choices current owner=Some r ->
- exists issue,P.stores choices current owner=Some issue /\retired_owner r=owner /\
- retired_cycle r= P.cycle choices current /\retired_code r=Store.acc 8378%num issue /\
- retired_pc r=Store.acc 7919%num(A.lane_store(P.actual choices current)) /\
- retired_saved_target r=Store.acc 46586%num(A.lane_store(P.actual choices current)).
+ exists issue,EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current owner=Some issue /\retired_owner r=owner /\
+ retired_cycle r= EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current /\retired_code r=Store.acc 8378%num issue /\
+ retired_pc r=Store.acc 7919%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)) /\
+ retired_saved_target r=Store.acc 46586%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)).
 Proof.
- rewrite/actual_receipt. case At:(P.stores choices current owner)=>[issue|];last discriminate.
+ rewrite/actual_receipt. case At:(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current owner)=>[issue|];last discriminate.
  move=>AtReceipt. inversion AtReceipt;subst r. exists issue. repeat split;try reflexivity.
 Qed.
 (* These are semantic proof goals, not new assumptions in the IM scope.
    Same-owner source lookup, valid/reset transport and indexed RF reads are
    supplied by the synchronized run components in each concrete branch. *)
-Definition reset_obligation choices(before after:P.point choices)expected last:Prop:=
- is_zero(Store.acc 1297%num(A.lane_store(P.actual choices after)))=false ->
+Definition reset_obligation choices(before after:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)expected last:Prop:=
+ is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)))=false ->
  reference_match choices after(advance choices before after expected last).1.
-Definition bubble_obligation choices(before after:P.point choices)expected last:Prop:=
+Definition bubble_obligation choices(before after:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)expected last:Prop:=
  reference_match choices before expected ->
- is_zero(Store.acc 1297%num(A.lane_store(P.actual choices after)))=true ->retire_owner choices before=None ->
+ is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)))=true ->retire_owner choices before=None ->
  reference_match choices after(advance choices before after expected last).1.
-Definition opcode_obligation choices(before after:P.point choices)expected last(classifier:bits->bool):Prop:=
+Definition opcode_obligation choices(before after:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)expected last(classifier:bits->bool):Prop:=
  reference_match choices before expected ->
- is_zero(Store.acc 1297%num(A.lane_store(P.actual choices after)))=true ->
+ is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices after)))=true ->
  forall owner r,retire_owner choices before=Some owner ->actual_receipt choices before owner=Some r ->
  classifier(retired_code r)=true ->low 39(retired_pc r)=low 39 expected ->
  reference_match choices after(advance choices before after expected last).1.
-Definition nonbru_obligation choices(before after:P.point choices)expected last:=
+Definition nonbru_obligation choices(before after:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)expected last:=
  opcode_obligation choices before after expected last(fun code=> ~~is_bru code).
-Definition branch_obligation choices(before after:P.point choices)expected last:=
+Definition branch_obligation choices(before after:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)expected last:=
  opcode_obligation choices before after expected last is_branch.
-Definition jal_obligation choices(before after:P.point choices)expected last:=
+Definition jal_obligation choices(before after:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)expected last:=
  opcode_obligation choices before after expected last is_jal.
-Definition jalr_obligation choices(before after:P.point choices)expected last:=
+Definition jalr_obligation choices(before after:EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.point choices)expected last:=
  opcode_obligation choices before after expected last is_jalr.
-Print Assumptions actual_prefix.
-Print Assumptions receipt_from_owner.
 End IMPCExpectedCursorLedger.

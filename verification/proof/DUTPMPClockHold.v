@@ -5,77 +5,77 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require Import NutCoreModel NutCoreStatic DUTPMPHoldBindings DUTPMPSoftwareHold RFInitializationBase ActualFlatEdgeView ActualRegisterLane ParameterizedRFTransitionCone.
 Module DUTPMPClockHold.
-Module B:=DUTPMPHoldBindings.DUTPMPHoldBindings.
-Module H:=DUTPMPSoftwareHold.DUTPMPSoftwareHold.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module F:=LoFormalExpr.LoFormalExpr.
-Module R:=LoFormalCircuit.LoFormalCircuit.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module N:=LoFormalNodeEquations.LoFormalNodeEquations.
-Lemma initial_known k delay:B.target k delay \in NutCoreStatic.nut_initial_known.
+
+
+
+
+
+
+
+
+
+Lemma initial_known k delay:NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k delay \in NutCoreStatic.nut_initial_known.
 Proof. destruct k,delay;vm_compute;reflexivity. Qed.
-Lemma pending_frame k delay:all(LoFormalExecutionFacts.LoFormalExecutionFacts.outside_targets(B.target k delay))NutCoreStatic.nut_pending.
+Lemma pending_frame k delay:all(LoFormalExecutionFacts.LoFormalExecutionFacts.outside_targets(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k delay))NutCoreStatic.nut_pending.
 Proof.
- apply N.outside_targets_from_absent. move=>Member.
- exact(NutCoreStatic.nut_pending_targets_disjoint_initial_known(B.target k delay)Member(N.mem_to_list_in _ _ (initial_known k delay))).
+ apply firrtl.LoFormalNodeEquations.LoFormalNodeEquations.outside_targets_from_absent. move=>Member.
+ exact(NutCoreStatic.nut_pending_targets_disjoint_initial_known(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k delay)Member(firrtl.LoFormalNodeEquations.LoFormalNodeEquations.mem_to_list_in _ _ (initial_known k delay))).
 Qed.
-Lemma driver_free k delay:F.invalid_free(B.driver k delay)=true.
+Lemma driver_free k delay:firrtl.LoFormalExpr.LoFormalExpr.invalid_free(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.driver k delay)=true.
 Proof. destruct k,delay;reflexivity. Qed.
 Theorem first_zero choices reset_inputs initial phase inputs states
- (view:V.edge_view choices phase initial inputs states) k delay:
- R.eval_module choices F.Initial 1[::lo_module_0]0%num[::][::]reset_inputs true=Some initial ->
- Store.acc(B.target k delay)(A.lane_store view)=zeros 64.
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase initial inputs states) k delay:
+ firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices firrtl.LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]reset_inputs true=Some initial ->
+ Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k delay)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=zeros 64.
 Proof.
  move=>Init.
- have[state[Root[_ Next]]]:=RFInitializationBase.RFInitializationBase.initial_evaluation_register_zero choices F.Initial 1[::lo_module_0]0%num[::][::]reset_inputs initial lo_module_0_ports lo_module_0_stmts(B.target k delay)64 41545%num(B.decl_prefix k delay)(B.decl_suffix k delay)Logic.eq_refl(B.decl_split k delay)(B.decl_after k delay)(pending_frame k delay)Init.
- have Carry:=A.lane_current_carry view(B.target k delay)64 41545%num(B.decl_prefix k delay)(B.decl_suffix k delay)state Root(B.decl_split k delay)(B.decl_after k delay)(pending_frame k delay).
+ have[state[Root[_ Next]]]:=RFInitializationBase.RFInitializationBase.initial_evaluation_register_zero choices firrtl.LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]reset_inputs initial lo_module_0_ports lo_module_0_stmts(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k delay)64 41545%num(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_prefix k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_suffix k delay)Logic.eq_refl(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_split k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_after k delay)(pending_frame k delay)Init.
+ have Carry:=NutProof.ActualRegisterLane.ActualRegisterLane.lane_current_carry view(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k delay)64 41545%num(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_prefix k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_suffix k delay)state Root(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_split k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_after k delay)(pending_frame k delay).
  by rewrite Carry Next.
 Qed.
 Section Actual.
-Context {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states).
+Context {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
 Lemma next_value k delay:
- Store.acc(B.target k delay)(C.next_registers(V.view_state view))=C.fit(Fuint 64)(C.value(B.driver k delay)(A.lane_store view)(V.view_types view)).
+ Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k delay)(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(firrtl.LoCircuit.LoCircuit.value(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.driver k delay)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)).
 Proof.
- have[word[Value Next]]:=A.lane_driver_value view(B.target k delay)64 41545%num(B.decl_prefix k delay)(B.decl_suffix k delay)(B.drive_prefix k delay)(B.drive_suffix k delay)(B.driver k delay)(B.decl_split k delay)(B.drive_split k delay)(B.is_reg k delay)(B.decl_before k delay)(B.decl_after k delay)(B.drive_after k delay).
- rewrite(F.invalid_free_value(B.driver k delay)choices phase[::](F.ConnectionBody(B.target k delay))(A.lane_store view)(V.view_types view)(driver_free k delay))in Value.
+ have[word[Value Next]]:=NutProof.ActualRegisterLane.ActualRegisterLane.lane_driver_value view(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k delay)64 41545%num(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_prefix k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_suffix k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.drive_prefix k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.drive_suffix k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.driver k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_split k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.drive_split k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.is_reg k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_before k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_after k delay)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.drive_after k delay).
+ rewrite(firrtl.LoFormalExpr.LoFormalExpr.invalid_free_value(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.driver k delay)choices phase[::](firrtl.LoFormalExpr.LoFormalExpr.ConnectionBody(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k delay))(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(driver_free k delay))in Value.
  injection Value as Word. by rewrite -Word in Next.
 Qed.
 Theorem next_live k:
- Store.acc(B.reg k)(C.next_registers(V.view_state view))=
- if is_zero(Store.acc 41544%num(A.lane_store view))then C.fit(Fuint 64)(Store.acc(B.update k)(A.lane_store view))else zeros 64.
+ Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.reg k)(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=
+ if is_zero(Store.acc 41544%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))then firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.update k)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))else zeros 64.
 Proof.
- have T:TE.vtyp(B.update k)(V.view_types view)=Fuint 64 by apply H.field_type;destruct k;cbn[B.update B.fields List.In];tauto.
- rewrite(next_value k false)/B.driver P.value_mux.
- cbn[LoFirrtl.type_of_fexpr]. rewrite T !P.value_ref P.value_literal.
+ have T:TE.vtyp(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.update k)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64 by apply NutProof.DUTPMPSoftwareHold.DUTPMPSoftwareHold.field_type;destruct k;cbn[NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.update NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.fields List.In];tauto.
+ rewrite(next_value k false)/NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.driver NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux.
+ cbn[LoFirrtl.type_of_fexpr]. rewrite T !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal.
  cbn[Nat.max Nat.sub]. rewrite !zext0.
- case:(is_zero(Store.acc 41544%num(A.lane_store view)));reflexivity.
+ case:(is_zero(Store.acc 41544%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)));reflexivity.
 Qed.
 Theorem next_delay k:
- Store.acc(B.target k true)(C.next_registers(V.view_state view))=C.fit(Fuint 64)(Store.acc(B.reg k)(A.lane_store view)).
+ Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k true)(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.reg k)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof. rewrite(next_value k true). reflexivity. Qed.
 Theorem zero_step k:
- (is_zero(Store.acc 41543%num(A.lane_store view))=true \/Store.acc 41539%num(A.lane_store view)=from_nat 7 0) ->
- Store.acc(B.reg k)(A.lane_store view)=zeros 64 ->
- Store.acc(B.reg k)(C.next_registers(V.view_state view))=zeros 64 /\
- Store.acc(B.target k true)(C.next_registers(V.view_state view))=zeros 64.
+ (is_zero(Store.acc 41543%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=true \/Store.acc 41539%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7 0) ->
+ Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.reg k)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=zeros 64 ->
+ Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.reg k)(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=zeros 64 /\
+ Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k true)(firrtl.LoCircuit.LoCircuit.next_registers(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view))=zeros 64.
 Proof.
  move=>Nonwrite Zero. split.
- - rewrite(next_live k)(H.update_hold view k Nonwrite)Zero P.fit_idempotent.
-   case:(is_zero(Store.acc 41544%num(A.lane_store view)));reflexivity.
+ - rewrite(next_live k)(NutProof.DUTPMPSoftwareHold.DUTPMPSoftwareHold.update_hold view k Nonwrite)Zero NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent.
+   case:(is_zero(Store.acc 41544%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)));reflexivity.
  - by rewrite(next_delay k)Zero.
 Qed.
 End Actual.
 Theorem adjacent_zero choices p0 p1 older i0 s0 i1 s1
- (before:V.edge_view choices p0 older i0 s0)(after:V.edge_view choices p1 s0 i1 s1)k:
- (is_zero(Store.acc 41543%num(A.lane_store before))=true \/Store.acc 41539%num(A.lane_store before)=from_nat 7 0) ->
- Store.acc(B.reg k)(A.lane_store before)=zeros 64 ->
- Store.acc(B.reg k)(A.lane_store after)=zeros 64 /\Store.acc(B.target k true)(A.lane_store after)=zeros 64.
+ (before:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 s0)(after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 s0 i1 s1)k:
+ (is_zero(Store.acc 41543%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before))=true \/Store.acc 41539%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)=from_nat 7 0) ->
+ Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.reg k)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)=zeros 64 ->
+ Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.reg k)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after)=zeros 64 /\Store.acc(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k true)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after)=zeros 64.
 Proof.
  move=>Nonwrite Zero. have[Live Delay]:=zero_step before k Nonwrite Zero.
- have LiveCarry:=A.lane_current_carry after(B.target k false)64 41545%num(B.decl_prefix k false)(B.decl_suffix k false)(V.view_state before)(V.view_root before)(B.decl_split k false)(B.decl_after k false)(pending_frame k false).
- have DelayCarry:=A.lane_current_carry after(B.target k true)64 41545%num(B.decl_prefix k true)(B.decl_suffix k true)(V.view_state before)(V.view_root before)(B.decl_split k true)(B.decl_after k true)(pending_frame k true).
+ have LiveCarry:=NutProof.ActualRegisterLane.ActualRegisterLane.lane_current_carry after(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k false)64 41545%num(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_prefix k false)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_suffix k false)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state before)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_root before)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_split k false)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_after k false)(pending_frame k false).
+ have DelayCarry:=NutProof.ActualRegisterLane.ActualRegisterLane.lane_current_carry after(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.target k true)64 41545%num(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_prefix k true)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_suffix k true)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state before)(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_root before)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_split k true)(NutProof.DUTPMPHoldBindings.DUTPMPHoldBindings.decl_after k true)(pending_frame k true).
  split;[by rewrite LiveCarry Live|by rewrite DelayCarry Delay].
 Qed.
 Print Assumptions adjacent_zero.

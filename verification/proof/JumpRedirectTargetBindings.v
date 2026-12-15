@@ -24,9 +24,9 @@ Proof.
  - exact (LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ filter_certificate Member).
 Qed.
 Definition fields:seq(VarOrder.T*fgtyp):=[::(41782%num,Fuint 39);(41783%num,Fuint 39);(41778%num,Fuint 39);(41779%num,Fuint 39);(41701%num,Fuint 39);(8314%num,Fuint 39);(7560%num,Fuint 39);(7917%num,Fuint 39);(8161%num,Fuint 39);(1327%num,Fuint 39);(1328%num,Fuint 39);(46586%num,Fuint 39)].
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Module TF:=TypeFlowCertificates.
+
+
+
 Definition frontier:seq(VarOrder.T*fgtyp):=[::(41782%num,Fuint 39);(41783%num,Fuint 39);(41779%num,Fuint 39);(8314%num,Fuint 39);(7560%num,Fuint 39);(7917%num,Fuint 39);(8161%num,Fuint 39);(1327%num,Fuint 39);(1328%num,Fuint 39);(46586%num,Fuint 39)].
 Lemma frontier_initial:all(fun field=>TE.vtyp field.1(LoCircuit.LoCircuit.type_env lo_module_0_ports lo_module_0_stmts)==field.2)frontier=true.
 Proof. vm_compute;reflexivity. Qed.
@@ -37,40 +37,40 @@ Lemma nodes_members:List.Forall(fun st=>List.In st statements)nodes.
 Proof. unfold nodes;repeat(apply List.Forall_cons;[cbn[statements List.In];tauto|]);constructor. Qed.
 Lemma node_tags:all(fun st=>match st with Snode _ _=>true|_=>false end)nodes=true.
 Proof. reflexivity. Qed.
-Lemma checked_fields:all(fun item=>TF.check_type_targets[::item.1]item.2(TF.propagate_node_types nodes(TF.frontier_type_table frontier)))fields=true.
+Lemma checked_fields:all(fun item=>NutProof.TypeFlowCertificates.check_type_targets[::item.1]item.2(NutProof.TypeFlowCertificates.propagate_node_types nodes(NutProof.TypeFlowCertificates.frontier_type_table frontier)))fields=true.
 Proof. vm_compute;reflexivity. Qed.
 Local Opaque LoCircuit.LoCircuit.type_env TE.vtyp.
-Lemma frontier_type {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states)id typ:
- List.In(id,typ)frontier ->TE.vtyp id(V.view_types view)=typ.
+Lemma frontier_type {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)id typ:
+ List.In(id,typ)frontier ->TE.vtyp id(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=typ.
 Proof.
  move=>Member.
  have Initial:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ frontier_initial Member.
  have Frame:=LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ frontier_frames Member.
  cbn[fst snd]in Initial,Frame. move/eqP:Initial=>Initial.
- exact(A.lane_type_from_frame view id typ Initial Frame).
+ exact(NutProof.ActualRegisterLane.ActualRegisterLane.lane_type_from_frame view id typ Initial Frame).
 Qed.
 Lemma node_pending st:List.In st nodes ->List.In st(LoCircuit.LoCircuit.pending lo_module_0_stmts).
 Proof. move=>Member. exact(pending st(proj1(List.Forall_forall _ _)nodes_members st Member)). Qed.
-Lemma field_type {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states)id typ:
- List.In(id,typ)fields ->TE.vtyp id(V.view_types view)=typ.
+Lemma field_type {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)id typ:
+ List.In(id,typ)fields ->TE.vtyp id(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=typ.
 Proof.
- move=>Member. apply(TF.checked_type_targets_sound frontier nodes[::id]typ(V.view_types view)).
+ move=>Member. apply(NutProof.TypeFlowCertificates.checked_type_targets_sound frontier nodes[::id]typ(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)).
  - apply List.Forall_forall. move=>[key kind]InFront. exact(frontier_type view key kind InFront).
- - apply(TF.formal_node_equations_give_type_equations choices phase[::](V.view_types view)(A.lane_store view)).
+ - apply(NutProof.TypeFlowCertificates.formal_node_equations_give_type_equations choices phase[::](NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
    exact(ActualSelectedNodeEquations.ActualSelectedNodeEquations.selected view nodes node_tags node_pending).
  - exact(LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ checked_fields Member).
  - left;reflexivity.
 Qed.
-Module E:=LoRFRegisterFacts.LoRFRegisterFacts.
-Module N:=LoFormalNodeEquations.LoFormalNodeEquations.
+
+
 Definition decl_prefix:=take 56116 lo_module_0_stmts.
 Definition decl_suffix:=drop 56117 lo_module_0_stmts.
-Lemma decl_nth:nth(@Sskip VarOrder.T)lo_module_0_stmts 56116=(@Sreg VarOrder.T(E.inactive_self_register 7560%num 39 1298%num)).
+Lemma decl_nth:nth(@Sskip VarOrder.T)lo_module_0_stmts 56116=(@Sreg VarOrder.T(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.inactive_self_register 7560%num 39 1298%num)).
 Proof. vm_compute;reflexivity. Qed.
 Lemma decl_bound:56116<size lo_module_0_stmts.
 Proof. vm_compute;reflexivity. Qed.
-Lemma decl_split:lo_module_0_stmts=decl_prefix++(@Sreg VarOrder.T(E.inactive_self_register 7560%num 39 1298%num))::decl_suffix.
-Proof. rewrite(E.nth_split _ (@Sskip VarOrder.T) _ _ decl_bound)decl_nth. reflexivity. Qed.
+Lemma decl_split:lo_module_0_stmts=decl_prefix++(@Sreg VarOrder.T(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.inactive_self_register 7560%num 39 1298%num))::decl_suffix.
+Proof. rewrite(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.nth_split _ (@Sskip VarOrder.T) _ _ decl_bound)decl_nth. reflexivity. Qed.
 Definition drive_prefix:=take 56783 lo_module_0_stmts.
 Definition drive_suffix:=drop 56784 lo_module_0_stmts.
 Lemma drive_nth:nth(@Sskip VarOrder.T)lo_module_0_stmts 56783=(@Sfcnct VarOrder.T 7560%num(@Eref VarOrder.T 7559%num)).
@@ -78,12 +78,12 @@ Proof. vm_compute;reflexivity. Qed.
 Lemma drive_bound:56783<size lo_module_0_stmts.
 Proof. vm_compute;reflexivity. Qed.
 Lemma drive_split:lo_module_0_stmts=drive_prefix++(@Sfcnct VarOrder.T 7560%num(@Eref VarOrder.T 7559%num))::drive_suffix.
-Proof. rewrite(E.nth_split _ (@Sskip VarOrder.T) _ _ drive_bound)drive_nth. reflexivity. Qed.
+Proof. rewrite(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.nth_split _ (@Sskip VarOrder.T) _ _ drive_bound)drive_nth. reflexivity. Qed.
 Lemma is_reg:7560%num \in LoCircuit.LoCircuit.reg_ids lo_module_0_stmts.
 Proof. vm_compute;reflexivity. Qed.
-Lemma decl_before:all(E.reg_outside 7560%num)decl_prefix=true.
+Lemma decl_before:all(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.reg_outside 7560%num)decl_prefix=true.
 Proof. vm_compute;reflexivity. Qed.
-Lemma decl_after:all(E.reg_outside 7560%num)decl_suffix=true.
+Lemma decl_after:all(NutProof.LoRFRegisterFacts.LoRFRegisterFacts.reg_outside 7560%num)decl_suffix=true.
 Proof. vm_compute;reflexivity. Qed.
 Lemma drive_after:all(register_outside 7560%num)drive_suffix=true.
 Proof. vm_compute;reflexivity. Qed.
@@ -91,7 +91,7 @@ Lemma initial_known:7560%num \in NutCoreStatic.nut_initial_known.
 Proof. vm_compute;reflexivity. Qed.
 Lemma pending_frame:all(LoFormalExecutionFacts.LoFormalExecutionFacts.outside_targets 7560%num)NutCoreStatic.nut_pending.
 Proof.
- apply N.outside_targets_from_absent. move=>Member.
- exact(NutCoreStatic.nut_pending_targets_disjoint_initial_known 7560%num Member(N.mem_to_list_in _ _ initial_known)).
+ apply firrtl.LoFormalNodeEquations.LoFormalNodeEquations.outside_targets_from_absent. move=>Member.
+ exact(NutCoreStatic.nut_pending_targets_disjoint_initial_known 7560%num Member(firrtl.LoFormalNodeEquations.LoFormalNodeEquations.mem_to_list_in _ _ initial_known)).
 Qed.
 End JumpRedirectTargetBindings.

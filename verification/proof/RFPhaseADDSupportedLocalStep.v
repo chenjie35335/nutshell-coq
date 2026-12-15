@@ -6,18 +6,18 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require RFPhaseADDZeroLocalStep RFPhaseADDNormalLocalStep.
 Module RFPhaseADDSupportedLocalStep.
 Import ReferenceRFActiveEffect.ReferenceRFActiveEffect.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
+
+
 Theorem supported_step choices k older i0 s0 i1 s1 tokens stores events
  (Ledger:ledger_history choices k s0 tokens stores events)
- (before:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)older i0 s0)
- (after:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k.+1)s0 i1 s1):
+ (before:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)older i0 s0)
+ (after:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k.+1)s0 i1 s1):
  LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle k.+1)1[::NutCoreModel.lo_module_0]0%num[::]s0 i1 false=Some s1 ->
- is_zero(Store.acc 33834%num(L.lane_store after))=false ->
- is_zero(Store.acc 1297%num(L.lane_store after))=true ->
- (Store.acc 7879%num(L.lane_store before)=from_nat 3 0 \/Store.acc 15936%num(L.lane_store after)=from_nat 5 0) ->
- (is_zero(Store.acc 1297%num(L.lane_store before))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(V.view_state before)) ->
- RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(V.view_state after).
+ is_zero(Store.acc 33834%num(ActualRegisterLane.ActualRegisterLane.lane_store after))=false ->
+ is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store after))=true ->
+ (Store.acc 7879%num(ActualRegisterLane.ActualRegisterLane.lane_store before)=from_nat 3 0 \/Store.acc 15936%num(ActualRegisterLane.ActualRegisterLane.lane_store after)=from_nat 5 0) ->
+ (is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store before))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(ActualFlatEdgeView.ActualFlatEdgeView.view_state before)) ->
+ RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(ActualFlatEdgeView.ActualFlatEdgeView.view_state after).
 Proof.
  move=>Evaluate Active Reset[Normal|Zero]Previous.
  - exact(RFPhaseADDNormalLocalStep.RFPhaseADDNormalLocalStep.normal_step choices k older i0 s0 i1 s1 tokens stores events Ledger before after Evaluate Active Reset Normal Previous).

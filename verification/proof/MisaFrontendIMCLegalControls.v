@@ -1,0 +1,29 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
+From NutProof Require Import NutCoreModel ActualRegisterLane.
+From NutProof Require DUTPMPIMStrictRun DUTIMCLegalCSRNonwrite CSRSoftwareWriteBaseZero MscratchWriteOwnerSignal MisaActualWriteBindings ReferenceFrontendIMCLegalCSRChoice FrontendIMCLegalStrictJointRun FrontendIMCLegalInstructionDomain LoadSynchronizedReceiptExecution MisaReferenceActualChoice.
+Module MisaFrontendIMCLegalControls.
+Local Opaque lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.reg_ids LoCircuit.LoCircuit.type_env.
+Theorem actual_point_controls choices reset_sample initial whole:
+ LoFormalCircuit.LoFormalCircuit.eval_module choices LoFormalExpr.LoFormalExpr.Initial 1[::lo_module_0]0%num[::][::]reset_sample true=Some initial ->
+ FrontendIMCLegalInstructionDomain.FrontendIMCLegalInstructionDomain.domain choices initial whole ->
+ forall current records,LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.execution choices initial whole current records ->
+ is_zero(Store.acc 43903%num(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)))=true /\
+ MisaReferenceActualChoice.MisaReferenceActualChoice.choice_10205(ActualRegisterLane.ActualRegisterLane.lane_store(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current))=None.
+Proof.
+ move=>Init Domain current records Execution.
+ have[events Ledger]:=DUTPMPIMStrictRun.DUTPMPIMStrictRun.strict_ledger choices initial whole current records Execution.
+ have History:=ReferenceRFEventReads.ReferenceRFEventReads.ledger_origin choices(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current)events Ledger.
+ have[ValidIM _]:=FrontendIMCLegalStrictJointRun.FrontendIMCLegalStrictJointRun.valid_imc_at_point choices reset_sample initial whole Init Domain current records Execution.
+ have Nonwrite:=DUTIMCLegalCSRNonwrite.DUTIMCLegalCSRNonwrite.actual_nonwrite choices(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.previous choices current)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices current)(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)History ValidIM.
+ have Base:=CSRSoftwareWriteBaseZero.CSRSoftwareWriteBaseZero.actual_nonwrite_path(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)Nonwrite.
+ have Clear:=MscratchWriteOwnerSignal.MscratchWriteOwnerSignal.node_band_zero_left(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)43903%num 43804%num 43908%num
+  ltac:(apply MisaActualWriteBindings.MisaActualWriteBindings.pending;cbn[MisaActualWriteBindings.MisaActualWriteBindings.statements List.In];tauto)Base.
+ have[_ RawIM]:=FrontendIMCLegalStrictJointRun.FrontendIMCLegalStrictJointRun.valid_imc_at_point choices reset_sample initial whole Init Domain current records Execution.
+ have Choice:=ReferenceFrontendIMCLegalCSRChoice.ReferenceFrontendIMCLegalCSRChoice.actual_no_choice(EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)RawIM.
+ exact(conj Clear Choice).
+Qed.
+End MisaFrontendIMCLegalControls.

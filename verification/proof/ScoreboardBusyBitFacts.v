@@ -4,23 +4,23 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Import ParameterizedRFTransitionCone.
 Module ScoreboardBusyBitFacts.
-Module C := LoCircuit.LoCircuit.
-Module L := LoFirrtl.
-Module P := ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
+
+
+
 
 (* Pure copies of the lowered expressions, connected by definitional equality
    in the actual-view wrapper. No generated model is imported here. *)
-Definition clear_low_bit word := C.fit (Fuint 32)
- (L.ebinop_op Bcat (Fuint 31) (Fuint 1)
-   (C.fit (Fuint 31) (L.eunop_op (Uextr 31 1) (Fuint 32) word)) [::false]).
+Definition clear_low_bit word := firrtl.LoCircuit.LoCircuit.fit (Fuint 32)
+ (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Bcat (Fuint 31) (Fuint 1)
+   (firrtl.LoCircuit.LoCircuit.fit (Fuint 31) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op (Uextr 31 1) (Fuint 32) word)) [::false]).
 Definition normal_update busy set clear := clear_low_bit
- (C.fit (Fuint 32) (L.ebinop_op Bor (Fuint 32) (Fuint 32)
-   (C.fit (Fuint 32) (L.ebinop_op Band (Fuint 32) (Fuint 32) busy
-     (C.fit (Fuint 32) (L.eunop_op Unot (Fuint 32) clear)))) set)).
+ (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Bor (Fuint 32) (Fuint 32)
+   (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Band (Fuint 32) (Fuint 32) busy
+     (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op Unot (Fuint 32) clear)))) set)).
 Definition flush_update busy := clear_low_bit
- (C.fit (Fuint 32) (L.ebinop_op Bor (Fuint 32) (Fuint 1)
-   (C.fit (Fuint 32) (L.ebinop_op Band (Fuint 32) (Fuint 32) busy
-     (C.fit (Fuint 32) (L.eunop_op Unot (Fuint 32) (C.fit (Fuint 32) (nseq 32 true)))))) [::false])).
+ (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Bor (Fuint 32) (Fuint 1)
+   (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op Band (Fuint 32) (Fuint 32) busy
+     (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op Unot (Fuint 32) (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (nseq 32 true)))))) [::false])).
 
 Lemma nth_and_bits a b i : i < size a ->
  nth false (andB a b) i = nth false a i && nth false b i.
@@ -43,9 +43,9 @@ Lemma clear_low_bit_form word : size word = 32 ->
  clear_low_bit word = false :: drop 1 word.
 Proof.
  move=> Width. unfold clear_low_bit.
- cbn [L.ebinop_op L.eunop_op].
- rewrite (P.fit_at_width 31 _ (size_extract 31 1 word)).
- rewrite (P.fit_at_width 32 _); last by rewrite /cat /= size_extract.
+ cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op].
+ rewrite (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 31 _ (size_extract 31 1 word)).
+ rewrite (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 32 _); last by rewrite /cat /= size_extract.
  rewrite /cat /= /extract /high size_low.
  change (false :: drop 1 (low 32 word) = false :: drop 1 word).
  by rewrite -{1}Width low_size.
@@ -58,8 +58,8 @@ Proof.
  have IW : size (invB clear) = 32 by rewrite size_invB CW.
  have AW : size (andB busy (invB clear)) = 32 by rewrite size_andB BW IW.
  have OW : size (orB (andB busy (invB clear)) set) = 32 by rewrite size_orB AW SW.
- unfold normal_update. cbn [L.ebinop_op L.eunop_op].
- rewrite !zext0 (P.fit_at_width 32 _ IW) (P.fit_at_width 32 _ AW) (P.fit_at_width 32 _ OW).
+ unfold normal_update. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op].
+ rewrite !zext0 (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 32 _ IW) (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 32 _ AW) (NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_at_width 32 _ OW).
  exact (clear_low_bit_form _ OW).
 Qed.
 Lemma flush_update_zero busy : size busy = 32 ->
@@ -67,9 +67,9 @@ Lemma flush_update_zero busy : size busy = 32 ->
 Proof.
  move=> BW.
  have AndZero : andB busy (zeros 32) = zeros 32 by rewrite -BW andB0.
- unfold flush_update. cbn [L.ebinop_op L.eunop_op]. rewrite !zext0.
- change (clear_low_bit (C.fit (Fuint 32) (orB
-   (C.fit (Fuint 32) (andB busy (zeros 32))) (zeros 32))) = nseq 32 false).
+ unfold flush_update. cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.ebinop_op firrtl.Firrtl_with_implicit_widths.LoFirrtl.eunop_op]. rewrite !zext0.
+ change (clear_low_bit (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (orB
+   (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (andB busy (zeros 32))) (zeros 32))) = nseq 32 false).
  by rewrite AndZero.
 Qed.
 Lemma normal_bit_zero busy set clear :

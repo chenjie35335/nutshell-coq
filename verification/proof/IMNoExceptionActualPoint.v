@@ -6,29 +6,29 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel OriginalX0Assertion.
 From NutProof Require IMNoExceptionExecutionDomain DUTFrontendPipelineExecution LoadSynchronizedReceiptExecution EXMemoryPendingFlowExecution EXMemoryRequestPipelineTrace.
 Module IMNoExceptionActualPoint.
-Module D:=IMNoExceptionExecutionDomain.IMNoExceptionExecutionDomain.
-Module E:=DUTFrontendPipelineExecution.DUTFrontendPipelineExecution.
-Module S:=LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.
-Module P:=EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.
-Module EF:=EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.
-Module T:=EXMemoryRequestPipelineTrace.EXMemoryRequestPipelineTrace.
-Module Q:=MemoryQueueControlEdge.MemoryQueueControlEdge.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
+
+
+
+
+
+
+
+
+
 Theorem reached choices initial whole current records:
- S.execution choices initial whole current records ->
- E.reached choices initial whole(P.cycle choices current)(A.lane_store(P.actual choices current)).
+ NutProof.LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.execution choices initial whole current records ->
+ NutProof.DUTFrontendPipelineExecution.DUTFrontendPipelineExecution.reached choices initial whole(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)).
 Proof.
- move=>Execution. have Actual:=S.actual_execution choices initial whole current records Execution.
- have Trace:=EF.projects_trace Q.LoadQueue choices initial whole(P.cycle choices current)(P.previous choices current)(P.inputs choices current)(P.states choices current)(P.actual choices current)(P.tokens choices current)(P.stores choices current)(P.entry choices current)(P.labels choices current)(P.cache choices current)(P.query choices current)(P.output choices current)Actual.
- exact(T.current_reached Q.LoadQueue choices initial whole(P.cycle choices current)(P.states choices current)(P.tokens choices current)(P.stores choices current)(P.entry choices current)(P.labels choices current)(P.cache choices current)(P.query choices current)(P.output choices current)Trace(V.view_state(P.actual choices current))(V.view_root(P.actual choices current))).
+ move=>Execution. have Actual:=NutProof.LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.actual_execution choices initial whole current records Execution.
+ have Trace:=NutProof.EXMemoryPendingFlowExecution.EXMemoryPendingFlowExecution.projects_trace NutProof.MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial whole(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.previous choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.inputs choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.entry choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.labels choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cache choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.query choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.output choices current)Actual.
+ exact(NutProof.EXMemoryRequestPipelineTrace.EXMemoryRequestPipelineTrace.current_reached NutProof.MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue choices initial whole(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.states choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.tokens choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.stores choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.entry choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.labels choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cache choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.query choices current)(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.output choices current)Trace(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current))(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_root(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current))).
 Qed.
 Theorem dut_clear choices initial whole current records:
- D.domain choices initial whole ->S.execution choices initial whole current records ->D.dut_clear(A.lane_store(P.actual choices current)).
-Proof. move=>Domain Execution. exact(D.reached_dut_clear choices initial whole(P.cycle choices current)(A.lane_store(P.actual choices current))Domain(reached choices initial whole current records Execution)). Qed.
+ NutProof.IMNoExceptionExecutionDomain.IMNoExceptionExecutionDomain.domain choices initial whole ->NutProof.LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.execution choices initial whole current records ->NutProof.IMNoExceptionExecutionDomain.IMNoExceptionExecutionDomain.dut_clear(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)).
+Proof. move=>Domain Execution. exact(NutProof.IMNoExceptionExecutionDomain.IMNoExceptionExecutionDomain.reached_dut_clear choices initial whole(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current))Domain(reached choices initial whole current records Execution)). Qed.
 Theorem reference_clear choices initial whole current records:
- D.domain choices initial whole ->S.execution choices initial whole current records ->D.reference_clear(A.lane_store(P.actual choices current)).
-Proof. move=>Domain Execution. exact(D.reached_reference_clear choices initial whole(P.cycle choices current)(A.lane_store(P.actual choices current))Domain(reached choices initial whole current records Execution)). Qed.
+ NutProof.IMNoExceptionExecutionDomain.IMNoExceptionExecutionDomain.domain choices initial whole ->NutProof.LoadSynchronizedReceiptExecution.LoadSynchronizedReceiptExecution.execution choices initial whole current records ->NutProof.IMNoExceptionExecutionDomain.IMNoExceptionExecutionDomain.reference_clear(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current)).
+Proof. move=>Domain Execution. exact(NutProof.IMNoExceptionExecutionDomain.IMNoExceptionExecutionDomain.reached_reference_clear choices initial whole(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.cycle choices current)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store(NutProof.EXMemoryReportExecutionAncestor.EXMemoryReportExecutionAncestor.actual choices current))Domain(reached choices initial whole current records Execution)). Qed.
 End IMNoExceptionActualPoint.
 Print Assumptions IMNoExceptionActualPoint.reached.
 Print Assumptions IMNoExceptionActualPoint.dut_clear.

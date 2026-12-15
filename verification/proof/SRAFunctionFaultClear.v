@@ -6,9 +6,9 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import NutCoreModel.
 From NutProof Require ActualFlatEdgeView ActualRegisterLane ParameterizedRFTransitionCone LoExpressionFacts DUTBitwiseFunctionSelection DUTFunctionPriorityLane0 DUTFunctionPriorityLane1 CSRRegisterSourceKindBindings DUTClassBitPatternTags.
 Module SRAFunctionFaultClear.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module B:=CSRRegisterSourceKindBindings.CSRRegisterSourceKindBindings.
+
+
+
 Definition operations : seq nat := [::13].
 Local Opaque lo_module_0_stmts LoCircuit.LoCircuit.pending LoCircuit.LoCircuit.type_env LoCircuit.LoCircuit.reg_ids.
 Lemma value_clear_0 op store : List.In op operations ->
@@ -42,24 +42,24 @@ Proof.
  vm_compute in Selected; discriminate Selected.
 Qed.
 Lemma second_fault_copy {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
  Store.acc (49268%num) (ActualRegisterLane.ActualRegisterLane.lane_store view)=
  Store.acc (49274%num) (ActualRegisterLane.ActualRegisterLane.lane_store view).
 Proof.
- have N49275:=V.view_nodes view (49275%num) _ ltac:(apply B.pending;unfold B.statements;do 0 right;left;reflexivity).
- have [T49275 E49275]:=P.node_legacy choices phase [::] _ _ (49275%num) _ N49275 Logic.eq_refl.
- have N49274:=V.view_nodes view (49274%num) _ ltac:(apply B.pending;unfold B.statements;do 1 right;left;reflexivity).
- have [T49274 E49274]:=P.node_legacy choices phase [::] _ _ (49274%num) _ N49274 Logic.eq_refl.
- have N49269:=V.view_nodes view (49269%num) _ ltac:(apply B.pending;unfold B.statements;do 2 right;left;reflexivity).
- have [T49269 E49269]:=P.node_legacy choices phase [::] _ _ (49269%num) _ N49269 Logic.eq_refl.
- have N49268:=V.view_nodes view (49268%num) _ ltac:(apply B.pending;unfold B.statements;do 3 right;left;reflexivity).
- have [T49268 E49268]:=P.node_legacy choices phase [::] _ _ (49268%num) _ N49268 Logic.eq_refl.
+ have N49275:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (49275%num) _ ltac:(apply NutProof.CSRRegisterSourceKindBindings.CSRRegisterSourceKindBindings.pending;unfold NutProof.CSRRegisterSourceKindBindings.CSRRegisterSourceKindBindings.statements;do 0 right;left;reflexivity).
+ have [T49275 E49275]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (49275%num) _ N49275 Logic.eq_refl.
+ have N49274:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (49274%num) _ ltac:(apply NutProof.CSRRegisterSourceKindBindings.CSRRegisterSourceKindBindings.pending;unfold NutProof.CSRRegisterSourceKindBindings.CSRRegisterSourceKindBindings.statements;do 1 right;left;reflexivity).
+ have [T49274 E49274]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (49274%num) _ N49274 Logic.eq_refl.
+ have N49269:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (49269%num) _ ltac:(apply NutProof.CSRRegisterSourceKindBindings.CSRRegisterSourceKindBindings.pending;unfold NutProof.CSRRegisterSourceKindBindings.CSRRegisterSourceKindBindings.statements;do 2 right;left;reflexivity).
+ have [T49269 E49269]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (49269%num) _ N49269 Logic.eq_refl.
+ have N49268:=NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view (49268%num) _ ltac:(apply NutProof.CSRRegisterSourceKindBindings.CSRRegisterSourceKindBindings.pending;unfold NutProof.CSRRegisterSourceKindBindings.CSRRegisterSourceKindBindings.statements;do 3 right;left;reflexivity).
+ have [T49268 E49268]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase [::] _ _ (49268%num) _ N49268 Logic.eq_refl.
  rewrite E49268 E49274 !LoExpressionFacts.value_binary.
- cbn [LoFirrtl.type_of_fexpr]. rewrite !P.value_ref T49269 T49275 E49269 E49275.
+ cbn [LoFirrtl.type_of_fexpr]. rewrite !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref T49269 T49275 E49269 E49275.
  reflexivity.
 Qed.
 Theorem actual_clear_0 {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) op :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) op :
  List.In op operations -> Store.acc (49908%num) (ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7 op ->
  is_zero (Store.acc (50659%num) (ActualRegisterLane.ActualRegisterLane.lane_store view))=true.
 Proof.
@@ -70,7 +70,7 @@ Proof.
 Qed.
 Print Assumptions actual_clear_0.
 Theorem actual_clear_1 {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) op :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) op :
  List.In op operations -> Store.acc (48522%num) (ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7 op ->
  is_zero (Store.acc (49274%num) (ActualRegisterLane.ActualRegisterLane.lane_store view))=true.
 Proof.
@@ -82,7 +82,7 @@ Qed.
 Print Assumptions actual_clear_1.
 Definition function_id second:VarOrder.T:=if second then 48522%num else 49908%num.
 Theorem selected_sra_fault_clear {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states)second:
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)second:
  Store.acc(function_id second)(ActualRegisterLane.ActualRegisterLane.lane_store view)=from_nat 7 13 ->
  is_zero(Store.acc(DUTClassBitPatternTags.DUTClassBitPatternTags.fault_id second)(ActualRegisterLane.ActualRegisterLane.lane_store view))=true.
 Proof.

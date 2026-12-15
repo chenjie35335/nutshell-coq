@@ -14,14 +14,14 @@ Proof.
  have Equal := Some_inj Value. subst word. by rewrite Typ in Sink.
 Qed.
 Lemma wbu_uint64_node_ref choices phase path te store sink source :
- DAN.final_node_equation choices phase path te store sink (@Eref VarOrder.T source) ->
+ firrtl.LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase path te store sink (@Eref VarOrder.T source) ->
  TE.vtyp source te = Fuint 64 ->
  Store.acc sink store = DAC.fit (Fuint 64) (Store.acc source store).
 Proof.
  move=> [_ [word [Value Sink]]] Typ.
  change (Some (Store.acc source store) = Some word) in Value.
  have Equal := Some_inj Value. subst word.
- cbn [DAL.type_of_fexpr] in Sink. by rewrite Typ in Sink.
+ cbn [firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in Sink. by rewrite Typ in Sink.
 Qed.
 Lemma wbu_fit64_idempotent word :
  DAC.fit (Fuint 64) (DAC.fit (Fuint 64) word) = DAC.fit (Fuint 64) word.

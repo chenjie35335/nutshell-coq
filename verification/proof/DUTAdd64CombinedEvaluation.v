@@ -12,7 +12,7 @@ Theorem add64_evaluation_with_selection choices phase previous sample resetting 
  OX_X.final_connection_equation choices phase [::] types (OX_C.current_values state) (41695%num)
  (@Eprim_unop VarOrder.T (Uextr 63 0) (@Eref VarOrder.T (45568%num))) /\
  TE.vtyp (41695%num) types = Fuint 64 /\
- AST.add64_required_types types /\
+ NutProof.DUTAdd64SelectionTypes.DUTAdd64SelectionTypes.add64_required_types types /\
  add64_selection_equations choices phase types (OX_C.current_values state) /\
  dut_add64_driver_equations choices phase [::] types (OX_C.current_values state) /\
  (forall identifier typ, List.In (identifier,typ) add64_runtime_wires -> TE.vtyp identifier types = typ) /\
@@ -69,8 +69,8 @@ Proof.
    subst statement. change (OX_N.final_node_equation choices phase [::] final_types (OX_C.current_values state) sink body).
    apply Nodes. apply snode_is_pending. exact (add64_selection_member _ Member). }
  split.
- { eapply AST.add64_selection_types.
-   - eapply AST.add64_frontier_from_settle. exact Settle.
+ { eapply NutProof.DUTAdd64SelectionTypes.DUTAdd64SelectionTypes.add64_selection_types.
+   - eapply NutProof.DUTAdd64SelectionTypes.DUTAdd64SelectionTypes.add64_frontier_from_settle. exact Settle.
    - exact (add64_selection_has_type_equations _ _ _ _ Selection). }
  split; first exact Selection.
 

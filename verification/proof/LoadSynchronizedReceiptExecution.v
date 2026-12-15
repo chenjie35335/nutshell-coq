@@ -63,7 +63,7 @@ Proof.
 Qed.
 
 Theorem erased_labels choices initial whole p records:
- execution choices initial whole p records ->H.erase records=P.labels choices p.
+ execution choices initial whole p records ->H.erase records= P.labels choices p.
 Proof.
  move=>History. induction History as[reset_inputs inputs states view Init Eval Prefix Trace0|before after records Past IH Link Eval].
  - reflexivity.
@@ -77,7 +77,7 @@ Definition birth choices initial whole (current:P.point choices)(item:H.record):
  P.ancestor Q.LoadQueue choices initial whole steps response current /\
  E.normal(E.event_of Q.LoadQueue(V.view_state(P.actual choices response)))=true /\
  E.enqueue(E.event_of Q.LoadQueue(V.view_state(P.actual choices response)))=true /\
- item.1=P.entry choices response /\item.2=D.payload(V.view_state(P.actual choices response)).
+ item.1= P.entry choices response /\item.2=D.payload(V.view_state(P.actual choices response)).
 
 Lemma birth_extend choices initial whole before after item:
  P.link Q.LoadQueue choices initial whole before after ->

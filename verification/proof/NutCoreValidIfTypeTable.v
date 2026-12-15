@@ -4,9 +4,9 @@ From simplssrlib Require Import Var Store.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalNodeEquations.
 From NutProof Require Import NutCoreModel TypeFlowCertificates InvalidPayloadTypeLocality.
 Module NutCoreValidIfTypeTable.
-Module C := LoCircuit.LoCircuit.
-Module F := LoFormalExpr.LoFormalExpr.
-Module P := InvalidPayloadTypeLocality.InvalidPayloadTypeLocality.
+
+
+
 (* Python selects actual node definitions only. Coq checks AST selection,
    dependency readiness and every inferred type using type_of_fexpr. *)
 Definition positions0 : seq nat := [::2337;5019;5020;5022;5024;5025;5559;5577;5624;5625;5627;5630;5631;9828;9829;9851;9852;9853;9854;9855;9856;9857;9858;9859;9860;9861;9712;9713;9715;9736;9705;9706;9707;9708;9709;9711;9716;9717;9718;9719;9720;9721;9722;9723;9724;9725;9726;9727;9728;9729;9730;9731;9732;9733;9734;9735;9737;9738;9739;9740;9741;9742;9743;9744;9745;9746;9747;9748;9749;9750;9751;9752;9753;9754;9755;9756;9757;9758;9759;9760;9761;9762;9763;9764;9765;9766;9767;9768;9769;9770;9771;9772;9830;9873;9912;9916;9920;9929;9938;9819;9820;9821;9822;9823;9824;9825;9826;9827;9831;9874;9913;9917;9921;9930;9939;9832;9833;9834;9835;9836;9837;9862;9875;9876;9877;9878;9879;9880].
@@ -330,10 +330,10 @@ Definition validif_node (st : fstmt VarOrder.T) :=
  match st with Snode _ body => has_validif body | _ => false end.
 Lemma all_actual_validif_nodes : filter validif_node lo_module_0_stmts = targets.
 Proof. vm_compute. reflexivity. Qed.
-Definition initial_table := C.type_env lo_module_0_ports lo_module_0_stmts.
+Definition initial_table := firrtl.LoCircuit.LoCircuit.type_env lo_module_0_ports lo_module_0_stmts.
 Definition canonical_result := propagate_node_types nodes initial_table.
 Definition table_checks table := all (fun st => match st with
- | Snode _ body => P.references_typed body table && F.explicit_invalid_payload_types body table
+ | Snode _ body => NutProof.InvalidPayloadTypeLocality.InvalidPayloadTypeLocality.references_typed body table && firrtl.LoFormalExpr.LoFormalExpr.explicit_invalid_payload_types body table
  | _ => false end) targets.
 Lemma checked_canonical_result : match canonical_result with
  | Some table => table_checks table | None => false end = true.
@@ -362,14 +362,14 @@ Theorem actual_payloads_explicit actual table sink body :
  List.Forall (type_node_equation actual) nodes ->
  canonical_result = Some table ->
  List.In (@Snode VarOrder.T sink body) targets ->
- F.explicit_invalid_payload_types body actual = true.
+ firrtl.LoFormalExpr.LoFormalExpr.explicit_invalid_payload_types body actual = true.
 Proof.
  intros Initial Equations Run Member.
  pose proof checked_canonical_result as Check. rewrite Run in Check.
  pose proof (LoFormalNodeEquations.LoFormalNodeEquations.all_list_member
    (fstmt VarOrder.T) _ _ (@Snode VarOrder.T sink body) Check Member) as Both.
  cbn in Both. move/andP: Both => [Ready Explicit].
- exact (P.checked_table_explicit_payloads body table actual
+ exact (NutProof.InvalidPayloadTypeLocality.InvalidPayloadTypeLocality.checked_table_explicit_payloads body table actual
    (canonical_agreement actual table Initial Equations Run) Ready Explicit).
 Qed.
 Print Assumptions checked_canonical_result.

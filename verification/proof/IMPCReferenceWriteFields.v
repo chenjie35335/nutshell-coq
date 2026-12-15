@@ -5,14 +5,14 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require IMPCArithmeticCapture ReferenceAUIPCInstructionFields ReferenceJALInstructionFields ReferenceJALRInstructionFields ReferenceAUIPCDestination ReferenceJALDestination ReferenceJALRDestination ReferenceRFStandardSourceLeaves.
 Module IMPCReferenceWriteFields.
-Module I:=IMPCArithmeticCapture.IMPCArithmeticCapture.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module A:=ActualRegisterLane.ActualRegisterLane.
-Theorem selected_fields {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states)op:
- is_zero(Store.acc(I.guard op)(A.lane_store view))=false ->
- is_zero(Store.acc 9772%num(A.lane_store view))=false /\
- extract 1 0(Store.acc 9773%num(A.lane_store view))=[::true;true] /\
- Store.acc 15936%num(A.lane_store view)=extract 11 7(Store.acc 9773%num(A.lane_store view)).
+
+
+
+Theorem selected_fields {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)op:
+ is_zero(Store.acc(NutProof.IMPCArithmeticCapture.IMPCArithmeticCapture.guard op)(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc 9772%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=false /\
+ extract 1 0(Store.acc 9773%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view))=[::true;true] /\
+ Store.acc 15936%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=extract 11 7(Store.acc 9773%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  destruct op;move=>Selected.
  - have[Valid[_ Decode]]:=ReferenceAUIPCInstructionFields.ReferenceAUIPCInstructionFields.active_instruction view Selected.

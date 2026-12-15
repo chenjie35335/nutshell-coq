@@ -6,11 +6,11 @@ From NutProof Require Import NutCoreModel NutCoreSegmentCertificates FastLoSegme
  TypeFlowCertificates ReferenceAddPathTypeMembers ActualFlatEdgeView ActualRegisterLane
  X0ConnectionEquations ReferenceRFSharedMetadata ReferenceRFSharedASTCertificates.
 Module ReferenceRFSharedTypeCertificates.
-Module M := ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.
-Module A := ReferenceRFSharedASTCertificates.ReferenceRFSharedASTCertificates.
-Module V := ActualFlatEdgeView.ActualFlatEdgeView.
-Module C := LoCircuit.LoCircuit.
-Module X := X0ConnectionEquations.X0ConnectionEquations.
+
+
+
+
+
 (* Positions are (chunk, offset), avoiding thousands of unary full-model
    index divisions. One shared dependency cone. Its positions are untrusted generation hints;
    bounds, node tags, frontier types and propagation are checked below. *)
@@ -29,21 +29,21 @@ Lemma flow_certificate : check_type_targets targets (Fuint 64)
  (propagate_node_types nodes (frontier_type_table frontier)) = true.
 Proof. vm_compute. reflexivity. Qed.
 Lemma initial_type_certificate : all (fun f : VarOrder.T * fgtyp =>
- TE.vtyp f.1 (C.type_env lo_module_0_ports nut_segment_declarations) == f.2) fields = true.
+ TE.vtyp f.1 (firrtl.LoCircuit.LoCircuit.type_env lo_module_0_ports nut_segment_declarations) == f.2) fields = true.
 Proof. vm_compute. reflexivity. Qed.
 Lemma frame_certificate : all (fun st => all
- (fun f : VarOrder.T * fgtyp => X.type_node_outside f.1 st) fields) lo_module_0_stmts = true.
+ (fun f : VarOrder.T * fgtyp => NutProof.X0ConnectionEquations.X0ConnectionEquations.type_node_outside f.1 st) fields) lo_module_0_stmts = true.
 Proof. vm_compute. reflexivity. Qed.
 Lemma frontier_field_certificate : all (fun f => f \in fields) frontier = true.
 Proof. vm_compute. reflexivity. Qed.
 Lemma lane_target_certificate : all (fun p =>
- (M.valid_mux_node p \in targets) && (M.active_value_node p \in targets) &&
- (M.hold_value_node p \in targets)) M.lanes = true.
+ (NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.valid_mux_node p \in targets) && (NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.active_value_node p \in targets) &&
+ (NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.hold_value_node p \in targets)) NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.lanes = true.
 Proof. vm_compute. reflexivity. Qed.
 Lemma lane_field_certificate : all (fun p =>
- ((M.now_input p,Fuint 64) \in fields) && ((M.next_output p,Fuint 64) \in fields)) M.lanes = true.
+ ((NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.now_input p,Fuint 64) \in fields) && ((NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.next_output p,Fuint 64) \in fields)) NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.lanes = true.
 Proof. vm_compute. reflexivity. Qed.
-Local Opaque lo_module_0_stmts C.type_env C.pending C.reg_ids TE.vtyp nodes positions fields frontier targets M.lanes.
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.type_env firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.reg_ids TE.vtyp nodes positions fields frontier targets NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.lanes.
 Lemma typed_mem_to_list_in (T:eqType) (item:T) xs :
  item \in xs -> List.In item xs.
 Proof.
@@ -53,22 +53,22 @@ Proof.
  - right. exact (IH Member).
 Qed.
 Lemma field_frame id typ : List.In (id,typ) fields ->
- all (X.type_node_outside id) lo_module_0_stmts = true.
+ all (NutProof.X0ConnectionEquations.X0ConnectionEquations.type_node_outside id) lo_module_0_stmts = true.
 Proof.
  move=> Member. move: frame_certificate.
  generalize lo_module_0_stmts => statements.
  elim: statements => [|st tail IH] //=.
  move/andP=> [Row Tail]. apply/andP; split.
- - exact (TFN.all_list_member _ _ _ _ Row Member).
+ - exact (firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ Row Member).
  - exact (IH Tail).
 Qed.
 Lemma field_type {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) id typ :
- List.In (id,typ) fields -> TE.vtyp id (V.view_types view) = typ.
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) id typ :
+ List.In (id,typ) fields -> TE.vtyp id (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) = typ.
 Proof.
  move=> Member. apply (ActualRegisterLane.ActualRegisterLane.lane_type_from_frame view).
  - rewrite type_env_filter nut_segment_declarations_correct.
-   exact (eqP (TFN.all_list_member _ _ _ _ initial_type_certificate Member)).
+   exact (eqP (firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ initial_type_certificate Member)).
  - exact (field_frame id typ Member).
 Qed.
 Local Transparent nodes.
@@ -76,7 +76,7 @@ Lemma node_member st : List.In st nodes -> List.In st lo_module_0_stmts.
 Proof.
  unfold nodes. move=> Member.
  apply List.in_map_iff in Member as [position [Equal Position]]. subst st.
- have Valid := TFN.all_list_member _ _ _ _ position_certificate Position.
+ have Valid := firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ position_certificate Position.
  move/andP: Valid => [Bound Has]. unfold reference_type_position_statement.
  rewrite <- segment_source_denote.
  apply (type_source_leaf_inclusion segment_source_table segment_source_tree position.1 Has).
@@ -84,35 +84,35 @@ Proof.
 Qed.
 Local Opaque nodes.
 Theorem target_type {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) id :
- List.In id targets -> TE.vtyp id (V.view_types view) = Fuint 64.
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) id :
+ List.In id targets -> TE.vtyp id (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) = Fuint 64.
 Proof.
  move=> Member.
- apply (checked_type_targets_sound frontier nodes targets (Fuint 64) (V.view_types view)).
+ apply (checked_type_targets_sound frontier nodes targets (Fuint 64) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)).
  - apply List.Forall_forall. move=> [key typ] Front.
    apply (field_type view). apply typed_mem_to_list_in.
-   exact (TFN.all_list_member _ _ _ _ frontier_field_certificate Front).
+   exact (firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ frontier_field_certificate Front).
  - apply (formal_node_equations_give_type_equations choices phase [::]
-    (V.view_types view) (C.current_values (V.view_state view)) nodes).
+    (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) (firrtl.LoCircuit.LoCircuit.current_values (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)) nodes).
    apply List.Forall_forall. move=> st InNodes.
-   have Tag := TFN.all_list_member _ _ _ _ node_tag_certificate InNodes.
+   have Tag := firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ node_tag_certificate InNodes.
    have Actual := node_member st InNodes.
    destruct st; try discriminate Tag.
-   apply (V.view_nodes view). apply type_source_snode_pending. exact Actual.
+   apply (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view). apply type_source_snode_pending. exact Actual.
  - exact flow_certificate.
  - exact Member.
 Qed.
 Lemma lane_types p {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) : List.In p M.lanes ->
- TE.vtyp (M.next_output p) (V.view_types view) = Fuint 64 /\
- TE.vtyp (M.valid_mux_node p) (V.view_types view) = Fuint 64 /\
- TE.vtyp (M.active_value_node p) (V.view_types view) = Fuint 64 /\
- TE.vtyp (M.hold_value_node p) (V.view_types view) = Fuint 64 /\
- TE.vtyp (M.now_input p) (V.view_types view) = Fuint 64.
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) : List.In p NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.lanes ->
+ TE.vtyp (NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.next_output p) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) = Fuint 64 /\
+ TE.vtyp (NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.valid_mux_node p) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) = Fuint 64 /\
+ TE.vtyp (NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.active_value_node p) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) = Fuint 64 /\
+ TE.vtyp (NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.hold_value_node p) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) = Fuint 64 /\
+ TE.vtyp (NutProof.ReferenceRFSharedMetadata.ReferenceRFSharedMetadata.now_input p) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) = Fuint 64.
 Proof.
  move=> Member.
- have T := TFN.all_list_member _ _ _ _ lane_target_certificate Member.
- have D := TFN.all_list_member _ _ _ _ lane_field_certificate Member.
+ have T := firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ lane_target_certificate Member.
+ have D := firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ lane_field_certificate Member.
  move/andP: T => [/andP [TM TA] TH]. move/andP: D => [DN DO].
  repeat split; first [apply (field_type view); apply typed_mem_to_list_in; assumption |
  apply (target_type view); apply typed_mem_to_list_in; assumption].

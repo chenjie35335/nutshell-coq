@@ -7,13 +7,13 @@ From NutProof Require ReferenceMemoryStoreDoubleData ReferenceMemoryValidBoolean
 From NutProof Require ReferenceMemoryAddressTypes ReferenceMemoryAddressPorts.
 From NutProof Require Import OriginalX0Assertion.
 Module ReferenceMemoryAddressStoreDouble.
-Module A:=ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.
-Module F:=ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
+
+
+
 Lemma equation_at {choices phase previous inputs states}(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states)n sink body:
- n<size A.nodes ->nth(@Sskip VarOrder.T)A.nodes n=(@Snode VarOrder.T sink body) ->
+ n<size NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.nodes ->nth(@Sskip VarOrder.T)NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.nodes n=(@Snode VarOrder.T sink body) ->
  LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)sink body.
-Proof. move=>Bound Select. apply A.equation. rewrite -Select. exact(nth_list_member _ (@Sskip VarOrder.T)A.nodes n Bound). Qed.
+Proof. move=>Bound Select. apply NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.equation. rewrite -Select. exact(nth_list_member _ (@Sskip VarOrder.T)NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.nodes n Bound). Qed.
 Definition double_row:=nth ReferenceStoreByteValid.ReferenceStoreByteValid.byte_row ReferenceMemoryInstructionRowsBindings.ReferenceMemoryInstructionRowsBindings.selectors 3.
 Lemma double_member:List.In double_row ReferenceMemoryInstructionRowsBindings.ReferenceMemoryInstructionRowsBindings.selectors.
 Proof. do 3 right;left;reflexivity. Qed.
@@ -85,31 +85,31 @@ Proof.
  rewrite G23905 G24549 G26844 G27562 GC G30298 G30547 G30795 in Selected.
  have GA:is_zero(Store.acc 28138%num(ActualRegisterLane.ActualRegisterLane.lane_store view))=false.
  { case E:(is_zero(Store.acc 28138%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))in Selected;first discriminate Selected. exact E. }
- have E15116:=F.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)15116%num 9772%num 15118%num 15117%num true
- (A.node64 view 15118%num ltac:(cbn[A.targets64 List.In];tauto))(A.node64 view 15117%num ltac:(cbn[A.targets64 List.In];tauto))Active
+ have E15116:=NutProof.ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)15116%num 9772%num 15118%num 15117%num true
+ (NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 15118%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))(NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 15117%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))Active
  (equation_at view 1192 15116%num (@Emux VarOrder.T (@Eref VarOrder.T (9772%num)) (@Eref VarOrder.T (15118%num)) (@Eref VarOrder.T (15117%num))) Logic.eq_refl Logic.eq_refl).
- have E15118:=F.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)15118%num 23905%num 23911%num 23910%num false
- (A.node64 view 23911%num ltac:(cbn[A.targets64 List.In];tauto))(A.node64 view 23910%num ltac:(cbn[A.targets64 List.In];tauto))G23905
+ have E15118:=NutProof.ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)15118%num 23905%num 23911%num 23910%num false
+ (NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 23911%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))(NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 23910%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))G23905
  (equation_at view 1191 15118%num (@Emux VarOrder.T (@Eref VarOrder.T (23905%num)) (@Eref VarOrder.T (23911%num)) (@Eref VarOrder.T (23910%num))) Logic.eq_refl Logic.eq_refl).
- have E23910:=F.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)23910%num 24549%num 24554%num 24553%num false
- (A.node64 view 24554%num ltac:(cbn[A.targets64 List.In];tauto))(A.node64 view 24553%num ltac:(cbn[A.targets64 List.In];tauto))G24549
+ have E23910:=NutProof.ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)23910%num 24549%num 24554%num 24553%num false
+ (NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 24554%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))(NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 24553%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))G24549
  (equation_at view 1188 23910%num (@Emux VarOrder.T (@Eref VarOrder.T (24549%num)) (@Eref VarOrder.T (24554%num)) (@Eref VarOrder.T (24553%num))) Logic.eq_refl Logic.eq_refl).
- have E24553:=F.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)24553%num 26844%num 26850%num 26849%num false
- (A.node64 view 26850%num ltac:(cbn[A.targets64 List.In];tauto))(A.node64 view 26849%num ltac:(cbn[A.targets64 List.In];tauto))G26844
+ have E24553:=NutProof.ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)24553%num 26844%num 26850%num 26849%num false
+ (NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 26850%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))(NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 26849%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))G26844
  (equation_at view 1185 24553%num (@Emux VarOrder.T (@Eref VarOrder.T (26844%num)) (@Eref VarOrder.T (26850%num)) (@Eref VarOrder.T (26849%num))) Logic.eq_refl Logic.eq_refl).
- have E26849:=F.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)26849%num 27562%num 27567%num 27566%num false
- (A.node64 view 27567%num ltac:(cbn[A.targets64 List.In];tauto))(A.node64 view 27566%num ltac:(cbn[A.targets64 List.In];tauto))G27562
+ have E26849:=NutProof.ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)26849%num 27562%num 27567%num 27566%num false
+ (NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 27567%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))(NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 27566%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))G27562
  (equation_at view 1182 26849%num (@Emux VarOrder.T (@Eref VarOrder.T (27562%num)) (@Eref VarOrder.T (27567%num)) (@Eref VarOrder.T (27566%num))) Logic.eq_refl Logic.eq_refl).
- have E27566:=F.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)27566%num 28098%num 28104%num 28103%num true
- (A.node64 view 28104%num ltac:(cbn[A.targets64 List.In];tauto))(A.node64 view 28103%num ltac:(cbn[A.targets64 List.In];tauto))GC
+ have E27566:=NutProof.ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)27566%num 28098%num 28104%num 28103%num true
+ (NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 28104%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))(NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 28103%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))GC
  (equation_at view 1179 27566%num (@Emux VarOrder.T (@Eref VarOrder.T (28098%num)) (@Eref VarOrder.T (28104%num)) (@Eref VarOrder.T (28103%num))) Logic.eq_refl Logic.eq_refl).
- have E28104:=F.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)28104%num 28138%num 28141%num 28140%num true
- (A.node64 view 28141%num ltac:(cbn[A.targets64 List.In];tauto))(A.node64 view 28140%num ltac:(cbn[A.targets64 List.In];tauto))GA
+ have E28104:=NutProof.ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)28104%num 28138%num 28141%num 28140%num true
+ (NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 28141%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))(NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 28140%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))GA
  (equation_at view 1178 28104%num (@Emux VarOrder.T (@Eref VarOrder.T (28138%num)) (@Eref VarOrder.T (28141%num)) (@Eref VarOrder.T (28140%num))) Logic.eq_refl Logic.eq_refl).
- have E28141:=F.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)28141%num 28158%num 28160%num 28159%num false
- (A.node64 view 28160%num ltac:(cbn[A.targets64 List.In];tauto))(A.node64 view 28159%num ltac:(cbn[A.targets64 List.In];tauto))VMoff
+ have E28141:=NutProof.ReferenceMemoryStoreDoubleDataFacts.ReferenceMemoryStoreDoubleDataFacts.mux64 choices phase[::](ActualFlatEdgeView.ActualFlatEdgeView.view_types view)(ActualRegisterLane.ActualRegisterLane.lane_store view)28141%num 28158%num 28160%num 28159%num false
+ (NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 28160%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))(NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.node64 view 28159%num ltac:(cbn[NutProof.ReferenceMemoryAddressTypes.ReferenceMemoryAddressTypes.targets64 List.In];tauto))VMoff
  (equation_at view 1174 28141%num (@Emux VarOrder.T (@Eref VarOrder.T (28158%num)) (@Eref VarOrder.T (28160%num)) (@Eref VarOrder.T (28159%num))) Logic.eq_refl Logic.eq_refl).
- rewrite(ReferenceMemoryAddressPorts.ReferenceMemoryAddressPorts.store_port view) E15116 E15118 E23910 E24553 E26849 E27566 E28104 E28141 !P.fit_idempotent. reflexivity.
+ rewrite(ReferenceMemoryAddressPorts.ReferenceMemoryAddressPorts.store_port view) E15116 E15118 E23910 E24553 E26849 E27566 E28104 E28141 !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent. reflexivity.
 Qed.
 Print Assumptions active_double_address.
 End ReferenceMemoryAddressStoreDouble.

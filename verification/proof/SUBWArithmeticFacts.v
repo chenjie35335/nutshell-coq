@@ -5,8 +5,8 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require Import DUTSub64Cone.
 From NutProof Require Word32SignExtensionFacts.
 Module SUBWArithmeticFacts.
-Module W:=Word32SignExtensionFacts.Word32SignExtensionFacts.
-Definition calculate left right:=W.calculate(subB(low 32 left)(low 32 right)).
+
+Definition calculate left right:=NutProof.Word32SignExtensionFacts.Word32SignExtensionFacts.calculate(subB(low 32 left)(low 32 right)).
 Lemma low32_sub left right:
  low 32(LoFirrtl.subB_ext(low 32 left)(low 32 right))=subB(low 32 left)(low 32 right).
 Proof.
@@ -36,9 +36,9 @@ Proof.
  { rewrite Power in Complement. lia. }
  rewrite Equal Z.mod_add;[reflexivity|discriminate].
 Qed.
-Theorem dut_result left right:size right=64 ->W.calculate(dut_sub64_result65 left right)=calculate left right.
+Theorem dut_result left right:size right=64 ->NutProof.Word32SignExtensionFacts.Word32SignExtensionFacts.calculate(dut_sub64_result65 left right)=calculate left right.
 Proof.
- move=>Right. unfold calculate,W.calculate. rewrite(low32_result left right Right).
+ move=>Right. unfold calculate,NutProof.Word32SignExtensionFacts.Word32SignExtensionFacts.calculate. rewrite(low32_result left right Right).
  have Width:size(subB(low 32 left)(low 32 right))=32 by rewrite size_subB !size_low minnn.
  have Low:=low_size(subB(low 32 left)(low 32 right)). rewrite Width in Low.
  by rewrite Low.

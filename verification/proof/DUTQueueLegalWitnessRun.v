@@ -4,13 +4,13 @@ From simplssrlib Require Import Var Store.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require Import NutCoreModel OriginalX0Assertion LoRunPrefixSamples LoExecuteLastEdge DUTQueuePacketExecutionPrefixes DUTFrontendLegalWitnessRun DUTQueueCaptureValid.
 Module DUTQueueLegalWitnessRun.
-Module S:=LoRunPrefixSamples.LoRunPrefixSamples.
-Module Q:=DUTQueuePacketExecutionPrefixes.DUTQueuePacketExecutionPrefixes.
-Module H:=DUTQueuePacketOriginHistory.DUTQueuePacketOriginHistory.
+
+
+
 Theorem reached_capture_legal_source choices inputs initial id second store :
- OX_R.eval_module choices OX_F.Initial 1 [::lo_module_0] (0%num) [::] [::] (head (OX_C.zero_sample lo_module_0_ports) (S.samples inputs)) true=Some initial ->
+ OX_R.eval_module choices OX_F.Initial 1 [::lo_module_0] (0%num) [::] [::] (head (OX_C.zero_sample lo_module_0_ports) (NutProof.LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)) true=Some initial ->
  lo_assumptions_along choices inputs ->
- Q.reached choices initial (S.samples inputs) id store ->
+ NutProof.DUTQueuePacketExecutionPrefixes.DUTQueuePacketExecutionPrefixes.reached choices initial (NutProof.LoRunPrefixSamples.LoRunPrefixSamples.samples inputs) id store ->
  DUTQueuePacketOriginWitness.DUTQueuePacketOriginWitness.capture_event choices id second store ->
  exists frontend_id frontend_store,DUTFrontendPipelineWitness.DUTFrontendPipelineWitness.capture_event choices frontend_id frontend_store /\ Store.acc (46224%num) frontend_store=[::true] /\
  Store.acc (3388%num) store=OX_C.fit (Fuint 64) (Store.acc (47213%num) frontend_store).
@@ -30,21 +30,21 @@ Proof.
  rewrite StoreSame. exact Word.
 Qed.
 Theorem execute_legal_origins choices inputs initial sample samples future final :
- S.samples inputs=(sample::samples)++future ->
- OX_R.eval_module choices OX_F.Initial 1 [::lo_module_0] (0%num) [::] [::] (head (OX_C.zero_sample lo_module_0_ports) (S.samples inputs)) true=Some initial ->
+ NutProof.LoRunPrefixSamples.LoRunPrefixSamples.samples inputs=(sample::samples)++future ->
+ OX_R.eval_module choices OX_F.Initial 1 [::lo_module_0] (0%num) [::] [::] (head (OX_C.zero_sample lo_module_0_ports) (NutProof.LoRunPrefixSamples.LoRunPrefixSamples.samples inputs)) true=Some initial ->
  lo_assumptions_along choices inputs ->
  OX_R.execute_samples choices 0 [::lo_module_0] (0%num) (sample::samples) initial=Some final ->
- exists last origins,H.origin_history choices last final origins /\
- forall position id second store,position < 4 -> origins position=H.InputPacket id second store ->
+ exists last origins,NutProof.DUTQueuePacketOriginHistory.DUTQueuePacketOriginHistory.origin_history choices last final origins /\
+ forall position id second store,position < 4 -> origins position=NutProof.DUTQueuePacketOriginHistory.DUTQueuePacketOriginHistory.InputPacket id second store ->
  exists frontend_id frontend_store,DUTFrontendPipelineWitness.DUTFrontendPipelineWitness.capture_event choices frontend_id frontend_store /\ Store.acc (46224%num) frontend_store=[::true] /\
  Store.acc (3388%num) store=OX_C.fit (Fuint 64) (Store.acc (47213%num) frontend_store).
 Proof.
  move=> Samples Initialize Along Run.
- have [last [origins [History Reached]]]:=Q.execute_nonempty choices _ initial sample samples final Initialize Run.
+ have [last [origins [History Reached]]]:=NutProof.DUTQueuePacketExecutionPrefixes.DUTQueuePacketExecutionPrefixes.execute_nonempty choices _ initial sample samples final Initialize Run.
  exists last,origins. split; first exact History.
  move=> position id second store Bound At.
  have Prefix:=Reached position id second store At.
- have FullPrefix : Q.reached choices initial (S.samples inputs) id store.
+ have FullPrefix : NutProof.DUTQueuePacketExecutionPrefixes.DUTQueuePacketExecutionPrefixes.reached choices initial (NutProof.LoRunPrefixSamples.LoRunPrefixSamples.samples inputs) id store.
  { destruct Prefix as [prefix [suffix [past_states [past_state [Whole [Length [Execute [Root Same]]]]]]]].
    exists prefix,(suffix++future),past_states,past_state. split.
    - by rewrite Samples Whole catA.

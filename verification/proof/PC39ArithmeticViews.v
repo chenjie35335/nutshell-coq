@@ -4,8 +4,8 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require PC39ObservationViews.
 Module PC39ArithmeticViews.
-Module View:=RFIndexedView.RFIndexedView.
-Module O:=PC39ObservationViews.PC39ObservationViews.
+
+
 Lemma add_mod_same left right offset:
  low 39 left=low 39 right ->
  ((to_Zpos left+to_Zpos offset)mod 2^39=(to_Zpos right+to_Zpos offset)mod 2^39)%Z.
@@ -25,10 +25,10 @@ Proof.
  exact(add_mod_same _ _ _ Same).
 Qed.
 Theorem add_project kind left right offset:
- O.within39 kind ->low 39 left=low 39 right ->
- View.project kind(LoFirrtl.addB_ext left offset)=View.project kind(LoFirrtl.addB_ext right offset).
+ PC39ObservationViews.PC39ObservationViews.within39 kind ->low 39 left=low 39 right ->
+ RFIndexedView.RFIndexedView.project kind(LoFirrtl.addB_ext left offset)=RFIndexedView.RFIndexedView.project kind(LoFirrtl.addB_ext right offset).
 Proof.
- move=>Supported Same. apply(O.low39_project kind _ _ Supported).
+ move=>Supported Same. apply(PC39ObservationViews.PC39ObservationViews.low39_project kind _ _ Supported).
  exact(low39_add_ext _ _ _ Same).
 Qed.
 Lemma modulo64_low39 value:((value mod 2^64)mod 2^39=value mod 2^39)%Z.

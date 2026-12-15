@@ -3,8 +3,32 @@ From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
-From NutProof Require EXFunctionHistoryRaw EXTokenHistoryValidity EXMemoryCheckerIssueWord MemoryQueueReferenceDequeue ReferenceMemoryForwardValid.
+From NutProof Require EXFunctionHistoryRaw EXTokenHistoryValidity EXWBCheckerInstructionHistory MscratchInstructionFields EXFunctionJointHistory CheckerIssueStoreOrigin ParameterizedRFTransitionCone MemoryQueueReferenceDequeue ReferenceMemoryForwardValid.
 Module EXMemoryRecordedReferenceReady.
+(* DUTMemoryRequestDescriptor.v, lines 14-15. *)
+Local Lemma low32_fit64 word : low 32(LoCircuit.LoCircuit.fit(Fuint 64)word)=low 32 word.
+Proof. rewrite ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low. exact(@low_low word 32 64 Logic.eq_refl). Qed.
+
+(* EXMemoryCheckerIssueWord.v, lines 8-25. *)
+Local Lemma checker_word_low word : EXWBCheckerInstructionHistory.EXWBCheckerInstructionHistory.checker_word word=low 32 word.
+Proof.
+ change(MscratchInstructionFields.MscratchInstructionFields.checker_expression word=low 32 word).
+ by rewrite MscratchInstructionFields.MscratchInstructionFields.checker_expression_low low32_fit64.
+Qed.
+Local Theorem actual_checker_issue_word choices k states tokens stores state owner :
+ EXFunctionHistory.EXFunctionHistory.origin_history choices k states tokens stores ->LoCircuit.LoCircuit.state_at [::] states=Some state ->
+ EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token tokens=Some owner ->
+ exists issue,stores owner=Some issue /\ Store.acc 9773%num(LoCircuit.LoCircuit.current_values state)=low 32(Store.acc 8378%num issue).
+Proof.
+ move=> History Root Slot.
+ have [issue At]:=CheckerIssueStoreOrigin.CheckerIssueStoreOrigin.checker_has_recorded_issue_store choices k states tokens stores History owner Slot.
+ have [words [Words Projection]]:=EXFunctionHistory.EXFunctionHistory.history_instruction_projection choices k states tokens stores History.
+ have [_ [_ Instructions]]:=EXFunctionJointHistory.EXFunctionJointHistory.word_history_correspondence choices k states tokens words Words state Root.
+ have Word:=Instructions owner Slot.
+ rewrite(Projection owner)At in Word. cbn[EXFunctionHistory.EXFunctionHistory.field_value]in Word.
+ exists issue. split;first exact At. by rewrite Word checker_word_low.
+Qed.
+
 Definition queue_write(q:MemoryQueueControlEdge.MemoryQueueControlEdge.queue):bool := match q with MemoryQueueControlEdge.MemoryQueueControlEdge.LoadQueue=>false|MemoryQueueControlEdge.MemoryQueueControlEdge.StoreQueue=>true end.
 Section Edge.
 Context {choices phase previous inputs states} (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states).
@@ -26,7 +50,7 @@ Proof.
    change (true= ~~is_zero(Store.acc 9772%num store)) in Valid.
    case Zero:(is_zero(Store.acc 9772%num store)) in Valid; first discriminate.
    exact Zero. }
- have [other [At Raw]]:=EXMemoryCheckerIssueWord.EXMemoryCheckerIssueWord.actual_checker_issue_word choices k states tokens stores (ActualFlatEdgeView.ActualFlatEdgeView.view_state view) owner History (ActualFlatEdgeView.ActualFlatEdgeView.view_root view) Slot.
+ have [other [At Raw]]:=actual_checker_issue_word choices k states tokens stores (ActualFlatEdgeView.ActualFlatEdgeView.view_state view) owner History (ActualFlatEdgeView.ActualFlatEdgeView.view_root view) Slot.
  rewrite Recorded in At. inversion At; subst other.
  have RawPattern:andB(low 32(Store.acc 9773%num store))(ReferenceMemoryWidthFromMask.ReferenceMemoryWidthFromMask.ref_mask r)=ReferenceMemoryWidthFromMask.ReferenceMemoryWidthFromMask.ref_literal r.
  { by rewrite Raw (low_low _ (leqnn 32)). }

@@ -6,8 +6,8 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require FrontendIMInstructionDomain DUTFrontendPipelineExecution.
 
 Module IMNoExceptionExecutionDomain.
-Module I := FrontendIMInstructionDomain.FrontendIMInstructionDomain.
-Module E := DUTFrontendPipelineExecution.DUTFrontendPipelineExecution.
+
+
 
 (* Actual valid exception events only: candidates in bubbles remain free. *)
 Definition dut_clear (store : Store.t) : Prop :=
@@ -26,19 +26,19 @@ Definition external_irq_clear (store : Store.t) : Prop :=
    Keep their explicit boundary here; a separate actual-node proof discharges
    it for this export rather than assuming an unrelated event output. *)
 Definition domain choices initial whole : Prop :=
-  I.domain choices initial whole /\
-  forall id store, E.reached choices initial whole id store ->
+  NutProof.FrontendIMInstructionDomain.FrontendIMInstructionDomain.domain choices initial whole /\
+  forall id store, NutProof.DUTFrontendPipelineExecution.DUTFrontendPipelineExecution.reached choices initial whole id store ->
     dut_clear store /\ reference_clear store /\ external_irq_clear store.
 
 Lemma im_domain choices initial whole :
-  domain choices initial whole -> I.domain choices initial whole.
+  domain choices initial whole -> NutProof.FrontendIMInstructionDomain.FrontendIMInstructionDomain.domain choices initial whole.
 Proof. by move=>[IM _]. Qed.
 Lemma reached_dut_clear choices initial whole id store :
-  domain choices initial whole -> E.reached choices initial whole id store ->
+  domain choices initial whole -> NutProof.DUTFrontendPipelineExecution.DUTFrontendPipelineExecution.reached choices initial whole id store ->
   dut_clear store.
 Proof. move=>[_ Events] Reached. exact (proj1 (Events id store Reached)). Qed.
 Lemma reached_reference_clear choices initial whole id store :
-  domain choices initial whole -> E.reached choices initial whole id store ->
+  domain choices initial whole -> NutProof.DUTFrontendPipelineExecution.DUTFrontendPipelineExecution.reached choices initial whole id store ->
   reference_clear store.
 Proof. move=>[_ Events] Reached. exact (proj1 (proj2 (Events id store Reached))). Qed.
 End IMNoExceptionExecutionDomain.

@@ -5,19 +5,19 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths LoCircuit.
 From NutProof Require CSRRegisterSourceKindDecode DecoderMaskProjection MstatusBitProjection MscratchInstructionFields DUTRawRegisterSource DUTRawSourceKinds DUTDecodedInstructionSources.
 Module CSRRegisterSourceKindWord.
-Module D:=CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.
-Module R:=DUTRawRegisterSource.DUTRawRegisterSource.
-Module S:=DUTDecodedInstructionSources.DUTDecodedInstructionSources.
-Lemma literal_low2 op : List.In op D.operations -> low 2 (D.literal op)=[::true;true].
+
+
+
+Lemma literal_low2 op : List.In op NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.operations -> low 2 (NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.literal op)=[::true;true].
 Proof.
- unfold D.operations. intros [Same|[Same|[Same|[Same|[Same|[Same|False]]]]]]; try contradiction;
+ unfold NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.operations. intros [Same|[Same|[Same|[Same|[Same|[Same|False]]]]]]; try contradiction;
  subst op; vm_compute; reflexivity.
 Qed.
-Lemma pattern_low2 op word : List.In op D.operations -> D.pattern op word -> low 2 word=[::true;true].
+Lemma pattern_low2 op word : List.In op NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.operations -> NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.pattern op word -> low 2 word=[::true;true].
 Proof.
  move=> Class /eqP Pattern. have Low:=f_equal (low 2) Pattern.
  rewrite (low_low _ (Logic.eq_refl true : 2<=64))
-   (DecoderMaskProjection.DecoderMaskProjection.low_mask_ones 2 word D.mask Logic.eq_refl)
+   (DecoderMaskProjection.DecoderMaskProjection.low_mask_ones 2 word NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.mask Logic.eq_refl)
    (literal_low2 op Class) in Low.
  exact (Logic.eq_sym Low).
 Qed.
@@ -31,30 +31,30 @@ Proof.
  reflexivity.
 Qed.
 Theorem noncompressed op second store :
- List.In op D.operations -> D.pattern op (Store.acc (R.instruction second) store) ->
- R.is_compressed second store=false.
+ List.In op NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.operations -> NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.pattern op (Store.acc (NutProof.DUTRawRegisterSource.DUTRawRegisterSource.instruction second) store) ->
+ NutProof.DUTRawRegisterSource.DUTRawRegisterSource.is_compressed second store=false.
 Proof.
- move=> Class Pattern. rewrite /R.is_compressed /R.instruction_word checker_low2 (pattern_low2 op _ Class Pattern).
+ move=> Class Pattern. rewrite /NutProof.DUTRawRegisterSource.DUTRawRegisterSource.is_compressed /NutProof.DUTRawRegisterSource.DUTRawRegisterSource.instruction_word checker_low2 (pattern_low2 op _ Class Pattern).
  reflexivity.
 Qed.
 Theorem source_fields op second store :
- List.In op D.operations -> D.pattern op (Store.acc (R.instruction second) store) ->
- S.class_tag second store=4 ->
+ List.In op NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.operations -> NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.pattern op (Store.acc (NutProof.DUTRawRegisterSource.DUTRawRegisterSource.instruction second) store) ->
+ NutProof.DUTDecodedInstructionSources.DUTDecodedInstructionSources.class_tag second store=4 ->
  DUTRawSourceKinds.DUTRawSourceKinds.kind1 second store=false /\
- S.selected1 second store=LoCircuit.LoCircuit.fit (Fuint 5) (extract 19 15 (R.instruction_word second store)).
+ NutProof.DUTDecodedInstructionSources.DUTDecodedInstructionSources.selected1 second store=LoCircuit.LoCircuit.fit (Fuint 5) (extract 19 15 (NutProof.DUTRawRegisterSource.DUTRawRegisterSource.instruction_word second store)).
 Proof.
  move=> Class Pattern Tag.
  have Clear:=noncompressed op second store Class Pattern.
  split.
  - rewrite /DUTRawSourceKinds.DUTRawSourceKinds.kind1 Tag /SourceKindTableSemantics.SourceKindTableSemantics.pc_source.
    by rewrite andbF.
- - rewrite /S.selected1 Tag /SourceKindTableSemantics.SourceKindTableSemantics.pc_source Clear.
+ - rewrite /NutProof.DUTDecodedInstructionSources.DUTDecodedInstructionSources.selected1 Tag /SourceKindTableSemantics.SourceKindTableSemantics.pc_source Clear.
    reflexivity.
 Qed.
 Corollary zero_index op second store :
- List.In op D.operations -> D.pattern op (Store.acc (R.instruction second) store) ->
- S.class_tag second store=4 -> extract 19 15 (R.instruction_word second store)=zeros 5 ->
- DUTRawSourceKinds.DUTRawSourceKinds.kind1 second store=false /\ S.selected1 second store=zeros 5.
+ List.In op NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.operations -> NutProof.CSRRegisterSourceKindDecode.CSRRegisterSourceKindDecode.pattern op (Store.acc (NutProof.DUTRawRegisterSource.DUTRawRegisterSource.instruction second) store) ->
+ NutProof.DUTDecodedInstructionSources.DUTDecodedInstructionSources.class_tag second store=4 -> extract 19 15 (NutProof.DUTRawRegisterSource.DUTRawRegisterSource.instruction_word second store)=zeros 5 ->
+ DUTRawSourceKinds.DUTRawSourceKinds.kind1 second store=false /\ NutProof.DUTDecodedInstructionSources.DUTDecodedInstructionSources.selected1 second store=zeros 5.
 Proof.
  move=> Class Pattern Tag Zero. have [Kind Index]:=source_fields op second store Class Pattern Tag.
  split; first exact Kind. rewrite Index Zero. reflexivity.

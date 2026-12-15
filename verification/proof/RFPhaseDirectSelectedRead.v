@@ -6,25 +6,25 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require RFPhaseDirectReadBridge RFSelectedRegisterReadAgreement RFSelectedRegisterRightReadAgreement ReferenceRFIndexedRead.
 Module RFPhaseDirectSelectedRead.
 Import ReferenceRFActiveEffect.ReferenceRFActiveEffect.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module T:=EXWBCheckerTokenStep.EXWBCheckerTokenStep.
+
+
+
 Definition kind right:VarOrder.T:=if right then 8102%num else 8103%num.
 Definition index right:VarOrder.T:=if right then 8098%num else 8099%num.
 Definition reference_index right:VarOrder.T:=if right then 36247%num else 21679%num.
 Definition reference_data right:VarOrder.T:=if right then 22466%num else 20102%num.
 Theorem selected_read_from_before choices cycle older i0 s0 i1 s1 tokens stores events
  (Ledger:ledger_history choices cycle s0 tokens stores events)
- (before:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)older i0 s0)
- (after:V.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)s0 i1 s1)owner issue ex1 wb1 ex2 wb2 right:
+ (before:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle)older i0 s0)
+ (after:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)s0 i1 s1)owner issue ex1 wb1 ex2 wb2 right:
  LoFormalCircuit.LoFormalCircuit.eval_module choices(LoFormalExpr.LoFormalExpr.Cycle cycle.+1)1[::NutCoreModel.lo_module_0]0%num[::]s0 i1 false=Some s1 ->
- T.checker_token(T.advance_tokens cycle(L.lane_store before)tokens)=Some owner ->
- EXFunctionHistory.EXFunctionHistory.record_issue cycle(L.lane_store before)stores owner=Some issue ->
+ NutProof.EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token(NutProof.EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens cycle(ActualRegisterLane.ActualRegisterLane.lane_store before)tokens)=Some owner ->
+ EXFunctionHistory.EXFunctionHistory.record_issue cycle(ActualRegisterLane.ActualRegisterLane.lane_store before)stores owner=Some issue ->
  DUTRFForwardedOperands.DUTRFForwardedOperands.forwarding_bits issue ex1 wb1 ex2 wb2 ->
  Store.acc(kind right)issue=[::false] ->
- Store.acc(reference_index right)(L.lane_store after)=Store.acc(index right)issue ->
- (is_zero(Store.acc 1297%num(L.lane_store before))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(V.view_state before)) ->
- LoCircuit.LoCircuit.fit(Fuint 64)(DUTIssueSelectedOperands.DUTIssueSelectedOperands.selected_operand right(if right then ex2 else ex1)(if right then wb2 else wb1)issue)=Store.acc(reference_data right)(L.lane_store after).
+ Store.acc(reference_index right)(ActualRegisterLane.ActualRegisterLane.lane_store after)=Store.acc(index right)issue ->
+ (is_zero(Store.acc 1297%num(ActualRegisterLane.ActualRegisterLane.lane_store before))=true ->RFPhaseCorrespondence.RFPhaseCorrespondence.state_relation(ActualFlatEdgeView.ActualFlatEdgeView.view_state before)) ->
+ LoCircuit.LoCircuit.fit(Fuint 64)(DUTIssueSelectedOperands.DUTIssueSelectedOperands.selected_operand right(if right then ex2 else ex1)(if right then wb2 else wb1)issue)=Store.acc(reference_data right)(ActualRegisterLane.ActualRegisterLane.lane_store after).
 Proof.
  move=>Evaluate Slot At Flags Kind Index IH.
  have Later:=ledger_next choices cycle older i0 s0 i1 s1 tokens stores events before after Ledger Evaluate.

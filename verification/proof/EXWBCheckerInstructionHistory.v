@@ -10,23 +10,23 @@ From NutProof Require Import NutCoreModel ActualFlatEdgeView ActualRegisterLane
  GeneralCommitObservation ALUWritebackPipelineContracts.
 
 Module EXWBCheckerInstructionHistory.
-Module C := LoCircuit.LoCircuit.
-Module F := LoFormalExpr.LoFormalExpr.
-Module R := LoFormalCircuit.LoFormalCircuit.
-Local Opaque lo_module_0 lo_module_0_ports lo_module_0_stmts R.eval_module.
+
+
+
+Local Opaque lo_module_0 lo_module_0_ports lo_module_0_stmts firrtl.LoFormalCircuit.LoFormalCircuit.eval_module.
 
 Definition checker_word (word:bits) : bits :=
- C.fit (Fuint 32) (C.fit (Fuint 32) (C.fit (Fuint 32)
-   (extract 31 0 (C.fit (Fuint 64) word)))).
+ firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (firrtl.LoCircuit.LoCircuit.fit (Fuint 32) (firrtl.LoCircuit.LoCircuit.fit (Fuint 32)
+   (extract 31 0 (firrtl.LoCircuit.LoCircuit.fit (Fuint 64) word)))).
 
 (* Each identity denotes the instruction observed at its real issue edge.
    Invalid slots place no restriction on the physical payload registers. *)
 Definition instruction_correspondence (s:Store.t)
  (t:EXWBCheckerTokenStep.EXWBCheckerTokenStep.tokens) (origin:nat -> bits) : Prop :=
  (forall id, EXWBCheckerTokenStep.EXWBCheckerTokenStep.ex_token t = Some id ->
-   Store.acc (7678%num) s = C.fit (Fuint 64) (origin id)) /\
+   Store.acc (7678%num) s = firrtl.LoCircuit.LoCircuit.fit (Fuint 64) (origin id)) /\
  (forall id, EXWBCheckerTokenStep.EXWBCheckerTokenStep.wb_token t = Some id ->
-   Store.acc (7920%num) s = C.fit (Fuint 64) (origin id)) /\
+   Store.acc (7920%num) s = firrtl.LoCircuit.LoCircuit.fit (Fuint 64) (origin id)) /\
  (forall id, EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token t = Some id ->
    Store.acc (9773%num) s = checker_word (origin id)).
 
@@ -37,22 +37,22 @@ Definition record_issue k (s:Store.t) (origin:nat -> bits) id :=
 (* This certificate prevents the existential payload map from being chosen
    independently at the final state: every entry is recorded from its real
    issue-cycle observation, along the same evaluated execution. *)
-Inductive origin_history (choices:F.invalid_choices) :
- nat -> C.circuit_state -> EXWBCheckerTokenStep.EXWBCheckerTokenStep.tokens ->
+Inductive origin_history (choices:firrtl.LoFormalExpr.LoFormalExpr.invalid_choices) :
+ nat -> firrtl.LoCircuit.LoCircuit.circuit_state -> EXWBCheckerTokenStep.EXWBCheckerTokenStep.tokens ->
  (nat -> bits) -> Prop :=
 | origin_first : forall initial_inputs initial k inputs states
-    (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices (F.Cycle k) initial inputs states),
-    R.eval_module choices F.Initial 1 [::lo_module_0] (0%num) [::] [::]
+    (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices (firrtl.LoFormalExpr.LoFormalExpr.Cycle k) initial inputs states),
+    firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices firrtl.LoFormalExpr.LoFormalExpr.Initial 1 [::lo_module_0] (0%num) [::] [::]
       initial_inputs true = Some initial ->
-    R.eval_module choices (F.Cycle k) 1 [::lo_module_0] (0%num) [::]
+    firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices (firrtl.LoFormalExpr.LoFormalExpr.Cycle k) 1 [::lo_module_0] (0%num) [::]
       initial inputs false = Some states ->
     origin_history choices k states
       EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.empty_tokens (fun _ => [::])
 | origin_next : forall k older i0 s0 i1 s1 t origin
-    (v0:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices (F.Cycle k) older i0 s0)
-    (v1:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices (F.Cycle k.+1) s0 i1 s1),
+    (v0:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices (firrtl.LoFormalExpr.LoFormalExpr.Cycle k) older i0 s0)
+    (v1:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices (firrtl.LoFormalExpr.LoFormalExpr.Cycle k.+1) s0 i1 s1),
     origin_history choices k s0 t origin ->
-    R.eval_module choices (F.Cycle k.+1) 1 [::lo_module_0] (0%num) [::]
+    firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices (firrtl.LoFormalExpr.LoFormalExpr.Cycle k.+1) 1 [::lo_module_0] (0%num) [::]
       s0 i1 false = Some s1 ->
     origin_history choices k.+1 s1
       (EXWBCheckerTokenStep.EXWBCheckerTokenStep.advance_tokens k
@@ -127,9 +127,9 @@ Qed.
    supplies a payload relation or an abstract step-preservation assumption. *)
 Theorem token_history_instructions choices k states tokens :
  EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.token_history choices k states tokens ->
- exists state origin, C.state_at [::] states = Some state /\
+ exists state origin, firrtl.LoCircuit.LoCircuit.state_at [::] states = Some state /\
  origin_history choices k states tokens origin /\
- instruction_correspondence (C.current_values state) tokens origin.
+ instruction_correspondence (firrtl.LoCircuit.LoCircuit.current_values state) tokens origin.
 Proof.
  intro History.
  induction History as
@@ -151,21 +151,21 @@ Proof.
      (record_issue k (ActualRegisterLane.ActualRegisterLane.lane_store v0) origin).
    split; first exact (ActualFlatEdgeView.ActualFlatEdgeView.view_root v1).
    split; first exact (origin_next choices k older i0 s0 i1 s1 t origin v0 v1 Origin Evaluate).
-   exact (advance_instruction_correspondence choices (F.Cycle k) (F.Cycle k.+1)
+   exact (advance_instruction_correspondence choices (firrtl.LoFormalExpr.LoFormalExpr.Cycle k) (firrtl.LoFormalExpr.LoFormalExpr.Cycle k.+1)
      older i0 s0 i1 s1 v0 v1 k last t origin Order Correspondence).
 Qed.
 
 Theorem execute_nonempty_samples_instruction_correspondence
  choices initial_inputs initial k sample samples final :
- R.eval_module choices F.Initial 1 [::lo_module_0] (0%num) [::] [::]
+ firrtl.LoFormalCircuit.LoFormalCircuit.eval_module choices firrtl.LoFormalExpr.LoFormalExpr.Initial 1 [::lo_module_0] (0%num) [::] [::]
    initial_inputs true = Some initial ->
- R.execute_samples choices k [::lo_module_0] (0%num) (sample::samples) initial = Some final ->
+ firrtl.LoFormalCircuit.LoFormalCircuit.execute_samples choices k [::lo_module_0] (0%num) (sample::samples) initial = Some final ->
  exists cycle tokens state origin,
  EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.token_history choices cycle final tokens /\
- C.state_at [::] final = Some state /\
- EXWBCheckerTokenStep.EXWBCheckerTokenStep.slot_validity (C.current_values state) tokens /\
+ firrtl.LoCircuit.LoCircuit.state_at [::] final = Some state /\
+ EXWBCheckerTokenStep.EXWBCheckerTokenStep.slot_validity (firrtl.LoCircuit.LoCircuit.current_values state) tokens /\
  origin_history choices cycle final tokens origin /\
- instruction_correspondence (C.current_values state) tokens origin.
+ instruction_correspondence (firrtl.LoCircuit.LoCircuit.current_values state) tokens origin.
 Proof.
  intros Initialize Run.
  destruct (EXWBCheckerTokenHistory.EXWBCheckerTokenHistory.execute_nonempty_samples_tokens

@@ -4,12 +4,12 @@ From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require Import NutCoreModel.
-From NutProof Require EXMemoryRequestPipelineTrace EXMemoryPendingFlowExecution ReferenceRFEventReads.
+From NutProof Require EXMemoryRequestPipelineTrace ReferenceRFActiveEffect.
 Module MemoryActualTraceLedger.
-Module H:=EXMemoryRequestPipelineTrace.EXMemoryRequestPipelineTrace.
+
 Import ReferenceRFActiveEffect.ReferenceRFActiveEffect.
 Theorem from_trace q choices initial whole k states tokens stores entry labels cache query output:
- H.history q choices initial whole k states tokens stores entry labels cache query output ->
+ NutProof.EXMemoryRequestPipelineTrace.EXMemoryRequestPipelineTrace.history q choices initial whole k states tokens stores entry labels cache query output ->
  exists events,ledger_history choices k states tokens stores events.
 Proof.
  move=>History.

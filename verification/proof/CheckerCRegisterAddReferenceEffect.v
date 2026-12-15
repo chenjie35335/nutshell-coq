@@ -6,7 +6,7 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths 
 From NutProof Require ReferenceCRegisterAddRowEffect ReferenceRFActiveEffect.
 From NutProof Require CRegisterAddReferenceFactors.
 Module CheckerCRegisterAddReferenceEffect.
-Module F:=CRegisterAddReferenceFactors.CRegisterAddReferenceFactors.
+
 Definition update op index store old:=
  if is_zero(Store.acc 8902%num store)then
  if (index==to_nat(Store.acc 15936%num store))
@@ -14,7 +14,7 @@ Definition update op index store old:=
  else from_nat 64 0.
 Lemma owned_effect op index owner old {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
- is_zero(Store.acc(F.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc(CRegisterAddReferenceFactors.CRegisterAddReferenceFactors.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
  ReferenceRFActiveEffect.ReferenceRFActiveEffect.owned_transition index(ActualRegisterLane.ActualRegisterLane.lane_store view)(Some owner)old=
  update op index(ActualRegisterLane.ActualRegisterLane.lane_store view)old.
 Proof.
@@ -27,7 +27,7 @@ Theorem same_owner_reference_effect choices k states tokens stores
  (History:EXFunctionHistory.EXFunctionHistory.origin_history choices k states tokens stores)
  previous inputs(view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices(LoFormalExpr.LoFormalExpr.Cycle k)previous inputs states)owner op :
  EXWBCheckerTokenStep.EXWBCheckerTokenStep.checker_token tokens=Some owner ->
- is_zero(Store.acc(F.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
+ is_zero(Store.acc(CRegisterAddReferenceFactors.CRegisterAddReferenceFactors.guard op)(ActualRegisterLane.ActualRegisterLane.lane_store view))=false ->
  exists issue_store,
  stores owner=Some issue_store /\ Nat.lt owner k /\
  Store.acc(9773%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)=EXWBCheckerInstructionHistory.EXWBCheckerInstructionHistory.checker_word(Store.acc(8378%num)issue_store) /\

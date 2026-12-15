@@ -3,8 +3,7 @@ From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
 From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
-From NutProof Require DUTQueueFunctionOrigin DUTQueueFunctionInput ReferenceDUTBitwiseFunction DUTBitwiseSourceKinds EXIssueOperandSelection DUTBitwiseImmediateI DUTQueuePayloadOriginIssue DUTSpecialSourceOperands DUTZeroIndexForwarding.
-From NutProof Require DUTDecoderLSUNonAtomic DUTQueueFUFunctionOriginIssue DUTQueueFUDecoderRoute ReferenceBitwiseImmediateI ReferenceRFBitwiseData.
+From NutProof Require DUTQueueFUInput DUTQueueFUOrigin DUTQueueFunctionOriginIssue DUTQueueNoSecondCapture DUTQueuePacketOriginIssue DUTQueuePayloadOriginIssue EXFunctionIssueWitness.
 Module RecordedIssuePCImmediatePacket.
 Theorem recorded_packet_payload_function_fu choices k states tokens stores
  (History:EXFunctionHistory.EXFunctionHistory.origin_history choices k states tokens stores) owner issue_store :

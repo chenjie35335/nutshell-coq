@@ -51,86 +51,86 @@ Proof.
 Qed.
 Print Assumptions field_type.
 Print Assumptions statement_pending.
-Module V:=ActualFlatEdgeView.ActualFlatEdgeView.
-Module L:=ActualRegisterLane.ActualRegisterLane.
-Module C:=LoCircuit.LoCircuit.
-Module P:=ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.
-Module M:=MemoryQueueWriterBindings.MemoryQueueWriterBindings.
+
+
+
+
+
 Ltac member := apply statement_pending;cbn [statements List.In];tauto.
 Ltac typed := apply field_type;cbn [typed_fields List.In];tauto.
 Lemma reference {choices phase previous inputs states}
- (view:V.edge_view choices phase previous inputs states) sink source width :
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) sink source width :
  List.In (@Sfcnct VarOrder.T sink (@Eref VarOrder.T source)) statements ->
  List.In (sink,Fuint width) typed_fields ->
- Store.acc sink (L.lane_store view)=C.fit (Fuint width)(Store.acc source (L.lane_store view)).
+ Store.acc sink (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit (Fuint width)(Store.acc source (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
- move=> Member Typ. exact (L.lane_reference_connection view sink source width (statement_pending _ Member) (field_type view _ _ Typ)).
+ move=> Member Typ. exact (NutProof.ActualRegisterLane.ActualRegisterLane.lane_reference_connection view sink source width (statement_pending _ Member) (field_type view _ _ Typ)).
 Qed.
 Lemma unary_ref op source store te :
- C.value(@Eprim_unop VarOrder.T op(@Eref VarOrder.T source))store te=
+ firrtl.LoCircuit.LoCircuit.value(@Eprim_unop VarOrder.T op(@Eref VarOrder.T source))store te=
  LoFirrtl.eunop_op op(TE.vtyp source te)(Store.acc source store).
 Proof. reflexivity. Qed.
-Lemma extract_low64 word:extract 63 0 word=C.fit(Fuint 64)word.
-Proof. rewrite P.fit_uint_low. symmetry. exact(low_as_extract word(erefl true:0<64)). Qed.
-Lemma extract_low39 word:extract 38 0 word=C.fit(Fuint 39)word.
-Proof. rewrite P.fit_uint_low. symmetry. exact(low_as_extract word(erefl true:0<39)). Qed.
-Lemma tail65 word:low(size(C.fit(Fuint 65)word)-1)(C.fit(Fuint 65)word)=C.fit(Fuint 64)word.
-Proof. rewrite !P.fit_uint_low size_low. exact(low_low word (erefl true:64<=65)). Qed.
-Lemma fit39_over64 word:C.fit(Fuint 39)(C.fit(Fuint 64)word)=C.fit(Fuint 39)word.
-Proof. rewrite !P.fit_uint_low. exact(low_low word(erefl true:39<=64)). Qed.
-Theorem idle_request_address {choices phase previous inputs states}(view:V.edge_view choices phase previous inputs states):
- Store.acc 44938%num(L.lane_store view)=zeros 3 ->
- Store.acc 103%num(L.lane_store view)=C.fit(Fuint 39)(LoFirrtl.addB_ext(C.fit(Fuint 64)(Store.acc 7574%num(L.lane_store view)))(C.fit(Fuint 64)(Store.acc 7570%num(L.lane_store view)))).
+Lemma extract_low64 word:extract 63 0 word=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)word.
+Proof. rewrite NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low. symmetry. exact(low_as_extract word(erefl true:0<64)). Qed.
+Lemma extract_low39 word:extract 38 0 word=firrtl.LoCircuit.LoCircuit.fit(Fuint 39)word.
+Proof. rewrite NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low. symmetry. exact(low_as_extract word(erefl true:0<39)). Qed.
+Lemma tail65 word:low(size(firrtl.LoCircuit.LoCircuit.fit(Fuint 65)word)-1)(firrtl.LoCircuit.LoCircuit.fit(Fuint 65)word)=firrtl.LoCircuit.LoCircuit.fit(Fuint 64)word.
+Proof. rewrite !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low size_low. exact(low_low word (erefl true:64<=65)). Qed.
+Lemma fit39_over64 word:firrtl.LoCircuit.LoCircuit.fit(Fuint 39)(firrtl.LoCircuit.LoCircuit.fit(Fuint 64)word)=firrtl.LoCircuit.LoCircuit.fit(Fuint 39)word.
+Proof. rewrite !NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_uint_low. exact(low_low word(erefl true:39<=64)). Qed.
+Theorem idle_request_address {choices phase previous inputs states}(view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states):
+ Store.acc 44938%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=zeros 3 ->
+ Store.acc 103%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=firrtl.LoCircuit.LoCircuit.fit(Fuint 39)(LoFirrtl.addB_ext(firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 7574%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)))(firrtl.LoCircuit.LoCircuit.fit(Fuint 64)(Store.acc 7570%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)))).
 Proof. move=>Idle.
- have T7574:TE.vtyp 7574%num(V.view_types view)=Fuint 64 by typed.
- have T7570:TE.vtyp 7570%num(V.view_types view)=Fuint 64 by typed.
- have T44938:TE.vtyp 44938%num(V.view_types view)=Fuint 3 by typed.
- have T7956:TE.vtyp 7956%num(V.view_types view)=Fuint 64 by typed.
- have T7954:TE.vtyp 7954%num(V.view_types view)=Fuint 64 by typed.
- have T41571:TE.vtyp 41571%num(V.view_types view)=Fuint 64 by typed.
- have T41570:TE.vtyp 41570%num(V.view_types view)=Fuint 64 by typed.
- have T44957:TE.vtyp 44957%num(V.view_types view)=Fuint 64 by typed.
- have T45025:TE.vtyp 45025%num(V.view_types view)=Fuint 64 by apply DUTLSUIdleInputsTypes.DUTLSUIdleInputsTypes.node_type_64;cbn[DUTLSUIdleInputsTypes.DUTLSUIdleInputsTypes.targets_64 List.In];tauto.
+ have T7574:TE.vtyp 7574%num(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64 by typed.
+ have T7570:TE.vtyp 7570%num(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64 by typed.
+ have T44938:TE.vtyp 44938%num(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 3 by typed.
+ have T7956:TE.vtyp 7956%num(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64 by typed.
+ have T7954:TE.vtyp 7954%num(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64 by typed.
+ have T41571:TE.vtyp 41571%num(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64 by typed.
+ have T41570:TE.vtyp 41570%num(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64 by typed.
+ have T44957:TE.vtyp 44957%num(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64 by typed.
+ have T45025:TE.vtyp 45025%num(NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 64 by apply DUTLSUIdleInputsTypes.DUTLSUIdleInputsTypes.node_type_64;cbn[DUTLSUIdleInputsTypes.DUTLSUIdleInputsTypes.targets_64 List.In];tauto.
  have E7956:=reference view 7956%num 7574%num 64 ltac:(cbn[statements List.In];tauto)ltac:(cbn[typed_fields List.In];tauto).
- have [T41415 E41415]:=P.node_legacy choices phase[::] _ _ 41415%num _ (V.view_nodes view 41415%num (@Eprim_unop VarOrder.T (Uextr 63 0) (@Eref VarOrder.T (7956%num))) ltac:(member)) erefl.
+ have [T41415 E41415]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::] _ _ 41415%num _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view 41415%num (@Eprim_unop VarOrder.T (Uextr 63 0) (@Eref VarOrder.T (7956%num))) ltac:(member)) erefl.
  cbn[LoFirrtl.type_of_fexpr]in T41415.
  rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 in T41415. cbn in T41415.
- rewrite ?unary_ref ?LoExpressionFacts.value_binary ?P.value_mux ?P.value_ref ?P.value_literal in E41415.
+ rewrite ?unary_ref ?LoExpressionFacts.value_binary ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E41415.
  cbn[LoFirrtl.type_of_fexpr]in E41415. rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 in E41415.
  have E41571:=reference view 41571%num 41415%num 64 ltac:(cbn[statements List.In];tauto)ltac:(cbn[typed_fields List.In];tauto).
  have E7954:=reference view 7954%num 7570%num 64 ltac:(cbn[statements List.In];tauto)ltac:(cbn[typed_fields List.In];tauto).
  have E41570:=reference view 41570%num 7954%num 64 ltac:(cbn[statements List.In];tauto)ltac:(cbn[typed_fields List.In];tauto).
- have [T45150 E45150]:=P.node_legacy choices phase[::] _ _ 45150%num _ (V.view_nodes view 45150%num (@Eprim_binop VarOrder.T Badd (@Eref VarOrder.T (41571%num)) (@Eref VarOrder.T (41570%num))) ltac:(member)) erefl.
+ have [T45150 E45150]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::] _ _ 45150%num _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view 45150%num (@Eprim_binop VarOrder.T Badd (@Eref VarOrder.T (41571%num)) (@Eref VarOrder.T (41570%num))) ltac:(member)) erefl.
  cbn[LoFirrtl.type_of_fexpr]in T45150.
  rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 ?T41415 in T45150. cbn in T45150.
- rewrite ?unary_ref ?LoExpressionFacts.value_binary ?P.value_mux ?P.value_ref ?P.value_literal in E45150.
+ rewrite ?unary_ref ?LoExpressionFacts.value_binary ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E45150.
  cbn[LoFirrtl.type_of_fexpr]in E45150. rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 ?T41415 in E45150.
- have [T45026 E45026]:=P.node_legacy choices phase[::] _ _ 45026%num _ (V.view_nodes view 45026%num (@Eprim_unop VarOrder.T (Utail 1) (@Eref VarOrder.T (45150%num))) ltac:(member)) erefl.
+ have [T45026 E45026]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::] _ _ 45026%num _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view 45026%num (@Eprim_unop VarOrder.T (Utail 1) (@Eref VarOrder.T (45150%num))) ltac:(member)) erefl.
  cbn[LoFirrtl.type_of_fexpr]in T45026.
  rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 ?T41415 ?T45150 in T45026. cbn in T45026.
- rewrite ?unary_ref ?LoExpressionFacts.value_binary ?P.value_mux ?P.value_ref ?P.value_literal in E45026.
+ rewrite ?unary_ref ?LoExpressionFacts.value_binary ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E45026.
  cbn[LoFirrtl.type_of_fexpr]in E45026. rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 ?T41415 ?T45150 in E45026.
- have [T44911 E44911]:=P.node_legacy choices phase[::] _ _ 44911%num _ (V.view_nodes view 44911%num (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 3) [:: false; false; false]) (@Eref VarOrder.T (44938%num))) ltac:(member)) erefl.
+ have [T44911 E44911]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::] _ _ 44911%num _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view 44911%num (@Eprim_binop VarOrder.T (Bcomp Beq) (@Econst VarOrder.T (Fuint 3) [:: false; false; false]) (@Eref VarOrder.T (44938%num))) ltac:(member)) erefl.
  cbn[LoFirrtl.type_of_fexpr]in T44911.
  rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 ?T41415 ?T45150 ?T45026 in T44911. cbn in T44911.
- rewrite ?unary_ref ?LoExpressionFacts.value_binary ?P.value_mux ?P.value_ref ?P.value_literal in E44911.
+ rewrite ?unary_ref ?LoExpressionFacts.value_binary ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E44911.
  cbn[LoFirrtl.type_of_fexpr]in E44911. rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 ?T41415 ?T45150 ?T45026 in E44911.
- rewrite Idle in E44911. change(Store.acc 44911%num(L.lane_store view)=[::true])in E44911.
- have [T44956 E44956]:=P.node_legacy choices phase[::] _ _ 44956%num _ (V.view_nodes view 44956%num (@Emux VarOrder.T (@Eref VarOrder.T (44911%num)) (@Eref VarOrder.T (45026%num)) (@Eref VarOrder.T (45025%num))) ltac:(member)) erefl.
+ rewrite Idle in E44911. change(Store.acc 44911%num(NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)=[::true])in E44911.
+ have [T44956 E44956]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::] _ _ 44956%num _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view 44956%num (@Emux VarOrder.T (@Eref VarOrder.T (44911%num)) (@Eref VarOrder.T (45026%num)) (@Eref VarOrder.T (45025%num))) ltac:(member)) erefl.
  cbn[LoFirrtl.type_of_fexpr]in T44956.
  rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 ?T41415 ?T45150 ?T45026 ?T44911 in T44956. cbn in T44956.
- rewrite ?unary_ref ?LoExpressionFacts.value_binary ?P.value_mux ?P.value_ref ?P.value_literal in E44956.
+ rewrite ?unary_ref ?LoExpressionFacts.value_binary ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E44956.
  cbn[LoFirrtl.type_of_fexpr]in E44956. rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 ?T41415 ?T45150 ?T45026 ?T44911 in E44956.
  have E44957:=reference view 44957%num 44956%num 64 ltac:(cbn[statements List.In];tauto)ltac:(cbn[typed_fields List.In];tauto).
- have [T45254 E45254]:=P.node_legacy choices phase[::] _ _ 45254%num _ (V.view_nodes view 45254%num (@Eprim_unop VarOrder.T (Uextr 38 0) (@Eref VarOrder.T (44957%num))) ltac:(member)) erefl.
+ have [T45254 E45254]:=NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.node_legacy choices phase[::] _ _ 45254%num _ (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_nodes view 45254%num (@Eprim_unop VarOrder.T (Uextr 38 0) (@Eref VarOrder.T (44957%num))) ltac:(member)) erefl.
  cbn[LoFirrtl.type_of_fexpr]in T45254.
  rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 ?T41415 ?T45150 ?T45026 ?T44911 ?T44956 in T45254. cbn in T45254.
- rewrite ?unary_ref ?LoExpressionFacts.value_binary ?P.value_mux ?P.value_ref ?P.value_literal in E45254.
+ rewrite ?unary_ref ?LoExpressionFacts.value_binary ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_mux ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_ref ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.value_literal in E45254.
  cbn[LoFirrtl.type_of_fexpr]in E45254. rewrite ?T7574 ?T7570 ?T44938 ?T7956 ?T7954 ?T41571 ?T41570 ?T44957 ?T45025 ?T41415 ?T45150 ?T45026 ?T44911 ?T44956 in E45254.
  rewrite(DUTMemoryRequestRouting.DUTMemoryRequestRouting.request_103_source view).
  rewrite ?E45254 ?E44957 ?E44956 ?E44911 ?E45026 ?E45150 ?E41570 ?E7954 ?E41571 ?E41415 ?E7956.
- cbn -[C.fit zext low extract LoFirrtl.addB_ext].
- rewrite ?zext0 ?P.fit_idempotent ?extract_low64 ?extract_low39 ?tail65 ?fit39_over64 ?P.fit_idempotent.
+ cbn -[firrtl.LoCircuit.LoCircuit.fit zext low extract LoFirrtl.addB_ext].
+ rewrite ?zext0 ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent ?extract_low64 ?extract_low39 ?tail65 ?fit39_over64 ?NutProof.ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent.
  reflexivity.
 Qed.
 Print Assumptions idle_request_address.

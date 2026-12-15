@@ -5,14 +5,14 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr.
 From NutProof Require ADDRecordedWritebackFields CheckerBitwiseControlPacket JALCaptureWritebackFields ReferenceLUIGuardExclusion ReferenceJALInstructionFields JALPatternBits.
 Module JALRecordedWritebackFields.
-Module D:=JALInstructionClassDecode.JALInstructionClassDecode.
-Module B:=ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.
+
+
 Lemma from_low32 word:
- andB(low 32 word)(low 32 D.mask)=ReferenceLUIGuardExclusion.ReferenceLUIGuardExclusion.literal32 B.row_33018 ->D.pattern word.
+ andB(low 32 word)(low 32 JALInstructionClassDecode.JALInstructionClassDecode.mask)=ReferenceLUIGuardExclusion.ReferenceLUIGuardExclusion.literal32 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_33018 ->JALInstructionClassDecode.JALInstructionClassDecode.pattern word.
 Proof.
- move=>Match. unfold D.pattern. apply/eqP.
+ move=>Match. unfold JALInstructionClassDecode.JALInstructionClassDecode.pattern. apply/eqP.
  rewrite DecoderMaskProjection.DecoderMaskProjection.low_andB.
- have Mask:low 64 D.mask=zext 32(low 32 D.mask) by vm_compute.
+ have Mask:low 64 JALInstructionClassDecode.JALInstructionClassDecode.mask=zext 32(low 32 JALInstructionClassDecode.JALInstructionClassDecode.mask) by vm_compute.
  rewrite Mask(DUTBitwiseFunctionSelection.DUTBitwiseFunctionSelection.andB_narrow 32 32 _ _ (size_low _ _))Match.
  reflexivity.
 Qed.
@@ -35,11 +35,11 @@ Proof.
  destruct Capture as[o[i[s[origins[source_view[Prefix[Same Captured]]]]]]]. subst source.
  change(Store.acc 9773%num(ActualRegisterLane.ActualRegisterLane.lane_store view)=DUTRawRegisterSource.DUTRawRegisterSource.instruction_word false(ActualRegisterLane.ActualRegisterLane.lane_store source_view))in Instruction.
  have[Checker[Accept Decode]]:=ReferenceJALInstructionFields.ReferenceJALInstructionFields.active_instruction view Active.
- have Match:=ReferenceLUIGuardExclusion.ReferenceLUIGuardExclusion.selected_pattern B.row_33018 view ReferenceJALInstructionFields.ReferenceJALInstructionFields.selected_member Active.
- change(andB(low 32(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(low 32 D.mask)=ReferenceLUIGuardExclusion.ReferenceLUIGuardExclusion.literal32 B.row_33018)in Match.
+ have Match:=ReferenceLUIGuardExclusion.ReferenceLUIGuardExclusion.selected_pattern ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_33018 view ReferenceJALInstructionFields.ReferenceJALInstructionFields.selected_member Active.
+ change(andB(low 32(Store.acc 14936%num(ActualRegisterLane.ActualRegisterLane.lane_store view)))(low 32 JALInstructionClassDecode.JALInstructionClassDecode.mask)=ReferenceLUIGuardExclusion.ReferenceLUIGuardExclusion.literal32 ReferenceBitwiseGuardExclusionBindings.ReferenceBitwiseGuardExclusionBindings.row_33018)in Match.
  rewrite Decode Instruction(DUTBitwiseImmediateI.DUTBitwiseImmediateI.source_word_low source_view)(low_low _ (leqnn 32))in Match.
  have RawPattern:=from_low32 _ Match.
- have Pattern:D.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store source_view)).
+ have Pattern:JALInstructionClassDecode.JALInstructionClassDecode.pattern(Store.acc 3388%num(ActualRegisterLane.ActualRegisterLane.lane_store source_view)).
  { rewrite(DUTRawRegisterIndex.DUTRawRegisterIndex.raw_instruction_0 source_view). exact(proj2(JALPatternBits.JALPatternBits.pattern_fit _)RawPattern). }
  have InputFU:LoCircuit.LoCircuit.fit(Fuint 3)(Store.acc 3347%num(ActualRegisterLane.ActualRegisterLane.lane_store source_view))=from_nat 3 0.
  { move:Selected. by rewrite FU ParameterizedRFTransitionCone.ParameterizedRFTransitionCone.fit_idempotent. }

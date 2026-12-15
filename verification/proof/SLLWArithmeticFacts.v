@@ -4,9 +4,9 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Word32SignExtensionFacts.
 Module SLLWArithmeticFacts.
-Module W:=Word32SignExtensionFacts.Word32SignExtensionFacts.
+
 Definition unword left right:=low 64(LoFirrtl.ebinop_op Bdshl(Fuint 64)(Fuint 6)(low 64 left)(zext 1(low 5 right))).
-Definition calculate left right:=W.calculate(LoFirrtl.ebinop_op Bdshl(Fuint 32)(Fuint 5)(low 32 left)(low 5 right)).
+Definition calculate left right:=NutProof.Word32SignExtensionFacts.Word32SignExtensionFacts.calculate(LoFirrtl.ebinop_op Bdshl(Fuint 32)(Fuint 5)(low 32 left)(low 5 right)).
 Lemma low_cat_low m prefix word n:n<=m ->low n(prefix++low m word)=low n(prefix++word).
 Proof.
  elim:prefix n=>[|bit prefix IH]n Bound.
@@ -22,9 +22,9 @@ Proof.
  change(to_nat(zext(n-size word)(take n word))=to_nat(take n word)).
  exact(to_nat_zext _ _).
 Qed.
-Theorem word_shift left right:W.calculate(unword left right)=calculate left right.
+Theorem word_shift left right:NutProof.Word32SignExtensionFacts.Word32SignExtensionFacts.calculate(unword left right)=calculate left right.
 Proof.
- unfold unword,calculate,W.calculate.
+ unfold unword,calculate,NutProof.Word32SignExtensionFacts.Word32SignExtensionFacts.calculate.
  rewrite(low_low _ (Logic.eq_refl true:32<=64)).
  cbn[LoFirrtl.ebinop_op]. rewrite !to_nat_zext.
  rewrite -(to_nat_low_take 5 right).

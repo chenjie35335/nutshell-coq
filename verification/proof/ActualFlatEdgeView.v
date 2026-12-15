@@ -9,9 +9,9 @@ Module ActualFlatEdgeView.
 Module C := LoCircuit.LoCircuit.
 Module R := LoFormalCircuit.LoFormalCircuit.
 Module F := LoFormalExpr.LoFormalExpr.
-Module E := LoRFRegisterFacts.LoRFRegisterFacts.
-Module N := LoFormalNodeEquations.LoFormalNodeEquations.
-Module X := X0ConnectionEquations.X0ConnectionEquations.
+
+
+
 Strategy -100 [nut_pending nut_initial_known].
 Record edge_view choices phase previous inputs states : Type := {
  view_state : C.module_state;
@@ -37,9 +37,9 @@ Record edge_view choices phase previous inputs states : Type := {
  view_fits : R.reset_and_fit choices phase [::] lo_module_0_stmts view_known (C.current_values view_state)
  view_types view_raw_regs = Some (C.next_registers view_state);
  view_nodes : forall sink body, List.In (@Snode VarOrder.T sink body) (C.pending lo_module_0_stmts) ->
- N.final_node_equation choices phase [::] view_types (C.current_values view_state) sink body;
+ firrtl.LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase [::] view_types (C.current_values view_state) sink body;
  view_connections : forall sink body, List.In (@Sfcnct VarOrder.T sink body) (C.pending lo_module_0_stmts) ->
- X.final_connection_equation choices phase [::] view_types (C.current_values view_state) sink body
+ NutProof.X0ConnectionEquations.X0ConnectionEquations.final_connection_equation choices phase [::] view_types (C.current_values view_state) sink body
 }.
 Local Opaque lo_module_0_stmts C.pending C.reg_ids.
 Theorem successful_edge_view choices phase previous inputs states :
@@ -47,7 +47,7 @@ Theorem successful_edge_view choices phase previous inputs states :
  exists view : edge_view choices phase previous inputs states, True.
 Proof.
  move=> Run.
- have [state [Root Snapshot]] := E.eval_module_edge_snapshot choices phase 1 [::lo_module_0]
+ have [state [Root Snapshot]] := NutProof.LoRFRegisterFacts.LoRFRegisterFacts.eval_module_edge_snapshot choices phase 1 [::lo_module_0]
  (0%num) [::] previous inputs states Run.
  destruct Snapshot as [ports [statements [initial_store [initial_regs [types [known [children
  [raw_regs [Lookup [Initialize [Settle [Drives Fits]]]]]]]]]]]].
@@ -59,11 +59,11 @@ Proof.
  { eapply successful_eval_valid_sample; [exact nutcore_top_lookup|exact Run]. }
  have Disjoint := targets_disjoint_valid_sample _ _ _ _ nutcore_port_identifiers_unique Valid nut_pending_targets_disjoint_initial_known.
  have Nodes sink body : List.In (@Snode VarOrder.T sink body) (C.pending lo_module_0_stmts) ->
- N.final_node_equation choices phase [::] types (C.current_values state) sink body.
- { move=> Member. eapply N.successful_settle_node_equations; eassumption || exact nut_pending_targets_nodup. }
+ firrtl.LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase [::] types (C.current_values state) sink body.
+ { move=> Member. eapply firrtl.LoFormalNodeEquations.LoFormalNodeEquations.successful_settle_node_equations; eassumption || exact nut_pending_targets_nodup. }
  have Connections sink body : List.In (@Sfcnct VarOrder.T sink body) (C.pending lo_module_0_stmts) ->
- X.final_connection_equation choices phase [::] types (C.current_values state) sink body.
- { move=> Member. eapply X.successful_settle_connection_equations; eassumption || exact nut_pending_targets_nodup. }
+ NutProof.X0ConnectionEquations.X0ConnectionEquations.final_connection_equation choices phase [::] types (C.current_values state) sink body.
+ { move=> Member. eapply NutProof.X0ConnectionEquations.X0ConnectionEquations.successful_settle_connection_equations; eassumption || exact nut_pending_targets_nodup. }
  eexists {| view_state := state; view_initial_store := initial_store; view_initial_regs := initial_regs;
  view_types := types; view_known := known; view_children := children; view_raw_regs := raw_regs;
  view_root := Root; view_initialize := Initialize; view_settle := Settle; view_drives := Drives;

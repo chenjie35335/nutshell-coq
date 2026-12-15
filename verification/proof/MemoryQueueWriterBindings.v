@@ -5,7 +5,7 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Import NutCoreModel OriginalX0Assertion LoMemoryEdgeSnapshot.
 Module MemoryQueueWriterBindings.
-Module C := LoCircuit.LoCircuit.
+
 Inductive field := StoreWidth | StoreData | StoreAddress | LoadWidth | LoadAddress.
 Definition position (f:field) : nat := match f with
  | StoreWidth => 55151
@@ -40,12 +40,12 @@ Proof. destruct f; reflexivity. Qed.
 (* The keys below are the original bits keys used by LoFirrtl.memupd;
    no integer-address quotient or alternative equality is introduced. *)
 Theorem actual_writer_contents f store before after :
- C.writes (writer (memory f)) (memory f) store before [::] = Some after ->
+ firrtl.LoCircuit.LoCircuit.writes (writer (memory f)) (memory f) store before [::] = Some after ->
  forall address, after address =
  if (Store.acc (en0 (write_port f)) store == [::false]) ||
     (Store.acc (mask (write_port f)) store == [::false]) then before address
  else if address == Store.acc (addr0 (write_port f)) store
-      then C.fit (data_type (memory f)) (Store.acc (data0 (write_port f)) store)
+      then firrtl.LoCircuit.LoCircuit.fit (data_type (memory f)) (Store.acc (data0 (write_port f)) store)
       else before address.
 Proof.
  rewrite single_writer. exact (LoMemoryEdgeSnapshot.LoMemoryEdgeSnapshot.single_writer_contents

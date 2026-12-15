@@ -6,7 +6,7 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths.
 From NutProof Require Import DUTAdd64Cone OperandForwardMux.
 Local Opaque DAC.fit.
 Lemma operand_masked_node choices phase path te store sink guard source enabled :
- DAN.final_node_equation choices phase path te store sink
+ firrtl.LoFormalNodeEquations.LoFormalNodeEquations.final_node_equation choices phase path te store sink
  (@Emux VarOrder.T (@Eref VarOrder.T guard) (@Eref VarOrder.T source)
  (@Econst VarOrder.T (Fuint 1) [::false])) ->
  TE.vtyp source te = Fuint 64 ->
@@ -16,7 +16,7 @@ Lemma operand_masked_node choices phase path te store sink guard source enabled 
 Proof.
  move=> Equation SourceType Guard.
  have [NodeType Value] := dut_add64_node_legacy_value _ _ _ _ _ _ _ Equation (Logic.eq_refl true).
- cbn[DAL.type_of_fexpr] in NodeType, Value.
+ cbn[firrtl.Firrtl_with_implicit_widths.LoFirrtl.type_of_fexpr] in NodeType, Value.
  rewrite SourceType in NodeType Value.
  split; first exact NodeType.
  unfold DAC.value in Value.

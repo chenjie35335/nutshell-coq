@@ -6,7 +6,7 @@ From NutProof Require Import NutCoreModel OriginalX0Assertion DUTAdd64Membership
 From NutProof Require NutCoreValidIfTypeTable.
 From NutProof Require Import TypeFlowCertificates.
 Module DUTMULResultBindings.
-Module OX_N:=LoFormalNodeEquations.LoFormalNodeEquations.
+
 Definition statements : seq LoCircuit.LoCircuit.stmt := [::lo_module_0_stmt_18596;lo_module_0_stmt_18601;lo_module_0_stmt_18658;lo_module_0_stmt_18659;lo_module_0_stmt_18660;lo_module_0_stmt_18661;lo_module_0_stmt_18662;lo_module_0_stmt_18664;lo_module_0_stmt_18665;lo_module_0_stmt_18666;lo_module_0_stmt_18667;lo_module_0_stmt_18668;lo_module_0_stmt_18671;lo_module_0_stmt_18672;lo_module_0_stmt_18673;lo_module_0_stmt_18159;lo_module_0_stmt_18173;lo_module_0_stmt_18693].
 Definition positions : seq nat := [::18596;18601;18658;18659;18660;18661;18662;18664;18665;18666;18667;18668;18671;18672;18673;18159;18173;18693].
 Lemma slice : map (nth (@Sskip VarOrder.T) lo_module_0_stmts) positions=statements.
@@ -21,9 +21,9 @@ Proof.
  move=> Member. unfold LoCircuit.LoCircuit.pending. apply List.filter_In. split.
  - have Source:=Member. rewrite <-slice in Source.
    apply (selected_nth_member (@Sskip VarOrder.T) lo_module_0_stmts positions).
-   + move=> i Index. exact (OX_N.all_list_member _ _ _ _ bounds Index).
+   + move=> i Index. exact (firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ bounds Index).
    + exact Source.
- - exact (OX_N.all_list_member _ _ _ _ filter_certificate Member).
+ - exact (firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ filter_certificate Member).
 Qed.
 Print Assumptions pending.
 Definition wires : seq(VarOrder.T*fgtyp):=[::(41547%num,Fuint 7);(41693%num,Fuint 64);(44441%num,Fuint 130);(44896%num,Fsint 130)].

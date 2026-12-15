@@ -5,13 +5,13 @@ From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit.
 From NutProof Require Import DUTLSUFunctionWidth DUTLSURequestSize.
 Module DUTLSUFunctionSize.
-Module C := LoCircuit.LoCircuit.
+
 Theorem idle_request_size {choices phase previous inputs states}
  (view:ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) :
  Store.acc (44938%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)=[::false;false;false] ->
  Store.acc (101%num)(ActualRegisterLane.ActualRegisterLane.lane_store view)=
- zext 1 (C.fit(Fuint 2)(extract 1 0
- (C.fit(Fuint 7)(Store.acc (7966%num)(ActualRegisterLane.ActualRegisterLane.lane_store view))))).
+ zext 1 (firrtl.LoCircuit.LoCircuit.fit(Fuint 2)(extract 1 0
+ (firrtl.LoCircuit.LoCircuit.fit(Fuint 7)(Store.acc (7966%num)(ActualRegisterLane.ActualRegisterLane.lane_store view))))).
 Proof.
  intro Idle.
  have FuncType:TE.vtyp (44954%num)(ActualFlatEdgeView.ActualFlatEdgeView.view_types view)=Fuint 7.

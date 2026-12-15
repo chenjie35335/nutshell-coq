@@ -7,43 +7,43 @@ From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths
 From NutProof Require Import NutCoreModel ActualFlatEdgeView ActualRegisterLane
  WBUFiveLaneBindings ALUWritebackPipelineContracts.
 Module WBUFiveLaneCapture.
-Module A := ActualFlatEdgeView.ActualFlatEdgeView.
-Module L := ActualRegisterLane.ActualRegisterLane.
-Module B := WBUFiveLaneBindings.WBUFiveLaneBindings.
-Module C := LoCircuit.LoCircuit.
-Module N := LoFormalNodeEquations.LoFormalNodeEquations.
-Local Opaque lo_module_0_stmts C.pending C.reg_ids C.type_env TE.vtyp.
+
+
+
+
+
+Local Opaque lo_module_0_stmts firrtl.LoCircuit.LoCircuit.pending firrtl.LoCircuit.LoCircuit.reg_ids firrtl.LoCircuit.LoCircuit.type_env TE.vtyp.
 Lemma field_type {choices phase previous inputs states}
- (view:A.edge_view choices phase previous inputs states) id typ :
- List.In (id,typ) B.fields -> TE.vtyp id (A.view_types view) = typ.
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) id typ :
+ List.In (id,typ) NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.fields -> TE.vtyp id (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_types view) = typ.
 Proof.
- move=> Member. apply L.lane_type_from_frame.
- - apply/eqP. exact (N.all_list_member _ _ _ _ B.initial_types Member).
- - exact (N.all_list_member _ _ _ _ B.type_frames Member).
+ move=> Member. apply NutProof.ActualRegisterLane.ActualRegisterLane.lane_type_from_frame.
+ - apply/eqP. exact (firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.initial_types Member).
+ - exact (firrtl.LoFormalNodeEquations.LoFormalNodeEquations.all_list_member _ _ _ _ NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.type_frames Member).
 Qed.
 Theorem capture_lane {choices phase previous inputs states}
- (view:A.edge_view choices phase previous inputs states) l :
- is_zero (Store.acc (8256%num) (L.lane_store view)) = false ->
- Store.acc (B.reg l) (C.next_registers (A.view_state view)) =
- C.fit (Fuint 64) (Store.acc (B.commit_port l) (L.lane_store view)).
+ (view:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices phase previous inputs states) l :
+ is_zero (Store.acc (8256%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)) = false ->
+ Store.acc (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.reg l) (firrtl.LoCircuit.LoCircuit.next_registers (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state view)) =
+ firrtl.LoCircuit.LoCircuit.fit (Fuint 64) (Store.acc (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.commit_port l) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store view)).
 Proof.
  move=> Capture.
- exact (L.lane_enabled_capture view (B.reg l) 64 (1298%num) (B.capture_node l)
- (8256%num) (B.commit_port l) (B.decl_prefix l) (B.decl_suffix l) (B.drive_prefix l) (B.drive_suffix l)
- (B.decl_split l) (B.drive_split l) (B.reg_member l) (B.decl_before l) (B.decl_after l) (B.drive_after l)
- (B.capture_pending l) (field_type view _ _ (B.reg_field l)) (field_type view _ _ (B.commit_field l)) Capture).
+ exact (NutProof.ActualRegisterLane.ActualRegisterLane.lane_enabled_capture view (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.reg l) 64 (1298%num) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.capture_node l)
+ (8256%num) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.commit_port l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.decl_prefix l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.decl_suffix l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.drive_prefix l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.drive_suffix l)
+ (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.decl_split l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.drive_split l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.reg_member l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.decl_before l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.decl_after l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.drive_after l)
+ (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.capture_pending l) (field_type view _ _ (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.reg_field l)) (field_type view _ _ (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.commit_field l)) Capture).
 Qed.
 Theorem lane_two_views choices p0 p1 older i0 s0 i1 s1
- (before:A.edge_view choices p0 older i0 s0)
- (after:A.edge_view choices p1 s0 i1 s1) l :
- is_zero (Store.acc (8256%num) (L.lane_store before)) = false ->
- Store.acc (B.reg l) (L.lane_store after) =
- C.fit (Fuint 64) (Store.acc (B.commit_port l) (L.lane_store before)).
+ (before:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p0 older i0 s0)
+ (after:NutProof.ActualFlatEdgeView.ActualFlatEdgeView.edge_view choices p1 s0 i1 s1) l :
+ is_zero (Store.acc (8256%num) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)) = false ->
+ Store.acc (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.reg l) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store after) =
+ firrtl.LoCircuit.LoCircuit.fit (Fuint 64) (Store.acc (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.commit_port l) (NutProof.ActualRegisterLane.ActualRegisterLane.lane_store before)).
 Proof.
  move=> Capture.
- have Carry := L.lane_current_carry after (B.reg l) 64 (1298%num)
- (B.decl_prefix l) (B.decl_suffix l) (A.view_state before) (A.view_root before)
- (B.decl_split l) (B.decl_after l) (B.pending_frame l).
+ have Carry := NutProof.ActualRegisterLane.ActualRegisterLane.lane_current_carry after (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.reg l) 64 (1298%num)
+ (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.decl_prefix l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.decl_suffix l) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_state before) (NutProof.ActualFlatEdgeView.ActualFlatEdgeView.view_root before)
+ (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.decl_split l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.decl_after l) (NutProof.WBUFiveLaneBindings.WBUFiveLaneBindings.pending_frame l).
  rewrite Carry. exact (capture_lane before l Capture).
 Qed.
 Print Assumptions field_type.

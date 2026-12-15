@@ -4,7 +4,7 @@ From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require Import NutCoreModel.
-From NutProof Require DUTMemoryReportAddressRoute DUTMemoryReportAddressOwnerHistory EXMemoryReportJointKinds MemoryQueueAcceptedRetainedAddress EXMemoryReportQueueHistory MemoryQueueHistory MemoryQueueInitial MemoryQueueFirstNoEnqueue.
+From NutProof Require DUTMemoryReportAddressRoute DUTMemoryReportAddressOwnerHistory MemoryQueueAcceptedRetainedAddress EXMemoryReportQueueHistory MemoryQueueHistory MemoryQueueInitial MemoryQueueFirstNoEnqueue.
 Module EXMemoryReportQueueStoreAddress.
 Definition captured_address_value e:=DUTMemoryReportAddressRoute.DUTMemoryReportAddressRoute.address_format(DUTMemoryReportAddressOwnerStep.DUTMemoryReportAddressOwnerStep.captured_address e).
 Definition label_address(entry:option EXMemoryReportJointHistory.EXMemoryReportJointHistory.capture):bits:=match entry with None=>[::]|Some e=>captured_address_value e end.

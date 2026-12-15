@@ -4,7 +4,7 @@ From simplssrlib Require Import Var Store.
 From nbits Require Import NBits.
 From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
 From NutProof Require Import NutCoreModel.
-From NutProof Require EXMemoryPendingFlowOwner EXMemoryReportQueuedLegal EXMemoryReportQueueOrderedHead.
+From NutProof Require EXMemoryReportQueuedLegal EXMemoryReportQueueOrderedHead EXMemoryRetainedOrigin.
 Module EXMemoryTraceQueueLegal.
 Theorem same_queue_history q choices initial whole k states tokens stores entry labels cache query output:
  EXMemoryRequestPipelineTrace.EXMemoryRequestPipelineTrace.history q choices initial whole k states tokens stores entry labels cache query output ->EXMemoryReportQueueHistory.EXMemoryReportQueueHistory.history q choices k states tokens stores entry labels.
