@@ -28,3 +28,7 @@
 ## 可追溯证据
 
 完整分类、局部分析和证据哈希保存在同目录的 `scope-and-mismatches.json`；参考版本来源见 `reference-source-provenance.json`。BPU 与异常分析分别见会话 `stage3/evidence/IMCExceptionNetReview.*`、`IMCExceptionPaths.md`、`IMCExceptionReferenceCompressed.md`、`IMCExceptionSystem.md`。这些分析文件不替代当前源码绑定的编译与内核验收。
+
+## TLB响应与记录协议（原始断言0–5）
+
+冻结生成电路中，DTLB/ITLB的响应ready均恒为真（语句60736/58698），响应valid来自外部端口82/176。延迟检查握手独立于walker状态，而读取记录只在状态2采样；非复位Idle中出现未匹配请求的响应，可使下一周期检查使能而记录valid为假。这是冻结局部电路分析，未构建完整可达反例。条件端点仅要求最终观测前一非复位响应握手发生于状态2，不假设地址、数据或断言谓词。空执行和单采样执行不增加该条件。其余14条TLB断言使用已有IMC输入域，无新增字段为零或关闭分页的假设。
