@@ -1,0 +1,63 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths
+  LoCircuit LoFormalExpr LoFormalCircuit LoFormalExecutionFacts LoFormalNodeEquations
+  LoFormalSnapshots LoFormalVerification LoVerification.
+From NutFixed Require Import FixedNutCoreModel.
+From NutProof Require Import LoInputKeys LoEvalInputs LoExpressionFacts LoRunPrefixSamples LoRootInstances LoRFRegisterFacts LoRFInitializationFacts TLBRegisterProjection X0ConnectionEquations ParameterizedRFTransitionCone.
+From NutProof Require Import MscratchWriteOwnerZero.
+From NutFixed Require Import UpdatedStatic ResetExecution TLBExecution CheckerRows CheckerSnapshot CheckerWiring
+ ActualEdgeSnapshot CSRPortCursorBase CSRPortMasterPath EventPortCommitRegisters EventPortCommit CSRPortData CSRPortWindow CSRIdPredicates.
+
+From NutFixed Require Import CSRPortEntryRegister CSRPortResetWarm CSRPortResetFacts.
+From NutFixed Require Import CSRPortModeTime CSRPortModeDriver CSRPortModeLogic CSRPortModeRegisters.
+From NutFixed Require Import CSRPortModeHistory.
+Module CSRPortModeRecurrence.
+Import ActualFlatEdgeView ActualRegisterLane CheckerRows.CheckerRows LoRunPrefixSamples.LoRunPrefixSamples
+ CSRPortData.CSRPortData CSRPortModeTime.CSRPortModeTime CSRPortModeLogic.CSRPortModeLogic
+ CSRPortModeDriver.CSRPortModeDriver.
+Local Opaque lo_module_0_stmts C.pending C.reg_ids C.type_env S.table TE.vtyp R.eval_module.
+Import CSRPortModeHistory.CSRPortModeHistory.
+Definition when_aligned (_:C.circuit_state) (_:seq C.sample) (_ _ _:C.circuit_state) x y :=
+ active x 76042%num=false -> relation x y -> links x y.
+Theorem walk choices inputs result :
+ generated_lo_run choices inputs=Some result ->
+ windows choices inputs when_aligned -> windows choices inputs invariant.
+Proof.
+ move=> Run Prior start xs. elim/last_ind: xs=>[|xs h IH].
+ - move=> i0 i1 i2 rest older s0 s1 s2 v w u Init Split Trace EX Mid WB.
+   change (Some start=Some older) in Trace. have Eq:=Some_inj Trace. subst older.
+   have [ColdW ColdU]:=startup v w u _ Init EX Mid.
+   have [Reset Hi]:=sampled v _ _ Run Split EX.
+   have Off:=late [::] v w u Run Split WB.
+   split;first by rewrite ColdU.
+   apply (CSRPortModeLogic.CSRPortModeLogic.reset _ _ Reset Off ColdU).
+   rewrite (carry_ref w u) /reference ColdW (carry_ref v w) /reference Hi.
+   by case:(active (lane_store w) 10444%num).
+ - rewrite !size_rcons.
+   move=> i0 i1 i2 rest older s0 s1 s2 v w u Init Split Trace EX Mid WB.
+   unfold ProtocolRun.execute in Trace. rewrite -cats1 R.execute_samples_append add0n in Trace.
+   case Pre:(R.execute_samples choices 0 [::lo_module_0] 0%num xs start)=>[before|] in Trace;last discriminate.
+   cbn [R.execute_samples] in Trace.
+   case Ev:(R.eval_module choices (F.Cycle (size xs)) 1 [::lo_module_0] 0%num [::] before h false)=>[next|] in Trace;last discriminate.
+   change (Some next=Some older) in Trace. have Eq:=Some_inj Trace. subst next.
+   have [p _]:=successful_edge_view _ _ _ _ _ Ev.
+   have Was:samples inputs=cat xs (h::i0::i1::i2::rest).
+   { by rewrite Split -cats1 -mathcomp.ssreflect.seq.catA. }
+   have [_ Val]:=IH h i0 i1 (i2::rest) before older s0 s1 p v w Init Was Pre Ev EX Mid.
+   have Same:relation (lane_store v) (lane_store u).
+   { by rewrite /relation (carry_dut p v) (carry_ref w u). }
+   split;first exact (fun _=>Same).
+   have R0:=proj1 (sampled v _ _ Run Split EX). rewrite size_rcons in R0.
+   have At:samples inputs=cat (rcons (rcons (rcons xs h) i0) i1) (i2::rest).
+   { by rewrite Split -!cats1 -!mathcomp.ssreflect.seq.catA. }
+   have R2:=proj2 (sampled u _ _ Run At WB). rewrite !size_rcons in R2.
+   have Ctrl:=Prior start (rcons xs h) i0 i1 i2 rest older s0 s1 s2.
+   rewrite size_rcons in Ctrl.
+   have Link:=Ctrl v w u Init Split (extend _ _ _ _ _ _ Pre Ev) EX Mid WB R0 Same.
+   exact (step _ _ R2 R0 Link Same).
+Qed.
+Print Assumptions walk.
+End CSRPortModeRecurrence.

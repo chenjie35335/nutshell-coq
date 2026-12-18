@@ -1,0 +1,37 @@
+From Coq Require Import List ZArith.
+From mathcomp Require Import ssreflect ssrbool ssrnat eqtype seq ssrfun.
+From simplssrlib Require Import Var Store.
+From nbits Require Import NBits.
+From firrtl Require Import Env_with_implicit_widths Firrtl_with_implicit_widths LoCircuit LoFormalExpr LoFormalCircuit.
+From NutFixed Require Import FixedNutCoreModel UpdatedStatic TLBExecution
+ MemoryReportFlagStep MemoryReportRequestHistory MemoryReportAddressHistory MemoryReportWidthHistory.
+Module MemoryReportPacketHistory.
+Module C := LoCircuit.LoCircuit.
+Module R := LoFormalCircuit.LoFormalCircuit.
+Module F := LoFormalExpr.LoFormalExpr.
+Import ActualFlatEdgeView ActualRegisterLane.
+Definition recorded (read:bool) packet store :=
+ MemoryReportAddressHistory.MemoryReportAddressHistory.recorded packet store /\
+ MemoryReportWidthHistory.MemoryReportWidthHistory.recorded read packet store.
+(* Both fields belong to one actual request, rather than separate witnesses. *)
+Theorem origin choices read init start xs :
+ R.eval_module choices F.Initial 1 [::lo_module_0] 0%num [::] [::] init true = Some start ->
+ forall phase previous sample states (view:edge_view choices phase previous sample states),
+ ProtocolRun.execute choices start xs previous ->
+ Store.acc (MemoryReportFlagStep.MemoryReportFlagStep.reg read) (lane_store view) = [::true] ->
+ exists packet, MemoryReportRequestHistory.MemoryReportRequestHistory.requested choices read start xs packet /\
+ recorded read packet (lane_store view).
+Proof.
+ refine (MemoryReportRequestHistory.MemoryReportRequestHistory.origin choices read (recorded read) _ _ _ init start xs).
+ - move=> phase previous sample states view Source. split.
+   + exact (MemoryReportAddressHistory.MemoryReportAddressHistory.capture read view Source).
+   + exact (MemoryReportWidthHistory.MemoryReportWidthHistory.capture read view Source).
+ - move=> packet phase previous sample states view Quiet [Address Width]. split.
+   + exact (MemoryReportAddressHistory.MemoryReportAddressHistory.keep view packet Quiet Address).
+   + exact (MemoryReportWidthHistory.MemoryReportWidthHistory.keep read view packet Quiet Width).
+ - move=> packet phase previous sample states view old Root [Address Width]. split.
+   + exact (MemoryReportAddressHistory.MemoryReportAddressHistory.carry view packet old Root Address).
+   + exact (MemoryReportWidthHistory.MemoryReportWidthHistory.carry read view packet old Root Width).
+Qed.
+Print Assumptions origin.
+End MemoryReportPacketHistory.

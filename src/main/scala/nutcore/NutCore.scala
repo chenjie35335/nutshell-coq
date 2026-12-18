@@ -75,7 +75,8 @@ case class NutCoreConfig (
     XLEN = 64,
     extensions =  "MCZicsrZifenceiSU",
     fakeExtensions = "A",
-    functions = Seq("Privileged", "TLB")
+    functions = Seq("Privileged", "TLB"),
+    formal = Seq("CheckCSRs")
   )
 )
 // Enable EnhancedLog will slow down simulation, 

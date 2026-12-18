@@ -118,7 +118,7 @@ class Frontend_inorder(implicit val p: NutCoreConfig) extends NutCoreModule with
   io.ipf <> ifu.io.ipf
   io.imem <> ifu.io.imem
   def hasCSR(addr: UInt) :Bool = {
-    val speccsr = new SpecCSR()(64, p.FormalConfig)
+    val speccsr = new SpecCSR()(p.FormalConfig)
     MuxLookup(addr, false.B, speccsr.table.map { x => x.info.addr -> true.B })
   }
   if (p.Formal) {

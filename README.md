@@ -1,4 +1,6 @@
-# 第一、二、三阶段 IM／IMC 证明
+# NutCore 指令集一致性证明
+
+新版 RV64IMC 与同步异常证明见[当前验证说明](verification/README.md)。下列统计、条件和断言编号对应[前三阶段的冻结版本](https://github.com/chenjie35335/nutshell-coq/blob/5c924469f513e9ae8e24dc48773db078235a51b2/README.md)，该版本共 101 条断言。
 
 ## 统计
 
