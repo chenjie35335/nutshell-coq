@@ -1,9 +1,7 @@
 -Q verification/proof NutProof
 -Q verification/proof/Fixed NutFixed
 -Q verification/generated NutFixed
--Q verification/generated/legacy NutProof
 -R verification/firrtl2coq/src firrtl
--Q verification/proof/TLBSupport NutTLB
 -Q verification/proof/TLBProtocol NutTLBProtocol
 -Q verification/firrtl2coq/lib/simplssrlib simplssrlib
 -Q verification/firrtl2coq/lib/nbits nbits

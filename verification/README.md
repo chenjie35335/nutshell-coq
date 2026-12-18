@@ -10,7 +10,7 @@
 
 - [原始电路](NutCore.lo.fir)、[生成的原断言](NutCore.v)：共91条，编号90是前端假设。只替换7条已证原命题的单行 `Admitted.`，其余原始 admission 保留。
 - [生成模型前缀](generated/FixedNutCoreModel.v)：原文件首个引理之前的26,410,274字节原文；证明导入该前缀，避免循环依赖。
-- [新版证明](proof/Fixed/)：仅证明代码；编译产物保存在外部构建目录。[构建清单](../_CoqProject)只构建91条原断言端点的实际依赖闭包（1,477个源码目标）；保留的旧源码供复用，不默认编译。
+- [新版证明](proof/Fixed/)：仅证明代码；编译产物保存在外部构建目录。[构建清单](../_CoqProject)只构建91条原断言端点的实际依赖闭包（1,477个源码目标）；未使用的旧稿和旧生成前缀已移出工作树，可从Git历史获取。
 - [MISMATCHES.md](MISMATCHES.md)：分别记录 DUT、参考实现及 checker 的差异，区分源码分析、局部例子与复位可达反例。
 - 前三阶段统计和成本见[仓库 README](../README.md)；历史冻结证明见[5c924469](https://github.com/chenjie35335/nutshell-coq/tree/5c924469f513e9ae8e24dc48773db078235a51b2/verification)。旧模型结果不计入本版完成数；前三阶段费用不冒充本版统计。
 
