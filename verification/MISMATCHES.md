@@ -1,5 +1,8 @@
 # 实现差异记录
 
+后续验证范围调整（参考提交 `f6959d50`）：仅排除计数、时间和性能监测CSR及其控制项，保留芯片标识、PMP、mcounteren/scounteren和普通特权CSR。检查器对排除的CSR指令跳过比较并沿用现有状态同步机制，后续普通指令恢复检查；不添加DUT assume，也不收窄前端指令输入。自动mcycle/minstret计数修复已撤回，本次新增的两个测试源码不再交付。范围策略的8项本地回归通过；原91条证明仍保持旧冻结边界，尚未重生成新策略模型。具体地址和跳过边界见 [修复与范围说明](../riscv-spec-core/docs/new-reference-repairs.md)。
+
+
 新版问题分类见 [MISMATCH.md](MISMATCH.md)。旧三阶段的详细记录见[历史冻结版本](https://github.com/chenjie35335/nutshell-coq/blob/5c924469f513e9ae8e24dc48773db078235a51b2/verification/MISMATCHES.md)。
 
 ## 后续参考源码修复（2026-12-19）
