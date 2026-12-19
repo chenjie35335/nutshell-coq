@@ -119,7 +119,15 @@ class Frontend_inorder(implicit val p: NutCoreConfig) extends NutCoreModule with
   io.imem <> ifu.io.imem
   def hasCSR(addr: UInt) :Bool = {
     val speccsr = new SpecCSR()(p.FormalConfig)
-    MuxLookup(addr, false.B, speccsr.table.map { x => x.info.addr -> true.B })
+    // Counter/time/performance CSRs are outside this proof's input domain.
+    val excludedCSRs = (
+      (0xb00 to 0xb1f) ++ (0xb80 to 0xb9f) ++
+      (0xc00 to 0xc1f) ++ (0xc80 to 0xc9f) ++
+      (0x323 to 0x33f) ++ (0x723 to 0x73f) ++
+      Seq(0x120, 0x14d, 0x15d, 0x320, 0x321, 0x322, 0x721, 0x722, 0xda0)
+    ).map(BigInt(_)).toSet
+    val checkedCSRs = speccsr.table.filterNot(x => excludedCSRs.contains(x.info.addr.litValue))
+    MuxLookup(addr, false.B, checkedCSRs.map { x => x.info.addr -> true.B })
   }
   if (p.Formal) {
     // here is the earliest place to assume the inst

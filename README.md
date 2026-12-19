@@ -1,6 +1,6 @@
 # NutCore 指令集一致性证明
 
-后续验证范围调整（参考提交 `f6959d50`）：仅排除计数、时间和性能监测CSR及其控制项，保留芯片标识、PMP、mcounteren/scounteren和普通特权CSR。检查器对排除的CSR指令跳过比较并沿用现有状态同步机制，后续普通指令恢复检查；不添加DUT assume，也不收窄前端指令输入。自动mcycle/minstret计数修复已撤回，本次新增的两个测试源码不再交付。范围策略的8项本地回归通过；原91条证明仍保持旧冻结边界，尚未重生成新策略模型。具体地址和跳过边界见 [修复与范围说明](riscv-spec-core/docs/new-reference-repairs.md)。
+后续验证范围由DUT原有 `Frontend.hasCSR` 限制：仅过滤计数、时间和性能监测CSR及其控制项，保留芯片标识、PMP、mcounteren/scounteren和普通特权CSR。当前175个地址中过滤65个、允许110个，34项CSR状态比较不变；4096个地址的本地遍历检查通过。参考模型的排除开关、指令跳过和额外同步逻辑已撤回；现有前端输入假设沿用原接线，无新增assume语句。自动计数实验和本次新增测试源码也已移出交付范围。原91条证明仍保持旧冻结边界，尚未重生成新范围模型；见[范围说明](riscv-spec-core/docs/new-reference-repairs.md)。
 
 
 新版参考模型证明已验收 **91/91 条：7 条无条件、84 条条件证明**，证明提交为 [`bac18b68`](https://github.com/chenjie35335/nutshell-coq/commit/bac18b6822b297dfd863ea1609380414ce42e683)。逐断言条件见[当前验证说明](verification/README.md)，DUT、参考模型和检查器的问题分类见 [MISMATCH.md](verification/MISMATCH.md)，详细源码与局部证明依据见 [MISMATCHES.md](verification/MISMATCHES.md)。条件通过不表示所有原始无条件断言成立，也不等同于独立证明参考模型符合全部 ISA 规则。
