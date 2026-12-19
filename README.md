@@ -2,6 +2,8 @@
 
 新版参考模型证明已验收 **91/91 条：7 条无条件、84 条条件证明**，证明提交为 [`bac18b68`](https://github.com/chenjie35335/nutshell-coq/commit/bac18b6822b297dfd863ea1609380414ce42e683)。逐断言条件见[当前验证说明](verification/README.md)，DUT、参考模型和检查器的问题分类见 [MISMATCH.md](verification/MISMATCH.md)，详细源码与局部证明依据见 [MISMATCHES.md](verification/MISMATCHES.md)。条件通过不表示所有原始无条件断言成立，也不等同于独立证明参考模型符合全部 ISA 规则。
 
+2026-12-19的[参考源码后续修复](riscv-spec-core/docs/new-reference-repairs.md)已提交为 `d0a14a41d3931922fa98ae6e894dbd5c050ef75a`（20项回归通过）。下列统计与91条验收仍绑定 `f885c55` 及其冻结生成电路；修复后源码尚未重生成、重证明。
+
 ## 新参考模型证明统计
 
 范围为原前端假设允许的 RV64IMC、175 个参考 CSR 地址上的六种 Zicsr 形式、U/S/M、MRET/SRET、同步异常及配置的 Sv39 路径；34 项 CSR 状态检查与175个执行地址分开统计。实际周期0复位，后续不复位；未向 DUT 添加 assume。新版 checker 去掉旧版12条 TLB 辅助检查并新增2条访存异常检查，因此101变为91，不代表两版检查集合等价。

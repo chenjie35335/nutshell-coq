@@ -2,6 +2,12 @@
 
 新版问题分类见 [MISMATCH.md](MISMATCH.md)。旧三阶段的详细记录见[历史冻结版本](https://github.com/chenjie35335/nutshell-coq/blob/5c924469f513e9ae8e24dc48773db078235a51b2/verification/MISMATCHES.md)。
 
+## 后续参考源码修复（2026-12-19）
+
+修复提交：`d0a14a41d3931922fa98ae6e894dbd5c050ef75a`，已通过20项回归测试。
+
+本文件描述的冻结模型仍为 `f885c55`。其中已确认的参考语义及ITLB接线问题已在后续源代码中修复，分类状态见 [MISMATCH.md](MISMATCH.md)，改动和测试见[修复说明](../riscv-spec-core/docs/new-reference-repairs.md)。以下旧源码行号、生成节点和局部分支描述保留用于解释原91条证明，不代表修复后代码的当前行为。原始生成FIRRTL/Coq及证明文件未修改；修复后模型尚未重证明。
+
 ## 新版电路
 
 新版对应 [NutCore.v](NutCore.v) 的 91 条断言。断言编号与前三阶段不同。
